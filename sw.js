@@ -1,6 +1,6 @@
 // Pamięć podręczna do pracy bez internetu.
 // Przy dodaniu nowej aplikacji dopisz jej pliki do listy FILES i zmień numer wersji.
-const CACHE = "aplikacje-v1";
+const CACHE = "aplikacje-v2";
 const FILES = [
   "./", "index.html", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
