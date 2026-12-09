@@ -38,6 +38,8 @@ input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid 
 .card .city{font-size:17px;font-weight:700}
 .card .ven{font-size:13px;color:var(--mu)}
 .card .nm{font-size:13px;margin:4px 0 8px}
+.card .tn{font-size:15px;font-weight:600;line-height:1.3;margin:4px 0 4px}
+.card .adr{font-size:17px}
 .sc{display:flex;flex-direction:column;gap:4px}
 .p{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
 .p b{font-weight:600}
@@ -196,9 +198,10 @@ function byPlace(list, q) {
   list.forEach(function (c) {
     if (c.dateStart !== last) { last = c.dateStart; h += '<div class="day">' + DN[pd(c.dateStart).getDay()] + " " + fd(c.dateStart) + "</div>" }
     var v = c.venues[0];
-    h += '<div class="card"><div class="city">' + hl(c.city, q) + "</div>"
+    h += '<div class="card"><div class="adr"><b>' + hl(c.city, q) + '</b> <span class="mu">· ' + range(c) + "</span></div>"
+      + '<div class="tn">' + hl(c.name, q) + "</div>"
       + (v ? '<div class="ven">' + hl(v.name, q) + (v.address ? ", " + esc(v.address) : "") + (v.zip || v.city ? ", " + esc((v.zip + " " + v.city).trim()) : "") + "</div>" : "")
-      + '<div class="nm">' + hl(c.name, q) + ' <span class="mu">· ' + range(c) + "</span></div>"
+      + '<div style="height:8px"></div>'
       + (c.scrutineers.length
         ? '<div class="sc">' + c.scrutineers.map(function (s) { return '<div class="p"><b>' + hl(s.name, q) + "</b>" + roleTag(s.role) + (s.city || s.org ? '<span class="mu">' + esc(s.city) + (s.org ? " [" + esc(s.org) + "]" : "") + "</span>" : "") + "</div>" }).join("") + "</div>"
         : '<div class="none">Skrutinerzy jeszcze nie zostali opublikowani.</div>')
@@ -261,10 +264,9 @@ function mine() {
   var up = my.filter(function (c) { return (c.dateEnd || c.dateStart) >= t }), past = my.filter(function (c) { return (c.dateEnd || c.dateStart) < t }).reverse();
   var card = function (c) {
     var v = c.venues.filter(function (x) { return x.lat })[0] || c.venues[0], role = myRole(c, me), others = c.scrutineers.filter(function (s) { return norm(s.name) !== norm(me) }), d = pd(c.dateStart), days = Math.round((d - pd(t)) / 864e5);
-    return '<div class="card" id="mc-' + c.id + '"><div class="when">' + DN[d.getDay()] + " " + range(c) + (days > 0 ? ' <span class="mu">· za ' + days + " " + (days === 1 ? "dzień" : "dni") + "</span>" : days === 0 ? ' <span class="mu">· dziś</span>' : "") + "</div>"
-      + '<div class="city">' + esc(c.city) + " " + roleTag(role) + "</div>"
+    return '<div class="card" id="mc-' + c.id + '"><div class="adr"><b>' + esc(c.city) + '</b> <span class="when">· ' + DN[d.getDay()] + " " + range(c) + "</span>" + (days > 0 ? ' <span class="mu">· za ' + days + " " + (days === 1 ? "dzień" : "dni") + "</span>" : days === 0 ? ' <span class="mu">· dziś</span>' : "") + "</div>"
+      + '<div class="tn">' + esc(c.name) + " " + roleTag(role) + "</div>"
       + (v && (v.name || v.address) ? '<div class="ven">' + esc(v.name) + (v.address ? ", " + esc(v.address) : "") + (v.zip || v.city ? ", " + esc((v.zip + " " + v.city).trim()) : "") + "</div>" : "")
-      + '<div class="nm">' + esc(c.name) + "</div>"
       + (others.length ? '<div class="who">Razem z: ' + others.map(function (s) { return esc(s.name) + (s.role ? " (" + esc(s.role.toLowerCase()) + ")" : "") }).join(", ") + "</div>" : "")
       + '<div class="dist" data-id="' + c.id + '">' + (v && v.lat && h.lat ? '<b>≈ ' + km(hav(h, v)) + '</b><span class="mu">w linii prostej · liczę trasę…</span>' : '<span class="none">Brak położenia sali – odległości nie da się policzyć.</span>') + "</div>"
       + '<div class="lnk">' + (v && v.lat && h.lat ? '<a href="' + gmaps(h, v) + '" target="_blank" rel="noopener">Trasa w Mapach Google</a>' : "") + (c.judgesUrl ? '<a href="' + esc(c.judgesUrl) + '" target="_blank" rel="noopener">Sędziowie i skrutinerzy</a>' : "") + (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">Strona turnieju</a>' : "") + "</div></div>";
