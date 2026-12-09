@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Moje aplikacje",
   "short_name": "Aplikacje",
-  "description": "Zestaw aplikacji, m.in. Pomiar oświetlenia awaryjnego",
+  "description": "Zestaw aplikacji: Pomiar oświetlenia awaryjnego, Turnieje i skrutinerzy",
   "lang": "pl",
   "start_url": "./",
   "scope": "./",
@@ -10,11 +10,47 @@
   "background_color": "#f4f5f2",
   "theme_color": "#1f5fbf",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    {"name": "Pomiar oświetlenia awaryjnego", "url": "apps/oswietlenie/", "icons": [{"src": "apps/oswietlenie/icon.png", "sizes": "256x256", "type": "image/png"}]}
+    {
+      "name": "Pomiar oświetlenia awaryjnego",
+      "url": "apps/oswietlenie/",
+      "icons": [
+        {
+          "src": "apps/oswietlenie/icon.png",
+          "sizes": "256x256",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Moje turnieje",
+      "url": "apps/turnieje/",
+      "icons": [
+        {
+          "src": "apps/turnieje/icon.png",
+          "sizes": "256x256",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

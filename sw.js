@@ -1,11 +1,12 @@
 // Pamięć podręczna do pracy bez internetu.
 // Przy dodaniu nowej aplikacji dopisz jej pliki do listy FILES i zmień numer wersji.
-const CACHE = "aplikacje-v2";
+const CACHE = "aplikacje-v3";
 const FILES = [
   "./", "index.html", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "lib/jspdf.umd.min.js", "lib/html2canvas.min.js", "lib/pdf.min.js", "lib/pdf.worker.min.js",
-  "apps/oswietlenie/", "apps/oswietlenie/index.html", "apps/oswietlenie/icon.png"
+  "apps/oswietlenie/", "apps/oswietlenie/index.html", "apps/oswietlenie/icon.png",
+  "apps/turnieje/", "apps/turnieje/index.html", "apps/turnieje/icon.png", "data/turnieje.json"
 ];
 
 self.addEventListener("install", e => {

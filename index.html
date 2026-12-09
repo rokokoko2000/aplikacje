@@ -67,7 +67,8 @@ var $ = function (i) { return document.getElementById(i) };
 /* ===== LISTA APLIKACJI =====
    Aby dodać nową aplikację: wgraj jej folder do apps/ i dopisz tu kolejny wiersz. */
 var APPS = [
-  { name: "Pomiar oświetlenia awaryjnego", desc: "Protokoły z okresowej kontroli", href: "apps/oswietlenie/", icon: "apps/oswietlenie/icon.png" }
+  { name: "Pomiar oświetlenia awaryjnego", desc: "Protokoły z okresowej kontroli", href: "apps/oswietlenie/", icon: "apps/oswietlenie/icon.png" },
+  { name: "Turnieje i skrutinerzy", desc: "Moje turnieje, kalendarz i skrutinerzy PZST", href: "apps/turnieje/", icon: "apps/turnieje/icon.png" }
 ];
 
 document.getElementById("tiles").innerHTML = APPS.map(function (a) {
