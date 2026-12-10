@@ -259,7 +259,7 @@ function ws(o) {
   return L.length ? '<div class="ws"><span style="font-size:11px">WYKONAWCA / SPRZEDAWCA:</span>\n' + L.join("\n") + "</div>" : "";
 }
 function page() {
-  var o = get(), kw = parseAmt(o.kwota), ul = function (v, w) { return v ? '<u>' + esc(v) + "</u>" : '<span class="ul" style="min-width:' + (w || 125) + 'px">&nbsp;</span>' };
+  var o = get(), kw = parseAmt(o.kwota), ul = function (v, w) { return v ? esc(v) : '<span class="ul" style="min-width:' + (w || 125) + 'px">&nbsp;</span>' };
   var odb = o.odb === "1" ? 'odebrane <del>/ nieodebrane*</del>,' : '<del>odebrane /</del> nieodebrane*,';
   var uw = o.uw === "1" ? '<del>bez uwag</del> / z uwagami:' : 'bez uwag <del>/ z uwagami</del>:';
   return '<div class="pg">' +
@@ -351,38 +351,48 @@ function parseOrder(t) {
   m = t.match(/data(?:\s+zam[óo]wienia|\s+wystawienia)?\s*[:\-]?\s*(\d{1,2}[.\-\/]\d{1,2}[.\-\/]\d{4}|\d{4}-\d{2}-\d{2})/i); if (m) r.dataZam = m[1];
   return r;
 }
-var SELLER = /(wykonawca|dostawca|sprzedawca|sprzedający|supplier|vendor|seller|contractor)\b\s*[:\-–]?/i;
-var OTHER = /^(zamawiający|zamawiajacy|nabywca|odbiorca|kupujący|buyer|data|nr\b|numer|zamówienie|zamowienie|termin|lp\.?|opis|przedmiot|warunki|miejsce|adres\s+dostawy|osoba\s+kontaktowa|uwagi)/i;
+var SW = "(?:wykonawca|wykonawcy|dostawca|dostawcy|sprzedawca|sprzedawcy|sprzedający|supplier|vendor|seller|contractor)";
+var SELLER = new RegExp("^\\s*(?:dane\\s+)?" + SW + "(?:\\s*[\\/,]\\s*" + SW + ")*\\s*[:\\-–]?", "i");
+var OTHER = /^(zamawiający|zamawiajacy|nabywca|odbiorca|kupujący|płatnik|buyer|data\b|nr\b|numer|zamówienie|zamowienie|termin|lp\.?|opis|przedmiot|warunki|miejsce|adres\s+(dostawy|realizacji|obiektu)|osoba\s+kontaktowa|uwagi|obiekt|lokalizacja|razem|suma|wartość|wartosc|kwota|netto|brutto|vat\b)/i;
+var FLD = /^(nazwa(?:\s+firmy)?|firma|adres(?:\s+siedziby)?|siedziba|ulica|kod(?:\s+pocztowy)?|miejscowość|miasto|nip|regon|krs|tel\.?|telefon|tel\/fax|fax|e-?mail|mail|www|kom\.?)\s*[:.]?/i;
 function parseSeller(L) {
   for (var i = 0; i < L.length; i++) {
     var segs = L[i].replace(/^\t/, "").split(/\s{3,}/), k = -1;
-    segs.forEach(function (g, j) { if (k < 0 && SELLER.test(g) && g.search(SELLER) < 3) k = j });
+    segs.forEach(function (g, j) { if (k < 0 && SELLER.test(g)) k = j });
     if (k < 0) continue;
-    var nseg = segs.length, first = segs[k].replace(SELLER, "").trim(), block = [];
+    var nseg = segs.length, first = segs[k].replace(SELLER, "").trim(), block = [], form = false;
+    /* układ formularza: etykieta po lewej, wartość po prawej w tej samej linii */
+    if (!first && segs.length > k + 1 && !segs.slice(k + 1).some(function (g) { return OTHER.test(g) })) { first = segs.slice(k + 1).join(" "); form = true; nseg = 1 }
     if (first) block.push(first);
-    for (var j = i + 1; j < L.length && block.length < 7; j++) {
+    for (var j = i + 1; j < L.length && block.length < 8; j++) {
       if (!L[j]) { if (block.length) break; else continue }
       var right = L[j].charAt(0) === "\t", sg = L[j].replace(/^\t/, "").split(/\s{3,}/), v;
-      if (sg.some(function (g) { return OTHER.test(g) })) break;
+      if (OTHER.test(sg[0]) && !(nseg > 1 && k > 0)) break;
       if (nseg > 1) { if (sg.length === nseg) v = sg[k]; else if (sg.length === 1) { if ((k > 0) === right) v = sg[0]; else continue } else break }
       else v = sg.join(" ");
       v = (v || "").trim(); if (!v) continue;
-      if (OTHER.test(v) || SELLER.test(v) || /^(obiekt|lokalizacja|razem|suma|wartość|wartosc|kwota|netto|brutto|vat)\b/i.test(v)) break;
-      var lab = v.match(/^([A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż .\/\-]{2,30}):/); if (lab && !/^(nip|regon|krs|tel|telefon|e-?mail|mail|adres|siedziba|fax|www|kom)/i.test(lab[1].trim())) break;
+      if (OTHER.test(v) || SELLER.test(v)) break;
+      var lab = v.match(/^([A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż .\/\-]{2,30}):/); if (lab && !FLD.test(lab[1].trim() + ":")) break;
       block.push(v);
     }
     if (!block.length) continue;
-    var o = { a: [] }, m;
+    var o = { a: [] }, m, wantNip = false;
     block.forEach(function (b) {
-      if (m = b.match(/NIP\s*(?:PL)?\s*[:.]?\s*(?:PL)?\s*([\d][\d \-]{8,14}\d)/i)) { o.nip = m[1].replace(/\D/g, ""); b = b.replace(m[0], "") }
+      if (wantNip && (m = b.match(/^(?:PL)?\s*(\d[\d \-]{8,14}\d)/))) { o.nip = m[1].replace(/\D/g, ""); wantNip = false; return }
+      if (/^NIP\s*[:.]?\s*$/i.test(b)) { wantNip = true; return }
+      if (m = b.match(/NIP\s*(?:UE|EU)?\s*[:.]?\s*(?:PL)?\s*(\d[\d \-]{8,14}\d)/i)) { o.nip = m[1].replace(/\D/g, ""); b = b.replace(m[0], "") }
       if (m = b.match(/REGON\s*[:.]?\s*(\d{9}(?:\d{5})?)/i)) { o.reg = m[1]; b = b.replace(m[0], "") }
       if (m = b.match(/KRS\s*[:.]?\s*\d{10}/i)) b = b.replace(m[0], "");
       var tel = b.match(/(?:tel\.?|telefon|tel\/fax|kom\.?)\s*[:.]?\s*([+\d(][\d ()\-]{7,}\d)/i), mail = b.match(/[\w.+\-]+@[\w\-]+\.[\w.\-]+/);
       if (tel || mail) { o.tel = [o.tel, tel ? "tel. " + tel[1].trim() : "", mail ? mail[0] : ""].filter(Boolean).join(", "); if (tel) b = b.replace(tel[0], ""); if (mail) b = b.replace(mail[0], "") }
-      b = b.replace(/(?:e-?mail|mail|tel\.?|telefon|fax|www)\s*[:.]?\s*$/i, "").replace(/^[\s,;|]+|[\s,;|]+$/g, ""); if (!b) return;
-      if (!o.n) o.n = b; else o.a.push(b);
+      b = b.replace(/(?:e-?mail|mail|tel\.?|telefon|fax|www|nip|regon)\s*[:.]?\s*$/i, "").replace(/^[\s,;|]+|[\s,;|]+$/g, "");
+      var isAddr = false;
+      if (m = b.match(/^(adres(?:\s+siedziby)?|siedziba|ulica|kod(?:\s+pocztowy)?|miejscowość|miasto)\s*[:.]?\s*/i)) { b = b.slice(m[0].length); isAddr = true }
+      if (m = b.match(/^(nazwa(?:\s+firmy)?|firma)\s*[:.]?\s*/i)) { b = b.slice(m[0].length); if (b) { if (o.n) o.a.unshift(o.n); o.n = b } return }
+      if (!b) return;
+      if (!isAddr && !o.n) o.n = b; else o.a.push(b);
     });
-    if (!o.n && !o.nip) continue;
+    if (!o.n && !o.nip && !o.a.length) continue;
     return { n: o.n || "", a: o.a.slice(0, 3).join("\n"), nip: o.nip || "", reg: o.reg || "", tel: o.tel || "" };
   }
   return null;
