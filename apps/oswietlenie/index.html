@@ -25,6 +25,7 @@ textarea{min-height:70px}
 .w{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:780px}
 th,td{padding:4px;border-bottom:1px solid var(--bd);text-align:left;font-size:13px}th{color:var(--mu);font-weight:600}
 td input,td select{padding:5px 6px}
+.dw{display:flex;gap:4px}.dw select{width:auto;flex:0 0 auto;padding:7px 4px}.dw input{flex:1 1 auto;min-width:0}
 td.pl{font-size:12px;color:var(--mu);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
 button.s{background:transparent;color:var(--no);border:1px solid var(--bd);padding:4px 8px}
@@ -150,6 +151,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <script>
 var T={r:["Droga ewakuacyjna",1],a:["Strefa antypaniczna",0.5],z:["Znak / sprzęt ppoż. / przycisk",5],h:["Strefa wysokiego ryzyka",15]};
 var ids=["nr","zl_n","zl_a","zl_k","zl_m","ob_n","ob_a","ob_k","ob_m","naj_n","naj_a","naj_k","naj_m","naj_o","d1","d0","d2","d3","wy","up","upb","wy2","up2","up2b","mt","mn","mw","wr","tw","tm","uw","orz","p1","p2"];
+var DT=["d1","d0","d2","d3","mw"];
+function isM(v){return /^\d{4}-\d{2}$/.test(v||"")}
+function setDV(i,v){v=v||"";var el=$(i),sl=$(i+"_f"),m=isM(v);el.type=m?"month":"date";if(sl)sl.value=m?"m":"d";el.value=v}
+function sv(i,v){if(DT.indexOf(i)>=0)setDV(i,v);else $(i).value=v}
+function initDT(){DT.forEach(function(i){var el=$(i),w=document.createElement("div"),sl=document.createElement("select");w.className="dw";sl.id=i+"_f";sl.title="Format daty";sl.innerHTML='<option value="d">dd.mm.rrrr</option><option value="m">mm.rrrr</option>';
+el.parentNode.insertBefore(w,el);w.appendChild(el);w.appendChild(sl);
+sl.onchange=function(){var v=el.value,m=sl.value==="m";el.type=m?"month":"date";el.value=m?(v?v.slice(0,7):""):(isM(v)?v+"-01":v);el.dispatchEvent(new Event("input",{bubbles:true}))}});}
 var $=function(i){return document.getElementById(i)};
 var recId=null,draftTs=0,asT=null,asOn=false,uz=[],kal=[],maps=[],cm=null,mseq=0,area=null,pick=0,ps0=null,gp=null,cfFn=null;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -258,16 +266,16 @@ if(tm!==null&&tw!==null){tok=tm>=tw;$("tr").value=tok?"POZYTYWNY":"NEGATYWNY"}el
 var fin=tot===0?"":(bad===0&&!rBad&&tok!==false)?'<span class="ok">Wynik ogólny: POZYTYWNY</span>':'<span class="no">Wynik ogólny: NEGATYWNY'+(rBad&&bad===0?' (równomierność na drodze ewakuacyjnej: E max/E min > 40)':'')+'</span>';
 $("rs").innerHTML=fin;rp();mk();syncOrz();auto()}
 function saveD(){saveX();try{var o={rid:recId,ts:Date.now()};ids.forEach(function(i){o[i]=$(i).value});o.rows=[].map.call($("tb").children,function(r){return{l:r.querySelector(".l").value,t:r.querySelector(".t").value,e:r.querySelector(".e").value,q:r.querySelector(".q").value}});localStorage.setItem("pomiary_awaryjne",JSON.stringify(o))}catch(e){}}
-function load(){try{var o=JSON.parse(localStorage.getItem("pomiary_awaryjne")||"null");if(o){mig(o);ids.forEach(function(i){if(o[i]!==undefined)$(i).value=o[i]});if(o.rid)recId=o.rid;draftTs=o.ts||0;(o.rows||[]).forEach(function(d){addRow(d)});return true}}catch(e){}return false}
-function clr(){recId=null;maps=[];cm=null;uz=[];kal=[];area=null;if(pick)pkStop();try{localStorage.removeItem("pomiary_awaryjne");localStorage.removeItem("pomiary_zal")}catch(e){}ids.forEach(function(i){$(i).value=i==="tw"?"60":""});$("tb").innerHTML="";sm();su();sk();addRow();calc()}
+function load(){try{var o=JSON.parse(localStorage.getItem("pomiary_awaryjne")||"null");if(o){mig(o);ids.forEach(function(i){if(o[i]!==undefined)sv(i,o[i])});if(o.rid)recId=o.rid;draftTs=o.ts||0;(o.rows||[]).forEach(function(d){addRow(d)});return true}}catch(e){}return false}
+function clr(){recId=null;maps=[];cm=null;uz=[];kal=[];area=null;if(pick)pkStop();try{localStorage.removeItem("pomiary_awaryjne");localStorage.removeItem("pomiary_zal")}catch(e){}ids.forEach(function(i){sv(i,i==="tw"?"60":"")});$("tb").innerHTML="";sm();su();sk();addRow();calc()}
 $("pn2").appendChild($("sp"));$("pn2").appendChild($("ss"));
-if(!load()||!$("tb").children.length)addRow();loadX();
+initDT();if(!load()||!$("tb").children.length)addRow();loadX();
 (function(){var go=function(){asOn=true};if(recId){st("readonly",function(s){return s.get(recId)}).then(function(r){if(r&&r.data&&(r.meta.saved>=draftTs||!maps.length&&r.data.maps&&r.data.maps.length))applyD(r.data);else if(hasData())setTimeout(toSpis,0)}).catch(function(){}).then(go)}else go()})();
 
 var dlP=null;try{dlP=window.claude&&window.claude.use?window.claude.use("downloads"):null}catch(e){}
 function ldS(src){return new Promise(function(ok,no){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=function(){no(new Error("Nie udało się wczytać biblioteki PDF."))};document.head.appendChild(s)})}
 function libs(){var p=[];if(!window.jspdf)p.push(ldS("../../lib/jspdf.umd.min.js"));if(!window.html2canvas)p.push(ldS("../../lib/html2canvas.min.js"));return Promise.all(p)}
-function fd(v){if(!v)return"";var a=v.split("-");return a.length===3?a[2]+"."+a[1]+"."+a[0]:v}
+function fd(v){if(!v)return"";var a=v.split("-");return a.length===3?a[2]+"."+a[1]+"."+a[0]:a.length===2&&a[0].length===4?a[1]+"."+a[0]:v}
 function kv(list){return '<table class="kv">'+list.map(function(a){return '<tr><td>'+esc(a[0])+'</td><td>'+esc(a[1]||"—")+'</td></tr>'}).join("")+'</table>'}
 function blocks(){var v=function(i){return $(i).value},B=[],nr=v("nr");
 B.push('<h1>Okresowa kontrola oświetlenia awaryjnego</h1>'+(nr?'<div style="font-size:14px;margin:0 0 4px">Protokół nr <b>'+esc(nr)+'</b></div>':'')+'<h2 style="margin-top:10px">Dane protokołu</h2>'+kv([["Zleceniodawca",adr("zl")],["Badany obiekt",adr("ob")],["Najemca / użytkownik obiektu",adr("naj")]].concat(v("naj_o").trim()?[["Najemca – opis dodatkowy",v("naj_o").trim()]]:[]).concat([["Data pomiarów",fd(v("d1"))],["Data poprzednich pomiarów",fd(v("d0"))],["Termin następnych pomiarów",fd(v("d2"))],["Data sporządzenia protokołu",fd(v("d3"))]])));
@@ -313,7 +321,7 @@ sv.textContent="Zapisz plik w oknie potwierdzenia…";return dl.save({filename:f
 function collect(){var o={app:"protokol-oswietlenie-awaryjne",v:3,rid:recId,saved:new Date().toLocaleString("pl-PL"),f:{}};ids.forEach(function(i){o.f[i]=$(i).value});
 o.rows=[].map.call($("tb").children,function(r){var q=function(c){return r.querySelector(c).value};return{l:q(".l"),t:q(".t"),e:q(".e"),q:q(".q"),mp:r.dataset.mp||"",k:r.dataset.k||"",px:r.dataset.px,py:r.dataset.py}});
 o.maps=maps;o.cm=cm;o.u=uz;o.kal=kal;var rt=$("rs").textContent;o.wynik=/POZYTYWNY/.test(rt)?"POZYTYWNY":/NEGATYWNY/.test(rt)?"NEGATYWNY":"";return o}
-function applyD(o){if(pick)pkStop();if(o.f)mig(o.f);recId=o.rid||null;ids.forEach(function(i){$(i).value=o.f&&o.f[i]!==undefined?o.f[i]:(i==="tw"?"60":"")});
+function applyD(o){if(pick)pkStop();if(o.f)mig(o.f);recId=o.rid||null;ids.forEach(function(i){sv(i,o.f&&o.f[i]!==undefined?o.f[i]:(i==="tw"?"60":""))});
 maps=o.maps||[];cm=o.cm||null;uz=o.u||[];kal=o.kal||[];mseq=0;maps.forEach(function(m){var k=parseInt(String(m.id).slice(1),10);if(k>mseq)mseq=k});
 $("tb").innerHTML="";(o.rows||[]).forEach(function(d){var tr=addRow(d);if(d.mp&&mapBy(d.mp))tr.dataset.mp=d.mp;if(d.k)tr.dataset.k=d.k;if(d.px!==undefined&&d.px!==null){tr.dataset.px=d.px;tr.dataset.py=d.py}});
 if(!$("tb").children.length)addRow();sm();su();sk();calc()}
@@ -364,7 +372,7 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 function drawSpis(){var q=$("sq").value.trim().toLowerCase(),t=today(),lt={};spisC.forEach(function(r){var k=(r.meta.ob+"|"+r.meta.obm).toLowerCase(),c=lt[k];if(!c||(r.meta.d1||"")>(c.meta.d1||""))lt[k]=r});
 var a=spisC.slice().sort(function(x,y){return (y.meta.d1||"").localeCompare(x.meta.d1||"")||y.meta.saved-x.meta.saved}).filter(function(r){var m=r.meta;return !q||[m.nr,m.zl,m.zlm,m.ob,m.obm,m.naj].join(" ").toLowerCase().indexOf(q)>=0});
 $("spm").textContent=spisC.length?("W spisie: "+spisC.length+" "+(spisC.length===1?"protokół":(spisC.length%10>=2&&spisC.length%10<=4&&(spisC.length%100<12||spisC.length%100>14))?"protokoły":"protokołów")+(q?", pasuje: "+a.length:"")+"."):"Spis jest pusty. Wypełnij protokół i kliknij „Zapisz w spisie pomiarów”.";
-$("spb").innerHTML=a.map(function(r){var m=r.meta,late=m.d2&&m.d2<t&&lt[(m.ob+"|"+m.obm).toLowerCase()]===r;
+$("spb").innerHTML=a.map(function(r){var m=r.meta,late=m.d2&&(isM(m.d2)?m.d2+"-31":m.d2)<t&&lt[(m.ob+"|"+m.obm).toLowerCase()]===r;
 return '<tr class="'+(r.id===recId?"cur":"")+'"><td><b>'+esc(m.nr||"—")+'</b>'+(r.id===recId?'<div class="mu">otwarty</div>':'')+'</td><td>'+esc(fd(m.d1)||"—")+'</td><td>'+esc(m.zl||"—")+(m.zlm?'<div class="mu">'+esc(m.zlm)+'</div>':'')+'</td><td>'+esc(m.ob||"—")+(m.obm?'<div class="mu">'+esc(m.obm)+'</div>':'')+'</td><td>'+esc(m.naj||"—")+'</td><td>'+m.pts+(m.all>m.pts?'<span class="mu"> / '+m.all+'</span>':'')+'</td><td>'+(m.w==="POZYTYWNY"?'<span class="ok">POZYTYWNY</span>':m.w==="NEGATYWNY"?'<span class="no">NEGATYWNY</span>':'—')+'</td><td'+(late?' class="late" title="Termin minął"':'')+'>'+esc(fd(m.d2)||"—")+(late?'<div>po terminie</div>':'')+'</td><td><div class="ac"><button onclick="opSpis(\''+r.id+'\',0)">Otwórz</button><button class="g2" onclick="opSpis(\''+r.id+'\',1)">Nowy na podstawie</button><button class="g2" onclick="dlSpis(\''+r.id+'\')">Plik</button><button class="s" onclick="rmSpis(\''+r.id+'\')">Usuń</button></div></td></tr>'}).join("")}
 function gS(id){for(var i=0;i<spisC.length;i++)if(spisC[i].id===id)return spisC[i];return null}
 function hasData(){return [].some.call($("tb").children,function(x){return x.querySelector(".e").value||x.querySelector(".l").value})||maps.length||ids.some(function(i){return i!=="tw"&&$(i).value})}
