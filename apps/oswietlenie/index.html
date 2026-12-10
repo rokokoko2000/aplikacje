@@ -141,7 +141,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <label>Stopka – grafika (PNG, JPG; np. pasek z danymi firmy)<input type="file" accept="image/*" onchange="upLg(this,'f')"></label><div id="ftv" style="margin-top:8px"></div>
 <p class="note" id="lgm" aria-live="polite"></p></section></div>
 <div class="pn" id="pn4"><section><h2>Spis dokonanych pomiarów</h2>
-<div class="sp-top"><label>Szukaj (numer, zleceniodawca, obiekt, najemca, miejscowość)<input id="sq" oninput="rSpis()"></label><button onclick="$('spf').click()" style="background:#555">Dodaj pliki z pomiarami do spisu</button><input type="file" id="spf" accept=".json,application/json" multiple hidden onchange="impSpis(this)"></div>
+<div class="sp-top"><label>Szukaj (numer, zleceniodawca, obiekt, najemca, miejscowość)<input id="sq" oninput="rSpis()"></label><button onclick="$('spf').click()" style="background:#555">Dodaj pliki z pomiarami do spisu</button><input type="file" id="spf" accept=".json,application/json" multiple hidden onchange="impSpis(this)"><button id="repb" onclick="mkRep()" style="background:var(--ok)">Raport PDF z listy</button></div>
+<p class="note" style="margin-top:0">Lista jest uporządkowana według numeru protokołu. „Raport PDF z listy” obejmuje protokoły widoczne na liście – aby zrobić raport dla jednego zleceniodawcy lub obiektu, najpierw wpisz jego nazwę w polu „Szukaj”.</p>
 <p class="note" id="spm" aria-live="polite"></p>
 <div class="w"><table class="lst"><thead><tr><th>Nr protokołu</th><th>Data pomiarów</th><th>Zleceniodawca</th><th>Badany obiekt</th><th>Najemca</th><th>Punkty</th><th>Wynik</th><th>Następne pomiary</th><th></th></tr></thead><tbody id="spb"></tbody></table></div>
 <p class="note">Każdy protokół zapisuje się w spisie automatycznie podczas wpisywania danych – otwarty protokół jest oznaczony „otwarty”, a zmiany aktualizują jego wpis. Przycisk „Nowy protokół” zaczyna kolejny, pusty protokół; poprzedni zostaje w spisie. „Otwórz” wczytuje protokół do edycji. „Nowy na podstawie” zakłada kolejny protokół dla tego samego obiektu: przenosi dane firm, plany i punkty, czyści zmierzone wartości i numer, a datę tych pomiarów wpisuje jako datę poprzednich. Spis jest przechowywany w tej przeglądarce na tym komputerze – aby przenieść go na inny komputer, pobierz pliki („Plik”) i dodaj je tam przyciskiem „Dodaj pliki z pomiarami do spisu”.</p></section></div>
@@ -318,6 +319,39 @@ if(!dl){var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a
 sv.textContent="Zapisz plik w oknie potwierdzenia…";return dl.save({filename:fn,data:blob}).then(function(){sv.textContent="Zapisano PDF."},function(e){var c=e&&e.code;sv.textContent=c==="declined"?"Anulowano zapis PDF.":c==="rate_limited"?"Okno zapisu jest już otwarte – spróbuj za chwilę.":c==="host_unavailable"?"Ta aplikacja nie zapisuje plików – otwórz stronę w przeglądarce lub na komputerze.":"Nie udało się zapisać PDF ("+(e&&e.message||c||"błąd")+")."})})
 }).catch(function(e){$("rep").innerHTML="";sv.textContent="Błąd tworzenia PDF: "+(e&&e.message||e)}).then(function(){b.disabled=false})}
 
+function pdfDoc(B,msg){var rep=$("rep"),doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),W=186,M=12,LH=lg.l?Math.min(14,70*lg.lh/lg.lw):0,LW=lg.l?LH*lg.lw/lg.lh:0,FH=lg.f?Math.min(18,W*lg.fh/lg.fw):0,FW=lg.f?FH*lg.fw/lg.fh:0,T0=M+(LH?LH+5:0),PB=297-M-6-(FH?FH+3:0),PH=PB-T0,y=T0,k=0;
+function shot(el){return window.html2canvas(el,{scale:2,backgroundColor:"#ffffff",logging:false})}
+function tblPart(it){var head='<h2>'+it.title+(it.first?'':' (cd.)')+'</h2>',html=function(rs){return '<div class="rb2">'+head+'<table>'+it.th+rs.join("")+'</table></div>'};
+rep.innerHTML=html(it.rows);var el=rep.firstChild,pxmm=W/el.offsetWidth,top=el.getBoundingClientRect().top,trs=el.querySelectorAll("tr");
+var fit=function(av){var n=0;for(var i=1;i<trs.length;i++){if((trs[i].getBoundingClientRect().bottom-top+6)*pxmm<=av)n=i;else break}return n};
+var n=fit(PB-y);if(n<Math.min(3,it.rows.length)&&y>T0){doc.addPage();y=T0;n=fit(PH)}if(n<1)n=1;var rest=it.rows.slice(n);
+rep.innerHTML=html(it.rows.slice(0,n));msg(k,B.length);
+return shot(rep.firstChild).then(function(c){var h2=c.height*W/c.width;doc.addImage(c.toDataURL("image/jpeg",0.9),"JPEG",M,y,W,h2);y+=h2+3;if(rest.length){doc.addPage();y=T0;B.splice(k,0,{tbl:1,title:it.title,th:it.th,rows:rest,first:false})}})}
+function next(){if(k>=B.length)return Promise.resolve();var it=B[k++];if(it.tbl)return tblPart(it).then(next);msg(k,B.length);
+rep.innerHTML='<div class="rb2">'+it+'</div>';return shot(rep.firstChild).then(function(c){var w=W,h2=c.height*W/c.width;if(h2>PH){h2=PH;w=c.width*PH/c.height}
+if(y+h2>PB){doc.addPage();y=T0}doc.addImage(c.toDataURL("image/jpeg",0.9),"JPEG",M+(W-w)/2,y,w,h2);y+=h2+3;return next()})}
+return next().then(function(){var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);if(LH){doc.addImage(lg.l,"PNG",M,M-3,LW,LH,"logo");doc.setDrawColor(190);doc.setLineWidth(0.3);doc.line(M,T0-2,210-M,T0-2)}if(FH)doc.addImage(lg.f,"PNG",M+(W-FW)/2,PB+2,FW,FH,"stopka");doc.setFontSize(8);doc.setTextColor(110);doc.text("Strona "+i+" z "+n,210-M,297-6,{align:"right"});doc.text("Raport z pomiarow oswietlenia awaryjnego",M,297-6)}rep.innerHTML="";return doc})}
+function adrF(f,p){var v=function(k){return String(f[p+"_"+k]||"").trim()},km=[v("k"),v("m")].filter(Boolean).join(" ");return [v("n")||String(f[p]||"").trim(),v("a"),km].filter(Boolean).join("\n")}
+function mkRep(){var b=$("repb"),sm=$("spm");if(b.disabled)return;
+flushAuto().then(function(){return new Promise(function(ok){st("readonly",function(s){return s.getAll()}).then(function(a){spisC=a||[];drawSpis();ok()},function(){ok()})})}).then(function(){
+var L=spisList();if(!L.length){sm.textContent="Na liście nie ma protokołów – nie ma z czego zrobić raportu.";return}
+b.disabled=true;sm.textContent="Przygotowuję raport PDF…";
+return libs().then(function(){
+var uq=function(p){var o=[];L.forEach(function(r){var v=adrF((r.data&&r.data.f)||{},p);if(v&&o.indexOf(v)<0)o.push(v)});return o.join("\n\n")};
+var sumP=0,pos=0,neg=0;
+var rows=L.map(function(r,i){var f=(r.data&&r.data.f)||{},rw=(r.data&&r.data.rows)||[],pts=rw.filter(function(x){return (x.e!==undefined&&x.e!=="")||x.l||(x.px!==undefined&&x.px!==null&&x.px!=="")}).length,w=r.meta.w||(r.data&&r.data.wynik)||"";
+var nm=[String(f.naj_o||"").trim().replace(/\s*\n+\s*/g,", "),String(f.naj_n||f.naj||"").trim()].filter(Boolean).join(" – ");
+sumP+=pts;if(w==="POZYTYWNY")pos++;else if(w==="NEGATYWNY")neg++;
+return '<tr><td>'+(i+1)+'</td><td>'+esc(f.nr||"—")+'</td><td>'+esc(nm||"—")+'</td><td style="text-align:center">'+pts+'</td><td>'+(w==="POZYTYWNY"?'<b class="ok">POZYTYWNY</b>':w==="NEGATYWNY"?'<b class="no">NEGATYWNY</b>':'—')+'</td></tr>'});
+var B=['<h1>Raport z pomiarów oświetlenia awaryjnego</h1><div style="font-size:12px;margin:0 0 10px">Data sporządzenia raportu: <b>'+fd(today())+'</b></div>'+kv([["Zleceniodawca",uq("zl")],["Badany obiekt",uq("ob")]]),
+{tbl:1,first:true,title:"Wykaz pomiarów",th:'<tr><th style="width:34px">Lp.</th><th style="width:120px">Nr protokołu</th><th>Nazwa (najemca – opis dodatkowy – nazwa firmy)</th><th style="width:80px;text-align:center">Ilość punktów pomiarowych</th><th style="width:92px">Wynik</th></tr>',rows:rows},
+'<div style="font-size:12px;margin:2px 0 0">Razem protokołów: <b>'+L.length+'</b> · punktów pomiarowych: <b>'+sumP+'</b> · wynik pozytywny: <b>'+pos+'</b> · wynik negatywny: <b>'+neg+'</b></div>'+
+'<div style="display:flex;gap:28px;margin-top:34px">'+["Sporządzający","Odbierający"].map(function(t){return '<div style="flex:1;border:1px solid #888;height:170px;position:relative;padding:6px 9px;font-size:12px"><b>'+t+'</b><div style="position:absolute;left:12px;right:12px;bottom:10px;border-top:1px dotted #444;padding-top:4px;font-size:10px;color:#444;text-align:center">data, podpis i pieczątka</div></div>'}).join("")+'</div>'];
+return pdfDoc(B,function(k,n){sm.textContent="Przygotowuję raport PDF… "+k+"/"+n})}).then(function(doc){
+var ob=L[0].meta.ob||"",all1=L.every(function(r){return (r.meta.ob||"")===ob});
+var fn=("Raport pomiarow oswietlenie awaryjne"+(all1&&ob?" "+ob:"")+" "+today()+".pdf").replace(/[\\\/:*?"<>|]+/g,"_");
+sm.textContent="Raport gotowy ("+L.length+" "+(L.length===1?"protokół":(L.length%10>=2&&L.length%10<=4&&(L.length%100<12||L.length%100>14))?"protokoły":"protokołów")+").";
+return fileOut(fn,doc.output("blob"),"Zapisano raport PDF.")})}).catch(function(e){$("rep").innerHTML="";sm.textContent="Błąd tworzenia raportu: "+(e&&e.message||e)}).then(function(){b.disabled=false})}
 function collect(){var o={app:"protokol-oswietlenie-awaryjne",v:3,rid:recId,saved:new Date().toLocaleString("pl-PL"),f:{}};ids.forEach(function(i){o.f[i]=$(i).value});
 o.rows=[].map.call($("tb").children,function(r){var q=function(c){return r.querySelector(c).value};return{l:q(".l"),t:q(".t"),e:q(".e"),q:q(".q"),mp:r.dataset.mp||"",k:r.dataset.k||"",px:r.dataset.px,py:r.dataset.py}});
 o.maps=maps;o.cm=cm;o.u=uz;o.kal=kal;var rt=$("rs").textContent;o.wynik=/POZYTYWNY/.test(rt)?"POZYTYWNY":/NEGATYWNY/.test(rt)?"NEGATYWNY":"";return o}
@@ -370,10 +404,12 @@ var spisC=[];
 function rSpis(){st("readonly",function(s){return s.getAll()}).then(function(a){spisC=a||[];drawSpis()},function(e){$("spm").textContent="Nie można odczytać spisu: "+(e&&e.message||e)})}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function drawSpis(){var q=$("sq").value.trim().toLowerCase(),t=today(),lt={};spisC.forEach(function(r){var k=(r.meta.ob+"|"+r.meta.obm).toLowerCase(),c=lt[k];if(!c||(r.meta.d1||"")>(c.meta.d1||""))lt[k]=r});
-var a=spisC.slice().sort(function(x,y){return (y.meta.d1||"").localeCompare(x.meta.d1||"")||y.meta.saved-x.meta.saved}).filter(function(r){var m=r.meta;return !q||[m.nr,m.zl,m.zlm,m.ob,m.obm,m.naj].join(" ").toLowerCase().indexOf(q)>=0});
+var a=spisList();
 $("spm").textContent=spisC.length?("W spisie: "+spisC.length+" "+(spisC.length===1?"protokół":(spisC.length%10>=2&&spisC.length%10<=4&&(spisC.length%100<12||spisC.length%100>14))?"protokoły":"protokołów")+(q?", pasuje: "+a.length:"")+"."):"Spis jest pusty. Wypełnij protokół i kliknij „Zapisz w spisie pomiarów”.";
 $("spb").innerHTML=a.map(function(r){var m=r.meta,late=m.d2&&(isM(m.d2)?m.d2+"-31":m.d2)<t&&lt[(m.ob+"|"+m.obm).toLowerCase()]===r;
 return '<tr class="'+(r.id===recId?"cur":"")+'"><td><b>'+esc(m.nr||"—")+'</b>'+(r.id===recId?'<div class="mu">otwarty</div>':'')+'</td><td>'+esc(fd(m.d1)||"—")+'</td><td>'+esc(m.zl||"—")+(m.zlm?'<div class="mu">'+esc(m.zlm)+'</div>':'')+'</td><td>'+esc(m.ob||"—")+(m.obm?'<div class="mu">'+esc(m.obm)+'</div>':'')+'</td><td>'+esc(m.naj||"—")+'</td><td>'+m.pts+(m.all>m.pts?'<span class="mu"> / '+m.all+'</span>':'')+'</td><td>'+(m.w==="POZYTYWNY"?'<span class="ok">POZYTYWNY</span>':m.w==="NEGATYWNY"?'<span class="no">NEGATYWNY</span>':'—')+'</td><td'+(late?' class="late" title="Termin minął"':'')+'>'+esc(fd(m.d2)||"—")+(late?'<div>po terminie</div>':'')+'</td><td><div class="ac"><button onclick="opSpis(\''+r.id+'\',0)">Otwórz</button><button class="g2" onclick="opSpis(\''+r.id+'\',1)">Nowy na podstawie</button><button class="g2" onclick="dlSpis(\''+r.id+'\')">Plik</button><button class="s" onclick="rmSpis(\''+r.id+'\')">Usuń</button></div></td></tr>'}).join("")}
+function cmpNr(x,y){var a=(x.meta.nr||"").trim(),b=(y.meta.nr||"").trim();if(!a!==!b)return a?-1:1;return a.localeCompare(b,"pl",{numeric:true,sensitivity:"base"})||(x.meta.d1||"").localeCompare(y.meta.d1||"")||x.meta.saved-y.meta.saved}
+function spisList(){var q=$("sq").value.trim().toLowerCase();return spisC.slice().sort(cmpNr).filter(function(r){var m=r.meta,f=(r.data&&r.data.f)||{};return !q||[m.nr,m.zl,m.zlm,m.ob,m.obm,m.naj,f.naj_o].join(" ").toLowerCase().indexOf(q)>=0})}
 function gS(id){for(var i=0;i<spisC.length;i++)if(spisC[i].id===id)return spisC[i];return null}
 function hasData(){return [].some.call($("tb").children,function(x){return x.querySelector(".e").value||x.querySelector(".l").value})||maps.length||ids.some(function(i){return i!=="tw"&&$(i).value})}
 function opSpis(id,asNew){var r=gS(id);if(!r)return;var o=JSON.parse(JSON.stringify(r.data)),m=r.meta;
