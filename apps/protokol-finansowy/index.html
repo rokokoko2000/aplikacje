@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Protokół finansowy odbioru usług</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#1f5fbf">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--tx:#1c1c1a;--mu:#6b6b66;--bd:#d8d8d2;--ac:#1f5fbf;--ok:#17703a;--no:#b3261e;--hl:#fff6d6}
+@media(prefers-color-scheme:dark){:root{--bg:#171716;--card:#222221;--tx:#ececE8;--mu:#a0a09a;--bd:#3a3a37;--ac:#6ea0f0;--ok:#5fcf8a;--no:#ff8a80;--hl:#3a3420}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+main{max-width:1280px;margin:0 auto;padding:16px}
+.back{display:inline-block;color:var(--ac);text-decoration:none;margin-bottom:6px}
+h1{font-size:22px;margin:2px 0 2px}h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--mu);margin:0 0 14px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.lay{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:3px}
+label.ck{flex-direction:row;align-items:center;gap:8px;font-size:14px;color:var(--tx)}
+label.ck input{width:auto}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:7px 8px;width:100%}
+input.fromord{background:var(--hl)}
+textarea{min-height:64px;resize:vertical}
+button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+button.o{background:transparent;color:var(--ac);border:1px solid var(--bd)}
+button.s{background:transparent;color:var(--no);border:1px solid var(--bd);padding:4px 8px;font-size:13px}
+button:disabled{opacity:.6;cursor:default}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.drop{border:2px dashed var(--bd);border-radius:10px;padding:18px;text-align:center;color:var(--mu);cursor:pointer}
+.drop.on{border-color:var(--ac);color:var(--ac)}
+.drop b{color:var(--tx)}
+.seg{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 10px}
+.note{font-size:12px;color:var(--mu);margin-top:6px}
+#ordinfo{font-size:13px;margin-top:10px}
+#ordinfo .ok{color:var(--ok)}#ordinfo .no{color:var(--no)}
+details{margin-top:8px;font-size:12px}details pre{white-space:pre-wrap;max-height:220px;overflow:auto;background:var(--bg);padding:8px;border-radius:6px}
+#sv{font-size:13px;color:var(--mu)}
+.hist{width:100%;border-collapse:collapse;font-size:13px}.hist td,.hist th{padding:5px 4px;border-bottom:1px solid var(--bd);text-align:left}.hist th{color:var(--mu);font-weight:600}
+.hist td:last-child{white-space:nowrap;text-align:right}
+.pvw{position:sticky;top:10px}
+.tabs{display:flex;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--bd)}
+.tabs button{background:transparent;color:var(--mu);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 14px;font-weight:600}
+.tabs button.on{color:var(--ac);border-bottom-color:var(--ac)}
+.img{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.img .th{height:48px;min-width:90px;max-width:220px;border:1px dashed var(--bd);border-radius:6px;display:flex;align-items:center;justify-content:center;background:#fff;color:#888;font-size:12px;overflow:hidden}
+.img .th img{max-height:46px;max-width:218px}
+.flt{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.flt input{max-width:320px}
+.zt{overflow-x:auto}
+.pvbox{overflow:hidden;border:1px solid var(--bd);border-radius:6px;background:#fff}
+/* ===== Strona protokołu (A4 = 794×1123 px) ===== */
+.pg{width:794px;height:1123px;background:#fff;color:#000;position:relative;font-family:"Times New Roman",Times,serif;font-size:16px;line-height:1.25;transform-origin:0 0}
+.pg .lg{position:absolute;left:58px;top:18px;max-width:240px;max-height:72px}
+.pg .ft{position:absolute;left:66px;width:662px;top:1020px;height:92px;display:flex;align-items:flex-end;justify-content:center}.pg .ft img{max-width:100%;max-height:92px}
+.pg .ttl{position:absolute;left:0;right:0;top:140px;text-align:center;font-weight:bold}
+.pg .bd{position:absolute;left:66px;top:170px;width:624px}
+.pg table{width:100%;border-collapse:collapse}
+.pg td{border-bottom:1px solid #000;border-top:1px solid #000;padding:6px 6px 6px 6px;vertical-align:middle;height:31px}
+.pg td:first-child{width:236px;border-right:1px solid #000}
+.pg .B{font-size:15px}.pg .s{font-size:11.5px}
+.pg .r4 .B{font-size:11px}.pg .r4 .s{font-size:9px}.pg .r4 td{height:40px;padding-top:3px;padding-bottom:3px}
+.pg .blk{border-bottom:1px solid #000;padding:14px 6px 8px;white-space:pre-wrap;word-wrap:break-word}
+.pg .blk .t{margin-top:6px;font-size:15px}
+.pg .k1{min-height:65px}.pg .k2{min-height:118px}.pg .k3{min-height:110px}.pg .k4{min-height:82px}
+.pg del{text-decoration:line-through}
+.pg .sig{position:absolute;left:72px;width:640px;top:752px}
+.pg .row{display:flex;justify-content:space-between;margin-bottom:28px}
+.pg .row>div{width:330px}.pg .row>div+div{width:285px}
+.pg .ul{display:inline-block;min-width:98px;border-bottom:1px solid #000;line-height:1.05}
+.pg .ws{position:absolute;left:430px;top:16px;width:300px;font-size:12.5px;line-height:1.2;white-space:pre-line}
+.pg .ws b{font-size:12px}
+.pg .fn{position:absolute;left:42px;top:942px;font-size:15px}
+.pg .fn sup{font-size:10px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../../">← Moje aplikacje</a>
+<h1>Protokół finansowy odbioru usług</h1>
+<p class="sub">Wgraj zamówienie, sprawdź dane i pobierz gotowy protokół w PDF.</p>
+<nav class="tabs"><button type="button" class="on" data-t="tp">Protokół</button><button type="button" data-t="tz">Zestawienie</button></nav>
+
+<div id="tp">
+<div class="lay">
+<div>
+<section>
+  <h2>1. Zamówienie</h2>
+  <div class="drop" id="drop" tabindex="0" role="button"><b>Wgraj zamówienie (PDF)</b><br>kliknij albo przeciągnij plik tutaj</div>
+  <input type="file" id="file" accept=".pdf,application/pdf,.txt,text/plain" hidden>
+  <div id="ordinfo"></div>
+</section>
+
+<section>
+  <h2>2. Dane protokołu</h2>
+  <div class="g">
+    <label>Data protokołu<input type="date" id="data"></label>
+    <label>Nr protokołu<input id="nr" placeholder="np. 1/12/2026"></label>
+  </div>
+  <div class="g" style="margin-top:10px">
+    <label>Obiekt (nazwa, T0)<input id="obiekt" placeholder="np. Prologis Błonie ul. Kopytów 44"></label>
+    <label>Kwota ryczałtowa netto (zł)<input id="kwota" inputmode="decimal" placeholder="np. 10 900,00"></label>
+  </div>
+  <div class="g" style="margin-top:10px">
+    <label>Nr zamówienia<input id="zam"></label>
+    <label>Nr zlecenia dodatkowego<input id="zd" placeholder="jeśli dotyczy"></label>
+  </div>
+  <p class="note">Nr zamówienia i zlecenia dodatkowego nie trafiają do protokołu – służą do zestawienia i nazwy pliku.</p>
+  <p class="note">Pola podświetlone na żółto zostały odczytane z zamówienia – sprawdź je.</p>
+</section>
+
+<section>
+  <h2>Wykonawca / Sprzedawca</h2>
+  <div class="g">
+    <label>Nazwa firmy<input id="wsn"></label>
+    <label>NIP<input id="wsnip" inputmode="numeric"></label>
+  </div>
+  <label style="margin-top:10px">Adres<textarea id="wsa" style="min-height:52px" placeholder="ulica i numer&#10;kod pocztowy i miejscowość"></textarea></label>
+  <div class="g" style="margin-top:10px">
+    <label>REGON<input id="wsreg" inputmode="numeric"></label>
+    <label>Telefon / e-mail<input id="wstel"></label>
+  </div>
+  <p class="note">Dane pojawiają się w prawym górnym rogu protokołu i są podpowiadane w kolejnych protokołach.</p>
+</section>
+
+<section>
+  <h2>3. Odbiór prac</h2>
+  <div class="seg">
+    <label class="ck"><input type="radio" name="odb" value="1" checked> odebrane</label>
+    <label class="ck"><input type="radio" name="odb" value="0"> nieodebrane</label>
+  </div>
+  <div class="seg">
+    <label class="ck"><input type="radio" name="uw" value="0" checked> bez uwag</label>
+    <label class="ck"><input type="radio" name="uw" value="1"> z uwagami</label>
+  </div>
+  <label id="uwl">Uwagi<textarea id="uwagi"></textarea></label>
+  <label style="margin-top:10px">Weryfikacja jakości prac<textarea id="jakosc"></textarea></label>
+  <label style="margin-top:10px">Weryfikacja kompletności i jakości dokumentacji<textarea id="dok"></textarea></label>
+  <label style="margin-top:10px">Inne<textarea id="inne"></textarea></label>
+</section>
+
+<section>
+  <h2>4. Podpisy</h2>
+  <div class="g">
+    <label>Zamawiający – imię i nazwisko<input id="zn" placeholder="puste = linia do wpisania"></label>
+    <label>Wykonawca – imię i nazwisko<input id="wn"></label>
+  </div>
+</section>
+
+<section>
+  <h2>5. Logo i stopka</h2>
+  <label>Logo (lewy górny róg)</label>
+  <div class="img"><div class="th" id="thL">brak</div><button class="o" type="button" data-up="L">Wgraj logo</button><button class="s" type="button" data-rm="L">Usuń</button></div>
+  <label style="margin-top:10px">Stopka (dół strony)</label>
+  <div class="img"><div class="th" id="thF">brak</div><button class="o" type="button" data-up="F">Wgraj stopkę</button><button class="s" type="button" data-rm="F">Usuń</button></div>
+  <input type="file" id="imgf" accept="image/png,image/jpeg,image/webp" hidden>
+  <p class="note">Obrazy PNG lub JPG. Zostają zapamiętane na tym urządzeniu i trafiają do każdego kolejnego protokołu.</p>
+</section>
+
+<section>
+  <div class="bar">
+    <button id="pdf" type="button">Pobierz PDF</button>
+    <button class="o" id="save" type="button">Zapisz na liście</button>
+    <button class="o" id="new" type="button">Nowy protokół</button>
+    <span id="sv"></span>
+  </div>
+</section>
+
+</div>
+
+<div class="pvw">
+<section>
+  <h2>Podgląd</h2>
+  <div class="pvbox" id="pvbox"><div id="pv"></div></div>
+</section>
+</div>
+</div>
+</div>
+
+<div id="tz" hidden>
+<section>
+  <h2>Zestawienie protokołów</h2>
+  <div class="flt"><input id="q" placeholder="Szukaj: wykonawca, nr zamówienia, zlecenia, protokołu…"></div>
+  <div class="zt" id="hist"></div>
+</section>
+</div>
+</main>
+<div id="rep" style="position:fixed;left:-10000px;top:0"></div>
+
+<script>
+var $ = function (i) { return document.getElementById(i) };
+var KEY = "protokol_fin", LKEY = "protokol_fin_lista", WKEY = "protokol_fin_wykonawca";
+var IDS = ["data", "nr", "obiekt", "kwota", "zam", "zd", "uwagi", "jakosc", "dok", "inne", "zn", "wn", "wsn", "wsa", "wsnip", "wsreg", "wstel"];
+var WS = ["wn", "wsn", "wsa", "wsnip", "wsreg", "wstel"];
+var nrAuto = true;
+
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
+function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) }
+function fd(v) { var a = (v || "").split("-"); return a.length === 3 ? a[2] + "." + a[1] + "." + a[0] : v || "" }
+function radio(n) { var r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : "" }
+function setRadio(n, v) { var r = document.querySelector('input[name="' + n + '"][value="' + v + '"]'); if (r) r.checked = true }
+
+/* Kwoty: "10 900,00" ⇄ 10900 */
+function parseAmt(s) {
+  s = String(s || "").replace(/[\s ]/g, "").replace(/zł|pln/ig, "");
+  if (!s) return NaN;
+  if (s.indexOf(",") >= 0) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  return parseFloat(s);
+}
+function fmtAmt(n) {
+  if (isNaN(n)) return "";
+  var p = n.toFixed(2).split("."); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ") + "," + p[1];
+}
+
+/* Kapitaliki jak we wzorze: wielkie litery większe, małe – jako mniejsze wielkie */
+function sc(t) {
+  var out = "", cur = null, buf = "";
+  function fl() { if (buf) out += '<span class="' + cur + '">' + esc(cur === "s" ? buf.toLocaleUpperCase("pl") : buf) + "</span>"; buf = "" }
+  for (var i = 0; i < t.length; i++) { var c = t[i], k = (c !== c.toLocaleLowerCase("pl") || /[0-9]/.test(c)) ? "B" : "s"; if (/\s/.test(c)) k = cur || "s"; if (k !== cur) { fl(); cur = k } buf += c }
+  fl(); return out;
+}
+
+/* ===== Numeracja protokołów: kolejny/MM/RRRR ===== */
+function list() { try { return JSON.parse(localStorage.getItem(LKEY) || "[]") } catch (e) { return [] } }
+function nextNr() {
+  var d = $("data").value || today(), a = d.split("-"), mm = a[1], yy = a[0], mx = 0;
+  list().forEach(function (p) { var m = String(p.nr || "").match(/^(\d+)\/(\d{1,2})\/(\d{4})$/); if (m && +m[2] === +mm && m[3] === yy) mx = Math.max(mx, +m[1]) });
+  return (mx + 1) + "/" + mm + "/" + yy;
+}
+
+/* ===== Stan formularza ===== */
+function get() { var o = {}; IDS.forEach(function (i) { o[i] = $(i).value }); o.odb = radio("odb"); o.uw = radio("uw"); o.nrAuto = nrAuto; return o }
+function put(o) {
+  IDS.forEach(function (i) { $(i).value = o[i] || "" });
+  setRadio("odb", o.odb || "1"); setRadio("uw", o.uw || "0");
+  nrAuto = o.nrAuto !== false;
+  IDS.forEach(function (i) { $(i).classList.remove("fromord") });
+}
+function blank() {
+  var d = {}; try { d = JSON.parse(localStorage.getItem(WKEY + "_dane") || "{}") } catch (e) {}
+  if (d.wn === undefined) { var w = localStorage.getItem(WKEY); d.wn = w === null ? "Grzegorz Wilczek" : w }
+  d.data = today(); d.odb = "1"; d.uw = "0"; put(d); nrAuto = true; $("nr").value = nextNr(); $("ordinfo").innerHTML = "";
+}
+function draft() { try { localStorage.setItem(KEY, JSON.stringify(get())); var d = {}; WS.forEach(function (i) { d[i] = $(i).value }); localStorage.setItem(WKEY + "_dane", JSON.stringify(d)) } catch (e) {} }
+
+/* ===== Podgląd / strona PDF ===== */
+function ws(o) {
+  var L = [];
+  if (o.wsn) L.push("<b>" + esc(o.wsn) + "</b>");
+  if (o.wsa) L.push(esc(o.wsa.trim()));
+  if (o.wsnip) L.push("NIP: " + esc(o.wsnip));
+  if (o.wsreg) L.push("REGON: " + esc(o.wsreg));
+  if (o.wstel) L.push(esc(o.wstel));
+  return L.length ? '<div class="ws"><span style="font-size:11px">WYKONAWCA / SPRZEDAWCA:</span>\n' + L.join("\n") + "</div>" : "";
+}
+function page() {
+  var o = get(), kw = parseAmt(o.kwota), ul = function (v, w) { return v ? '<u>' + esc(v) + "</u>" : '<span class="ul" style="min-width:' + (w || 125) + 'px">&nbsp;</span>' };
+  var odb = o.odb === "1" ? 'odebrane <del>/ nieodebrane*</del>,' : '<del>odebrane /</del> nieodebrane*,';
+  var uw = o.uw === "1" ? '<del>bez uwag</del> / z uwagami:' : 'bez uwag <del>/ z uwagami</del>:';
+  return '<div class="pg">' +
+    (IMG.L ? '<img class="lg" src="' + IMG.L + '" alt="">' : "") +
+    ws(o) +
+    '<div class="ttl">' + sc("Protokół finansowy odbioru usługi") + "</div>" +
+    '<div class="bd"><table>' +
+    "<tr><td>" + sc("Data:") + "</td><td>" + esc(fd(o.data)) + "</td></tr>" +
+    "<tr><td>" + sc("obiekt (Nazwa, T0):") + "</td><td>" + esc(o.obiekt) + "</td></tr>" +
+    "<tr><td>" + sc("Nr protokołu:") + "</td><td>" + esc(o.nr) + "</td></tr>" +
+    '<tr class="r4"><td>' + sc("ryczałtowa kwota za  usługę zgodnie z umową/zamówieniem") + "</td><td>" + (isNaN(kw) ? esc(o.kwota) : fmtAmt(kw) + " zł netto") + "</td></tr>" +
+    "</table>" +
+    '<div class="blk k1">Prace zostały: ' + odb + " " + uw + (o.uw === "1" && o.uwagi ? '<div class="t">' + esc(o.uwagi) + "</div>" : "") + "</div>" +
+    '<div class="blk k2">Weryfikacja jakości prac:' + (o.jakosc ? '<div class="t">' + esc(o.jakosc) + "</div>" : "") + "</div>" +
+    '<div class="blk k3">Weryfikacja kompletności i jakości dokumentacji:' + (o.dok ? '<div class="t">' + esc(o.dok) + "</div>" : "") + "</div>" +
+    '<div class="blk k4">Inne:' + (o.inne ? '<div class="t">' + esc(o.inne) + "</div>" : "") + "</div>" +
+    "</div>" +
+    '<div class="sig">' +
+    '<div class="row"><div>Podpisano:</div><div></div></div>' +
+    '<div class="row"><div>Zamawiający :</div><div>Wykonawca:</div></div>' +
+    '<div class="row"><div>Imię i Nazwisko: ' + ul(o.zn) + "</div><div>Imię i Nazwisko: " + ul(o.wn) + "</div></div>" +
+    '<div class="row"><div>Podpis: ' + ul("", 98) + "</div><div>Podpis:" + ul("", 70) + "</div></div>" +
+    "</div>" +
+    '<div class="fn"><sup>*)</sup> – niepotrzebne skreślić</div>' +
+    (IMG.F ? '<div class="ft"><img src="' + IMG.F + '" alt=""></div>' : "") +
+    "</div>";
+}
+function preview() {
+  var box = $("pvbox"), pv = $("pv"); pv.innerHTML = page();
+  var s = box.clientWidth / 794; pv.firstChild.style.transform = "scale(" + s + ")"; pv.style.height = (1123 * s) + "px";
+  $("uwl").style.display = radio("uw") === "1" ? "" : "none";
+}
+function upd() { draft(); preview() }
+
+/* ===== Wczytanie zamówienia ===== */
+function ldS(src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { no(new Error("Nie udało się wczytać biblioteki PDF.")) }; document.head.appendChild(s) }) }
+function ldPdfJs() { if (window.pdfjsLib) return Promise.resolve(); return ldS("../../lib/pdf.min.js").then(function () { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "../../lib/pdf.worker.min.js" }) }
+function pdfText(f) {
+  return ldPdfJs().then(function () { return f.arrayBuffer() }).then(function (b) { return window.pdfjsLib.getDocument({ data: b }).promise }).then(function (doc) {
+    var out = [], i = 0;
+    function nx() {
+      if (++i > doc.numPages) return out.join("\n");
+      return doc.getPage(i).then(function (p) { return p.getTextContent() }).then(function (tc) {
+        var rows = [];
+        tc.items.forEach(function (it) { if (!it.str || !it.str.trim()) return; var y = it.transform[5], x = it.transform[4], r = rows.filter(function (q) { return Math.abs(q.y - y) < 3 })[0]; if (!r) rows.push(r = { y: y, it: [] }); r.it.push({ x: x, s: it.str, w: it.width || 0 }) });
+        rows.sort(function (a, b) { return b.y - a.y });
+        var minX = Infinity, py = null; rows.forEach(function (r) { r.it.forEach(function (q) { if (q.x < minX) minX = q.x }) });
+        rows.forEach(function (r) { r.it.sort(function (a, b) { return a.x - b.x }); if (py !== null && py - r.y > 24) out.push(""); py = r.y; var t = r.it[0].x - minX > 120 ? "\t" : "", end = null; r.it.forEach(function (q) { if (end !== null && q.x - end > 1.5) t += q.x - end > 25 ? "   " : " "; t += q.s; end = q.x + q.w }); out.push(t.replace(/\s+$/, "")) });
+        out.push(""); return nx();
+      });
+    }
+    return nx();
+  });
+}
+
+var AMT = /\d{1,3}(?:[  .]\d{3})+,\d{2}|\d+,\d{2}|\d{1,3}(?:,\d{3})+\.\d{2}|\d+\.\d{2}/g;
+function amts(l) { return (l.match(AMT) || []).map(function (s) { return /,\d{3}\./.test(s) ? parseFloat(s.replace(/,/g, "")) : parseAmt(s) }).filter(function (n) { return n > 0 }) }
+function parseOrder(t) {
+  var t2, L = t.split("\n").map(function (l) { return l.replace(/^ +| +$/g, "") }), r = {}, m;
+  t = t.replace(/\t/g, "");
+  /* numer zamówienia */
+  var nrRe = [/zam[óo]wieni[ea]\s*(?:zakupu\s*)?(?:nr|numer|no\.?)?\s*[:#.]?\s*([A-Z0-9][A-Z0-9\/\-_.]*\d[A-Z0-9\/\-_]*)/i,
+    /(?:nr|numer)\s+zam[óo]wienia\s*[:#.]?\s*([A-Z0-9][A-Z0-9\/\-_.]*\d[A-Z0-9\/\-_]*)/i,
+    /purchase\s*order\s*(?:no\.?|number|nr)?\s*[:#.]?\s*([A-Z0-9][A-Z0-9\/\-_.]*\d[A-Z0-9\/\-_]*)/i,
+    /\bPO\s*(?:no\.?|nr|number)?\s*[:#.]?\s*([A-Z0-9][A-Z0-9\/\-_]*\d[A-Z0-9\/\-_]*)/,
+    /zlecenie\s*(?:nr|numer)?\s*[:#.]?\s*([A-Z0-9][A-Z0-9\/\-_.]*\d[A-Z0-9\/\-_]*)/i];
+  m = t.match(/zleceni[ea]\s+dodatkow\w*\s*(?:nr|numer)?\s*[:#.]?\s*([A-Z0-9][A-Z0-9\/\-_.]*\d[A-Z0-9\/\-_]*)/i); if (m) r.zd = m[1].replace(/[.\-\/]+$/, "");
+  t2 = t.replace(/zleceni[ea]\s+dodatkow\w*[^\n]*/ig, "");
+  for (var i = 0; i < nrRe.length && !r.zam; i++) { m = t2.match(nrRe[i]); if (m) r.zam = m[1].replace(/[.\-\/]+$/, "") }
+  /* obiekt */
+  var obRe = /(obiekt|lokalizacja|miejsce\s+(?:realizacji|wykonania|świadczenia|dostawy)(?:\s+usług[ia])?|adres\s+(?:obiektu|realizacji|dostawy|wykonania)|nazwa\s+obiektu|budynek|site)\s*[:\-–]\s*(.*)$/i;
+  for (i = 0; i < L.length && !r.obiekt; i++) { m = L[i].match(obRe); if (m) { var v = m[2].split(/\s{3,}/)[0].trim(); if (!v && L[i + 1]) v = L[i + 1].split(/\s{3,}/)[0].trim(); if (v) r.obiekt = v } }
+  if (!r.obiekt) for (i = 0; i < L.length; i++) { m = L[i].match(/(Prologis[^,;\t]*(?:,?\s*ul\.[^;\t]*)?)/i); if (m) { r.obiekt = m[1].split(/\s{3,}/)[0].trim(); break } }
+  /* kwota netto */
+  var best = null;
+  for (i = 0; i < L.length; i++) {
+    var l = L[i]; if (!/netto|net\b/i.test(l)) continue;
+    var a = amts(l), sum = /razem|suma|ogółem|ogolem|łącznie|lacznie|wartość\s+zamówienia|total/i.test(l);
+    if (!a.length && L[i + 1]) { a = amts(L[i + 1]) }
+    if (!a.length) continue;
+    var v2 = /brutto|vat/i.test(l) ? a[0] : Math.max.apply(null, a), sc2 = (sum ? 2 : 1);
+    if (!best || sc2 > best.s || sc2 === best.s && v2 > best.v) best = { v: v2, s: sc2 };
+  }
+  if (best) r.kwota = best.v;
+  else { var all = []; L.forEach(function (l) { if (!/brutto|vat/i.test(l)) all = all.concat(amts(l)) }); if (all.length) { r.kwota = Math.max.apply(null, all); r.kwotaNiepewna = true } }
+  /* wykonawca / sprzedawca */
+  var W = parseSeller(L); if (W) r.ws = W;
+  /* data zamówienia (informacyjnie) */
+  m = t.match(/data(?:\s+zam[óo]wienia|\s+wystawienia)?\s*[:\-]?\s*(\d{1,2}[.\-\/]\d{1,2}[.\-\/]\d{4}|\d{4}-\d{2}-\d{2})/i); if (m) r.dataZam = m[1];
+  return r;
+}
+var SELLER = /(wykonawca|dostawca|sprzedawca|sprzedający|supplier|vendor|seller|contractor)\b\s*[:\-–]?/i;
+var OTHER = /^(zamawiający|zamawiajacy|nabywca|odbiorca|kupujący|buyer|data|nr\b|numer|zamówienie|zamowienie|termin|lp\.?|opis|przedmiot|warunki|miejsce|adres\s+dostawy|osoba\s+kontaktowa|uwagi)/i;
+function parseSeller(L) {
+  for (var i = 0; i < L.length; i++) {
+    var segs = L[i].replace(/^\t/, "").split(/\s{3,}/), k = -1;
+    segs.forEach(function (g, j) { if (k < 0 && SELLER.test(g) && g.search(SELLER) < 3) k = j });
+    if (k < 0) continue;
+    var nseg = segs.length, first = segs[k].replace(SELLER, "").trim(), block = [];
+    if (first) block.push(first);
+    for (var j = i + 1; j < L.length && block.length < 7; j++) {
+      if (!L[j]) { if (block.length) break; else continue }
+      var right = L[j].charAt(0) === "\t", sg = L[j].replace(/^\t/, "").split(/\s{3,}/), v;
+      if (sg.some(function (g) { return OTHER.test(g) })) break;
+      if (nseg > 1) { if (sg.length === nseg) v = sg[k]; else if (sg.length === 1) { if ((k > 0) === right) v = sg[0]; else continue } else break }
+      else v = sg.join(" ");
+      v = (v || "").trim(); if (!v) continue;
+      if (OTHER.test(v) || SELLER.test(v) || /^(obiekt|lokalizacja|razem|suma|wartość|wartosc|kwota|netto|brutto|vat)\b/i.test(v)) break;
+      var lab = v.match(/^([A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż .\/\-]{2,30}):/); if (lab && !/^(nip|regon|krs|tel|telefon|e-?mail|mail|adres|siedziba|fax|www|kom)/i.test(lab[1].trim())) break;
+      block.push(v);
+    }
+    if (!block.length) continue;
+    var o = { a: [] }, m;
+    block.forEach(function (b) {
+      if (m = b.match(/NIP\s*(?:PL)?\s*[:.]?\s*(?:PL)?\s*([\d][\d \-]{8,14}\d)/i)) { o.nip = m[1].replace(/\D/g, ""); b = b.replace(m[0], "") }
+      if (m = b.match(/REGON\s*[:.]?\s*(\d{9}(?:\d{5})?)/i)) { o.reg = m[1]; b = b.replace(m[0], "") }
+      if (m = b.match(/KRS\s*[:.]?\s*\d{10}/i)) b = b.replace(m[0], "");
+      var tel = b.match(/(?:tel\.?|telefon|tel\/fax|kom\.?)\s*[:.]?\s*([+\d(][\d ()\-]{7,}\d)/i), mail = b.match(/[\w.+\-]+@[\w\-]+\.[\w.\-]+/);
+      if (tel || mail) { o.tel = [o.tel, tel ? "tel. " + tel[1].trim() : "", mail ? mail[0] : ""].filter(Boolean).join(", "); if (tel) b = b.replace(tel[0], ""); if (mail) b = b.replace(mail[0], "") }
+      b = b.replace(/(?:e-?mail|mail|tel\.?|telefon|fax|www)\s*[:.]?\s*$/i, "").replace(/^[\s,;|]+|[\s,;|]+$/g, ""); if (!b) return;
+      if (!o.n) o.n = b; else o.a.push(b);
+    });
+    if (!o.n && !o.nip) continue;
+    return { n: o.n || "", a: o.a.slice(0, 3).join("\n"), nip: o.nip || "", reg: o.reg || "", tel: o.tel || "" };
+  }
+  return null;
+}
+function loadOrder(f) {
+  if (!f) return;
+  var info = $("ordinfo"); info.innerHTML = "Czytam „" + esc(f.name) + "”…";
+  var p = /\.pdf$/i.test(f.name) || f.type === "application/pdf" ? pdfText(f) : f.text();
+  p.then(function (t) {
+    if (!t || t.replace(/\s/g, "").length < 20) { info.innerHTML = '<span class="no">W pliku nie ma tekstu do odczytania (to prawdopodobnie skan). Uzupełnij dane ręcznie.</span>'; return }
+    var r = parseOrder(t), got = [], miss = [];
+    IDS.forEach(function (i) { $(i).classList.remove("fromord") });
+    if (r.zam) { $("zam").value = r.zam; $("zam").classList.add("fromord"); got.push("nr zamówienia") } else miss.push("nr zamówienia");
+    if (r.zd) { $("zd").value = r.zd; $("zd").classList.add("fromord"); got.push("nr zlecenia dodatkowego") } else $("zd").value = "";
+    if (r.obiekt) { $("obiekt").value = r.obiekt; $("obiekt").classList.add("fromord"); got.push("obiekt") } else miss.push("obiekt");
+    if (r.kwota) { $("kwota").value = fmtAmt(r.kwota); $("kwota").classList.add("fromord"); got.push("kwota netto" + (r.kwotaNiepewna ? " (bez słowa „netto” – sprawdź!)" : "")) } else miss.push("kwota netto");
+    if (r.ws) {
+      var map = { wsn: r.ws.n, wsa: r.ws.a, wsnip: r.ws.nip, wsreg: r.ws.reg, wstel: r.ws.tel }, any = false;
+      Object.keys(map).forEach(function (k) { if (map[k]) { $(k).value = map[k]; $(k).classList.add("fromord"); any = true } else if (r.ws.nip || r.ws.n) $(k).value = "" });
+      if (any) got.push("dane wykonawcy");
+    } else miss.push("dane wykonawcy (zostały poprzednie)");
+    info.innerHTML = "<b>" + esc(f.name) + "</b>" + (r.dataZam ? " · zamówienie z " + esc(r.dataZam) : "") + "<br>" +
+      (got.length ? '<span class="ok">Odczytano: ' + got.join(", ") + ".</span> " : "") +
+      (miss.length ? '<span class="no">Nie znaleziono: ' + miss.join(", ") + " – wpisz ręcznie.</span>" : "") +
+      "<details><summary>Pokaż tekst zamówienia</summary><pre>" + esc(t) + "</pre></details>";
+    upd();
+  }).catch(function (e) { info.innerHTML = '<span class="no">Nie udało się odczytać pliku: ' + esc(e && e.message || e) + "</span>" });
+}
+var drop = $("drop");
+drop.onclick = function () { $("file").click() };
+drop.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click() } };
+$("file").onchange = function () { loadOrder(this.files[0]); this.value = "" };
+["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("on") }) });
+["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("on") }) });
+drop.addEventListener("drop", function (e) { loadOrder(e.dataTransfer.files[0]) });
+
+/* ===== Lista zapisanych ===== */
+function renderHist() {
+  var L = list(), q = ($("q").value || "").toLowerCase().trim();
+  if (!L.length) { $("hist").innerHTML = '<p class="note">Brak zapisanych protokołów. Protokół trafia tutaj po kliknięciu „Pobierz PDF” albo „Zapisz na liście”.</p>'; return }
+  var rows = L.map(function (p, i) { return { p: p, i: i } }).filter(function (r) { var p = r.p; return !q || [p.wn, p.wsn, p.wsnip, p.zam, p.zd, p.nr, p.obiekt].join(" ").toLowerCase().indexOf(q) >= 0 });
+  $("hist").innerHTML = '<table class="hist"><tr><th>Wykonawca</th><th>Nr zamówienia</th><th>Nr zlecenia dodatkowego</th><th>Nr protokołu</th><th>Data</th><th>Obiekt</th><th></th></tr>' +
+    rows.map(function (r) { var p = r.p; return "<tr><td>" + (p.wsn ? esc(p.wsn) + (p.wn ? '<br><span class="note">' + esc(p.wn) + "</span>" : "") : esc(p.wn)) + "</td><td>" + esc(p.zam) + "</td><td>" + esc(p.zd) + "</td><td>" + esc(p.nr) + "</td><td>" + esc(fd(p.data)) + "</td><td>" + esc(p.obiekt) + '</td><td><button class="o" data-o="' + r.i + '">Otwórz</button> <button class="s" data-d="' + r.i + '">Usuń</button></td></tr>' }).join("") + "</table>" +
+    (rows.length ? "" : '<p class="note">Nic nie pasuje do wyszukiwania.</p>');
+}
+$("q").addEventListener("input", renderHist);
+$("hist").onclick = function (e) {
+  var b = e.target.closest("button"); if (!b) return; var L = list();
+  if (b.dataset.o !== undefined) { put(L[+b.dataset.o]); nrAuto = false; upd(); tab("tp"); $("sv").textContent = "Otwarto protokół " + L[+b.dataset.o].nr + "."; scrollTo(0, 0) }
+  if (b.dataset.d !== undefined) { if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Na pewno?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.textContent = "Usuń" } }, 3000); return } L.splice(+b.dataset.d, 1); localStorage.setItem(LKEY, JSON.stringify(L)); renderHist() }
+};
+function saveList() {
+  var o = get(); if (!o.nr) { $("sv").textContent = "Wpisz nr protokołu."; return false }
+  var L = list(), i = L.map(function (p) { return p.nr }).indexOf(o.nr);
+  o.saved = Date.now(); if (i >= 0) L[i] = o; else L.unshift(o);
+  try { localStorage.setItem(LKEY, JSON.stringify(L)) } catch (e) {}
+  nrAuto = false; renderHist(); return true;
+}
+$("save").onclick = function () { if (saveList()) $("sv").textContent = "Zapisano protokół " + $("nr").value + " na liście." };
+$("new").onclick = function () { blank(); upd(); $("sv").textContent = "Nowy protokół." };
+
+/* ===== PDF ===== */
+var dlP = null; try { dlP = window.claude && window.claude.use ? window.claude.use("downloads") : null } catch (e) {}
+function libs() { var p = []; if (!window.jspdf) p.push(ldS("../../lib/jspdf.umd.min.js")); if (!window.html2canvas) p.push(ldS("../../lib/html2canvas.min.js")); return Promise.all(p) }
+function fileOut(fn, data, okMsg) {
+  var sv = $("sv");
+  return Promise.resolve(dlP).then(function (dl) {
+    if (!dl) { var u = URL.createObjectURL(data), a = document.createElement("a"); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u) }, 60000); sv.textContent = okMsg; return }
+    sv.textContent = "Zapisz plik w oknie potwierdzenia…";
+    return dl.save({ filename: fn, data: data }).then(function () { sv.textContent = okMsg }, function (e) { var c = e && e.code; sv.textContent = c === "declined" ? "Anulowano zapis." : c === "rate_limited" ? "Okno zapisu jest już otwarte – spróbuj za chwilę." : "Nie udało się zapisać pliku (" + (e && e.message || c || "błąd") + ")." });
+  });
+}
+function imgsReady(el) { return Promise.all([].map.call(el.querySelectorAll("img"), function (im) { return im.complete ? 1 : new Promise(function (ok) { im.onload = im.onerror = ok }) })) }
+$("pdf").onclick = function () {
+  var btn = this, sv = $("sv"), rep = $("rep"); btn.disabled = true; sv.textContent = "Przygotowuję PDF…";
+  saveList();
+  libs().then(function () {
+    rep.innerHTML = page(); return imgsReady(rep);
+  }).then(function () {
+    return window.html2canvas(rep.firstChild, { scale: 2.5, backgroundColor: "#ffffff", logging: false, width: 794, height: 1123 });
+  }).then(function (c) {
+    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    doc.addImage(c.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 210, 297);
+    rep.innerHTML = "";
+    var ob = $("obiekt").value.split(/\s+ul\.|,/)[0].trim();
+    var fn = ("Protokol finansowy " + $("nr").value.replace(/\//g, "-") + (ob ? " " + ob : "")).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/Ł/g, "L").replace(/[^\w\- ]+/g, "_") + ".pdf";
+    return fileOut(fn, doc.output("blob"), "Zapisano PDF.");
+  }).catch(function (e) { sv.textContent = "Błąd: " + (e && e.message || e) }).then(function () { btn.disabled = false });
+};
+
+/* ===== Zakładki ===== */
+function tab(t) { ["tp", "tz"].forEach(function (x) { $(x).hidden = x !== t }); document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t) }); if (t === "tz") renderHist(); else preview() }
+document.querySelector(".tabs").onclick = function (e) { var b = e.target.closest("button"); if (b) tab(b.dataset.t) };
+
+/* ===== Logo i stopka (wgrywane, pamiętane na urządzeniu) ===== */
+var IMG = { L: "", F: "" }, IKEY = { L: "protokol_fin_logo", F: "protokol_fin_stopka" }, upK = "L";
+try { IMG.L = localStorage.getItem(IKEY.L) || ""; IMG.F = localStorage.getItem(IKEY.F) || "" } catch (e) {}
+function thumbs() { ["L", "F"].forEach(function (k) { var t = $("th" + k); t.innerHTML = IMG[k] ? '<img src="' + IMG[k] + '" alt="">' : "brak" }) }
+function shrink(f, maxW, cb) {
+  var r = new FileReader(); r.onload = function () { var im = new Image(); im.onload = function () {
+    var s2 = Math.min(1, maxW / im.width), c = document.createElement("canvas"); c.width = Math.round(im.width * s2); c.height = Math.round(im.height * s2);
+    var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL("image/jpeg", 0.92));
+  }; im.onerror = function () { $("sv").textContent = "Nie udało się wczytać obrazu." }; im.src = r.result }; r.readAsDataURL(f);
+}
+document.querySelectorAll("[data-up]").forEach(function (b) { b.onclick = function () { upK = b.dataset.up; $("imgf").click() } });
+document.querySelectorAll("[data-rm]").forEach(function (b) { b.onclick = function () { var k = b.dataset.rm; IMG[k] = ""; try { localStorage.removeItem(IKEY[k]) } catch (e) {} thumbs(); preview() } });
+$("imgf").onchange = function () { var f = this.files[0], k = upK; this.value = ""; if (!f) return; shrink(f, k === "L" ? 700 : 1600, function (u) { IMG[k] = u; try { localStorage.setItem(IKEY[k], u) } catch (e) { $("sv").textContent = "Obraz jest za duży, by go zapamiętać – zadziała do zamknięcia strony." } thumbs(); preview() }) };
+thumbs();
+
+/* ===== Start ===== */
+IDS.forEach(function (i) { $(i).addEventListener("input", function () { if (i === "nr") nrAuto = false; if (i === "data" && nrAuto) $("nr").value = nextNr(); this.classList.remove("fromord"); upd() }) });
+document.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(function (r) { r.addEventListener("change", upd) });
+addEventListener("resize", preview);
+(function () { var o = null; try { o = JSON.parse(localStorage.getItem(KEY) || "null") } catch (e) {} if (o) put(o); else blank(); renderHist(); preview() })();
+</script>
+</body>
+</html>
