@@ -56,12 +56,15 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .g4{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,.8fr) minmax(0,1.4fr);gap:10px}@media(max-width:700px){.g4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 #rep .kv td{white-space:pre-line}
 .sp-top{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px}.sp-top label{flex:1 1 220px}.lst{min-width:900px}.lst td{vertical-align:top}.lst .ac{display:flex;gap:4px;flex-wrap:wrap}.lst .ac button{padding:4px 8px;font-size:12px}.lst button.g2{background:transparent;color:var(--ac);border:1px solid var(--bd)}.lst tr.cur td{background:rgba(31,95,191,.08)}.late{color:var(--no);font-weight:700}.mu{color:var(--mu);font-size:12px}
-@media print{#pn4,#pn6,#pn7{display:none!important}}
+@media print{#pn4,#pn6,#pn7,#pn8{display:none!important}}
 .mk.sq{border-radius:3px;background:var(--no)}#rep .pk2.sq{border-radius:2px;background:#b3261e}#rep .up2 img{display:block;max-width:100%;max-height:500px;margin:0 auto 12px;border:1px solid #888}
 .nl{display:flex;flex-direction:column;gap:8px}.nl .rb{align-items:flex-start}.nl .rb input{margin-top:3px}.nl .rb small{display:block;color:var(--mu);font-size:12px}
 .ins{background:var(--bg);border-radius:8px;padding:10px 14px;margin-top:10px}.ins h3{font-size:14px;margin:4px 0 6px}.ins ul{margin:0 0 6px;padding-left:20px}.ins li{margin:3px 0}
 #gsv{display:block;width:100%;max-height:360px;margin-top:10px}
 .tabs button{display:inline-flex;align-items:center;gap:7px}.ti{width:22px;height:22px;flex:none}
+.an{display:flex;flex-direction:column;gap:6px;margin:10px 0 0;padding:0;list-style:none}.an li{padding:7px 10px;border-radius:6px;background:var(--bg);border-left:4px solid var(--bd);font-size:14px}.an li.w{border-left-color:#d08a00}.an li.e{border-left-color:var(--no)}.an li.o{border-left-color:var(--ok)}
+.pvt{min-width:520px}.pvt td,.pvt th{font-size:13px}
+.pzw{position:relative;display:block;width:100%;touch-action:auto}.pzw img{display:block}.pzw.on{cursor:crosshair;touch-action:none;outline:3px solid var(--ac)}.pzr{position:absolute;border:2px dashed var(--no);background:rgba(179,38,30,.25);pointer-events:none}
 </style>
 </head>
 <body>
@@ -72,13 +75,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <p class="sub">Wpisz dane. Średnia, wartości skrajne, równomierność i wynik liczą się same.</p>
 <div class="bar"><button onclick="newP()" style="background:#555">Nowy protokół</button><button onclick="saveF()" style="background:#555">Zapisz pomiary do pliku</button><button onclick="$('ldf').click()" style="background:#555">Wczytaj pomiary z pliku</button><input type="file" id="ldf" accept=".json,application/json" hidden onchange="loadF(this)"><button onclick="tab(4)" style="background:#555">Spis pomiarów</button><button id="pdfb" onclick="mkPdf()" style="background:var(--ok)">Generuj PDF</button></div>
 
-<nav class="tabs"><button id="tn1" class="on" onclick="tab(1)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 2.5V7H19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 10.5h8M8.5 13.5h8M8.5 16.5h5.5" stroke="#1f5fbf" stroke-width="1.5" stroke-linecap="round"/></svg>Protokół</button><button id="tn2" onclick="tab(2)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" fill="#fff" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v6.5M12 14v6.5M2.5 12h5M10.5 12H12M16 12h5.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M7.5 12a3 3 0 0 1 3-3" stroke="currentColor" stroke-width="1" fill="none"/><circle cx="7" cy="7.5" r="1.4" fill="#1f5fbf"/><circle cx="17" cy="16.5" r="1.4" fill="#1f5fbf"/><circle cx="7" cy="16.5" r="1.4" fill="#1f5fbf"/></svg>Plany i pomiary</button><button id="tn3" onclick="tab(3)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="10.5" r="2.2" fill="#1f5fbf"/><path d="M4.8 16.5a3.2 3.2 0 0 1 6.4 0z" fill="#1f5fbf"/><path d="M13.5 9.5h5M13.5 12.5h5M13.5 15.5h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Uprawnienia</button><button id="tn5" onclick="tab(5)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h14v19H5z" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.5h8M8 9.5h8M8 12.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="15" cy="15.5" r="2.6" fill="#d4a017" stroke="#9a7410" stroke-width=".8"/><path d="M13.6 17.6l-.8 3.4 2.2-1.2 2.2 1.2-.8-3.4" fill="#b3261e"/></svg>Kalibracja miernika</button><button id="tn6" onclick="tab(6)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="10" height="10" rx="1" fill="#1f5fbf" fill-opacity=".85"/><circle cx="15" cy="9" r="6" fill="#e8a317" fill-opacity=".85"/><path d="M9.5 21.5l5-9 5 9z" fill="#17a34a" fill-opacity=".85"/></svg>Logo i stopka</button><button id="tn7" onclick="tab(7)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.7c.1.6.1 1.3 0 1.9l2 1.7-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-2.9 2-1.7a5.6 5.6 0 0 1 0-1.9l-2-1.7 1.7-2.9 2.5.9c.5-.4 1.1-.7 1.7-.9zM12 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" transform="translate(0 1.5)"/></svg>Ustawienia</button><button id="tn4" onclick="tab(4)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="6" r="1.8" fill="#1f5fbf"/><circle cx="4.5" cy="12" r="1.8" fill="#1f5fbf"/><circle cx="4.5" cy="18" r="1.8" fill="#1f5fbf"/><path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Spis pomiarów</button><span class="note" id="sv"></span></nav>
+<nav class="tabs"><button id="tn1" class="on" onclick="tab(1)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 2.5V7H19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 10.5h8M8.5 13.5h8M8.5 16.5h5.5" stroke="#1f5fbf" stroke-width="1.5" stroke-linecap="round"/></svg>Protokół</button><button id="tn2" onclick="tab(2)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" fill="#fff" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v6.5M12 14v6.5M2.5 12h5M10.5 12H12M16 12h5.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M7.5 12a3 3 0 0 1 3-3" stroke="currentColor" stroke-width="1" fill="none"/><circle cx="7" cy="7.5" r="1.4" fill="#1f5fbf"/><circle cx="17" cy="16.5" r="1.4" fill="#1f5fbf"/><circle cx="7" cy="16.5" r="1.4" fill="#1f5fbf"/></svg>Plany i pomiary</button><button id="tn8" onclick="tab(8)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5a1.5 1.5 0 0 1 1.5-1.5h5l2 2.2h9a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18z" fill="#e8b33a" stroke="#9a6d10" stroke-width="1.2" stroke-linejoin="round"/><path d="M2.5 10h19" stroke="#9a6d10" stroke-width="1.2"/></svg>Poprzednie pomiary</button><button id="tn3" onclick="tab(3)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="10.5" r="2.2" fill="#1f5fbf"/><path d="M4.8 16.5a3.2 3.2 0 0 1 6.4 0z" fill="#1f5fbf"/><path d="M13.5 9.5h5M13.5 12.5h5M13.5 15.5h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Uprawnienia</button><button id="tn5" onclick="tab(5)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h14v19H5z" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.5h8M8 9.5h8M8 12.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="15" cy="15.5" r="2.6" fill="#d4a017" stroke="#9a7410" stroke-width=".8"/><path d="M13.6 17.6l-.8 3.4 2.2-1.2 2.2 1.2-.8-3.4" fill="#b3261e"/></svg>Kalibracja miernika</button><button id="tn6" onclick="tab(6)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="10" height="10" rx="1" fill="#1f5fbf" fill-opacity=".85"/><circle cx="15" cy="9" r="6" fill="#e8a317" fill-opacity=".85"/><path d="M9.5 21.5l5-9 5 9z" fill="#17a34a" fill-opacity=".85"/></svg>Logo i stopka</button><button id="tn7" onclick="tab(7)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.7c.1.6.1 1.3 0 1.9l2 1.7-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-2.9 2-1.7a5.6 5.6 0 0 1 0-1.9l-2-1.7 1.7-2.9 2.5.9c.5-.4 1.1-.7 1.7-.9zM12 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" transform="translate(0 1.5)"/></svg>Ustawienia</button><button id="tn4" onclick="tab(4)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="6" r="1.8" fill="#1f5fbf"/><circle cx="4.5" cy="12" r="1.8" fill="#1f5fbf"/><circle cx="4.5" cy="18" r="1.8" fill="#1f5fbf"/><path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Spis pomiarów</button><span class="note" id="sv"></span></nav>
 <div class="pn on" id="pn1">
 <section><h2>Dane protokołu</h2><div class="g">
 <label>Numer protokołu<input id="nr"></label>
 <label>Data pomiarów<input type="date" id="d1"></label>
 <label>Data poprzednich pomiarów<input type="date" id="d0"></label>
-<label>Termin następnych pomiarów<input type="date" id="d2"></label>
+<label>Numer poprzedniego protokołu<input id="pnr"></label>
+<label>Termin następnych pomiarów<input type="date" id="d2"><span id="d2m" style="color:var(--no)"></span></label>
 <label>Data sporządzenia protokołu<input type="date" id="d3"></label>
 </div></section>
 
@@ -97,15 +101,15 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <label>Miernik (typ)<input id="mt"></label>
 <label>Nr fabryczny miernika<input id="mn"></label>
 <label>Data wzorcowania miernika<input type="date" id="mw"></label>
-<label>Warunki pomiaru<input id="wr" placeholder="np. oświetlenie podstawowe wyłączone"></label>
-</div></section>
+<label>Warunki pomiaru – dodatkowy opis<input id="wr" placeholder="np. pomiar po zmroku, akumulatory naładowane"></label>
+</div><input type="hidden" id="wbk"><label class="rb" style="margin-top:10px"><input type="checkbox" id="wbkc" onchange="$('wbk').value=this.checked?'1':'';auto()"> Pomiaru dokonano przy wyłączonym oświetleniu podstawowym i bez obcego światła</label></section>
 
 <section id="sp"><h2>Tabela wartości zmierzonych</h2>
-<div class="w"><table><thead><tr><th>Lp.</th><th>Plan</th><th>Lokalizacja</th><th>Rodzaj</th><th>Zmierzone E [lx]</th><th>Wymagane min [lx]</th><th>Wynik</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="w"><table><thead><tr><th>Lp.</th><th>Plan</th><th>Lokalizacja</th><th>Rodzaj</th><th>Zmierzone E [lx]</th><th class="pvh">Poprzednio [lx]</th><th>Wymagane min [lx]</th><th>Wynik</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
 <p class="note">Wymagania wg PN-EN 1838: droga ewakuacyjna min. 1 lx na osi (stosunek E max/E min ze wszystkich punktów drogi ewakuacyjnej ≤ 40 – liczony automatycznie), strefa antypaniczna min. 0,5 lx, znaki, sprzęt ppoż. i przyciski min. 5 lx, strefa wysokiego ryzyka min. 15 lx. Wartość wymaganą można nadpisać ręcznie.</p></section>
 
 <section id="ss"><h2>Podsumowanie (liczone automatycznie)</h2>
-<div class="st" id="st"></div><div class="res" id="rs"></div></section>
+<div class="st" id="st"></div><div class="w" id="stt" style="margin-top:12px"></div><div class="res" id="rs"></div><p class="note" id="pvw" style="color:var(--no);font-weight:600"></p></section>
 
 <section><h2>Czas działania oświetlenia awaryjnego</h2><div class="g">
 <label>Wymagany czas [min]<input type="number" id="tw" value="60" oninput="calc()"></label>
@@ -133,7 +137,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <div id="cf" class="cf" hidden><div class="cfb" role="dialog" aria-modal="true" aria-labelledby="cft"><h2 id="cft"></h2><p id="cfm"></p><label><input type="checkbox" id="cfc"> <span id="cfl"></span></label><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button style="background:#555" onclick="cfC()">Anuluj</button><button id="cfo" disabled style="background:var(--no)" onclick="cfOk()">Usuń</button></div></div></div>
 <div class="pn" id="pn3"><section><h2>Uprawnienia osób przeprowadzających kontrolę</h2>
 <label>Wgraj skan lub zdjęcie uprawnień (JPG, PNG; można kilka plików)<input type="file" accept="image/*" multiple onchange="upUz(this)"></label>
-<p class="note np">Wgrywaj kolejno awers i rewers każdego dokumentu. W PDF każda para (awers + rewers) trafia razem na jedną stronę.</p><div id="uz" class="ug"></div></section></div>
+<p class="note np">Wgrywaj kolejno awers i rewers każdego dokumentu. W PDF każda para (awers + rewers) trafia razem na jedną stronę.</p>
+<label class="rb" style="margin-top:10px"><input type="checkbox" id="pza" onchange="try{localStorage.setItem('pomiary_pesel',this.checked?'1':'0')}catch(e){}"> Automatycznie zasłaniaj PESEL przy wgrywaniu</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button style="background:#555" id="pzb" onclick="pzAll()">Zasłoń PESEL na wszystkich wgranych obrazach</button></div>
+<p class="note" id="pzm" aria-live="polite" style="color:var(--ac)"></p>
+<p class="note np">PESEL jest wyszukiwany automatycznie (rozpoznawanie tekstu działa w przeglądarce, nic nie jest wysyłane do internetu) i zakrywany szarym prostokątem na stałe. Zawsze sprawdź podgląd – jeśli numer nie został znaleziony lub zakryty w całości, kliknij „Zasłoń ręcznie” pod obrazem i zaznacz myszką lub palcem obszar do zakrycia.</p><div id="uz" class="ug"></div></section></div>
 <div class="pn" id="pn5"><section><h2>Kalibracja miernika</h2>
 <label>Wgraj świadectwo wzorcowania / kalibracji miernika (PDF, JPG, PNG; można kilka plików)<input type="file" accept="image/*,application/pdf,.pdf" multiple onchange="upKal(this)"></label>
 <p class="note" id="kalm" aria-live="polite"></p>
@@ -162,13 +170,27 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <svg id="gsv" role="img" aria-label="Podgląd siatki punktów pomiarowych"></svg>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="gapl" onclick="gApply()" disabled>Użyj tej siatki na planie</button></div>
 <p class="note">Odstęp między punktami liczony jest wzorem z PN-EN 12464-1: p = 0,2 × 5<sup>log₁₀ d</sup> (d – dłuższy wymiar mierzonej powierzchni, p nie większe niż 10 m). Punkty leżą w środkach pól siatki. W drogach ewakuacyjnych (wg 2024) i strefach otwartych pomija się pas 0,5 m przy ścianach. „Użyj tej siatki na planie” wpisuje liczbę punktów i rodzaj w zakładce „Plany i pomiary” – potem kliknij tam „Generuj siatkę” i wskaż na planie pierwszy i ostatni punkt w podanych odległościach od ścian.</p></section></div>
+<div class="pn" id="pn8"><section><h2>Poprzednie pomiary</h2>
+<p class="note" style="margin-top:0">Wczytaj plik z poprzednim protokołem tego obiektu (.json zapisany w tej aplikacji – przyciskiem „Zapisz pomiary do pliku” albo „Plik” w spisie). Aplikacja go przeanalizuje, a potem możesz zapisać go jako poprzednie wyniki: powstanie nowy protokół z tymi samymi firmami, planami i punktami, a stare wartości trafią do kolumny „Poprzednio [lx]”.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="$('ldp').click()">Wczytaj plik z poprzednimi wynikami</button><input type="file" id="ldp" accept=".json,application/json,.pdf,application/pdf" hidden onchange="anFile(this)"></div>
+<p class="note" id="anm" aria-live="polite"></p></section>
+<div id="anr" hidden>
+<section><h2 id="ant">Analiza</h2><div id="and"></div></section>
+<section><h2>Wyniki</h2><div class="st" id="ans"></div><div class="w" style="margin-top:12px"><table class="pvt"><thead><tr><th>Rodzaj</th><th>Punkty</th><th>Wymagane [lx]</th><th>Min [lx]</th><th>Średnia [lx]</th><th>Max [lx]</th><th>E max / E min</th><th>Poniżej wymagań</th></tr></thead><tbody id="ant2"></tbody></table></div></section>
+<section><h2>Uwagi do poprzedniego protokołu</h2><ul class="an" id="anu"></ul></section>
+<section><div style="display:flex;gap:8px;flex-wrap:wrap"><button style="background:var(--ok)" onclick="anUse()">Zapisz jako poprzednie wyniki</button><button style="background:#555" onclick="anSpis()">Dodaj też do spisu pomiarów</button><button class="s" style="color:var(--tx)" onclick="anClr()">Zamknij analizę</button></div>
+<p class="note">„Zapisz jako poprzednie wyniki” zaczyna nowy protokół: przenosi dane firm, plany i punkty, wpisuje datę i numer poprzedniego protokołu, a wartości z pliku pokazuje w kolumnie „Poprzednio [lx]”. Numer, daty, nowe wyniki, warunki i orzeczenie wpisujesz od nowa. Obecny protokół zostaje w spisie pomiarów.</p></section></div></div>
 <div id="ftBot"></div>
 </main>
 <div id="rep" aria-hidden="true"></div>
 <script>
+var OCRW=null,pzU={},pzSt={},pzMan=-1,pzBusy=false;
 var T={r:["Droga ewakuacyjna",1],a:["Strefa antypaniczna",0.5],z:["Znak / sprzęt ppoż. / przycisk",5],h:["Strefa wysokiego ryzyka",15]};
-var ids=["nr","zl_n","zl_a","zl_k","zl_m","ob_n","ob_a","ob_k","ob_m","naj_n","naj_a","naj_k","naj_m","naj_o","d1","d0","d2","d3","wy","up","upb","wy2","up2","up2b","mt","mn","mw","wr","tw","tm","uw","orz","p1","p2","nrm"];
+var ids=["nr","zl_n","zl_a","zl_k","zl_m","ob_n","ob_a","ob_k","ob_m","naj_n","naj_a","naj_k","naj_m","naj_o","d1","d0","d2","d3","wy","up","upb","wy2","up2","up2b","mt","mn","mw","wr","tw","tm","uw","orz","p1","p2","nrm","pnr","wbk"];
 var DT=["d1","d0","d2","d3","mw"];
+function plusY(v){if(!v)return"";var a=v.split("-");if(a.length===2)return(+a[0]+1)+"-"+a[1];if(a.length===3){var d=a[2];if(a[1]==="02"&&d==="29")d="28";return(+a[0]+1)+"-"+a[1]+"-"+d}return""}
+function chkD2(){var d1=$("d1").value,d2=$("d2").value,m=$("d2m");if(!m)return;var lim=plusY(d1),cmp=function(v){return isM(v)?v+"-31":v};m.textContent=d1&&d2&&lim&&cmp(d2)>cmp(lim)?"Termin jest dłuższy niż rok od pomiaru – przegląd wymagany co najmniej raz w roku (do "+fd(lim)+").":""}
+function autoD2(){var d1=$("d1").value,el=$("d2"),cur=el.value;if(d1&&(!cur||cur===el.dataset.a)){var v=plusY(d1);setDV("d2",v);el.dataset.a=v}chkD2()}
 function isM(v){return /^\d{4}-\d{2}$/.test(v||"")}
 function setDV(i,v){v=v||"";var el=$(i),sl=$(i+"_f"),m=isM(v);el.type=m?"month":"date";if(sl)sl.value=m?"m":"d";el.value=v}
 function sv(i,v){if(DT.indexOf(i)>=0)setDV(i,v);else $(i).value=v}
@@ -182,7 +204,7 @@ function cur(){for(var i=0;i<maps.length;i++)if(maps[i].id===cm)return maps[i];r
 function mapBy(id){for(var i=0;i<maps.length;i++)if(maps[i].id===id)return maps[i];return null}
 function mName(m){return m&&m.name.trim()?m.name.trim():"Plan bez nazwy"}
 function rowsOf(id){return [].filter.call($("tb").children,function(r){return (r.dataset.mp||"")===(id||"")})}
-function tab(k){if(k===4)rSpis();if(k===7)rNrm();[1,2,3,4,5,6,7].forEach(function(i){$("pn"+i).classList.toggle("on",i===k);$("tn"+i).classList.toggle("on",i===k)})}
+function tab(k){if(k===4)rSpis();if(k===7)rNrm();[1,2,3,4,5,6,7,8].forEach(function(i){$("pn"+i).classList.toggle("on",i===k);$("tn"+i).classList.toggle("on",i===k)})}
 function rd(f,m,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",0.8))};i.src=r.result};r.readAsDataURL(f)}
 function upMap(el){var fs=[].slice.call(el.files),res=[],k=0;if(!fs.length)return;
 fs.forEach(function(f,ix){rd(f,1600,function(u){res[ix]={img:u,name:f.name.replace(/\.[^.]+$/,"")};if(++k===fs.length){var first=null;res.forEach(function(o){var id="m"+(++mseq);maps.push({id:id,name:o.name||("Plan "+(maps.length+1)),img:o.img});if(!first)first=id});if(pick)pkStop();cm=first;sm();calc();$("gm").textContent=fs.length===1?"Dodano plan.":"Dodano "+fs.length+" plany/planów."}})});el.value=""}
@@ -197,13 +219,13 @@ $("pall").innerHTML=maps.map(function(x){return '<div class="pp"><h2>Plan: '+esc
 rp();mk();sa()}
 function askMap(){var m=cur();if(!m)return;var k=rowsOf(m.id).length;
 cfOpen("Usunąć plan „"+mName(m)+"”?",k?"Razem z planem usuniesz "+k+" "+pl(k)+" naniesionych na ten plan, z wpisanymi wartościami pomiarów.":"Na tym planie nie ma punktów.","Tak, na pewno chcę usunąć ten plan. Rozumiem, że tego nie można cofnąć.","Usuń plan",function(){rowsOf(m.id).forEach(function(r){r.remove()});maps=maps.filter(function(x){return x!==m});cm=maps.length?maps[0].id:null;if(pick)pkStop();sm();calc();$("gm").textContent="Usunięto plan."})}
-function upUz(el){var fs=[].slice.call(el.files),k=0;fs.forEach(function(f){rd(f,1400,function(u){uz.push(u);if(++k===fs.length)su()})})}
+function upUz(el){var fs=[].slice.call(el.files),k=0,res=[];el.value="";if(!fs.length)return;fs.forEach(function(f,ix){rd(f,1400,function(u){res[ix]=u;if(++k===fs.length){var st0=uz.length;res.forEach(function(x){uz.push(x)});su();if($("pza").checked)pzRun(res.map(function(x,j){return st0+j}))}})})}
 function ldPdfJs(){if(window.pdfjsLib)return Promise.resolve();return ldS("../../lib/pdf.min.js").then(function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc="../../lib/pdf.worker.min.js"})}
 function pdfImgs(f,m){return ldPdfJs().then(function(){return f.arrayBuffer()}).then(function(b){return window.pdfjsLib.getDocument({data:b}).promise}).then(function(doc){var out=[],i=0;function nx(){if(++i>doc.numPages)return out;return doc.getPage(i).then(function(p){var v=p.getViewport({scale:1}),s=m/Math.max(v.width,v.height),vp=p.getViewport({scale:s}),c=document.createElement("canvas");c.width=Math.round(vp.width);c.height=Math.round(vp.height);var ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);return p.render({canvasContext:ctx,viewport:vp}).promise.then(function(){out.push(c.toDataURL("image/jpeg",0.8));return nx()})})}return nx()})}
 function upKal(el){var fs=[].slice.call(el.files),res=[];el.value="";if(!fs.length)return;$("kalm").textContent="Wczytuję…";
 Promise.all(fs.map(function(f,ix){if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name))return pdfImgs(f,1400).then(function(a){res[ix]=a});return new Promise(function(ok){rd(f,1400,function(u){res[ix]=[u];ok()})})})).then(function(){var k=0;res.forEach(function(a){(a||[]).forEach(function(u){kal.push(u);k++})});sk();$("kalm").textContent="Dodano "+k+" "+(k===1?"stronę":(k%10>=2&&k%10<=4&&(k%100<12||k%100>14))?"strony":"stron")+"."},function(e){$("kalm").textContent="Nie udało się wczytać pliku PDF ("+(e&&e.message||e)+"). Spróbuj wgrać skan jako JPG lub PNG."})}
 function sk(){auto();$("kal").innerHTML=kal.map(function(u,i){return '<div class="ui"><img src="'+u+'" alt="Świadectwo kalibracji miernika"><button class="s" onclick="kal.splice('+i+',1);sk()">Usuń</button></div>'}).join("")}
-function su(){auto();$("uz").innerHTML=uz.map(function(u,i){return '<div class="ui"><span class="mu">Dokument '+(Math.floor(i/2)+1)+' – '+(i%2?'rewers':'awers')+'</span><img src="'+u+'" alt="Uprawnienia"><button class="s" onclick="uz.splice('+i+',1);su()">Usuń</button></div>'}).join("")}
+function su(){auto();pzMan=-1;$("uz").innerHTML=uz.map(function(u,i){return '<div class="ui"><span class="mu">Dokument '+(Math.floor(i/2)+1)+' – '+(i%2?'rewers':'awers')+(pzSt[i]?' · <b style="color:var(--ok)">'+esc(pzSt[i])+'</b>':'')+'</span><div class="pzw" id="pzw'+i+'"><img src="'+u+'" alt="Uprawnienia"><div class="pzr" hidden></div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="s" style="color:var(--tx)" onclick="pzRun(['+i+'])">Wykryj PESEL</button><button class="s" style="color:var(--tx)" onclick="pzM('+i+')">Zasłoń ręcznie</button>'+(pzU[i]?'<button class="s" style="color:var(--tx)" onclick="pzUndo('+i+')">Cofnij zasłonięcie</button>':'')+'<button class="s" onclick="uz.splice('+i+',1);pzU={};pzSt={};su()">Usuń</button></div></div>'}).join("")}
 function mk(){var m=$("mm");if(!m)return;m.innerHTML="";var cnt={},pr={};
 [].forEach.call($("tb").children,function(r){var mp=r.dataset.mp||"",sq=r.dataset.k==="s",ck=mp+(sq?"|s":"");cnt[ck]=(cnt[ck]||0)+1;if(r.dataset.px===undefined||!mp)return;var no=cnt[ck];
 pr[mp]=(pr[mp]||"")+'<div class="mk'+(sq?' sq':'')+'" style="left:'+r.dataset.px*100+'%;top:'+r.dataset.py*100+'%">'+no+'</div>';
@@ -256,13 +278,13 @@ maps.forEach(function(m){var k=parseInt(String(m.id).slice(1),10);if(k>mseq)mseq
 function n(v){v=parseFloat(String(v).replace(",","."));return isNaN(v)?null:v}
 function addRow(d,mp){d=d||{};var tr=document.createElement("tr");
 var o="";for(var k in T)o+='<option value="'+k+'"'+(d.t===k?" selected":"")+'>'+T[k][0]+'</option>';
-tr.innerHTML='<td class="lp"></td><td class="pl"></td><td><input class="l" value="'+(d.l||"").replace(/"/g,"&quot;")+'"></td><td><select class="t">'+o+'</select></td><td><input class="e" inputmode="decimal" value="'+(d.e||"")+'" size="5"></td><td><input class="q" inputmode="decimal" value="'+(d.q||"")+'" size="5"></td><td class="w2"></td><td><button class="s" onclick="this.closest(\'tr\').remove();calc()">✕</button></td>';
-tr.addEventListener("input",calc);
+tr.innerHTML='<td class="lp"></td><td class="pl"></td><td><input class="l" value="'+(d.l||"").replace(/"/g,"&quot;")+'"></td><td><select class="t">'+o+'</select></td><td><input class="e" inputmode="decimal" value="'+(d.e||"")+'" size="5"></td><td class="pv mu">'+esc(d.pv||"")+'</td><td><input class="q" inputmode="decimal" value="'+(d.q||"")+'" size="5"></td><td class="w2"></td><td><button class="s" onclick="this.closest(\'tr\').remove();calc()">✕</button></td>';
+tr.addEventListener("input",calc);if(d.pv)tr.dataset.pv=d.pv;
 if(typeof mp==="string"&&mp){tr.dataset.mp=mp;var same=rowsOf(mp),last=same[same.length-1];if(last)last.after(tr);else $("tb").appendChild(tr)}else $("tb").appendChild(tr);
 calc();return tr}
 function ordR(){var tb=$("tb"),rs=[].slice.call(tb.children),ix={};maps.forEach(function(m,i){ix[m.id]=i});var key=function(r){var mp=r.dataset.mp;return mp&&ix[mp]!==undefined?ix[mp]:maps.length};
 var s=rs.map(function(r,i){return[r,key(r),i]}).sort(function(a,b){return a[1]-b[1]||a[2]-b[2]});if(s.every(function(a,i){return a[0]===rs[i]}))return;var f=document.activeElement;s.forEach(function(a){tb.appendChild(a[0])});if(f&&f.focus&&tb.contains(f))f.focus()}
-function calc(){ordR();var rows=$("tb").children,es=[],er=[],bad=0,tot=0,cnt={};
+function calc(){ordR();var rows=$("tb").children,es=[],er=[],bad=0,tot=0,cnt={},GT={},SP={};
 for(var i=0;i<rows.length;i++){var r=rows[i],q=function(c){return r.querySelector(c)};
 var mp=r.dataset.mp||"",sk=r.dataset.k==="s",ck=mp+(sk?"|s":"");cnt[ck]=(cnt[ck]||0)+1;var m=mp?mapBy(mp):null;
 r.querySelector(".lp").textContent=i+1;var pc=r.querySelector(".pl");pc.textContent=m?mName(m):"—";pc.title=pc.textContent;
@@ -271,20 +293,28 @@ var t=q(".t").value,e=n(q(".e").value),req=n(q(".q").value);
 if(req===null)req=T[t][1];q(".q").placeholder=T[t][1];
 var c=r.querySelector(".w2");
 if(e===null){c.textContent="—";c.className="w2";continue}
-var ok=e>=req;if(t==="r")er.push(e);
+var ok=e>=req;if(t==="r")er.push(e);(GT[t]=GT[t]||[]).push(e);if(r.dataset.pv){var pvn=n(r.dataset.pv);if(pvn!==null){var sp=SP[mp]=SP[mp]||[0,0];sp[1]++;if(pvn===e)sp[0]++}}
 c.innerHTML=ok?'<span class="ok">POZYTYWNY</span>':'<span class="no">NEGATYWNY</span>';
 es.push(e);tot++;if(!ok)bad++}
 var f=function(v){return v.toFixed(2).replace(".",",")};
 var avg=es.length?es.reduce(function(a,b){return a+b},0)/es.length:null,mn=es.length?Math.min.apply(null,es):null,mxv=es.length?Math.max.apply(null,es):null;
-var ru=null,rBad=false;if(er.length>1){var rmn=Math.min.apply(null,er),rmx=Math.max.apply(null,er);if(rmn>0){ru=rmx/rmn;rBad=ru>40}else rBad=rmx>0}
-$("st").innerHTML=[["Punkty",tot],["Średnia E",avg===null?"—":f(avg)+" lx"],["Najniższa wartość",mn===null?"—":f(mn)+" lx"],["Najwyższa wartość",mxv===null?"—":f(mxv)+" lx"],["Równomierność min/średnia",avg?f(mn/avg):"—"],["Drogi ewak.: E max/E min (≤ 40)",ru!==null?ru.toFixed(1).replace(".",",")+(rBad?" ✗":" ✓"):(rBad?"∞ ✗":"—")],["Punkty negatywne",bad]].map(function(a){return '<div><span>'+a[0]+'</span><b>'+a[1]+'</b></div>'}).join("");
+var UL={r:["E max / E min",40],a:["E max / E min",40],h:["E min / E śr",0.1]},uBad=[],rBad=false;
+var TR=Object.keys(T).filter(function(k){return GT[k]}).map(function(k){var v=GT[k],a=Math.min.apply(null,v),b=Math.max.apply(null,v),s2=v.reduce(function(x,y){return x+y},0)/v.length,u="—",okU=true;
+if(k==="r"||k==="a"){if(v.length>1){if(a>0){u=(b/a).toFixed(1).replace(".",",");okU=b/a<=40}else{u="∞";okU=!(b>0)}u+=(okU?" ✓":" ✗")+" (≤ 40)"}}else if(k==="h"&&v.length>1){u=f(a/s2)+(a/s2>=0.1?" ✓":" ✗")+" (min/śr ≥ 0,1)";okU=a/s2>=0.1}
+if(!okU){uBad.push(T[k][0]);if(k==="r")rBad=true}
+return '<tr><td>'+T[k][0]+'</td><td>'+v.length+'</td><td>'+f(a)+'</td><td>'+f(s2)+'</td><td>'+f(b)+'</td><td>'+(v.length>1?f(a/s2):"—")+'</td><td>'+(k==="z"?"—":u)+'</td></tr>'});
+$("st").innerHTML=[["Punkty",tot],["Najniższa wartość",mn===null?"—":f(mn)+" lx"],["Najwyższa wartość",mxv===null?"—":f(mxv)+" lx"],["Punkty negatywne",bad]].map(function(a){return '<div><span>'+a[0]+'</span><b>'+a[1]+'</b></div>'}).join("");
+$("stt").innerHTML=TR.length?'<table><thead><tr><th>Rodzaj</th><th>Punkty</th><th>Min [lx]</th><th>Średnia [lx]</th><th>Max [lx]</th><th>Równomierność min/śr</th><th>Wymóg równomierności</th></tr></thead><tbody>'+TR.join("")+'</tbody></table>':"";
+var W2=[];Object.keys(SP).forEach(function(k){var sp=SP[k];if(sp[1]>=3&&sp[0]/sp[1]>=0.8){var m=mapBy(k);W2.push((m?"„"+mName(m)+"”":"punkty bez planu")+": "+sp[0]+" z "+sp[1]+" wyników jest identycznych z poprzednimi")}});
+$("pvw").innerHTML=W2.length?"⚠ Wyniki takie same jak w poprzednim protokole – "+W2.join("; ")+". Po roku to bardzo mało prawdopodobne: sprawdź, czy te miejsca zostały zmierzone.":"";
 var tw=n($("tw").value),tm=n($("tm").value),tok=null;
 if(tm!==null&&tw!==null){tok=tm>=tw;$("tr").value=tok?"POZYTYWNY":"NEGATYWNY"}else $("tr").value="—";
-var fin=tot===0?"":(bad===0&&!rBad&&tok!==false)?'<span class="ok">Wynik ogólny: POZYTYWNY</span>':'<span class="no">Wynik ogólny: NEGATYWNY'+(rBad&&bad===0?' (równomierność na drodze ewakuacyjnej: E max/E min > 40)':'')+'</span>';
-$("rs").innerHTML=fin;rp();mk();syncOrz();auto()}
-function saveD(){saveX();try{var o={rid:recId,ts:Date.now()};ids.forEach(function(i){o[i]=$(i).value});o.rows=[].map.call($("tb").children,function(r){return{l:r.querySelector(".l").value,t:r.querySelector(".t").value,e:r.querySelector(".e").value,q:r.querySelector(".q").value}});localStorage.setItem("pomiary_awaryjne",JSON.stringify(o))}catch(e){}}
+var fin=tot===0?"":(bad===0&&!uBad.length&&tok!==false)?'<span class="ok">Wynik ogólny: POZYTYWNY</span>':'<span class="no">Wynik ogólny: NEGATYWNY'+(uBad.length&&bad===0?' (niespełniona równomierność: '+uBad.join(", ")+')':'')+'</span>';
+var hp=[].some.call(rows,function(r){return r.dataset.pv});document.querySelectorAll(".pvh,#tb .pv").forEach(function(x){x.style.display=hp?"":"none"});$("rs").innerHTML=fin;chkD2();rp();mk();syncOrz();auto()}
+function saveD(){saveX();try{var o={rid:recId,ts:Date.now()};ids.forEach(function(i){o[i]=$(i).value});o.rows=[].map.call($("tb").children,function(r){return{l:r.querySelector(".l").value,t:r.querySelector(".t").value,e:r.querySelector(".e").value,q:r.querySelector(".q").value,pv:r.dataset.pv||""}});localStorage.setItem("pomiary_awaryjne",JSON.stringify(o))}catch(e){}}
 function load(){try{var o=JSON.parse(localStorage.getItem("pomiary_awaryjne")||"null");if(o){mig(o);ids.forEach(function(i){if(o[i]!==undefined)sv(i,o[i])});if(o.rid)recId=o.rid;draftTs=o.ts||0;(o.rows||[]).forEach(function(d){addRow(d)});return true}}catch(e){}return false}
 function clr(){recId=null;maps=[];cm=null;uz=[];kal=[];area=null;if(pick)pkStop();try{localStorage.removeItem("pomiary_awaryjne");localStorage.removeItem("pomiary_zal")}catch(e){}ids.forEach(function(i){sv(i,i==="tw"?"60":i==="nrm"?nDef():"")});$("tb").innerHTML="";rNrm();sm();su();sk();addRow();calc()}
+$("d1").addEventListener("change",autoD2);$("d1").addEventListener("input",autoD2);$("d2").addEventListener("change",chkD2);$("d2").addEventListener("input",chkD2);
 $("pn2").appendChild($("sp"));$("pn2").appendChild($("ss"));
 initDT();if(!load()||!$("tb").children.length)addRow();loadX();
 (function(){var go=function(){asOn=true};if(recId){st("readonly",function(s){return s.get(recId)}).then(function(r){if(r&&r.data&&(r.meta.saved>=draftTs||!maps.length&&r.data.maps&&r.data.maps.length))applyD(r.data);else if(hasData())setTimeout(toSpis,0)}).catch(function(){}).then(go)}else go()})();
@@ -295,15 +325,15 @@ function libs(){var p=[];if(!window.jspdf)p.push(ldS("../../lib/jspdf.umd.min.js
 function fd(v){if(!v)return"";var a=v.split("-");return a.length===3?a[2]+"."+a[1]+"."+a[0]:a.length===2&&a[0].length===4?a[1]+"."+a[0]:v}
 function kv(list){return '<table class="kv">'+list.map(function(a){return '<tr><td>'+esc(a[0])+'</td><td>'+esc(a[1]||"—")+'</td></tr>'}).join("")+'</table>'}
 function blocks(){var v=function(i){return $(i).value},B=[],nr=v("nr");
-B.push('<h1>Okresowa kontrola oświetlenia awaryjnego</h1>'+(nr?'<div style="font-size:14px;margin:0 0 4px">Protokół nr <b>'+esc(nr)+'</b></div>':'')+'<h2 style="margin-top:10px">Dane protokołu</h2>'+kv([["Zleceniodawca",adr("zl")],["Badany obiekt",adr("ob")],["Najemca / użytkownik obiektu",adr("naj")]].concat(v("naj_o").trim()?[["Najemca – opis dodatkowy",v("naj_o").trim()]]:[]).concat([["Data pomiarów",fd(v("d1"))],["Data poprzednich pomiarów",fd(v("d0"))],["Termin następnych pomiarów",fd(v("d2"))],["Data sporządzenia protokołu",fd(v("d3"))]]).concat(nSel().length?[["Podstawa wykonania",nSel().map(function(k){return NR[k].n}).join("\n")]]:[])));
-B.push('<h2>Wykonawcy i przyrząd</h2>'+kv([["Wykonawca pomiarów 1",v("wy")],["Wykonawca 1 – uprawnienia E",v("up")],["Wykonawca 1 – uprawnienia D",v("upb")],["Wykonawca pomiarów 2",v("wy2")],["Wykonawca 2 – uprawnienia E",v("up2")],["Wykonawca 2 – uprawnienia D",v("up2b")],["Miernik (typ)",v("mt")],["Nr fabryczny miernika",v("mn")],["Data wzorcowania miernika",fd(v("mw"))],["Warunki pomiaru",v("wr")]]));
+B.push('<h1>Okresowa kontrola oświetlenia awaryjnego</h1>'+(nr?'<div style="font-size:14px;margin:0 0 4px">Protokół nr <b>'+esc(nr)+'</b></div>':'')+'<h2 style="margin-top:10px">Dane protokołu</h2>'+kv([["Zleceniodawca",adr("zl")],["Badany obiekt",adr("ob")],["Najemca / użytkownik obiektu",adr("naj")]].concat(v("naj_o").trim()?[["Najemca – opis dodatkowy",v("naj_o").trim()]]:[]).concat([["Data pomiarów",fd(v("d1"))],["Data poprzednich pomiarów",fd(v("d0"))]].concat(v("pnr").trim()?[["Numer poprzedniego protokołu",v("pnr").trim()]]:[]).concat([["Termin następnych pomiarów",fd(v("d2"))],["Data sporządzenia protokołu",fd(v("d3"))]])).concat(nSel().length?[["Podstawa wykonania",nSel().map(function(k){return NR[k].n}).join("\n")]]:[])));
+B.push('<h2>Wykonawcy i przyrząd</h2>'+kv([["Wykonawca pomiarów 1",v("wy")],["Wykonawca 1 – uprawnienia E",v("up")],["Wykonawca 1 – uprawnienia D",v("upb")],["Wykonawca pomiarów 2",v("wy2")],["Wykonawca 2 – uprawnienia E",v("up2")],["Wykonawca 2 – uprawnienia D",v("up2b")],["Miernik (typ)",v("mt")],["Nr fabryczny miernika",v("mn")],["Data wzorcowania miernika",fd(v("mw"))],["Warunki pomiaru",[v("wbk")==="1"?WBK:"",v("wr").trim()].filter(Boolean).join("\n")]]));
 var rows=[].slice.call($("tb").children).filter(function(r){return r.querySelector(".l").value||r.querySelector(".e").value||r.dataset.px!==undefined}),hasP=maps.length>0;
-var th='<tr><th>Lp.</th>'+(hasP?'<th>Plan</th>':'')+'<th>Lokalizacja</th><th>Rodzaj</th><th>Zmierzone E [lx]</th><th>Wymagane [lx]</th><th>Wynik</th></tr>';
+var hpv=rows.some(function(r){return r.dataset.pv}),th='<tr><th>Lp.</th>'+(hasP?'<th>Plan</th>':'')+'<th>Lokalizacja</th><th>Rodzaj</th><th>Zmierzone E [lx]</th>'+(hpv?'<th>Poprzednio [lx]</th>':'')+'<th>Wymagane [lx]</th><th>Wynik</th></tr>';
 var tr=rows.map(function(r,i){var q=function(c){return r.querySelector(c)},t=q(".t").value,req=q(".q").value||String(T[t][1]).replace(".",","),w=q(".w2").innerHTML;
-return '<tr><td>'+(i+1)+'</td>'+(hasP?'<td>'+esc(q(".pl").textContent)+'</td>':'')+'<td>'+esc(q(".l").value)+'</td><td>'+esc(T[t][0])+'</td><td>'+esc(q(".e").value)+'</td><td>'+esc(req)+'</td><td>'+w+'</td></tr>'});
+return '<tr><td>'+(i+1)+'</td>'+(hasP?'<td>'+esc(q(".pl").textContent)+'</td>':'')+'<td>'+esc(q(".l").value)+'</td><td>'+esc(T[t][0])+'</td><td>'+esc(q(".e").value)+'</td>'+(hpv?'<td>'+esc(r.dataset.pv||"")+'</td>':'')+'<td>'+esc(req)+'</td><td>'+w+'</td></tr>'});
 if(!tr.length)tr=['<tr><td colspan="7">Brak punktów pomiarowych.</td></tr>'];
 B.push({tbl:1,np:1,th:th,rows:tr,first:true});
-B.push('<h2>Podsumowanie</h2><div class="sts">'+$("st").innerHTML+'</div><p style="font-size:15px;margin:8px 0 0">'+$("rs").innerHTML+'</p>');
+B.push('<h2>Podsumowanie</h2><div class="sts">'+$("st").innerHTML+'</div>'+($("stt").innerHTML?'<div style="margin-top:8px">'+$("stt").innerHTML+'</div>':'')+'<p style="font-size:15px;margin:8px 0 0">'+$("rs").innerHTML+'</p>');
 B.push('<h2>Czas działania oświetlenia awaryjnego</h2>'+kv([["Wymagany czas [min]",v("tw")],["Zmierzony czas [min]",v("tm")],["Wynik",v("tr")]]));
 var oz=v("orz"),bx=function(on){return '<span style="display:inline-block;width:13px;height:13px;border:1.5px solid #111;margin-right:7px;vertical-align:-2px;text-align:center;line-height:12px;font-size:11px;font-weight:700">'+(on?'X':'')+'</span>'};
 B.push('<h2>Orzeczenie</h2><div style="font-size:13px;line-height:1.9">'+['t','n'].map(function(k){return '<div'+(oz===k?' style="font-weight:700"':'')+'>'+bx(oz===k)+esc(ORZ[k])+'</div>'}).join('')+'</div>');
@@ -315,6 +345,7 @@ B.push({np:mi===0?1:0,h:'<h2>Plan punktów pomiarowych: '+esc(mName(m))+'</h2><d
 for(var j=0,nd=Math.ceil(uz.length/2);j<uz.length;j+=2)B.push({np:1,h:'<h2>Uprawnienia osób przeprowadzających kontrolę'+(nd>1?' (dokument '+(j/2+1)+' z '+nd+')':'')+'</h2><div class="up2">'+uz.slice(j,j+2).map(function(u){return '<img src="'+u+'">'}).join("")+'</div>'});
 kal.forEach(function(u,i){B.push({np:1,h:'<h2>Świadectwo kalibracji miernika'+(kal.length>1?' ('+(i+1)+'/'+kal.length+')':'')+'</h2><div class="up"><img src="'+u+'"></div>'})});
 return B}
+function ftx(doc,t,x,y){try{var px=40,c=document.createElement("canvas"),g=c.getContext("2d"),fn=px+"px Helvetica, Arial, sans-serif";g.font=fn;var w=Math.ceil(g.measureText(t).width)+4;c.width=w;c.height=Math.round(px*1.3);g.font=fn;g.fillStyle="#6e6e6e";g.textBaseline="alphabetic";g.fillText(t,2,Math.round(px*1.0));var k=2.82/px;doc.addImage(c.toDataURL("image/png"),"PNG",x-2*k,y-px*k,w*k,c.height*k)}catch(e){doc.text(t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/Ł/g,"L"),x,y)}}
 function mkPdf(){var b=$("pdfb"),sv=$("sv");if(b.disabled)return;b.disabled=true;sv.textContent="Przygotowuję PDF…";
 var dl=null;Promise.resolve(dlP).then(function(d){dl=d;return libs()}).then(function(){
 var rep=$("rep"),B=blocks(),doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),W=186,M=12,LH=lg.l?Math.min(14,70*lg.lh/lg.lw):0,LW=lg.l?LH*lg.lw/lg.lh:0,FH=lg.f?Math.min(18,W*lg.fh/lg.fw):0,FW=lg.f?FH*lg.fw/lg.fh:0,T0=M+(LH?LH+5:0),PB=297-M-6-(FH?FH+3:0),PH=PB-T0,y=T0,k=0;
@@ -330,7 +361,7 @@ return Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(functio
 var w=W,h2=c.height*W/c.width;if(h2>PH){h2=PH;w=c.width*PH/c.height}
 if((it.np&&y>T0)||y+h2>PB){doc.addPage();y=T0}
 doc.addImage(c.toDataURL("image/jpeg",0.88),"JPEG",M+(W-w)/2,y,w,h2);y+=h2+3;return next()})}
-return next().then(function(){var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);if(LH){doc.addImage(lg.l,"PNG",M,M-3,LW,LH,"logo");doc.setDrawColor(190);doc.setLineWidth(0.3);doc.line(M,T0-2,210-M,T0-2)}if(FH)doc.addImage(lg.f,"PNG",M+(W-FW)/2,PB+2,FW,FH,"stopka");doc.setFontSize(8);doc.setTextColor(110);doc.text("Strona "+i+" z "+n,210-M,297-6,{align:"right"});var nr=$("nr").value;if(nr)doc.text("Protokol nr "+nr.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l").replace(/Ł/g,"L"),M,297-6)}
+return next().then(function(){var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);if(LH){doc.addImage(lg.l,"PNG",M,M-3,LW,LH,"logo");doc.setDrawColor(190);doc.setLineWidth(0.3);doc.line(M,T0-2,210-M,T0-2)}if(FH)doc.addImage(lg.f,"PNG",M+(W-FW)/2,PB+2,FW,FH,"stopka");doc.setFontSize(8);doc.setTextColor(110);doc.text("Strona "+i+" z "+n,210-M,297-6,{align:"right"});var nr=$("nr").value;if(nr)ftx(doc,"Protokół nr "+nr,M,297-6)}
 rep.innerHTML="";var blob=doc.output("blob"),fn="Protokol oswietlenie awaryjne"+($("nr").value?" "+$("nr").value.replace(/[^\w\- ]+/g,"_"):"")+".pdf";
 if(!dl){var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);sv.textContent="Zapisano PDF.";return}
 sv.textContent="Zapisz plik w oknie potwierdzenia…";return dl.save({filename:fn,data:blob}).then(function(){sv.textContent="Zapisano PDF."},function(e){var c=e&&e.code;sv.textContent=c==="declined"?"Anulowano zapis PDF.":c==="rate_limited"?"Okno zapisu jest już otwarte – spróbuj za chwilę.":c==="host_unavailable"?"Ta aplikacja nie zapisuje plików – otwórz stronę w przeglądarce lub na komputerze.":"Nie udało się zapisać PDF ("+(e&&e.message||c||"błąd")+")."})})
@@ -347,7 +378,7 @@ return shot(rep.firstChild).then(function(c){var h2=c.height*W/c.width;doc.addIm
 function next(){if(k>=B.length)return Promise.resolve();var it=B[k++];if(it.tbl)return tblPart(it).then(next);msg(k,B.length);
 rep.innerHTML='<div class="rb2">'+it+'</div>';return shot(rep.firstChild).then(function(c){var w=W,h2=c.height*W/c.width;if(h2>PH){h2=PH;w=c.width*PH/c.height}
 if(y+h2>PB){doc.addPage();y=T0}doc.addImage(c.toDataURL("image/jpeg",0.9),"JPEG",M+(W-w)/2,y,w,h2);y+=h2+3;return next()})}
-return next().then(function(){var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);if(LH){doc.addImage(lg.l,"PNG",M,M-3,LW,LH,"logo");doc.setDrawColor(190);doc.setLineWidth(0.3);doc.line(M,T0-2,210-M,T0-2)}if(FH)doc.addImage(lg.f,"PNG",M+(W-FW)/2,PB+2,FW,FH,"stopka");doc.setFontSize(8);doc.setTextColor(110);doc.text("Strona "+i+" z "+n,210-M,297-6,{align:"right"});doc.text("Raport z pomiarow oswietlenia awaryjnego",M,297-6)}rep.innerHTML="";return doc})}
+return next().then(function(){var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);if(LH){doc.addImage(lg.l,"PNG",M,M-3,LW,LH,"logo");doc.setDrawColor(190);doc.setLineWidth(0.3);doc.line(M,T0-2,210-M,T0-2)}if(FH)doc.addImage(lg.f,"PNG",M+(W-FW)/2,PB+2,FW,FH,"stopka");doc.setFontSize(8);doc.setTextColor(110);doc.text("Strona "+i+" z "+n,210-M,297-6,{align:"right"});ftx(doc,"Raport z pomiarów oświetlenia awaryjnego",M,297-6)}rep.innerHTML="";return doc})}
 function adrF(f,p){var v=function(k){return String(f[p+"_"+k]||"").trim()},km=[v("k"),v("m")].filter(Boolean).join(" ");return [v("n")||String(f[p]||"").trim(),v("a"),km].filter(Boolean).join("\n")}
 function mkRep(){var b=$("repb"),sm=$("spm");if(b.disabled)return;
 flushAuto().then(function(){return new Promise(function(ok){st("readonly",function(s){return s.getAll()}).then(function(a){spisC=a||[];drawSpis();ok()},function(){ok()})})}).then(function(){
@@ -370,7 +401,7 @@ var fn=("Raport pomiarow oswietlenie awaryjne"+(all1&&ob?" "+ob:"")+" "+today()+
 sm.textContent="Raport gotowy ("+L.length+" "+(L.length===1?"protokół":(L.length%10>=2&&L.length%10<=4&&(L.length%100<12||L.length%100>14))?"protokoły":"protokołów")+").";
 return fileOut(fn,doc.output("blob"),"Zapisano raport PDF.")})}).catch(function(e){$("rep").innerHTML="";sm.textContent="Błąd tworzenia raportu: "+(e&&e.message||e)}).then(function(){b.disabled=false})}
 function collect(){var o={app:"protokol-oswietlenie-awaryjne",v:3,rid:recId,saved:new Date().toLocaleString("pl-PL"),f:{}};ids.forEach(function(i){o.f[i]=$(i).value});
-o.rows=[].map.call($("tb").children,function(r){var q=function(c){return r.querySelector(c).value};return{l:q(".l"),t:q(".t"),e:q(".e"),q:q(".q"),mp:r.dataset.mp||"",k:r.dataset.k||"",px:r.dataset.px,py:r.dataset.py}});
+o.rows=[].map.call($("tb").children,function(r){var q=function(c){return r.querySelector(c).value};return{l:q(".l"),t:q(".t"),e:q(".e"),q:q(".q"),pv:r.dataset.pv||"",mp:r.dataset.mp||"",k:r.dataset.k||"",px:r.dataset.px,py:r.dataset.py}});
 o.maps=maps;o.cm=cm;o.u=uz;o.kal=kal;var rt=$("rs").textContent;o.wynik=/POZYTYWNY/.test(rt)?"POZYTYWNY":/NEGATYWNY/.test(rt)?"NEGATYWNY":"";return o}
 function applyD(o){if(pick)pkStop();if(o.f)mig(o.f);recId=o.rid||null;ids.forEach(function(i){sv(i,o.f&&o.f[i]!==undefined?o.f[i]:(i==="tw"?"60":i==="nrm"?nDef():""))});rNrm();
 maps=o.maps||[];cm=o.cm||null;uz=o.u||[];kal=o.kal||[];mseq=0;maps.forEach(function(m){var k=parseInt(String(m.id).slice(1),10);if(k>mseq)mseq=k});
@@ -448,7 +479,8 @@ $("gm").textContent="Ustawiono siatkę "+g.nx+" × "+g.ny+". Kliknij „Generuj 
 
 if(!$("nrm").value)$("nrm").value=nDef();rNrm();gPrev();
 var ORZ={t:"Oświetlenie awaryjne sprawne, nadaje się do dalszej eksploatacji",n:"Oświetlenie awaryjne niesprawne, nie nadaje się do dalszej eksploatacji"};
-function syncOrz(){var v=$("orz").value;document.querySelectorAll('input[name=orz]').forEach(function(x){x.checked=x.value===v})}
+var WBK="Pomiaru dokonano przy wyłączonym oświetleniu podstawowym i bez obcego światła.";
+function syncOrz(){$("wbkc").checked=$("wbk").value==="1";var v=$("orz").value;document.querySelectorAll('input[name=orz]').forEach(function(x){x.checked=x.value===v})}
 document.querySelectorAll('input[name=orz]').forEach(function(x){x.addEventListener("change",function(){$("orz").value=this.value})});
 var lg={};try{lg=JSON.parse(localStorage.getItem("pomiary_logo")||"{}")||{}}catch(e){}
 function rdP(f,m,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/png"),c.width,c.height)};i.src=r.result};r.readAsDataURL(f)}
@@ -490,11 +522,86 @@ function spisList(){var q=$("sq").value.trim().toLowerCase();return spisC.slice(
 function gS(id){for(var i=0;i<spisC.length;i++)if(spisC[i].id===id)return spisC[i];return null}
 function hasData(){return [].some.call($("tb").children,function(x){return x.querySelector(".e").value||x.querySelector(".l").value})||maps.length||ids.some(function(i){return i!=="tw"&&i!=="nrm"&&$(i).value})}
 function opSpis(id,asNew){var r=gS(id);if(!r)return;var o=JSON.parse(JSON.stringify(r.data)),m=r.meta;
-if(asNew){o.rid=null;o.f=o.f||{};o.f.d0=o.f.d1||"";["nr","d1","d2","d3","tm","uw","p2"].forEach(function(k){o.f[k]=""});(o.rows||[]).forEach(function(x){x.e=""})}
+if(asNew)mkPrev(o);
 var go=function(){applyD(o);if(!asNew)recId=r.id;try{saveD()}catch(e){}tab(1);$("sv").textContent=asNew?"Nowy protokół na podstawie "+(m.nr||"zapisanego")+" – wpisz numer, daty i zmierzone wartości.":"Otwarto protokół "+(m.nr||"z spisu")+"."};
 if(hasData()&&recId!==r.id)cfOpen(asNew?"Założyć nowy protokół na podstawie wybranego?":"Otworzyć protokół "+(m.nr||"")+"?","Dane obecnie wpisane w formularzu zostaną zastąpione. Jeśli chcesz je zachować, najpierw zapisz je w spisie lub do pliku.","Tak, zastąp obecne dane.",asNew?"Utwórz":"Otwórz",go);else go()}
 function dlSpis(id){var r=gS(id);if(!r)return;var fn=("Pomiary oswietlenie awaryjne"+(r.meta.nr?" "+r.meta.nr:r.meta.ob?" "+r.meta.ob:"")+".json").replace(/[\\\/:*?"<>|]+/g,"_");fileOut(fn,JSON.stringify(r.data),"Pobrano plik z pomiarami.")}
 function rmSpis(id){var r=gS(id);if(!r)return;cfOpen("Usunąć protokół "+(r.meta.nr||"")+" ze spisu?","Wpis "+(r.meta.ob?"dla obiektu „"+r.meta.ob+"” ":"")+"zostanie usunięty z tej przeglądarki razem z planami i pomiarami. Pliki .json zapisane wcześniej na dysku nie zostaną usunięte.","Tak, na pewno chcę usunąć ten wpis. Rozumiem, że tego nie można cofnąć.","Usuń",function(){st("readwrite",function(s){return s.delete(id)}).then(function(){if(recId===id)recId=null;rSpis()})})}
+function mkPrev(o){o.rid=null;o.f=o.f||{};mig(o.f);o.f.d0=o.f.d1||"";o.f.pnr=o.f.nr||"";["nr","d1","d2","d3","tm","uw","p1","p2","orz","wbk","wr"].forEach(function(k){o.f[k]=""});if(!o.f.nrm)o.f.nrm=nDef();(o.rows||[]).forEach(function(x){x.pv=x.e||"";x.e=""});o.u=o.u||[];return o}
+
+var anO=null,anN="";
+function anFile(el){var f=el.files[0];el.value="";if(!f)return;anN=f.name;
+if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){anClr();$("anm").textContent="Plik PDF (zwłaszcza skan) nie zawiera danych, które aplikacja może odczytać. Przepisz go do pliku .json – np. poproś o to Claude, tak jak przy protokole 12/2025 – i wczytaj ten plik.";return}
+var r=new FileReader();r.onload=function(){var o;try{o=JSON.parse(r.result);if(!o||o.app!=="protokol-oswietlenie-awaryjne")throw 0}catch(e){anClr();$("anm").textContent="„"+f.name+"” nie jest plikiem z pomiarami z tej aplikacji.";return}
+if(o.f)mig(o.f);anO=o;$("anm").textContent="Wczytano „"+f.name+"”.";anShow(o)};r.readAsText(f)}
+function anClr(){anO=null;$("anr").hidden=true;$("anm").textContent=""}
+function anShow(o){var f=o.f||{},rows=o.rows||[],U=[],add=function(c,t){U.push([c,t])},num=function(v){return n(v)},F=function(v){return v===null?"—":v.toFixed(2).replace(".",",")};
+$("ant").textContent="Analiza: protokół "+(f.nr||"bez numeru")+(f.ob_n?" – "+f.ob_n:"");
+$("and").innerHTML=kv([["Zleceniodawca",[f.zl_n,[f.zl_a,[f.zl_k,f.zl_m].filter(Boolean).join(" ")].filter(Boolean).join(", ")].filter(Boolean).join("\n")],["Badany obiekt",[f.ob_n,[f.ob_a,f.ob_m].filter(Boolean).join(", ")].filter(Boolean).join("\n")],["Data pomiarów",fd(f.d1)],["Termin następnych pomiarów",fd(f.d2)],["Wykonawcy",[f.wy,f.wy2].filter(Boolean).join(", ")],["Miernik",[f.mt,f.mn].filter(Boolean).join(", ")],["Plany",(o.maps||[]).map(function(m){return m.name}).join(", ")||"brak"]]).replace('class="kv"','class="kv" style="min-width:0"');
+var G={},all=[],empty=0,bad=0,pos={};
+rows.forEach(function(r){var e=num(r.e),t=T[r.t]?r.t:"r",q=num(r.q);if(q===null)q=T[t][1];if(e===null){empty++;return}all.push(e);var g=G[t]=G[t]||{v:[],bad:0,q:q};g.v.push(e);if(e<q){g.bad++;bad++}
+var m=/^Alejka\s+(\d+)\s*\/\s*P(\d+)$/.exec((r.l||"").trim());if(m){var k=m[2];(pos[k]=pos[k]||[]).push(r.e)}});
+var mn=all.length?Math.min.apply(null,all):null,mx=all.length?Math.max.apply(null,all):null,av=all.length?all.reduce(function(a,b){return a+b},0)/all.length:null;
+$("ans").innerHTML=[["Punkty z wynikiem",all.length+(empty?" / "+rows.length:"")],["Średnia E",F(av)+" lx"],["Najniższa",F(mn)+" lx"],["Najwyższa",F(mx)+" lx"],["Poniżej wymagań",bad],["Wynik w pliku",o.wynik||"—"]].map(function(a){return '<div><span>'+a[0]+'</span><b>'+esc(a[1])+'</b></div>'}).join("");
+$("ant2").innerHTML=Object.keys(T).filter(function(k){return G[k]}).map(function(k){var g=G[k],v=g.v,a=Math.min.apply(null,v),b=Math.max.apply(null,v),s=v.reduce(function(x,y){return x+y},0)/v.length,u=a>0?b/a:null,lim=(k==="r"||k==="a")?40:k==="h"?10:null;
+return '<tr><td>'+esc(T[k][0])+'</td><td>'+v.length+'</td><td>'+F(g.q)+'</td><td>'+F(a)+'</td><td>'+F(s)+'</td><td>'+F(b)+'</td><td>'+(u===null?"∞":u.toFixed(1).replace(".",","))+(lim?(u!==null&&u<=lim?' <span class="ok">≤ '+lim+'</span>':' <span class="no">> '+lim+'</span>'):'')+'</td><td>'+(g.bad?'<span class="no">'+g.bad+'</span>':'<span class="ok">0</span>')+'</td></tr>'}).join("")||'<tr><td colspan="8">Brak wyników w pliku.</td></tr>';
+if(bad)add("e",bad+" "+pl(bad)+" poniżej wymaganego natężenia – sprawdź te miejsca w pierwszej kolejności.");else if(all.length)add("o","Wszystkie zmierzone punkty spełniają wymagane natężenie.");
+Object.keys(G).forEach(function(k){var v=G[k].v,a=Math.min.apply(null,v),b=Math.max.apply(null,v);if((k==="r"||k==="a")&&v.length>1&&(a<=0||b/a>40))add("e",T[k][0]+": stosunek E max / E min przekracza 40:1.")});
+if(empty)add("w",empty+" "+pl(empty)+" bez wyniku.");
+var rep=Object.keys(pos).filter(function(k){var a=pos[k];if(a.length<5)return false;var c={};a.forEach(function(x){c[x]=(c[x]||0)+1});return Math.max.apply(null,Object.keys(c).map(function(x){return c[x]}))>=Math.max(5,Math.ceil(a.length*0.7))});
+if(rep.length)add("w","Powtarzające się wartości: punkt "+rep.map(function(k){return "P"+k+" ("+pos[k][0]+" lx)"}).join(", ")+" ma tę samą wartość w większości alejek. Przy prawdziwych pomiarach to mało prawdopodobne – warto sprawdzić te miejsca.");
+if(!f.d1)add("e","Brak daty pomiarów.");else if(isM(f.d1))add("w","Podano tylko miesiąc pomiarów ("+fd(f.d1)+"), bez dnia.");
+if(!f.mw)add("w","Brak daty wzorcowania miernika."+((o.kal||[]).length?"":" Brak też świadectwa wzorcowania."));
+if(!f.tm)add("w","Brak wyniku testu czasu działania (np. 1 h).");else if(n(f.tm)!==null&&n(f.tw)!==null&&n(f.tm)<n(f.tw))add("e","Czas działania krótszy niż wymagany ("+f.tm+" z "+f.tw+" min).");
+if(f.wbk!=="1")add("w","Nie potwierdzono, że pomiar wykonano przy wyłączonym oświetleniu podstawowym i bez obcego światła"+(f.wr?" (w pliku: „"+f.wr+"”)":"")+".");
+if(!f.nrm||!f.nrm.split(",").some(function(k){return NR[k]}))add("w","Nie wskazano normy, według której wykonano pomiary.");
+if(!G.z)add("w","Brak pomiarów punktów szczególnych (sprzęt ppoż., przyciski, wyjścia).");
+if(!(o.maps||[]).length)add("w","Brak planów z punktami pomiarowymi.");
+if(!f.wy)add("w","Brak wykonawcy pomiarów.");
+if(!f.orz)add("w","Brak orzeczenia.");
+if(f.d2){var t=today(),d2=isM(f.d2)?f.d2+"-31":f.d2;add(d2<t?"e":"o",d2<t?"Termin następnych pomiarów ("+fd(f.d2)+") minął.":"Termin następnych pomiarów: "+fd(f.d2)+".")}
+if(f.uw)add("","Uwagi w pliku: "+f.uw);
+$("anu").innerHTML=U.map(function(a){return '<li class="'+a[0]+'">'+esc(a[1])+'</li>'}).join("");
+$("anr").hidden=false}
+function anUse(){if(!anO)return;var o=JSON.parse(JSON.stringify(anO)),pn=(o.f&&o.f.nr)||anN;mkPrev(o);
+var go=function(){flushAuto().then(function(){applyD(o);try{saveD()}catch(e){}anClr();tab(1);$("sv").textContent="Nowy protokół na podstawie poprzedniego ("+pn+"). Poprzednie wyniki są w kolumnie „Poprzednio” – wpisz numer, daty i nowe wartości."})};
+if(hasData())cfOpen("Zapisać jako poprzednie wyniki?","Zacznie się nowy protokół, a dane obecnie wpisane w formularzu zostaną zastąpione (obecny protokół zostaje w spisie pomiarów). Z pliku zostaną przeniesione dane firm, plany i punkty, a wyniki trafią do kolumny „Poprzednio”.","Tak, zacznij nowy protokół.","Zapisz",go);else go()}
+function anSpis(){if(!anO)return;var o=JSON.parse(JSON.stringify(anO));if(!o.rid)o.rid=nid();st("readwrite",function(s){return s.put({id:o.rid,meta:metaOf(o),data:o})}).then(function(){$("anm").textContent="Dodano protokół "+((o.f&&o.f.nr)||"")+" do spisu pomiarów."},function(e){$("anm").textContent="Nie udało się dodać do spisu: "+(e&&e.message||e)})}
+
+try{$("pza").checked=localStorage.getItem("pomiary_pesel")!=="0"}catch(e){$("pza").checked=true}
+function ocrW(){if(!OCRW)OCRW=ldS("../../lib/tesseract/tesseract.min.js").then(function(){return window.Tesseract.createWorker("eng",1,{workerPath:"../../lib/tesseract/worker.min.js",corePath:"../../lib/tesseract/",langPath:"../../lib/tesseract/",gzip:true})}).catch(function(e){OCRW=null;throw e});return OCRW}
+function imgC(u){return new Promise(function(ok,no){var i=new Image();i.onload=function(){var c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext("2d").drawImage(i,0,0);ok(c)};i.onerror=no;i.src=u})}
+function rotC(c,deg){var r=document.createElement("canvas"),g=r.getContext("2d");if(deg%180){r.width=c.height;r.height=c.width}else{r.width=c.width;r.height=c.height}g.translate(r.width/2,r.height/2);g.rotate(deg*Math.PI/180);g.drawImage(c,-c.width/2,-c.height/2);return r}
+function peselOk(d){var w=[1,3,7,9,1,3,7,9,1,3],s=0;for(var i=0;i<10;i++)s+=w[i]*+d[i];return(10-s%10)%10===+d[10]}
+function peselDate(d){var m=+d.slice(2,4)%20,dd=+d.slice(4,6);return m>=1&&m<=12&&dd>=1&&dd<=31}
+function pzU2(a){return{x0:Math.min.apply(null,a.map(function(b){return b.x0})),y0:Math.min.apply(null,a.map(function(b){return b.y0})),x1:Math.max.apply(null,a.map(function(b){return b.x1})),y1:Math.max.apply(null,a.map(function(b){return b.y1}))}}
+function pzFind(data,W){var L=(data.lines||[]).filter(function(l){return (l.text||"").trim()}),out=null,bb=function(ws){return pzU2(ws.map(function(w){return w.bbox}))};
+L.forEach(function(l){if(out)return;var raw=l.text,dg=raw.replace(/[^0-9]/g,""),ne=raw.replace(/\s/g,"").length,lt=raw.replace(/PESEL/ig,""),heavy=(dg.length/ne>0.45&&!/[A-Za-z]{2,}/.test(lt)&&!/[A-Za-z]\s*\//.test(lt))||/PESEL/i.test(raw);if(!heavy)return;
+for(var a=0;a+11<=dg.length;a++){if(peselOk(dg.substr(a,11))){var ws=(l.words||[]).filter(function(w){return /[0-9]/.test(w.text)});if(ws.length){out={sc:2,b:bb(ws)};return}}}});
+if(out)return out;
+L.forEach(function(l){if(out||!/PESEL/i.test(l.text)||/cudzoziem|nieposiad|przypadku|dokumentu/i.test(l.text))return;var h=l.bbox.y1-l.bbox.y0;
+var c=L.filter(function(m){return m!==l&&m.bbox.y0>l.bbox.y0+h*0.5&&m.bbox.y0<l.bbox.y1+h*4&&m.text.replace(/[^0-9]/g,"").length>=5}).sort(function(a,b){return a.bbox.y0-b.bbox.y0})[0];
+if(c){var b=c.bbox,ws=(c.words||[]).filter(function(w){return /[0-9|\[\]{}\/]/.test(w.text)});if(ws.length)b=bb(ws);out={sc:1,b:{x0:Math.max(0,Math.min(b.x0,l.bbox.x0)-W*0.04),y0:b.y0,x1:Math.min(W,Math.max(b.x1,l.bbox.x1)+W*0.06),y1:b.y1}}}
+else if(l.text.replace(/[^0-9]/g,"").length>=5){var w2=(l.words||[]).filter(function(w){return /[0-9]/.test(w.text)});if(w2.length)out={sc:1,b:bb(w2)}}});
+return out}
+function unrot(b,deg,W,H){var P=[[b.x0,b.y0],[b.x1,b.y1]].map(function(p){var x=p[0],y=p[1];if(deg===90)return[y,H-x];if(deg===270)return[W-y,x];if(deg===180)return[W-x,H-y];return[x,y]});return{x0:Math.min(P[0][0],P[1][0]),y0:Math.min(P[0][1],P[1][1]),x1:Math.max(P[0][0],P[1][0]),y1:Math.max(P[0][1],P[1][1])}}
+function pzPaint(c,b,auto){var g=c.getContext("2d"),t=Math.min(b.y1-b.y0,b.x1-b.x0),pad=Math.max(4,Math.round(t*0.35)),x=Math.max(0,b.x0-pad),y=Math.max(0,b.y0-pad),w=Math.min(c.width,b.x1+pad)-x,hh=Math.min(c.height,b.y1+pad)-y;g.fillStyle="#3a3a3a";g.fillRect(x,y,w,hh);
+if(auto){var vert=hh>w,len=vert?hh:w,th=vert?w:hh;if(len>th*3){var fs=Math.max(9,Math.min(th*0.6,len/9));g.save();g.translate(x+w/2,y+hh/2);if(vert)g.rotate(-Math.PI/2);g.fillStyle="#fff";g.font="bold "+Math.round(fs)+"px Arial, sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText("PESEL ukryty",0,0);g.restore()}}}
+function pzOne(i){var u=uz[i];return imgC(u).then(function(c){return ocrW().then(function(w){var tries=[0,90,270,180],k=0;
+function rec(cc,psm){return w.setParameters({tessedit_pageseg_mode:psm}).then(function(){return w.recognize(cc)})}
+function nx(){if(k>=tries.length)return null;var deg=tries[k++],cc=deg?rotC(c,deg):c,good=0;
+return rec(cc,"3").then(function(r){good=(r.data.words||[]).filter(function(x){return x.text.length>=4&&x.confidence>=85}).length;var f=pzFind(r.data,cc.width);if(f)return f;return rec(cc,"11").then(function(r2){good=Math.max(good,(r2.data.words||[]).filter(function(x){return x.text.length>=4&&x.confidence>=85}).length);return pzFind(r2.data,cc.width)})}).then(function(f){if(f)return{b:unrot(f.b,deg,c.width,c.height),sc:f.sc};if(good>=12)return null;return nx()})}
+return nx()}).then(function(f){if(!f)return 0;pzU[i]=u;pzPaint(c,f.b,true);uz[i]=c.toDataURL("image/jpeg",0.85);pzSt[i]="PESEL zasłonięty"+(f.sc<2?" – sprawdź":"");return f.sc})})}
+function pzRun(ix){if(pzBusy)return;var m=$("pzm"),k=0,hit=0;ix=ix.filter(function(i){return uz[i]});if(!ix.length){m.textContent="Brak obrazów do sprawdzenia.";return}pzBusy=true;$("pzb").disabled=true;m.textContent="Szukam numeru PESEL… (pierwsze uruchomienie wczytuje moduł rozpoznawania tekstu, to może potrwać kilkanaście sekund)";
+var nx=function(){if(k>=ix.length)return Promise.resolve();var i=ix[k++];m.textContent="Szukam numeru PESEL… obraz "+k+" z "+ix.length;return pzOne(i).then(function(sc){if(sc)hit++},function(){}).then(nx)};
+nx().then(function(){pzBusy=false;$("pzb").disabled=false;su();m.textContent=hit?"Zasłonięto PESEL na "+hit+" z "+ix.length+" "+(ix.length===1?"obrazu":"obrazów")+". Sprawdź podgląd – jeśli coś zostało widoczne, użyj „Zasłoń ręcznie”.":"Nie znaleziono numeru PESEL"+(ix.length>1?" na żadnym obrazie":"")+" (na awersie zwykle go nie ma). Jeśli PESEL jest widoczny, użyj „Zasłoń ręcznie”."},function(e){pzBusy=false;$("pzb").disabled=false;m.textContent="Nie udało się uruchomić rozpoznawania tekstu ("+(e&&e.message||e)+"). Użyj „Zasłoń ręcznie”."})}
+function pzAll(){pzRun(uz.map(function(x,i){return i}))}
+function pzUndo(i){if(!pzU[i])return;uz[i]=pzU[i];delete pzU[i];delete pzSt[i];su();$("pzm").textContent="Przywrócono oryginalny obraz."}
+function pzM(i){var w=$("pzw"+i);if(!w)return;if(pzMan===i){w.classList.remove("on");pzMan=-1;$("pzm").textContent="";return}if(pzMan>=0&&$("pzw"+pzMan))$("pzw"+pzMan).classList.remove("on");pzMan=i;w.classList.add("on");$("pzm").textContent="Zaznacz na obrazie (przeciągnij) obszar do zakrycia. Kliknij „Zasłoń ręcznie” ponownie, aby anulować.";
+var r=w.querySelector(".pzr"),s0=null,pt=function(e){var b=w.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-b.left)/b.width)),Math.min(1,Math.max(0,(e.clientY-b.top)/b.height))]};
+w.onpointerdown=function(e){if(pzMan!==i)return;e.preventDefault();s0=pt(e);try{w.setPointerCapture(e.pointerId)}catch(x){}};
+w.onpointermove=function(e){if(!s0)return;var p=pt(e);r.hidden=false;r.style.left=Math.min(s0[0],p[0])*100+"%";r.style.top=Math.min(s0[1],p[1])*100+"%";r.style.width=Math.abs(p[0]-s0[0])*100+"%";r.style.height=Math.abs(p[1]-s0[1])*100+"%"};
+w.onpointerup=function(e){if(!s0)return;var p=pt(e),a=s0;s0=null;r.hidden=true;if(Math.abs(p[0]-a[0])<0.01||Math.abs(p[1]-a[1])<0.005)return;imgC(uz[i]).then(function(c){if(!pzU[i])pzU[i]=uz[i];var W=c.width,H=c.height,g=c.getContext("2d");g.fillStyle="#3a3a3a";g.fillRect(Math.min(a[0],p[0])*W,Math.min(a[1],p[1])*H,Math.abs(p[0]-a[0])*W,Math.abs(p[1]-a[1])*H);uz[i]=c.toDataURL("image/jpeg",0.85);pzSt[i]="zasłonięto ręcznie";su();$("pzm").textContent="Zasłonięto zaznaczony obszar. Możesz zaznaczyć kolejny („Zasłoń ręcznie”) albo cofnąć."})}}
 function impSpis(el){var fs=[].slice.call(el.files);el.value="";if(!fs.length)return;var ok=0,bad=[];
 Promise.all(fs.map(function(f){return new Promise(function(res){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||o.app!=="protokol-oswietlenie-awaryjne")throw 0;if(o.f)mig(o.f);if(!o.rid)o.rid=nid();
 st("readwrite",function(s){return s.put({id:o.rid,meta:metaOf(o),data:o})}).then(function(){ok++;res()},function(){bad.push(f.name);res()})}catch(e){bad.push(f.name);res()}};r.onerror=function(){bad.push(f.name);res()};r.readAsText(f)})})).then(function(){rSpis();setTimeout(function(){$("spm").textContent+=" Dodano do spisu: "+ok+"."+(bad.length?" Pominięto (nie są plikami z tej aplikacji): "+bad.join(", ")+".":"")},50)})}
