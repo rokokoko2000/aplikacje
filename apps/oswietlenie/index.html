@@ -56,8 +56,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .g4{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,.8fr) minmax(0,1.4fr);gap:10px}@media(max-width:700px){.g4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 #rep .kv td{white-space:pre-line}
 .sp-top{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px}.sp-top label{flex:1 1 220px}.lst{min-width:900px}.lst td{vertical-align:top}.lst .ac{display:flex;gap:4px;flex-wrap:wrap}.lst .ac button{padding:4px 8px;font-size:12px}.lst button.g2{background:transparent;color:var(--ac);border:1px solid var(--bd)}.lst tr.cur td{background:rgba(31,95,191,.08)}.late{color:var(--no);font-weight:700}.mu{color:var(--mu);font-size:12px}
-@media print{#pn4,#pn6{display:none!important}}
+@media print{#pn4,#pn6,#pn7{display:none!important}}
 .mk.sq{border-radius:3px;background:var(--no)}#rep .pk2.sq{border-radius:2px;background:#b3261e}#rep .up2 img{display:block;max-width:100%;max-height:500px;margin:0 auto 12px;border:1px solid #888}
+.nl{display:flex;flex-direction:column;gap:8px}.nl .rb{align-items:flex-start}.nl .rb input{margin-top:3px}.nl .rb small{display:block;color:var(--mu);font-size:12px}
+.ins{background:var(--bg);border-radius:8px;padding:10px 14px;margin-top:10px}.ins h3{font-size:14px;margin:4px 0 6px}.ins ul{margin:0 0 6px;padding-left:20px}.ins li{margin:3px 0}
+#gsv{display:block;width:100%;max-height:360px;margin-top:10px}
+.tabs button{display:inline-flex;align-items:center;gap:7px}.ti{width:22px;height:22px;flex:none}
 </style>
 </head>
 <body>
@@ -68,7 +72,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <p class="sub">Wpisz dane. Średnia, wartości skrajne, równomierność i wynik liczą się same.</p>
 <div class="bar"><button onclick="newP()" style="background:#555">Nowy protokół</button><button onclick="saveF()" style="background:#555">Zapisz pomiary do pliku</button><button onclick="$('ldf').click()" style="background:#555">Wczytaj pomiary z pliku</button><input type="file" id="ldf" accept=".json,application/json" hidden onchange="loadF(this)"><button onclick="tab(4)" style="background:#555">Spis pomiarów</button><button id="pdfb" onclick="mkPdf()" style="background:var(--ok)">Generuj PDF</button></div>
 
-<nav class="tabs"><button id="tn1" class="on" onclick="tab(1)">Protokół</button><button id="tn2" onclick="tab(2)">Plany i pomiary</button><button id="tn3" onclick="tab(3)">Uprawnienia</button><button id="tn5" onclick="tab(5)">Kalibracja miernika</button><button id="tn6" onclick="tab(6)">Logo i stopka</button><button id="tn4" onclick="tab(4)">Spis pomiarów</button><span class="note" id="sv"></span></nav>
+<nav class="tabs"><button id="tn1" class="on" onclick="tab(1)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 2.5V7H19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 10.5h8M8.5 13.5h8M8.5 16.5h5.5" stroke="#1f5fbf" stroke-width="1.5" stroke-linecap="round"/></svg>Protokół</button><button id="tn2" onclick="tab(2)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" fill="#fff" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v6.5M12 14v6.5M2.5 12h5M10.5 12H12M16 12h5.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M7.5 12a3 3 0 0 1 3-3" stroke="currentColor" stroke-width="1" fill="none"/><circle cx="7" cy="7.5" r="1.4" fill="#1f5fbf"/><circle cx="17" cy="16.5" r="1.4" fill="#1f5fbf"/><circle cx="7" cy="16.5" r="1.4" fill="#1f5fbf"/></svg>Plany i pomiary</button><button id="tn3" onclick="tab(3)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="10.5" r="2.2" fill="#1f5fbf"/><path d="M4.8 16.5a3.2 3.2 0 0 1 6.4 0z" fill="#1f5fbf"/><path d="M13.5 9.5h5M13.5 12.5h5M13.5 15.5h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Uprawnienia</button><button id="tn5" onclick="tab(5)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h14v19H5z" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.5h8M8 9.5h8M8 12.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="15" cy="15.5" r="2.6" fill="#d4a017" stroke="#9a7410" stroke-width=".8"/><path d="M13.6 17.6l-.8 3.4 2.2-1.2 2.2 1.2-.8-3.4" fill="#b3261e"/></svg>Kalibracja miernika</button><button id="tn6" onclick="tab(6)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="10" height="10" rx="1" fill="#1f5fbf" fill-opacity=".85"/><circle cx="15" cy="9" r="6" fill="#e8a317" fill-opacity=".85"/><path d="M9.5 21.5l5-9 5 9z" fill="#17a34a" fill-opacity=".85"/></svg>Logo i stopka</button><button id="tn7" onclick="tab(7)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.7c.1.6.1 1.3 0 1.9l2 1.7-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-2.9 2-1.7a5.6 5.6 0 0 1 0-1.9l-2-1.7 1.7-2.9 2.5.9c.5-.4 1.1-.7 1.7-.9zM12 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" transform="translate(0 1.5)"/></svg>Ustawienia</button><button id="tn4" onclick="tab(4)"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="6" r="1.8" fill="#1f5fbf"/><circle cx="4.5" cy="12" r="1.8" fill="#1f5fbf"/><circle cx="4.5" cy="18" r="1.8" fill="#1f5fbf"/><path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Spis pomiarów</button><span class="note" id="sv"></span></nav>
 <div class="pn on" id="pn1">
 <section><h2>Dane protokołu</h2><div class="g">
 <label>Numer protokołu<input id="nr"></label>
@@ -146,12 +150,24 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <p class="note" id="spm" aria-live="polite"></p>
 <div class="w"><table class="lst"><thead><tr><th>Nr protokołu</th><th>Data pomiarów</th><th>Zleceniodawca</th><th>Badany obiekt</th><th>Najemca</th><th>Punkty</th><th>Wynik</th><th>Następne pomiary</th><th></th></tr></thead><tbody id="spb"></tbody></table></div>
 <p class="note">Każdy protokół zapisuje się w spisie automatycznie podczas wpisywania danych – otwarty protokół jest oznaczony „otwarty”, a zmiany aktualizują jego wpis. Przycisk „Nowy protokół” zaczyna kolejny, pusty protokół; poprzedni zostaje w spisie. „Otwórz” wczytuje protokół do edycji. „Nowy na podstawie” zakłada kolejny protokół dla tego samego obiektu: przenosi dane firm, plany i punkty, czyści zmierzone wartości i numer, a datę tych pomiarów wpisuje jako datę poprzednich. Spis jest przechowywany w tej przeglądarce na tym komputerze – aby przenieść go na inny komputer, pobierz pliki („Plik”) i dodaj je tam przyciskiem „Dodaj pliki z pomiarami do spisu”.</p></section></div>
+<div class="pn" id="pn7"><section><h2>Norma, według której przygotowany jest protokół</h2>
+<input type="hidden" id="nrm">
+<div class="nl" id="nrl"></div>
+<label class="rb" style="margin-top:12px"><input type="checkbox" id="nrp" onchange="setNrm()"> Dołącz do protokołu PDF opis sposobu wykonania pomiarów</label>
+<p class="note">Wybór zapisuje się razem z protokołem i jest podawany w PDF w danych protokołu jako „Podstawa wykonania”. Ostatni wybór jest też ustawiany w każdym nowym protokole.</p></section>
+<section><h2>Jak wykonać pomiary</h2><div id="nri"></div></section>
+<section><h2>Siatka punktów pomiarowych z wymiarów powierzchni</h2>
+<div class="gr"><label>Długość w poziomie planu – oś X [m]<input type="number" id="sx" min="0" step="0.1" inputmode="decimal" placeholder="np. 24" oninput="gPrev()"></label><label>Długość w pionie planu – oś Y [m]<input type="number" id="sy" min="0" step="0.1" inputmode="decimal" placeholder="np. 2" oninput="gPrev()"></label><label>Rodzaj powierzchni<select id="sk" onchange="gPrev()"><option value="r24">Droga ewakuacyjna – cała szerokość (EN 1838:2024)</option><option value="r13">Droga ewakuacyjna – oś drogi (EN 1838:2013)</option><option value="a">Strefa otwarta (antypaniczna)</option><option value="h">Strefa wysokiego ryzyka</option></select></label></div>
+<div id="gres" aria-live="polite"></div>
+<svg id="gsv" role="img" aria-label="Podgląd siatki punktów pomiarowych"></svg>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="gapl" onclick="gApply()" disabled>Użyj tej siatki na planie</button></div>
+<p class="note">Odstęp między punktami liczony jest wzorem z PN-EN 12464-1: p = 0,2 × 5<sup>log₁₀ d</sup> (d – dłuższy wymiar mierzonej powierzchni, p nie większe niż 10 m). Punkty leżą w środkach pól siatki. W drogach ewakuacyjnych (wg 2024) i strefach otwartych pomija się pas 0,5 m przy ścianach. „Użyj tej siatki na planie” wpisuje liczbę punktów i rodzaj w zakładce „Plany i pomiary” – potem kliknij tam „Generuj siatkę” i wskaż na planie pierwszy i ostatni punkt w podanych odległościach od ścian.</p></section></div>
 <div id="ftBot"></div>
 </main>
 <div id="rep" aria-hidden="true"></div>
 <script>
 var T={r:["Droga ewakuacyjna",1],a:["Strefa antypaniczna",0.5],z:["Znak / sprzęt ppoż. / przycisk",5],h:["Strefa wysokiego ryzyka",15]};
-var ids=["nr","zl_n","zl_a","zl_k","zl_m","ob_n","ob_a","ob_k","ob_m","naj_n","naj_a","naj_k","naj_m","naj_o","d1","d0","d2","d3","wy","up","upb","wy2","up2","up2b","mt","mn","mw","wr","tw","tm","uw","orz","p1","p2"];
+var ids=["nr","zl_n","zl_a","zl_k","zl_m","ob_n","ob_a","ob_k","ob_m","naj_n","naj_a","naj_k","naj_m","naj_o","d1","d0","d2","d3","wy","up","upb","wy2","up2","up2b","mt","mn","mw","wr","tw","tm","uw","orz","p1","p2","nrm"];
 var DT=["d1","d0","d2","d3","mw"];
 function isM(v){return /^\d{4}-\d{2}$/.test(v||"")}
 function setDV(i,v){v=v||"";var el=$(i),sl=$(i+"_f"),m=isM(v);el.type=m?"month":"date";if(sl)sl.value=m?"m":"d";el.value=v}
@@ -166,7 +182,7 @@ function cur(){for(var i=0;i<maps.length;i++)if(maps[i].id===cm)return maps[i];r
 function mapBy(id){for(var i=0;i<maps.length;i++)if(maps[i].id===id)return maps[i];return null}
 function mName(m){return m&&m.name.trim()?m.name.trim():"Plan bez nazwy"}
 function rowsOf(id){return [].filter.call($("tb").children,function(r){return (r.dataset.mp||"")===(id||"")})}
-function tab(k){if(k===4)rSpis();[1,2,3,4,5,6].forEach(function(i){$("pn"+i).classList.toggle("on",i===k);$("tn"+i).classList.toggle("on",i===k)})}
+function tab(k){if(k===4)rSpis();if(k===7)rNrm();[1,2,3,4,5,6,7].forEach(function(i){$("pn"+i).classList.toggle("on",i===k);$("tn"+i).classList.toggle("on",i===k)})}
 function rd(f,m,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",0.8))};i.src=r.result};r.readAsDataURL(f)}
 function upMap(el){var fs=[].slice.call(el.files),res=[],k=0;if(!fs.length)return;
 fs.forEach(function(f,ix){rd(f,1600,function(u){res[ix]={img:u,name:f.name.replace(/\.[^.]+$/,"")};if(++k===fs.length){var first=null;res.forEach(function(o){var id="m"+(++mseq);maps.push({id:id,name:o.name||("Plan "+(maps.length+1)),img:o.img});if(!first)first=id});if(pick)pkStop();cm=first;sm();calc();$("gm").textContent=fs.length===1?"Dodano plan.":"Dodano "+fs.length+" plany/planów."}})});el.value=""}
@@ -268,7 +284,7 @@ var fin=tot===0?"":(bad===0&&!rBad&&tok!==false)?'<span class="ok">Wynik ogólny
 $("rs").innerHTML=fin;rp();mk();syncOrz();auto()}
 function saveD(){saveX();try{var o={rid:recId,ts:Date.now()};ids.forEach(function(i){o[i]=$(i).value});o.rows=[].map.call($("tb").children,function(r){return{l:r.querySelector(".l").value,t:r.querySelector(".t").value,e:r.querySelector(".e").value,q:r.querySelector(".q").value}});localStorage.setItem("pomiary_awaryjne",JSON.stringify(o))}catch(e){}}
 function load(){try{var o=JSON.parse(localStorage.getItem("pomiary_awaryjne")||"null");if(o){mig(o);ids.forEach(function(i){if(o[i]!==undefined)sv(i,o[i])});if(o.rid)recId=o.rid;draftTs=o.ts||0;(o.rows||[]).forEach(function(d){addRow(d)});return true}}catch(e){}return false}
-function clr(){recId=null;maps=[];cm=null;uz=[];kal=[];area=null;if(pick)pkStop();try{localStorage.removeItem("pomiary_awaryjne");localStorage.removeItem("pomiary_zal")}catch(e){}ids.forEach(function(i){sv(i,i==="tw"?"60":"")});$("tb").innerHTML="";sm();su();sk();addRow();calc()}
+function clr(){recId=null;maps=[];cm=null;uz=[];kal=[];area=null;if(pick)pkStop();try{localStorage.removeItem("pomiary_awaryjne");localStorage.removeItem("pomiary_zal")}catch(e){}ids.forEach(function(i){sv(i,i==="tw"?"60":i==="nrm"?nDef():"")});$("tb").innerHTML="";rNrm();sm();su();sk();addRow();calc()}
 $("pn2").appendChild($("sp"));$("pn2").appendChild($("ss"));
 initDT();if(!load()||!$("tb").children.length)addRow();loadX();
 (function(){var go=function(){asOn=true};if(recId){st("readonly",function(s){return s.get(recId)}).then(function(r){if(r&&r.data&&(r.meta.saved>=draftTs||!maps.length&&r.data.maps&&r.data.maps.length))applyD(r.data);else if(hasData())setTimeout(toSpis,0)}).catch(function(){}).then(go)}else go()})();
@@ -279,7 +295,7 @@ function libs(){var p=[];if(!window.jspdf)p.push(ldS("../../lib/jspdf.umd.min.js
 function fd(v){if(!v)return"";var a=v.split("-");return a.length===3?a[2]+"."+a[1]+"."+a[0]:a.length===2&&a[0].length===4?a[1]+"."+a[0]:v}
 function kv(list){return '<table class="kv">'+list.map(function(a){return '<tr><td>'+esc(a[0])+'</td><td>'+esc(a[1]||"—")+'</td></tr>'}).join("")+'</table>'}
 function blocks(){var v=function(i){return $(i).value},B=[],nr=v("nr");
-B.push('<h1>Okresowa kontrola oświetlenia awaryjnego</h1>'+(nr?'<div style="font-size:14px;margin:0 0 4px">Protokół nr <b>'+esc(nr)+'</b></div>':'')+'<h2 style="margin-top:10px">Dane protokołu</h2>'+kv([["Zleceniodawca",adr("zl")],["Badany obiekt",adr("ob")],["Najemca / użytkownik obiektu",adr("naj")]].concat(v("naj_o").trim()?[["Najemca – opis dodatkowy",v("naj_o").trim()]]:[]).concat([["Data pomiarów",fd(v("d1"))],["Data poprzednich pomiarów",fd(v("d0"))],["Termin następnych pomiarów",fd(v("d2"))],["Data sporządzenia protokołu",fd(v("d3"))]])));
+B.push('<h1>Okresowa kontrola oświetlenia awaryjnego</h1>'+(nr?'<div style="font-size:14px;margin:0 0 4px">Protokół nr <b>'+esc(nr)+'</b></div>':'')+'<h2 style="margin-top:10px">Dane protokołu</h2>'+kv([["Zleceniodawca",adr("zl")],["Badany obiekt",adr("ob")],["Najemca / użytkownik obiektu",adr("naj")]].concat(v("naj_o").trim()?[["Najemca – opis dodatkowy",v("naj_o").trim()]]:[]).concat([["Data pomiarów",fd(v("d1"))],["Data poprzednich pomiarów",fd(v("d0"))],["Termin następnych pomiarów",fd(v("d2"))],["Data sporządzenia protokołu",fd(v("d3"))]]).concat(nSel().length?[["Podstawa wykonania",nSel().map(function(k){return NR[k].n}).join("\n")]]:[])));
 B.push('<h2>Wykonawcy i przyrząd</h2>'+kv([["Wykonawca pomiarów 1",v("wy")],["Wykonawca 1 – uprawnienia E",v("up")],["Wykonawca 1 – uprawnienia D",v("upb")],["Wykonawca pomiarów 2",v("wy2")],["Wykonawca 2 – uprawnienia E",v("up2")],["Wykonawca 2 – uprawnienia D",v("up2b")],["Miernik (typ)",v("mt")],["Nr fabryczny miernika",v("mn")],["Data wzorcowania miernika",fd(v("mw"))],["Warunki pomiaru",v("wr")]]));
 var rows=[].slice.call($("tb").children).filter(function(r){return r.querySelector(".l").value||r.querySelector(".e").value||r.dataset.px!==undefined}),hasP=maps.length>0;
 var th='<tr><th>Lp.</th>'+(hasP?'<th>Plan</th>':'')+'<th>Lokalizacja</th><th>Rodzaj</th><th>Zmierzone E [lx]</th><th>Wymagane [lx]</th><th>Wynik</th></tr>';
@@ -292,6 +308,7 @@ B.push('<h2>Czas działania oświetlenia awaryjnego</h2>'+kv([["Wymagany czas [m
 var oz=v("orz"),bx=function(on){return '<span style="display:inline-block;width:13px;height:13px;border:1.5px solid #111;margin-right:7px;vertical-align:-2px;text-align:center;line-height:12px;font-size:11px;font-weight:700">'+(on?'X':'')+'</span>'};
 B.push('<h2>Orzeczenie</h2><div style="font-size:13px;line-height:1.9">'+['t','n'].map(function(k){return '<div'+(oz===k?' style="font-weight:700"':'')+'>'+bx(oz===k)+esc(ORZ[k])+'</div>'}).join('')+'</div>');
 B.push('<h2>Uwagi i wnioski</h2><div style="white-space:pre-wrap;min-height:40px">'+esc(v("uw")||"—")+'</div>');
+if(nP()&&nSel().length)B.push('<h2>Sposób wykonania pomiarów</h2><div style="font-size:11px">'+nIns(true)+'</div>');
 B.push('<table style="margin-top:14px"><tr><td style="width:50%;height:70px">Wykonał:<br><b>'+esc(v("p1"))+'</b></td><td>Odebrał:<br><b>'+esc(v("p2"))+'</b></td></tr></table>');
 maps.forEach(function(m,mi){var cn={},mk2="";rowsOf(m.id).forEach(function(r){var s=r.dataset.k==="s"?1:0;cn[s]=(cn[s]||0)+1;if(r.dataset.px!==undefined)mk2+='<div class="pk2'+(s?' sq':'')+'" style="left:'+r.dataset.px*100+'%;top:'+r.dataset.py*100+'%">'+cn[s]+'</div>'});
 B.push({np:mi===0?1:0,h:'<h2>Plan punktów pomiarowych: '+esc(mName(m))+'</h2><div class="pm"><img src="'+m.img+'">'+mk2+'</div>'})});
@@ -355,7 +372,7 @@ return fileOut(fn,doc.output("blob"),"Zapisano raport PDF.")})}).catch(function(
 function collect(){var o={app:"protokol-oswietlenie-awaryjne",v:3,rid:recId,saved:new Date().toLocaleString("pl-PL"),f:{}};ids.forEach(function(i){o.f[i]=$(i).value});
 o.rows=[].map.call($("tb").children,function(r){var q=function(c){return r.querySelector(c).value};return{l:q(".l"),t:q(".t"),e:q(".e"),q:q(".q"),mp:r.dataset.mp||"",k:r.dataset.k||"",px:r.dataset.px,py:r.dataset.py}});
 o.maps=maps;o.cm=cm;o.u=uz;o.kal=kal;var rt=$("rs").textContent;o.wynik=/POZYTYWNY/.test(rt)?"POZYTYWNY":/NEGATYWNY/.test(rt)?"NEGATYWNY":"";return o}
-function applyD(o){if(pick)pkStop();if(o.f)mig(o.f);recId=o.rid||null;ids.forEach(function(i){sv(i,o.f&&o.f[i]!==undefined?o.f[i]:(i==="tw"?"60":""))});
+function applyD(o){if(pick)pkStop();if(o.f)mig(o.f);recId=o.rid||null;ids.forEach(function(i){sv(i,o.f&&o.f[i]!==undefined?o.f[i]:(i==="tw"?"60":i==="nrm"?nDef():""))});rNrm();
 maps=o.maps||[];cm=o.cm||null;uz=o.u||[];kal=o.kal||[];mseq=0;maps.forEach(function(m){var k=parseInt(String(m.id).slice(1),10);if(k>mseq)mseq=k});
 $("tb").innerHTML="";(o.rows||[]).forEach(function(d){var tr=addRow(d);if(d.mp&&mapBy(d.mp))tr.dataset.mp=d.mp;if(d.k)tr.dataset.k=d.k;if(d.px!==undefined&&d.px!==null){tr.dataset.px=d.px;tr.dataset.py=d.py}});
 if(!$("tb").children.length)addRow();sm();su();sk();calc()}
@@ -366,10 +383,70 @@ function saveF(){var nr=$("nr").value,ob=$("ob_n").value,fn="Pomiary oswietlenie
 fileOut(fn,JSON.stringify(collect()),"Zapisano pomiary do pliku. Wczytasz je przyciskiem „Wczytaj pomiary z pliku”.")}
 function loadF(el){var f=el.files[0];el.value="";if(!f)return;var r=new FileReader();r.onload=function(){var o;try{o=JSON.parse(r.result)}catch(e){$("sv").textContent="To nie jest plik z pomiarami (błędny format).";return}
 if(!o||o.app!=="protokol-oswietlenie-awaryjne"){$("sv").textContent="Ten plik nie pochodzi z tej aplikacji.";return}
-var has=[].some.call($("tb").children,function(x){return x.querySelector(".e").value||x.querySelector(".l").value})||maps.length||ids.some(function(i){return i!=="tw"&&$(i).value});
+var has=[].some.call($("tb").children,function(x){return x.querySelector(".e").value||x.querySelector(".l").value})||maps.length||ids.some(function(i){return i!=="tw"&&i!=="nrm"&&$(i).value});
 var go=function(){applyD(o);$("sv").textContent="Wczytano pomiary z pliku „"+f.name+"”"+(o.saved?" (zapisane "+o.saved+")":"")+"."};
 if(has)cfOpen("Wczytać pomiary z pliku?","Obecne dane w formularzu (protokół, punkty, plany i uprawnienia) zostaną zastąpione danymi z pliku „"+f.name+"”. Jeśli chcesz je zachować, najpierw zapisz je do pliku.","Tak, zastąp obecne dane danymi z pliku.","Wczytaj",go);else go()};r.readAsText(f)}
 
+
+
+var NR={
+e24:{n:"PN-EN 1838:2025-05 (EN 1838:2024) Zastosowania oświetlenia – Oświetlenie awaryjne budynków",s:"aktualne wydanie normy",i:[
+["Drogi ewakuacyjne",["Co najmniej 1 lx na podłodze na całej szerokości drogi ewakuacyjnej, z pominięciem pasów 0,5 m przy ścianach (w wydaniu z 2013 r. wymaganie dotyczyło tylko osi drogi).","Stosunek E max / E min na drodze ewakuacyjnej nie większy niż 40:1.","Punkty rozmieść siatką na całej szerokości drogi – kalkulator siatki poniżej (rodzaj „cała szerokość”)."]],
+["Strefy otwarte (antypaniczne)",["Co najmniej 0,5 lx na podłodze w całej strefie, z pominięciem pasa 0,5 m przy ścianach.","Stosunek E max / E min nie większy niż 40:1.","Dotyczy m.in. pomieszczeń o powierzchni powyżej 60 m² i innych wskazanych w ocenie ryzyka."]],
+["Strefy wysokiego ryzyka",["Co najmniej 10% natężenia eksploatacyjnego oświetlenia podstawowego w tym miejscu, nie mniej niż 15 lx.","Równomierność E min / E śr nie mniejsza niż 0,1.","Pełne wymagane natężenie w ciągu 0,5 s od zaniku zasilania."]],
+["Punkty szczególne",["Sprawdź oświetlenie przy wyjściach, zmianach kierunku, skrzyżowaniach, schodach i zmianach poziomu, przy sprzęcie ppoż., ręcznych ostrzegaczach pożarowych i punktach pierwszej pomocy.","Sprzęt ppoż. i pierwszej pomocy: co najmniej 5 lx w płaszczyźnie pionowej na sprzęcie – głowicę miernika przyłóż pionowo do sprzętu."]],
+["Czas działania",["Drogi ewakuacyjne i strefy otwarte: co najmniej 1 h (lub dłużej, jeśli wymaga tego ocena ryzyka albo przepisy).","50% wymaganego natężenia po 5 s i 100% po 60 s od zaniku zasilania."]]]},
+e13:{n:"PN-EN 1838:2013-11 Zastosowania oświetlenia – Oświetlenie awaryjne",s:"poprzednie wydanie – gdy instalację projektowano według niego",i:[
+["Drogi ewakuacyjne (szerokość do 2 m)",["Co najmniej 1 lx na podłodze wzdłuż osi drogi.","Pas środkowy (co najmniej połowa szerokości drogi) – co najmniej 0,5 lx.","Stosunek E max / E min wzdłuż osi drogi nie większy niż 40:1.","Drogi szersze niż 2 m dziel na pasy po 2 m albo traktuj jak strefę otwartą.","Punkty pomiarowe rozmieść wzdłuż osi drogi – kalkulator siatki poniżej (rodzaj „oś drogi”)."]],
+["Strefy otwarte (antypaniczne)",["Co najmniej 0,5 lx na podłodze, z pominięciem pasa 0,5 m przy ścianach; E max / E min nie większy niż 40:1."]],
+["Strefy wysokiego ryzyka",["Co najmniej 10% natężenia oświetlenia podstawowego, nie mniej niż 15 lx; równomierność nie mniejsza niż 0,1; pełne natężenie w ciągu 0,5 s."]],
+["Punkty szczególne i czas działania",["Sprzęt ppoż. i pierwszej pomocy: co najmniej 5 lx pionowo na sprzęcie.","Czas działania co najmniej 1 h; 50% natężenia po 5 s, 100% po 60 s."]]]},
+e50:{n:"PN-EN 50172 Systemy awaryjnego oświetlenia ewakuacyjnego",s:"badania okresowe, dokumentacja",i:[
+["Badania okresowe",["Codziennie – kontrola wskaźników systemu centralnego zasilania (jeśli jest).","Co miesiąc – test funkcjonalny: krótkie przełączenie na zasilanie awaryjne, sprawdzenie, czy świecą wszystkie oprawy i znaki.","Raz w roku – pełny test czasu działania przez deklarowany czas (np. 1 h) – wynik wpisz w sekcji „Czas działania oświetlenia awaryjnego”."]],
+["Przygotowanie i dokumentacja",["Pełny test wykonuj przy naładowanych akumulatorach (po co najmniej 24 h ładowania) i w porze małego ryzyka – po teście akumulatory ładują się ponownie przez wiele godzin.","Wyniki, usterki i naprawy wpisz do książki (dziennika) eksploatacji oświetlenia awaryjnego."]]]},
+e12:{n:"PN-EN 12464-1 Światło i oświetlenie – Oświetlenie miejsc pracy",s:"tylko zasady siatki punktów pomiarowych",i:[
+["Siatka punktów",["Odstęp punktów p = 0,2 × 5^log₁₀(d), gdzie d to dłuższy wymiar powierzchni; p nie większe niż 10 m.","Liczba punktów w każdym kierunku = wymiar / p, zaokrąglona w górę; punkty w środkach pól siatki.","Oblicz siatkę kalkulatorem poniżej."]]]},
+prz:{n:"Rozporządzenie MSWiA z 7 czerwca 2010 r. w sprawie ochrony przeciwpożarowej budynków (§ 3 ust. 3)",s:"przeglądy co najmniej raz w roku",i:[
+["Przepisy",["Oświetlenie awaryjne (ewakuacyjne) to urządzenie przeciwpożarowe – przeglądy i konserwację wykonuj zgodnie z Polskimi Normami i instrukcją producenta, nie rzadziej niż raz w roku.","Wymagania dotyczące stosowania oświetlenia awaryjnego w budynku – § 181 rozporządzenia w sprawie warunków technicznych, jakim powinny odpowiadać budynki."]]]}};
+var NG=["Warunki pomiaru",["Oświetlenie podstawowe wyłączone (zanik zasilania lub symulacja), oprawy pracują z akumulatorów lub zasilania awaryjnego.","Pomiar po zmroku lub przy zasłoniętych oknach. Jeśli nie da się wyeliminować innego światła, zmierz tło przy wyłączonym oświetleniu awaryjnym i odejmij je od wyniku.","Natężenie poziome mierz głowicą położoną poziomo na podłodze, bez zacieniania jej sobą; odczyt po ustabilizowaniu wskazania.","Wymagania norm to wartości minimalne na koniec deklarowanego czasu działania – najmniej korzystny wynik daje pomiar pod koniec testu czasu działania.","Używaj luksomierza z ważnym świadectwem wzorcowania (dane wpisz w zakładce „Protokół”, świadectwo wgraj w „Kalibracji miernika”)."]];
+function nDef(){try{return localStorage.getItem("pomiary_normy")||"e24,e50,prz"}catch(e){return "e24,e50,prz"}}
+function nRaw(){return $("nrm").value.split(",").filter(function(k){return k})}
+function nSel(){return nRaw().filter(function(k){return NR[k]})}
+function nP(){return nRaw().indexOf("pdf")>=0}
+function setNrm(){var a=[].filter.call(document.querySelectorAll("#nrl input"),function(x){return x.checked}).map(function(x){return x.value});if($("nrp").checked)a.push("pdf");$("nrm").value=a.join(",");try{localStorage.setItem("pomiary_normy",$("nrm").value)}catch(e){}if(a.indexOf("e13")>=0&&a.indexOf("e24")<0)$("sk").value="r13";else if(a.indexOf("e24")>=0&&$("sk").value==="r13")$("sk").value="r24";rIns();gPrev();auto()}
+function rNrm(){var s=nRaw();$("nrl").innerHTML=Object.keys(NR).map(function(k){return '<label class="rb"><input type="checkbox" value="'+k+'"'+(s.indexOf(k)>=0?" checked":"")+' onchange="setNrm()"><span>'+esc(NR[k].n)+'<small>'+esc(NR[k].s)+'</small></span></label>'}).join("");$("nrp").checked=s.indexOf("pdf")>=0;rIns()}
+function nIns(pdf){var s=nSel();if(!s.length)return pdf?"":'<p class="note">Zaznacz co najmniej jedną normę – tu pojawi się opis, jak wykonać pomiary.</p>';
+var li=function(a){return '<h3'+(pdf?' style="font-size:12px;margin:6px 0 3px"':'')+'>'+esc(a[0])+'</h3><ul'+(pdf?' style="margin:0;padding-left:18px"':'')+'>'+a[1].map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul>'};
+var h=s.map(function(k){return (pdf?'<div style="font-weight:700;margin-top:6px">':'<div class="ins"><b>')+esc(NR[k].n)+(pdf?'</div>':'</b>')+NR[k].i.map(li).join("")+(pdf?'':'</div>')}).join("");
+if(s.some(function(k){return k==="e24"||k==="e13"||k==="e50"}))h=(pdf?'':'<div class="ins">')+li(NG)+(pdf?'':'</div>')+h;
+if(!pdf&&s.indexOf("e24")>=0&&s.indexOf("e13")>=0)h='<p class="note" style="color:var(--no)">Zaznaczono oba wydania PN-EN 1838 – wymagania dla dróg ewakuacyjnych się różnią (cała szerokość / oś drogi). Zwykle wybiera się jedno.</p>'+h;return h}
+function rIns(){$("nri").innerHTML=nIns(false)}
+var GS=null;
+function gNum(i){var v=parseFloat(String($(i).value).replace(",","."));return isNaN(v)?0:v}
+function f1(v){return (Math.round(v*100)/100).toString().replace(".",",")}
+function gCalc(L,W,k){var b=(k==="h"||k==="r13")?0:0.5,cx=L-2*b,cy=W-2*b;if(cx<=0||cy<=0)return{err:"Powierzchnia jest za mała – po odjęciu pasów 0,5 m przy ścianach nic nie zostaje."};
+var d=Math.max(cx,cy),p=Math.min(10,0.2*Math.pow(5,Math.log10(Math.max(d,0.1)))),nx,ny;
+if(k==="r13"){var alX=L>=W;nx=alX?Math.max(1,Math.ceil(L/p)):1;ny=alX?1:Math.max(1,Math.ceil(W/p))}else{nx=Math.max(1,Math.ceil(cx/p));ny=Math.max(1,Math.ceil(cy/p))}
+var dx=cx/nx,dy=cy/ny;return{b:b,cx:cx,cy:cy,p:p,nx:nx,ny:ny,dx:dx,dy:dy,x0:b+dx/2,y0:b+dy/2,L:L,W:W,k:k}}
+function gPrev(){var L=gNum("sx"),W=gNum("sy"),k=$("sk").value,o=$("gres"),sv=$("gsv");GS=null;$("gapl").disabled=true;
+if(!(L>0&&W>0)){o.innerHTML='<p class="note">Wpisz wymiary powierzchni w metrach.</p>';sv.innerHTML="";sv.style.display="none";return}
+var g=gCalc(L,W,k);if(g.err){o.innerHTML='<p class="note" style="color:var(--no)">'+g.err+'</p>';sv.innerHTML="";sv.style.display="none";return}
+var n=g.nx*g.ny,tx={r24:"Droga ewakuacyjna",r13:"Droga ewakuacyjna",a:"Strefa antypaniczna",h:"Strefa wysokiego ryzyka"}[k];
+o.innerHTML='<div class="st" style="margin-top:6px">'+[["Punkty w osi X",g.nx],["Punkty w osi Y",g.ny],["Razem punktów",n],["Odstęp X / Y",f1(g.dx)+" / "+f1(g.dy)+" m"],["Pierwszy punkt od ściany (X / Y)",f1(g.x0)+" / "+f1(g.y0)+" m"],["Rodzaj w tabeli",tx+" ("+String(T[{r24:"r",r13:"r",a:"a",h:"h"}[k]][1]).replace(".",",")+" lx)"]].map(function(a){return '<div><span>'+a[0]+'</span><b style="font-size:16px">'+a[1]+'</b></div>'}).join("")+'</div>'+
+(k==="r13"?'<p class="note">Punkty na osi drogi, wzdłuż dłuższego wymiaru. Dodatkowo sprawdź pas środkowy (min. 0,5 lx).</p>':'')+(n>400?'<p class="note" style="color:var(--no)">Ponad 400 punktów – podziel powierzchnię na mniejsze części.</p>':'');
+var vw=600,sc=Math.min(vw/L,300/W),w=L*sc,h=W*sc,pd=26,s='<svg viewBox="0 0 '+(w+pd*2)+' '+(h+pd*2)+'" xmlns="http://www.w3.org/2000/svg">';
+s+='<rect x="'+pd+'" y="'+pd+'" width="'+w+'" height="'+h+'" fill="none" stroke="currentColor" stroke-width="2"/>';
+if(g.b)s+='<rect x="'+(pd+g.b*sc)+'" y="'+(pd+g.b*sc)+'" width="'+g.cx*sc+'" height="'+g.cy*sc+'" fill="rgba(31,95,191,.08)" stroke="#1f5fbf" stroke-dasharray="5 4"/>';
+var r=Math.max(2,Math.min(6,Math.min(g.dx,g.dy)*sc/4));
+if(n<=2000)for(var i=0;i<g.nx;i++)for(var j=0;j<g.ny;j++){var x=k==="r13"?(g.nx>1?(i+.5)*L/g.nx:L/2):g.x0+i*g.dx,y=k==="r13"?(g.ny>1?(j+.5)*W/g.ny:W/2):g.y0+j*g.dy;s+='<circle cx="'+(pd+x*sc)+'" cy="'+(pd+y*sc)+'" r="'+r+'" fill="#1f5fbf"/>'}
+s+='<text x="'+(pd+w/2)+'" y="'+(pd-8)+'" text-anchor="middle" font-size="12" fill="currentColor">X: '+f1(L)+' m</text><text x="'+(pd-8)+'" y="'+(pd+h/2)+'" text-anchor="middle" font-size="12" fill="currentColor" transform="rotate(-90 '+(pd-8)+' '+(pd+h/2)+')">Y: '+f1(W)+' m</text></svg>';
+sv.outerHTML=s.replace("<svg ",'<svg id="gsv" role="img" aria-label="Podgląd siatki punktów pomiarowych" ');$("gsv").style.display="block";
+if(k==="r13"){g.x0=g.nx>1?L/g.nx/2:L/2;g.y0=g.ny>1?W/g.ny/2:W/2}
+GS=g;$("gapl").disabled=n>400}
+function gApply(){var g=GS;if(!g)return;$("gx").value=g.nx;$("gy").value=g.ny;$("gt").value={r24:"r",r13:"r",a:"a",h:"h"}[g.k];tab(2);
+$("gm").textContent="Ustawiono siatkę "+g.nx+" × "+g.ny+". Kliknij „Generuj siatkę” i wskaż pierwszy punkt ok. "+f1(g.x0)+" m od lewej i "+f1(g.y0)+" m od górnej ściany, a ostatni tak samo od prawej i dolnej ściany.";try{$("gx").scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}}
+
+if(!$("nrm").value)$("nrm").value=nDef();rNrm();gPrev();
 var ORZ={t:"Oświetlenie awaryjne sprawne, nadaje się do dalszej eksploatacji",n:"Oświetlenie awaryjne niesprawne, nie nadaje się do dalszej eksploatacji"};
 function syncOrz(){var v=$("orz").value;document.querySelectorAll('input[name=orz]').forEach(function(x){x.checked=x.value===v})}
 document.querySelectorAll('input[name=orz]').forEach(function(x){x.addEventListener("change",function(){$("orz").value=this.value})});
@@ -411,7 +488,7 @@ return '<tr class="'+(r.id===recId?"cur":"")+'"><td><b>'+esc(m.nr||"—")+'</b>'
 function cmpNr(x,y){var a=(x.meta.nr||"").trim(),b=(y.meta.nr||"").trim();if(!a!==!b)return a?-1:1;return a.localeCompare(b,"pl",{numeric:true,sensitivity:"base"})||(x.meta.d1||"").localeCompare(y.meta.d1||"")||x.meta.saved-y.meta.saved}
 function spisList(){var q=$("sq").value.trim().toLowerCase();return spisC.slice().sort(cmpNr).filter(function(r){var m=r.meta,f=(r.data&&r.data.f)||{};return !q||[m.nr,m.zl,m.zlm,m.ob,m.obm,m.naj,f.naj_o].join(" ").toLowerCase().indexOf(q)>=0})}
 function gS(id){for(var i=0;i<spisC.length;i++)if(spisC[i].id===id)return spisC[i];return null}
-function hasData(){return [].some.call($("tb").children,function(x){return x.querySelector(".e").value||x.querySelector(".l").value})||maps.length||ids.some(function(i){return i!=="tw"&&$(i).value})}
+function hasData(){return [].some.call($("tb").children,function(x){return x.querySelector(".e").value||x.querySelector(".l").value})||maps.length||ids.some(function(i){return i!=="tw"&&i!=="nrm"&&$(i).value})}
 function opSpis(id,asNew){var r=gS(id);if(!r)return;var o=JSON.parse(JSON.stringify(r.data)),m=r.meta;
 if(asNew){o.rid=null;o.f=o.f||{};o.f.d0=o.f.d1||"";["nr","d1","d2","d3","tm","uw","p2"].forEach(function(k){o.f[k]=""});(o.rows||[]).forEach(function(x){x.e=""})}
 var go=function(){applyD(o);if(!asNew)recId=r.id;try{saveD()}catch(e){}tab(1);$("sv").textContent=asNew?"Nowy protokół na podstawie "+(m.nr||"zapisanego")+" – wpisz numer, daty i zmierzone wartości.":"Otwarto protokół "+(m.nr||"z spisu")+"."};
