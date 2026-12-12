@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:54:36.962Z",
+ "updated": "2026-12-12T23:43:28.129Z",
  "source": "https://baza.polskitaniec.org/cal/",
  "comps": [
   {
@@ -176,6 +176,13 @@
      "city": "",
      "org": "",
      "lic": "PZST-ALL-MARX, PZST-ALL-SCR-I"
+    },
+    {
+     "name": "Paweł Pietkiewicz",
+     "role": "Stażysta",
+     "city": "Szczecin",
+     "org": "ZZTS",
+     "lic": "PZST-ALL-SCR-II (Stażysta)"
     }
    ],
    "status": "ok"
@@ -245,8 +252,8 @@
      "address": "ul. Daniłowicza",
      "zip": "32-020",
      "city": "Wieliczka",
-     "lat": 49.97324,
-     "lng": 20.06931
+     "lat": 49.97327,
+     "lng": 20.06928
     }
    ],
    "url": "https://baza.polskitaniec.org/reg/50001110",
@@ -282,8 +289,8 @@
      "address": "Wiejska 1A",
      "zip": "82-500",
      "city": "Kwidzyn",
-     "lat": 53.71994,
-     "lng": 18.93611
+     "lat": 53.71939,
+     "lng": 18.93617
     }
    ],
    "url": "https://baza.polskitaniec.org/reg/50001107",
@@ -338,7 +345,7 @@
   {
    "id": 50001052,
    "source": "pzst",
-   "name": "HASTON CUP 2027",
+   "name": "HASTON CUP 2027 - POLISH CUP",
    "dateStart": "2027-04-03",
    "dateEnd": "2027-04-04",
    "city": "Wrocław",
@@ -480,8 +487,8 @@
      "address": "Sportowa 30",
      "zip": "05-090",
      "city": "Raszyn k. Warszawy",
-     "lat": 52.15467,
-     "lng": 20.92544
+     "lat": 52.1504,
+     "lng": 20.92792
     }
    ],
    "url": "",
@@ -502,8 +509,8 @@
      "address": "Wiejska 1A",
      "zip": "82-500",
      "city": "Kwidzyn",
-     "lat": 53.71994,
-     "lng": 18.93611
+     "lat": 53.71939,
+     "lng": 18.93617
     }
    ],
    "url": "",
