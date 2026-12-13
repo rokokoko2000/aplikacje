@@ -88,26 +88,52 @@ document.getElementById("tiles").innerHTML = groups.map(function (g) {
 var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
 if (standalone) document.getElementById("help").style.display = "none";
 
-/* ===== Instalacja aplikacji ===== */
+/* ===== Instalacja aplikacji =====
+   Chrome pozwala uruchomić instalację z przycisku dopiero, gdy strona jest otwarta ok. 30 s
+   i była choć raz kliknięta. Przycisk czeka na to i dopiero wtedy uruchamia instalację. */
 (function () {
-  var ib = $("ib"), lbl = ib.lastChild;
+  var ib = document.getElementById("ib"), lbl = ib.lastChild, ov = document.getElementById("iov"), ob = document.getElementById("iob");
   var isInst = function () { return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true };
   if (isInst()) { ib.style.display = "none"; return }
-  var ready = function () { ib.disabled = false; lbl.textContent = "Zainstaluj aplikację" };
-  if (window.__dp) ready();
-  else { ib.disabled = true; lbl.textContent = "Przygotowuję instalację…"; document.addEventListener("dp", ready); setTimeout(function () { if (ib.disabled) ready() }, 6000) }
-  window.addEventListener("appinstalled", function () { window.__dp = null; lbl.textContent = "Zainstalowano ✓"; ib.disabled = true; $("iov").hidden = true });
-  ib.addEventListener("click", function () {
-    var dp = window.__dp;
-    if (dp) { dp.prompt(); dp.userChoice.then(function (c) { window.__dp = null; if (c.outcome === "accepted") { lbl.textContent = "Zainstalowano ✓"; ib.disabled = true } }); return }
-    var ua = navigator.userAgent, steps, why = '<p class="sm">Przeglądarka nie pozwoliła uruchomić instalacji jednym kliknięciem – zwykle dlatego, że aplikacja jest już zainstalowana na tym urządzeniu albo okno instalacji zostało wcześniej zamknięte. Wtedy zainstaluj ją ręcznie:</p>';
-    if (!/^https:/.test(location.protocol) && !/^localhost$|^127\./.test(location.hostname)) { steps = "<p>Instalacja działa ze strony opublikowanej na GitHubie (adres https://…github.io/…). Otwórz stronę pod tym adresem i kliknij przycisk ponownie.</p>"; why = "" }
-    else if (/iPhone|iPad|iPod/.test(ua)) { why = '<p class="sm">Na iPhonie Safari nie pozwala instalować jednym przyciskiem:</p>'; steps = "<ol><li>Stuknij <b>Udostępnij</b> (kwadrat ze strzałką).</li><li>Wybierz <b>Do ekranu początkowego</b> → <b>Dodaj</b>.</li></ol>" }
-    else if (/Firefox/.test(ua)) { why = ""; steps = "<p>Firefox nie instaluje aplikacji. Otwórz tę stronę w <b>Chrome</b> lub <b>Edge</b> i kliknij przycisk ponownie.</p>" }
-    else if (/Android/.test(ua)) steps = "<ol><li>Stuknij menu <b>⋮</b> w prawym górnym rogu Chrome.</li><li>Wybierz <b>Zainstaluj aplikację</b> (albo <b>Dodaj do ekranu głównego</b> → <b>Zainstaluj</b>).</li></ol>";
+  var already = false, waiting = false, tick = null;
+  if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function (a) { if (a && a.length) already = true }).catch(function () { });
+  function done() { waiting = false; clearInterval(tick); lbl.textContent = "Zainstalowano ✓"; ib.disabled = true; ov.hidden = true }
+  function go() {
+    var dp = window.__dp; if (!dp) return; window.__dp = null; waiting = false; clearInterval(tick); ov.hidden = true;
+    dp.prompt(); dp.userChoice.then(function (c) { if (c.outcome === "accepted") done() }).catch(function () { });
+  }
+  function show(html) { ob.innerHTML = html; ov.hidden = false }
+  function manual() {
+    var ua = navigator.userAgent, why = '<p class="sm">Przeglądarka nie udostępniła instalacji jednym kliknięciem – najczęściej dlatego, że aplikacja jest już zainstalowana na tym urządzeniu albo okno instalacji zostało wcześniej zamknięte (Chrome blokuje je wtedy na jakiś czas). Zainstaluj ją ręcznie:</p>', steps;
+    if (/Android/.test(ua)) steps = "<ol><li>Stuknij menu <b>⋮</b> w prawym górnym rogu Chrome.</li><li>Wybierz <b>Zainstaluj aplikację</b> (albo <b>Dodaj do ekranu głównego</b> → <b>Zainstaluj</b>).</li></ol>";
     else if (/Edg\//.test(ua)) steps = "<ol><li>Menu <b>⋯</b> → <b>Aplikacje</b> → <b>Zainstaluj tę witrynę jako aplikację</b>.</li></ol>";
     else steps = "<ol><li>Kliknij ikonę instalacji na końcu paska adresu Chrome</li><li>albo menu <b>⋮</b> → <b>Przesyłaj, zapisz i udostępnij</b> → <b>Zainstaluj stronę jako aplikację</b>.</li></ol>";
-    $("iob").innerHTML = why + steps; $("iov").hidden = false;
+    show(why + steps);
+  }
+  /* gotowość do instalacji przyszła, gdy okno oczekiwania jest otwarte – pokaż przycisk „Zainstaluj teraz” */
+  document.addEventListener("dp", function () {
+    if (!waiting || ov.hidden) return;
+    clearInterval(tick);
+    show('<p>Gotowe – można instalować.</p><p><button class="ib" id="ibgo" type="button">Zainstaluj teraz</button></p>');
+    document.getElementById("ibgo").addEventListener("click", go);
+  });
+  window.addEventListener("appinstalled", done);
+  ib.addEventListener("click", function () {
+    if (window.__dp) { go(); return }
+    var ua = navigator.userAgent;
+    if (!/^https:/.test(location.protocol) && !/^localhost$|^127\./.test(location.hostname)) { show("<p>Instalacja działa ze strony opublikowanej na GitHubie (adres <b>https</b>://…github.io/…). Otwórz stronę pod tym adresem i kliknij przycisk ponownie.</p>"); return }
+    if (/iPhone|iPad|iPod/.test(ua)) { show('<p class="sm">Na iPhonie Safari nie pozwala instalować jednym przyciskiem:</p><ol><li>Stuknij <b>Udostępnij</b> (kwadrat ze strzałką).</li><li>Wybierz <b>Do ekranu początkowego</b> → <b>Dodaj</b>.</li></ol>'); return }
+    if (/Firefox/.test(ua)) { show("<p>Firefox nie instaluje aplikacji. Otwórz tę stronę w <b>Chrome</b> lub <b>Edge</b> i kliknij przycisk ponownie.</p>"); return }
+    if (already) { show("<p>Ta aplikacja jest już zainstalowana na tym urządzeniu – otwórz ją z ekranu głównego telefonu albo z menu Start.</p>"); return }
+    /* czekamy, aż Chrome pozwoli na instalację */
+    waiting = true; var left = 40;
+    show('<p>Przygotowuję instalację… <b id="iocnt">' + left + '</b> s</p><p class="sm">Chrome pozwala uruchomić instalację dopiero, gdy strona jest otwarta ok. 30 sekund. Nie zamykaj tego okna – za chwilę pojawi się przycisk „Zainstaluj teraz”.</p>');
+    clearInterval(tick);
+    tick = setInterval(function () {
+      if (ov.hidden) { waiting = false; clearInterval(tick); return }
+      left--; var c = document.getElementById("iocnt"); if (c) c.textContent = left;
+      if (left <= 0) { waiting = false; clearInterval(tick); if (window.__dp) show('<p><button class="ib" id="ibgo" type="button">Zainstaluj teraz</button></p>'), document.getElementById("ibgo").addEventListener("click", go); else manual() }
+    }, 1000);
   });
 })();
 

@@ -52,5 +52,11 @@
         }
       ]
     }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://rokokoko2000.github.io/aplikacje/manifest.webmanifest"
+    }
   ]
 }
