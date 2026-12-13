@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T23:52:18.621Z",
+ "updated": "2026-12-13T06:10:19.786Z",
  "source": "https://baza.polskitaniec.org/cal/",
  "comps": [
   {
@@ -252,8 +252,8 @@
      "address": "ul. Daniłowicza",
      "zip": "32-020",
      "city": "Wieliczka",
-     "lat": 49.97327,
-     "lng": 20.06928
+     "lat": 49.97324,
+     "lng": 20.06929
     }
    ],
    "url": "https://baza.polskitaniec.org/reg/50001110",
@@ -289,8 +289,8 @@
      "address": "Wiejska 1A",
      "zip": "82-500",
      "city": "Kwidzyn",
-     "lat": 53.71994,
-     "lng": 18.93611
+     "lat": 53.71939,
+     "lng": 18.93617
     }
    ],
    "url": "https://baza.polskitaniec.org/reg/50001107",
@@ -487,8 +487,8 @@
      "address": "Sportowa 30",
      "zip": "05-090",
      "city": "Raszyn k. Warszawy",
-     "lat": 52.1504,
-     "lng": 20.92792
+     "lat": 52.14986,
+     "lng": 20.92948
     }
    ],
    "url": "",
@@ -509,8 +509,8 @@
      "address": "Wiejska 1A",
      "zip": "82-500",
      "city": "Kwidzyn",
-     "lat": 53.71994,
-     "lng": 18.93611
+     "lat": 53.71939,
+     "lng": 18.93617
     }
    ],
    "url": "",
