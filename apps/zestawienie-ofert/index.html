@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Zestawienie ofert</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#1f5fbf">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--tx:#1c1c1a;--mu:#6b6b66;--bd:#d8d8d2;--ac:#1f5fbf;--ok:#17703a;--no:#b3261e;--hd:#eef2f9;--ft:#f3f3ee}
+@media(prefers-color-scheme:dark){:root{--bg:#171716;--card:#222221;--tx:#ececE8;--mu:#a0a09a;--bd:#3a3a37;--ac:#6ea0f0;--ok:#5fcf8a;--no:#ff8a80;--hd:#26303f;--ft:#2a2a28}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+main{max-width:1800px;margin:0 auto;padding:16px}
+.back{display:inline-block;color:var(--ac);text-decoration:none;margin-bottom:6px}
+h1{font-size:22px;margin:2px 0}h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--mu);margin:0 0 14px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:7px 8px}
+button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+button.o{background:transparent;color:var(--ac);border:1px solid var(--bd)}
+button.s{background:transparent;color:var(--no);border:1px solid var(--bd);padding:3px 8px;font-size:13px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.bar .sp{flex:1}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.flt input{flex:1 1 220px;max-width:360px}.flt select{flex:0 1 200px}
+#sv{font-size:13px;color:var(--mu)}
+.note{font-size:12px;color:var(--mu);margin:8px 0 0}
+.tabs{display:flex;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--bd)}
+.tabs button{background:transparent;color:var(--mu);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 14px;font-weight:600}
+.tabs button.on{color:var(--ac);border-bottom-color:var(--ac)}
+/* ===== Tabela ===== */
+.tw{overflow:auto;max-height:calc(100vh - 230px);min-height:260px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100%}
+.z th,.z td{border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:0;vertical-align:middle;background:var(--card)}
+.z thead th{position:sticky;top:0;z-index:2;background:var(--hd);font-weight:600;font-size:12.5px;padding:7px 6px;text-align:left;white-space:nowrap;cursor:pointer;user-select:none}
+.z thead th.ck{text-align:center;white-space:normal;line-height:1.15;min-width:64px}
+.z thead th .ar{color:var(--ac);font-size:10px;margin-left:3px}
+.z tfoot td{position:sticky;bottom:0;z-index:2;background:var(--ft);font-weight:700;padding:7px 6px;white-space:nowrap}
+.z .c0,.z .c1{position:sticky;z-index:1}.z .c0{left:0;width:44px;min-width:44px}.z .c1{left:44px;box-shadow:2px 0 0 var(--bd)}
+.z thead .c0,.z thead .c1,.z tfoot .c0,.z tfoot .c1{z-index:3}
+.z td input,.z td select,.z td textarea{border:0;border-radius:0;background:transparent;width:100%;padding:6px;font-size:13.5px}
+.z td input:focus,.z td select:focus,.z td textarea:focus{outline:2px solid var(--ac);outline-offset:-2px;background:var(--bg)}
+.z td textarea{resize:none;field-sizing:content;min-height:31px;display:block;line-height:1.35}
+.z td.ro{padding:6px;white-space:nowrap;color:var(--mu)}
+.z td.n input,.z td.n{text-align:right}
+.z td.ck{text-align:center}
+.z td.ck input{width:18px;height:18px;margin:6px auto;display:block;accent-color:var(--ac);cursor:pointer}
+.z td.m.lo{color:var(--no)}.z td.m.hi{color:var(--ok)}
+.z td.diff,.z tbody tr:hover td.diff{background:#ffe2b8}.z td.wc,.z tbody tr:hover td.wc{background:#d9e8ff}
+@media(prefers-color-scheme:dark){.z td.diff,.z tbody tr:hover td.diff{background:#5a3f12}.z td.wc,.z tbody tr:hover td.wc{background:#1f3557}}
+.z tr.rej td,.z tr.rej input,.z tr.rej select,.z tr.rej textarea{color:var(--no)}
+.z td.kr{font-size:12px;white-space:nowrap}
+.z td.tx{color:var(--tx)}
+.z td.pf{font-weight:600;white-space:nowrap;color:var(--tx)}.z td.pf small{display:block;font-weight:400;font-size:11px;opacity:.75}
+.z td.pf.fv,.z tbody tr:hover td.pf.fv{background:#cdeccf}.z td.pf.pwf,.z tbody tr:hover td.pf.pwf{background:#ffe2b8}
+@media(prefers-color-scheme:dark){.z td.pf.fv,.z tbody tr:hover td.pf.fv{background:#1e4a2a}.z td.pf.pwf,.z tbody tr:hover td.pf.pwf{background:#5a3f12}}
+.z tbody tr:hover td{background:var(--bg)}
+.z td.del{padding:0 6px}
+.z .w-nr{min-width:150px}.z .w-zak{min-width:300px}.z .w-num{min-width:118px}.z .w-txt{min-width:110px}.z .w-ido{min-width:200px}.z .w-sel{min-width:130px}
+@media(max-width:700px){.z .c1{position:static;box-shadow:none}}
+.z tr.new td{animation:fl 1.6s}
+@keyframes fl{from{background:#fff3b0}}
+.empty{padding:30px;text-align:center;color:var(--mu)}
+/* ===== Statystyki ===== */
+:root{--s1:#257de0;--s2:#f47230}
+@media(prefers-color-scheme:dark){:root{--s1:#338ced;--s2:#e76624}}
+.tabs{overflow-x:auto}.tabs button{white-space:nowrap}
+.kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px}
+.kp{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.kp span{font-size:12px;color:var(--mu)}.kp b{font-size:22px;line-height:1.2}.kp small{font-size:12px;color:var(--mu)}
+.kp.hero{border-color:var(--ac)}.kp.hero b{color:var(--ac)}.kp.lo small{color:var(--no)}.kp.hi small{color:var(--ok)}
+.lg{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-bottom:8px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:-8px}
+.mch{display:flex;gap:10px;align-items:stretch;overflow-x:auto;padding-bottom:4px}
+.mc{flex:1 0 64px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mu);cursor:default}
+.mc .bs{height:170px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;border-bottom:1px solid var(--bd)}
+.mc .b1,.mc .b2{width:38%;max-width:26px;border-radius:4px 4px 0 0;min-height:1px}.mc .b1{background:var(--s1)}.mc .b2{background:var(--s2)}
+.mc:hover .bs{background:var(--bg)}.mc b{color:var(--tx);font-size:11.5px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}.two section{margin:0 0 14px}
+.hb{display:grid;grid-template-columns:120px 1fr 34px 90px;gap:8px;align-items:center;font-size:13px;padding:4px 0}
+.hb div{background:var(--bg);border-radius:4px;height:14px}.hb i{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
+.hb b{text-align:right}.hb small{color:var(--mu);text-align:right}
+table.st{width:100%}.st th{position:static;cursor:default}.st td{padding:6px;white-space:nowrap}.st td.n{text-align:right}.st td.lo{color:var(--no)}.st td.hi{color:var(--ok)}
+.st tfoot td{position:static}
+#ts section{overflow-x:auto}
+/* ===== Dane ===== */
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.dl ul{list-style:none;margin:0 0 10px;padding:0}
+.dl li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}
+.dl form{display:flex;gap:8px}.dl form input{flex:1}
+/* ===== Formularz oferty ===== */
+.fo{position:fixed;inset:0;background:var(--bg);z-index:40;overflow:auto}.fo[hidden]{display:none}
+.fo .in{max-width:980px;margin:0 auto;padding:16px 16px 110px}
+.fo .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.fo label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:3px}
+.fo input,.fo select,.fo textarea{width:100%}
+.fo textarea{min-height:60px;resize:vertical}
+.fo .mt{margin-top:10px}
+.poz{width:100%;border-collapse:collapse;font-size:14px}
+.poz th{font-size:12px;color:var(--mu);text-align:left;font-weight:600;padding:4px}
+.poz td{padding:3px 4px;vertical-align:top}
+.poz td.v{text-align:right;white-space:nowrap;padding-top:10px}
+.poz textarea{min-height:38px;field-sizing:content}
+.poz .q{width:64px}.poz .u{width:76px}.poz .d{width:110px}.poz .n{width:80px}.poz .c{width:110px}.poz .v{width:104px}
+.poz tfoot td{font-weight:700;text-align:right;padding-top:10px}
+@media(max-width:640px){.poz,.poz tbody,.poz tfoot{display:block}.poz thead{display:none}.poz tbody tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--bd)}.poz tbody td,.poz tbody td[class]{display:block;padding:0;width:auto}.poz tbody td:first-child{grid-column:1/-1}.poz td.v{text-align:left;padding-top:8px}.poz td:last-child{text-align:right;grid-column:3}.poz tfoot tr{display:flex;justify-content:space-between}.poz tfoot td:empty{display:none}}
+.fbar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:41}
+.fbar[hidden]{display:none}
+#fmsg{width:100%;text-align:center;font-size:13px;color:var(--mu)}
+#fmsg:empty{display:none}
+/* ===== Okno ===== */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.ov[hidden]{display:none}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;max-width:460px;width:100%}
+.box h2{margin:0 0 8px}.box .bar{margin:14px 0 0;justify-content:flex-end}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../../">← Moje aplikacje</a>
+<h1>Zestawienie ofert</h1>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji.</p>
+<nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zestawienie IDO/ODO</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="td">Klienci i wykonawcy</button></nav>
+
+<div id="tz">
+  <div class="bar">
+    <button type="button" id="add">+ Nowa oferta</button>
+    <button type="button" class="o" id="exp">Eksport do Excela</button>
+    <button type="button" class="o" id="imp">Import z Excela</button>
+    <input type="file" id="impf" accept=".xlsx,.xlsm,.xls" hidden>
+    <button type="button" class="o" id="wcb">Import z WEBCON</button>
+    <input type="file" id="wcf" accept=".xlsx,.xls" hidden>
+    <span class="sp"></span><span id="sv"></span>
+  </div>
+  <div class="flt">
+    <input type="search" id="q" placeholder="Szukaj: nr oferty, zakres, IDO/ODO, Singu…">
+    <select id="fk"></select>
+    <select id="fw"></select>
+    <select id="fe"></select>
+  </div>
+  <div class="tw" id="tw"></div>
+  <p class="note">Data oferty liczy się z numeru oferty (liczba porządkowa dnia + DDMMRRRR + VFA0167), a marża z kwoty i kosztów. Kliknij nagłówek kolumny, żeby posortować. Dane zapisują się same w tej przeglądarce – żeby przenieść je na inne urządzenie, użyj „Eksport do Excela” i „Import z Excela”.</p>
+</div>
+
+<div id="tp" hidden>
+  <div class="bar">
+    <button type="button" id="padd">+ Nowa pozycja</button>
+    <span class="sp"></span><span id="pinfo" class="note" style="margin:0"></span>
+  </div>
+  <div class="flt">
+    <input type="search" id="pq" placeholder="Szukaj: IDO/ODO, zakres, pracownik…">
+    <select id="pp"></select>
+    <select id="pe"></select>
+  </div>
+  <div class="tw" id="pw"></div>
+  <datalist id="pido"></datalist>
+  <p class="note">Po wpisaniu numeru IDO/ODO, który jest w zestawieniu ofert, zakres prac uzupełni się sam. Wiersz „Razem” pokazuje liczbę i sumę kosztów pozycji zafakturowanych i z wnioskiem premiowym. Eksport i import Excela obejmują też ten arkusz.</p>
+</div>
+
+<div id="ti" hidden>
+  <div class="bar">
+    <button type="button" id="iwcb">Import z WEBCON</button>
+    <span class="sp"></span><span id="iinfo" class="note" style="margin:0"></span>
+  </div>
+  <div class="flt">
+    <input type="search" id="iq" placeholder="Szukaj: IDO/ODO, krok, zakres, nr PF…">
+    <select id="ik"></select>
+    <select id="if"></select>
+  </div>
+  <div class="tw" id="iw"></div>
+  <p class="note">Zestawienie z ostatnio wczytanego pliku z WEBCON. Kolumny „Przypisane do”, „Dni”, „Kontrahent”, „Autor” i „Pozostało do zafakturowania” są pominięte. Zakres prac pochodzi z zestawienia ofert albo z zakładki premii o tym samym IDO/ODO.</p>
+</div>
+
+<div id="ts" hidden>
+  <div class="flt"><select id="sy"></select><select id="sk"></select></div>
+  <div id="sw"></div>
+  <p class="note">Miesiąc oferty pochodzi z numeru oferty, a gdy go brak – z daty utworzenia zlecenia w WEBCON. „Wartość ofert z kosztami”, zysk i marża liczą tylko oferty z wpisanymi kosztami. Zafakturowane według ostatniego importu z WEBCON.</p>
+</div>
+
+<div id="td" hidden>
+  <div class="dl">
+    <section><h2>Klienci</h2><ul id="lk"></ul><form data-l="klienci"><input placeholder="Nowy klient" required><button>Dodaj</button></form></section>
+    <section><h2>Wykonawcy</h2><ul id="lw"></ul><form data-l="wykonawcy"><input placeholder="Nowy wykonawca" required><button>Dodaj</button></form></section>
+  </div>
+  <p class="note">Te listy podpowiadają się w kolumnach „Klient” i „Wykonawca”. Usunięcie pozycji z listy nie zmienia ofert, w których już jest wpisana.</p>
+</div>
+</main>
+
+<div class="fo" id="fo" hidden><div class="in">
+<h1 id="fot">Nowa oferta</h1>
+<p class="sub">Uzupełnij dane, wygeneruj PDF i zapisz ofertę w zestawieniu.</p>
+<section><h2>Oferta</h2><div class="g">
+  <label>Data oferty<input type="date" id="o_data"></label>
+  <label>Nr oferty (nadawany automatycznie)<input id="o_nr"></label>
+</div></section>
+<section><h2>Odbiorca</h2>
+  <label>Wybierz z poprzednich ofert<select id="o_odb"></select></label>
+  <div class="g mt">
+    <label>Osoba<input id="o_osoba" placeholder="Sz. P. Jan Kowalski"></label>
+    <label>Firma<input id="o_frm" placeholder="np. Prologis Poland Sp. z o.o."></label>
+    <label>Obiekt<input id="o_firma" placeholder="Prologis Park Błonie"></label>
+    <label>Adres – ulica<input id="o_adr1" placeholder="Kopytów 44"></label>
+    <label>Adres – kod i miejscowość<input id="o_adr2" placeholder="05-870 Błonie"></label>
+  </div>
+</section>
+<section><h2>Warunki</h2><div class="g">
+  <label>Forma/warunki płatności<input id="o_plat"></label>
+  <label>Termin dostawy/ realizacji usługi<input id="o_term"></label>
+  <label>Miejsce dostawy/ realizacji usługi<input id="o_miej"></label>
+</div></section>
+<section><h2>Treść</h2>
+  <label>Zwrot<input id="o_zwrot"></label>
+  <label class="mt">Wstęp<textarea id="o_wstep" placeholder="Poniżej przedstawiamy ofertę na …"></textarea></label>
+</section>
+<section><h2>Zakres oferty</h2>
+  <table class="poz"><thead><tr><th>Specyfikacja prac</th><th>Ilość</th><th>J.M.</th><th>Cena dostawcy</th><th>Narzut %</th><th>Cena jedn. netto</th><th style="text-align:right">Wartość netto</th><th></th></tr></thead><tbody id="o_poz"></tbody>
+  <tfoot><tr><td colspan="6">Razem netto</td><td id="o_suma"></td><td></td></tr></tfoot></table>
+  <button type="button" class="o mt" id="o_dodaj">+ Dodaj pozycję</button>
+  <p class="note">Cena dostawcy i narzut nie trafiają do PDF. Po ich wpisaniu cena jedn. netto liczy się sama: cena dostawcy × (1 + narzut %).</p>
+</section>
+<section><h2>Uwagi</h2>
+  <label>Uwagi (każda w osobnej linii)<textarea id="o_uwagi" style="min-height:96px"></textarea></label>
+  <div class="g mt">
+    <label>Czas realizacji<input id="o_czas" placeholder="np. 01.2027"></label>
+    <label>Termin ważności oferty<input id="o_wazn"></label>
+    <label>Gwarancja na materiały<input id="o_gmat"></label>
+    <label>Gwarancja na roboty<input id="o_grob"></label>
+  </div>
+  <label class="mt">Zakończenie<input id="o_kon"></label>
+</section>
+<section><h2>Od (podpis)</h2><div class="g">
+  <label>Imię i nazwisko<input id="o_od"></label>
+  <label>Telefon<input id="o_tel" inputmode="tel"></label>
+  <label>E-mail<input id="o_mail" inputmode="email"></label>
+  <label>Stanowisko<input id="o_stan"></label>
+  <label>Firma (pod podpisem)<input id="o_fpod"></label>
+</div>
+  <details class="mt"><summary class="note">Nagłówek firmy w prawym górnym rogu</summary><textarea id="o_nagl" class="mt" style="min-height:110px"></textarea></details>
+  <p class="note">Dane nadawcy i warunki są zapamiętywane i podpowiadane w kolejnych ofertach.</p>
+</section>
+<section><h2>Do zestawienia ofert</h2><div class="g">
+  <label>Zakres prac (krótko)<input id="o_zak"></label>
+  <label>Koszty (zł) – suma cen dostawcy × ilość<input id="o_koszt" inputmode="decimal"></label>
+  <label>Marża<input id="o_marza" readonly tabindex="-1" style="font-weight:600"></label>
+  <label>Klient<select id="o_kli"></select></label>
+  <label>Wykonawca<select id="o_wyk"></select></label>
+  <label>Zgłoszenie Singu<input id="o_singu"></label>
+  <label>IDO/ODO<input id="o_ido"></label>
+</div><p class="note">Wartość w zestawieniu = „Razem netto” z zakresu oferty. Gdy „Zakres prac” jest pusty, trafia tam pierwsza pozycja oferty.</p></section>
+</div></div>
+<div class="fbar" id="fbar" hidden>
+  <button type="button" id="o_pdf">Generuj PDF</button>
+  <button type="button" class="o" id="o_zap">Zapisz w zestawieniu</button>
+  <button type="button" class="o" id="o_zam">Zamknij</button>
+  <span id="fmsg"></span>
+</div>
+
+<div class="ov" id="ov" hidden><div class="box" role="dialog" aria-modal="true"><h2 id="ovt"></h2><div id="ovb"></div><div class="bar" id="ovk"></div></div></div>
+
+<script>
+var $ = function (i) { return document.getElementById(i) };
+var KEY = "zestawienie-ofert-v1";
+var SEED = {"rows":[{"zakres":"Przegląd instalacji tryskaczowej po 5 latach eksploatacji w halach DC1, DC2, DC3","kwota":127050,"singu":"1451622","ido":"VFA0167/IDO/08529/2026","aS":false,"aW":true,"zam":false,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"zakres":"Napęd do bramy #9 DC6B","kwota":7434.68,"singu":"1450375","ido":"VFA0167/IDO/08534/2026","aS":false,"aW":true,"zam":false,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"zakres":"Naprawy po przeglądzie dachu DC1","kwota":44457,"koszty":39130.92,"singu":"1425563","ido":"VFA0167/IDO/08500/2026","aS":false,"aW":true,"zam":false,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"zakres":"Łazienka HEBE","kwota":1000,"koszty":850,"singu":"1447169","ido":"VFA0167/ODO/08243/2026","aS":true,"aW":true,"zam":false,"wyko":true,"prot":true,"pwf":true,"wnp":false},{"zakres":"Naprawa pompy ppoż nr2","kwota":17325,"koszty":16500,"singu":"1447421","ido":"VFA0167/IDO/08704/2026","aS":true,"aW":true,"zam":true,"wyko":false,"prot":false,"pwf":true,"wnp":false},{"nr":"108122026FVA0197","zakres":"Wymiana Rampy nr 9 DC1 - Uponor","kwota":22039,"koszty":20690,"singu":"1441880","ido":"VFA0167/IDO/07780/2026","aS":false,"aW":true,"zam":false,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"nr":"308122026FVA0197","zakres":"Napęd do bramy #9 DC6B","kwota":2136.75,"koszty":2035,"singu":"1450375","ido":"VFA0167/IDO/08534/2026","aS":true,"aW":true,"zam":true,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"nr":"208122026VFA0167","zakres":"Napęd do bramy #8 DC2","kwota":4945.5,"koszty":4710,"singu":"1437475","ido":"VFA0167/IDO/07783/2026","aS":true,"aW":true,"zam":true,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"nr":"408122026VFA0167","zakres":"Dołożenie sygnalizatorów ssp w DC6A","kwota":6681.2,"koszty":5400,"singu":"1429174","ido":"VFA0167/IDO/08760/2026","aS":false,"aW":true,"zam":false,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"nr":"508122026VFA0167","zakres":"Montaż czujek dymowych w TRAFO 1","kwota":22875.2,"koszty":18821,"singu":"1429170","ido":"VFA0167/IDO/08766/2026","aS":false,"aW":true,"zam":false,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"nr":"608122026VFA0167","zakres":"Montaż czujek dymowych w TRAFO 2","kwota":25629.2,"koszty":21603,"singu":"1429175","ido":"VFA0167/IDO/08774/2026","aS":false,"aW":true,"zam":false,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"nr":"008122026VFA0167","zakres":"Wymiana wskażników napięcia w rozdzielnicach SN","kwota":9502.5,"koszty":8250,"singu":"1425354","ido":"VFA0167/IDO/08490/2026","kli":"Prologis","aS":false,"aW":true,"zam":false,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"nr":"203122026VFA0167","zakres":"Wymiana manometru DC2 H10","kwota":2668,"koszty":2250,"singu":"1428690","ido":"VFA0167/IDO/08413/2026","wyk":"Calanbau","kli":"Prologis","aS":true,"aW":true,"zam":true,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"nr":"027112026VFA0167","zakres":"Wymiana rozdzielacza przyłacza dla straży DC2","kwota":900,"koszty":500,"singu":"1426276","ido":"VFA0167/IDO/08824/2026","wyk":"Calanbau","kli":"Prologis","aS":true,"aW":true,"zam":true,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"nr":"103122026VFA0167","zakres":"Naprawa promiennika Iron Mountain DC5","kwota":630,"koszty":420,"singu":"1449902","ido":"VFA0167/IDO/08830/2026","wyk":"Supportech","kli":"Prologis","aS":true,"aW":true,"zam":true,"wyko":true,"prot":true,"pwf":false,"wnp":false},{"nr":"104112026VFA0167","zakres":"Kalibracja Gazex DC4","kwota":12600,"koszty":10270,"singu":"1441014","ido":"VFA0167/IDO/07613/2026","wyk":"Gazovo","kli":"Prologis","aS":true,"aW":true,"zam":true,"wyko":true,"prot":false,"pwf":true,"wnp":false},{"nr":"001122026VFA0167","zakres":"Zegar sterowania oświetleniem","kwota":346,"koszty":280,"singu":"1450935","ido":"VFA0167/IDO/08845/2026","wyk":"Vinci","kli":"Prologis","aS":true,"aW":true,"zam":false,"wyko":false,"prot":false,"pwf":true,"wnp":false},{"nr":"003122026VFA0167","zakres":"Montaż stref do prasokontenerów","kwota":172037.44,"koszty":143453.2,"ido":"VFA0167/ODO/08615/2026","wyk":"Kobe","kli":"Iron mountain","aS":false,"aW":true,"zam":false,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"nr":"014122026VFS0167","zakres":"Move Out - DC6A Posadzka, ściany","kwota":29400,"koszty":23384,"singu":"1457243","ido":"VFA0167/IDO/08913/2026","wyk":"Tubatura","kli":"Prologis","aS":false,"aW":false,"zam":false,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"nr":"114122026VFS0167","zakres":"Move Out - DC6A Bramy, doki, drzwi","kwota":25856.25,"koszty":21057,"singu":"1457282","ido":"VFA0167/IDO/08930/2026","wyk":"Asgate","kli":"Prologis","aS":false,"aW":false,"zam":false,"wyko":false,"prot":false,"pwf":false,"wnp":false},{"nr":"214122026VFS0167","zakres":"Awaria rurociągu-pompownia tryskaczowa 2","kwota":3412.5,"koszty":2796,"singu":"1452555","ido":"VFA0167/IDO/08914/2026","wyk":"Tubatura","kli":"Prologis","aS":false,"aW":false,"zam":false,"wyko":false,"prot":false,"pwf":false,"wnp":false}],"klienci":["Prologis","Arvato","Iron mountain"],"wykonawcy":["Asgate","Calanbau","Gazovo","Kobe","Net service","Supportech","Tubatura","Vinci"],"premia":[{"ido":"VFA0167/IDO/07296/2026","zakres":"Podgrzewacz wody Uponor","koszt":200,"zaf":true,"wn":true},{"ido":"VFA0167/IDO/07297/2026","zakres":"Uszkodzona bateria DC7 Arvato","koszt":50,"zaf":true,"wn":true},{"ido":"VFA0167/IDO/07306/2026","zakres":"Uszkodzony bojler DC3 Arvato","koszt":550,"zaf":true,"wn":true},{"ido":"VFA0167/IDO/07592/2026","zakres":"Przyjazd awaryjny 04.10.2026","koszt":175,"zaf":true,"wn":false},{"ido":"VFA0167/IDO/07594/2026","zakres":"Przyjazd awaryjny 10.10.2026","koszt":175,"zaf":true,"wn":false},{"ido":"VFA0167/IDO/07599/2026","zakres":"Przyjazd awaryjny 18.10.2026","koszt":175,"zaf":true,"wn":true},{"ido":"VFA0167/IDO/07703/2026","zakres":"Lampa oświetlenia podstawowego Uponor DC1","koszt":180,"zaf":false,"wn":false},{"ido":"VFA0167/ODO/07899/2026","zakres":"Przeróbka zasilania szafy Netia","koszt":200,"zaf":false,"wn":false},{"ido":"VFA0167/IDO/08060/2026","zakres":"Przyjazd awaryjny do bramy nr9 DC6a","koszt":240,"zaf":true,"wn":true},{"ido":"VFA0167/ODO/08134/2026","zakres":"Wymiana samozamykacza","koszt":220,"zaf":false,"wn":false},{"ido":"VFA0167/IDO/08140/2026","zakres":"Przyjad awaryjny 16.11.2026","koszt":170,"zaf":true,"wn":true},{"ido":"VFA0167/ODO/08243/2026","zakres":"Naprawa uszkodzonej ściany w Toalecie HEBE","koszt":660,"zaf":false,"wn":false,"uw":"DC"},{"ido":"VFA0167/IDO/08248/2026","zakres":"Wymiana akumulatorów w agregatach prądotwórczych","koszt":440,"zaf":false,"wn":false},{"ido":"VFA0167/IDO/08271/2026","zakres":"Wymiana termy 50l DC1 Uponor","koszt":330,"zaf":true,"wn":true},{"ido":"VFA0167/IDO/08327/2026","zakres":"Wymiana samozamykacza w drzwiach ppoż","koszt":220,"zaf":true,"wn":true},{"ido":"VFA0167/IDO/08368/2026","zakres":"Poprawa montażu spowalniaczy ruchu","koszt":520,"zaf":true,"wn":true,"uw":"DC"},{"ido":"VFA0167/ODO/08484/2026","zakres":"Montaż projektora Chronologis","koszt":440,"zaf":false,"wn":false,"uw":"DC, RK"},{"ido":"VFA0167/ODO/08615/2026","zakres":"Wykonanie zabudowy i instalacji ppoż pod prasokontenery","koszt":1500,"zaf":false,"wn":false,"uw":"RK"},{"ido":"VFA0167/IDO/08824/2026","zakres":"Wymiana rozdzielacza przyłacza dla straży DC2","koszt":220,"zaf":false,"wn":false,"uw":"RK"},{"ido":"VFA0167/IDO/08830/2026","zakres":"Naprawa promiennika Iron Mountain DC5","koszt":100,"zaf":false,"wn":false,"uw":"RK"},{"ido":"VFA0167/IDO/07613/2026","zakres":"Kalibracja Gazex DC4","koszt":300,"zaf":false,"wn":false,"uw":"RK"}]};
+
+/* ===== Kolumny (jak w arkuszu „Zestawienie ofert”) ===== */
+var COLS = [
+  { k: "lp", h: "LP", t: "auto", c: "c0" },
+  { k: "nr", h: "nr oferty", t: "text", c: "c1 w-nr" },
+  { k: "data", h: "Data oferty", t: "auto" },
+  { k: "zakres", h: "Zakres prac", t: "area", c: "w-zak" },
+  { k: "kwota", h: "Wartość", t: "num", c: "n w-num" },
+  { k: "koszty", h: "Koszty", t: "num", c: "n w-num" },
+  { k: "marza", h: "Marża", t: "auto", c: "n m" },
+  { k: "singu", h: "Zgłoszenie Singu", t: "text", c: "w-txt" },
+  { k: "ido", h: "IDO/ODO", t: "text", c: "w-ido" },
+  { k: "krok", h: "Krok WEBCON", t: "auto" },
+  { k: "wyk", h: "Wykonawca", t: "sel", l: "wykonawcy", c: "w-sel" },
+  { k: "kli", h: "Klient", t: "sel", l: "klienci", c: "w-sel" },
+  { k: "aS", h: "Akcep. SINGU", t: "ck" },
+  { k: "aW", h: "Akcep. WEBCON", t: "ck" },
+  { k: "zam", h: "Zamówienie", t: "ck" },
+  { k: "wyko", h: "Wykonanie", t: "ck" },
+  { k: "prot", h: "Protokół", t: "ck" },
+  { k: "pwf", h: "PWF", t: "ck" },
+  { k: "wnp", h: "Wn. premiowy", t: "ck" }
+];
+var CK = COLS.filter(function (c) { return c.t === "ck" });
+
+/* ===== Stan i zapis ===== */
+var S = { rows: [], premia: [], klienci: [], wykonawcy: [], webcon: null, seq: 1 };
+function load() {
+  var o = null; try { o = JSON.parse(localStorage.getItem(KEY) || "null") } catch (e) { }
+  if (!o && SEED) o = { rows: SEED.rows, premia: SEED.premia, klienci: SEED.klienci, wykonawcy: SEED.wykonawcy };
+  if (o && !o.premia && SEED && !o.premiaOk) o.premia = SEED.premia;
+  if (o) { S.rows = o.rows || []; S.premia = o.premia || []; S.klienci = o.klienci || []; S.wykonawcy = o.wykonawcy || []; S.webcon = o.webcon || null }
+  if (S.webcon) { S.webcon.map = {}; S.webcon.rows.forEach(function (w) { S.webcon.map[idoKey(w.s)] = w }) }
+  S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++ }); S.premia.forEach(function (r) { r.id = S.seq++ });
+}
+var svT = null;
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id") c[k] = r[k]; return c }), premia: S.premia.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), premiaOk: 1, webcon: S.webcon ? { t: S.webcon.t, rows: S.webcon.rows.map(function (w) { var c = {}; for (var k in w) if (k !== "_i" && k !== "zak") c[k] = w[k]; return c }) } : null, klienci: S.klienci, wykonawcy: S.wykonawcy }));
+    $("sv").textContent = "Zapisano ✓";
+  } catch (e) { $("sv").textContent = "Nie udało się zapisać w przeglądarce – zrób eksport do Excela." }
+  clearTimeout(svT); svT = setTimeout(function () { $("sv").textContent = "" }, 2500);
+}
+
+/* ===== Pomocnicze ===== */
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
+function fmt(n) {
+  if (n == null || n === "" || isNaN(n)) return "";
+  var s = Math.abs(n).toFixed(2).split("."), i = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return (n < 0 ? "−" : "") + i + "," + s[1];
+}
+function num(v) {
+  if (v == null) return null; if (typeof v === "number") return isFinite(v) ? v : null;
+  v = String(v).replace(/zł|\s| /gi, "").replace("−", "-"); if (!v) return null;
+  if (v.indexOf(",") >= 0) v = v.replace(/\./g, "").replace(",", ".");
+  var n = parseFloat(v); return isNaN(n) ? null : Math.round(n * 100) / 100;
+}
+/* Numer oferty: liczba porządkowa dnia (od 0) + DDMMRRRR + VFA0167, np. 314122026VFA0167 */
+var SUFIKS = "VFA0167";
+function parseNr(nr) {
+  var m = /^(\d+)/.exec(String(nr || "").trim()); if (!m || m[1].length < 9) return null;
+  var g = m[1], dd = g.slice(-8, -6), mm = g.slice(-6, -4), rr = g.slice(-4);
+  if (+dd < 1 || +dd > 31 || +mm < 1 || +mm > 12) return null;
+  return { lp: +g.slice(0, -8), dd: dd, mm: mm, rr: rr, klucz: dd + mm + rr };
+}
+function dataOf(nr) { var p = parseNr(nr); return p ? p.dd + "." + p.mm + "." + p.rr : "" }
+function nextNr(iso, pomin) {
+  var x = (iso || "").split("-"); if (x.length < 3) return "";
+  var k = x[2] + x[1] + x[0], max = -1;
+  S.rows.forEach(function (r) { if (r === pomin) return; var p = parseNr(r.nr); if (p && p.klucz === k && p.lp > max) max = p.lp });
+  return (max + 1) + k + SUFIKS;
+}
+function dataKey(nr) { var d = dataOf(nr); return d ? d.slice(6) + d.slice(3, 5) + d.slice(0, 2) : "" }
+function marza(r) { return r.kwota && r.koszty != null && r.koszty !== "" ? (r.kwota - r.koszty) / r.kwota : null }
+function pct(m) { return m == null ? "" : (m * 100).toFixed(2).replace(".", ",") + "%" }
+function today() { var d = new Date(); return ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + d.getFullYear() }
+
+/* ===== Filtry ===== */
+function opts(sel, first, list, keep) {
+  var v = keep ? sel.value : "";
+  sel.innerHTML = '<option value="">' + first + "</option>" + list.map(function (x) { return '<option value="' + esc(x.v) + '">' + esc(x.t) + "</option>" }).join("");
+  sel.value = v; if (sel.value !== v) sel.value = "";
+}
+function fillFilters() {
+  var u = function (l, k) { var a = l.slice(); S.rows.forEach(function (r) { if (r[k] && a.indexOf(r[k]) < 0) a.push(r[k]) }); return a.map(function (x) { return { v: x, t: x } }) };
+  opts($("fk"), "Klient: wszyscy", u(S.klienci, "kli"), true);
+  opts($("fw"), "Wykonawca: wszyscy", u(S.wykonawcy, "wyk"), true);
+  opts($("fe"), "Etap: wszystkie", CK.map(function (c) { return { v: "-" + c.k, t: "Bez: " + c.h } }).concat(CK.map(function (c) { return { v: "+" + c.k, t: "Z: " + c.h } })).concat([{ v: "wcdiff", t: "WEBCON: różna wartość" }, { v: "wcrej", t: "WEBCON: odrzucone przez klienta" }, { v: "wcbrak", t: "WEBCON: brak w imporcie" }]), true);
+}
+
+/* ===== Tabela ===== */
+var sortK = null, sortD = 1, newId = null;
+function visible() {
+  var q = $("q").value.trim().toLowerCase(), fk = $("fk").value, fw = $("fw").value, fe = $("fe").value;
+  var a = S.rows.map(function (r, i) { r._lp = i + 1; return r }).filter(function (r) {
+    if (fk && r.kli !== fk) return false;
+    if (fw && r.wyk !== fw) return false;
+    if (fe === "wcdiff") { if (!wcDiff(r)) return false } else if (fe === "wcrej") { if (!wcRej(r)) return false } else if (fe === "wcbrak") { if (r.wc) return false } else if (fe) { var on = !!r[fe.slice(1)]; if (fe[0] === "-" ? on : !on) return false }
+    if (q) { var t = [r.nr, r.zakres, r.singu, r.ido, r.wyk, r.kli, dataOf(r.nr)].join(" ").toLowerCase(); if (t.indexOf(q) < 0) return false }
+    return true;
+  });
+  if (sortK) {
+    var val = function (r) {
+      if (sortK === "lp") return r._lp; if (sortK === "krok") return r.wc ? r.wc.krok : ""; if (sortK === "data") return dataKey(r.nr); if (sortK === "marza") { var m = marza(r); return m == null ? -1e9 : m }
+      var v = r[sortK]; if (typeof v === "boolean") return v ? 1 : 0; return v == null ? "" : v;
+    };
+    a.sort(function (x, y) { var p = val(x), q2 = val(y); if (typeof p === "number" && typeof q2 === "number") return (p - q2) * sortD; return String(p).localeCompare(String(q2), "pl", { numeric: true }) * sortD });
+  }
+  return a;
+}
+function cell(r, c) {
+  var cl = c.c ? ' class="' + c.c + (c.t === "auto" ? " ro" : "") + (c.t === "ck" ? " ck" : "") + '"' : (c.t === "auto" ? ' class="ro"' : c.t === "ck" ? ' class="ck"' : "");
+  var a = ' data-k="' + c.k + '" aria-label="' + esc(c.h) + '"';
+  if (c.k === "lp") return "<td" + cl + ">" + r._lp + "</td>";
+  if (c.k === "data") return '<td class="ro" data-o="data">' + dataOf(r.nr) + "</td>";
+  if (c.k === "krok") return '<td class="ro kr"' + (r.wc ? ' title="Import z WEBCON: ' + esc(r.wc.t) + '"' : "") + ">" + esc(r.wc ? r.wc.krok : "") + "</td>";
+  if (c.k === "kwota") return '<td class="' + c.c + (wcDiff(r) ? " diff" : "") + '" title="' + esc(wcKwTitle(r)) + '"><input inputmode="decimal"' + a + ' value="' + fmt(r[c.k]) + '"></td>';
+  if (c.t === "ck" && r.wc && r[c.k] && ((c.k === "aS" && norm(r.wc.krok) === "zlecenieotwarte") || (c.k === "aW" && norm(r.wc.krok) === "decyzjaklienta"))) return '<td class="ck wc" title="Z WEBCON: ' + esc(r.wc.krok) + '"><input type="checkbox"' + a + " checked></td>";
+  if (c.k === "marza") { var m = marza(r); return '<td class="' + c.c + ' ro' + (m == null ? "" : m < 0.1 ? " lo" : m >= 0.2 ? " hi" : "") + '" data-o="marza">' + pct(m) + "</td>" }
+  if (c.t === "text") return "<td" + cl + '><input' + a + ' value="' + esc(r[c.k]) + '"></td>';
+  if (c.t === "area") return "<td" + cl + '><textarea rows="1"' + a + ">" + esc(r[c.k]) + "</textarea></td>";
+  if (c.t === "num") return "<td" + cl + '><input inputmode="decimal"' + a + ' value="' + fmt(r[c.k]) + '"></td>';
+  if (c.k === "wnp" && r.ido && premiaWn(r.ido) !== null) return '<td class="ck wc" title="Z zakładki „Premia dla pracownika” – Wniosek premiowy"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
+  if (c.t === "ck") return '<td class="ck"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
+  if (c.t === "sel") {
+    var l = S[c.l].slice(); if (r[c.k] && l.indexOf(r[c.k]) < 0) l.push(r[c.k]);
+    return "<td" + cl + "><select" + a + '><option value=""></option>' + l.map(function (x) { return '<option' + (x === r[c.k] ? " selected" : "") + ">" + esc(x) + "</option>" }).join("") + "</select></td>";
+  }
+}
+function render() {
+  var rows = visible();
+  var h = '<table class="z"><thead><tr>' + COLS.map(function (c) {
+    var cls = [c.c ? c.c.split(" ")[0] : "", c.t === "ck" ? "ck" : ""].join(" ").trim();
+    return '<th data-s="' + c.k + '"' + (cls ? ' class="' + cls + '"' : "") + ">" + esc(c.h) + (sortK === c.k ? '<span class="ar">' + (sortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>";
+  }).join("") + "<th></th></tr></thead><tbody>";
+  h += rows.map(function (r) {
+    return '<tr data-id="' + r.id + '"' + (r.id === newId || wcRej(r) ? ' class="' + (r.id === newId ? "new " : "") + (wcRej(r) ? "rej" : "") + '"' : "") + (wcRej(r) ? ' title="Odrzucone przez klienta (WEBCON)"' : "") + ">" + COLS.map(function (c) { return cell(r, c) }).join("") + '<td class="del" style="white-space:nowrap"><button class="o" type="button" data-of style="padding:3px 8px;font-size:13px">Oferta</button> <button class="s" type="button" data-del title="Usuń ofertę">✕</button></td></tr>';
+  }).join("");
+  h += "</tbody><tfoot><tr></tr></tfoot></table>";
+  if (!rows.length) h += '<div class="empty">' + (S.rows.length ? "Żadna oferta nie pasuje do filtrów." : "Brak ofert – kliknij „+ Nowa oferta” albo zaimportuj plik Excela.") + "</div>";
+  $("tw").innerHTML = h;
+  totals(rows);
+}
+function totals(rows) {
+  rows = rows || visible();
+  var k = 0, ko = 0, kk = 0;
+  rows.forEach(function (r) { k += r.kwota || 0; if (r.koszty != null && r.koszty !== "" && r.kwota) { ko += r.koszty; kk += r.kwota } });
+  var m = kk ? (kk - ko) / kk : null;
+  var tr = $("tw").querySelector("tfoot tr"); if (!tr) return;
+  tr.innerHTML = COLS.map(function (c) {
+    var cl = c.c ? ' class="' + c.c.split(" ")[0] + (c.t === "num" || c.k === "marza" ? " n" : "") + '"' : (c.t === "ck" ? ' class="ck"' : "");
+    if (c.k === "lp") return '<td class="c0"></td>';
+    if (c.k === "nr") return '<td class="c1">Razem: ' + rows.length + "</td>";
+    if (c.k === "kwota") return '<td style="text-align:right">' + fmt(k) + " zł</td>";
+    if (c.k === "koszty") return '<td style="text-align:right">' + fmt(ko) + " zł</td>";
+    if (c.k === "marza") return '<td style="text-align:right" title="Marża z ofert, które mają wpisane koszty">' + pct(m) + "</td>";
+    if (c.t === "ck") return '<td style="text-align:center" title="zaznaczone / wszystkie">' + rows.filter(function (r) { return r[c.k] }).length + "/" + rows.length + "</td>";
+    return "<td></td>";
+  }).join("") + "<td></td>";
+}
+function rowOf(el) { var tr = el.closest("tr[data-id]"); if (!tr) return null; var id = +tr.dataset.id; return S.rows.filter(function (r) { return r.id === id })[0] }
+function upd(el) {
+  var r = rowOf(el); if (!r) return; var k = el.dataset.k;
+  if (el.type === "checkbox") r[k] = el.checked;
+  else if (el.inputMode === "decimal") r[k] = num(el.value);
+  else r[k] = el.value.trim() ? el.value : (delete r[k], undefined);
+  if (r[k] === undefined || r[k] === null) delete r[k];
+  var tr = el.closest("tr");
+  if (k === "nr") tr.querySelector('[data-o="data"]').textContent = dataOf(r.nr);
+  if (k === "kwota" || k === "koszty") { var td = tr.querySelector('[data-o="marza"]'), m = marza(r); td.textContent = pct(m); td.className = "n m ro" + (m == null ? "" : m < 0.1 ? " lo" : m >= 0.2 ? " hi" : ""); wcMark(tr, r) }
+  save(); totals();
+}
+var tw = $("tw");
+tw.addEventListener("input", function (e) {
+  var t = e.target; if (!t.dataset.k) return;
+  if (t.inputMode !== "decimal") { upd(t); return }
+  /* kwota/koszty: marża przelicza się od razu podczas wpisywania */
+  var r = rowOf(t); if (!r) return; r[t.dataset.k] = num(t.value); if (r[t.dataset.k] == null) delete r[t.dataset.k];
+  var td = t.closest("tr").querySelector('[data-o="marza"]'), m = marza(r); td.textContent = pct(m); td.className = "n m ro" + (m == null ? "" : m < 0.1 ? " lo" : m >= 0.2 ? " hi" : ""); wcMark(t.closest("tr"), r); save(); totals();
+});
+tw.addEventListener("change", function (e) {
+  var t = e.target; if (!t.dataset.k) return;
+  upd(t);
+  if (t.inputMode === "decimal") { var r = rowOf(t); t.value = fmt(r[t.dataset.k]) }
+  if (t.tagName === "SELECT") fillFilters();
+});
+tw.addEventListener("focusin", function (e) { var t = e.target; if (t.inputMode === "decimal" && t.value) t.value = t.value.replace(/ /g, "") });
+tw.addEventListener("focusout", function (e) { var t = e.target; if (t.inputMode === "decimal") { var r = rowOf(t); if (r) t.value = fmt(r[t.dataset.k]) } });
+tw.addEventListener("keydown", function (e) {
+  var t = e.target; if (e.key !== "Enter" || !t.dataset.k || t.tagName === "TEXTAREA" && e.shiftKey) return;
+  e.preventDefault(); t.dispatchEvent(new Event("change", { bubbles: true }));
+  var tr = t.closest("tr"), nx = e.shiftKey ? tr.previousElementSibling : tr.nextElementSibling;
+  if (nx) { var n = nx.querySelector('[data-k="' + t.dataset.k + '"]'); if (n) { n.focus(); if (n.select) n.select() } } else t.blur();
+});
+tw.addEventListener("click", function (e) {
+  var th = e.target.closest("th[data-s]");
+  if (th) { var k = th.dataset.s; if (sortK !== k) { sortK = k; sortD = 1 } else if (sortD > 0) sortD = -1; else sortK = null; render(); return }
+  var of = e.target.closest("[data-of]"); if (of) { openForm(rowOf(of)); return }
+  var b = e.target.closest("[data-del]"); if (!b) return;
+  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.textContent = "✕" } }, 3000); return }
+  var r = rowOf(b); S.rows = S.rows.filter(function (x) { return x !== r }); save(); render();
+});
+["q", "fk", "fw", "fe"].forEach(function (i) { $(i).addEventListener("input", function () { render() }) });
+
+$("add").onclick = function () { openForm(null) };
+
+/* ===== Zakładki ===== */
+document.querySelectorAll(".tabs button").forEach(function (b) {
+  b.onclick = function () { document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x === b); $(x.dataset.t).hidden = x !== b }); if (b.dataset.t === "tz") { fillFilters(); render() } if (b.dataset.t === "tp") { pFilters(); pRender() } if (b.dataset.t === "ti") { iFilters(); iRender() } if (b.dataset.t === "ts") { sFilters(); sRender() } };
+});
+
+/* ===== Klienci i wykonawcy ===== */
+function renderLists() {
+  [["klienci", "lk"], ["wykonawcy", "lw"]].forEach(function (p) {
+    $(p[1]).innerHTML = S[p[0]].map(function (x, i) { return "<li><span>" + esc(x) + '</span><button class="s" type="button" data-l="' + p[0] + '" data-i="' + i + '">Usuń</button></li>' }).join("") || '<li class="note">Lista jest pusta.</li>';
+  });
+}
+document.querySelectorAll(".dl form").forEach(function (f) {
+  f.onsubmit = function (e) { e.preventDefault(); var i = f.querySelector("input"), v = i.value.trim(), l = S[f.dataset.l]; if (v && l.indexOf(v) < 0) { l.push(v); l.sort(function (a, b) { return a.localeCompare(b, "pl") }); save() } i.value = ""; renderLists() };
+});
+$("td").addEventListener("click", function (e) { var b = e.target.closest("button[data-i]"); if (!b) return; S[b.dataset.l].splice(+b.dataset.i, 1); save(); renderLists() });
+
+/* ===== Okno z pytaniem ===== */
+function ask(title, body, btns) {
+  $("ovt").textContent = title; $("ovb").innerHTML = body; $("ovk").innerHTML = "";
+  btns.forEach(function (b) { var x = document.createElement("button"); x.type = "button"; x.textContent = b[0]; if (b[2]) x.className = "o"; x.onclick = function () { $("ov").hidden = true; if (b[1]) b[1]() }; $("ovk").appendChild(x) });
+  $("ov").hidden = false;
+}
+
+/* ===== Excel (biblioteka ładowana dopiero przy imporcie/eksporcie) ===== */
+var xP = null;
+function xlsx() { return xP || (xP = new Promise(function (ok, no) { if (window.XLSX) return ok(window.XLSX); var s = document.createElement("script"); s.src = "../../lib/xlsx.full.min.js"; s.onload = function () { ok(window.XLSX) }; s.onerror = function () { xP = null; no() }; document.head.appendChild(s) })) }
+
+$("exp").onclick = function () {
+  xlsx().then(function (X) {
+    var rows = visible(), hdr = COLS.map(function (c) { return c.h });
+    var aoa = [hdr].concat(rows.map(function (r) {
+      return COLS.map(function (c) {
+        if (c.k === "lp") return r._lp; if (c.k === "data") return dataOf(r.nr); if (c.k === "krok") return r.wc ? r.wc.krok : null; if (c.k === "marza") { var m = marza(r); return m == null ? null : m }
+        if (c.t === "ck") return !!r[c.k]; var v = r[c.k]; return v == null ? null : v;
+      });
+    }));
+    var ws = X.utils.aoa_to_sheet(aoa), n = aoa.length;
+    for (var i = 2; i <= n; i++) {
+      ["E", "F"].forEach(function (L) { var c = ws[L + i]; if (c) c.z = '#,##0.00 "zł"' });
+      var g = ws["G" + i]; if (g) g.z = "0.00%";
+    }
+    ws["!cols"] = [8, 18, 11, 45, 13, 12, 10, 14, 24, 22, 16, 15, 12, 13, 12, 11, 10, 7, 13].map(function (w) { return { wch: w } });
+    ws["!autofilter"] = { ref: "A1:" + X.utils.encode_col(COLS.length - 1) + n };
+    var dn = [["Klient", null, "Wykonawca"]], L = Math.max(S.klienci.length, S.wykonawcy.length);
+    for (var j = 0; j < L; j++) dn.push([S.klienci[j] || null, null, S.wykonawcy[j] || null]);
+    var wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Zestawienie ofert"); var pa = [["IDO/ODO", "Zakres prac", "Koszty pracownicze", "Zafakturowano", "Wniosek Premiowy", "Pracownicy"]].concat(S.premia.map(function (r) { return [r.ido || null, r.zakres || null, r.koszt == null ? null : r.koszt, !!r.zaf, !!r.wn, r.uw || null] }));
+    var pws = X.utils.aoa_to_sheet(pa); pws["!cols"] = [24, 45, 18, 14, 16, 12].map(function (w) { return { wch: w } }); pws["!autofilter"] = { ref: "A1:F" + pa.length };
+    X.utils.book_append_sheet(wb, pws, "Premia dla pracownika"); X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(dn), "Dane");
+    X.writeFile(wb, "Zestawienie ofert " + today() + ".xlsx");
+    $("sv").textContent = "Pobrano plik Excela" + (rows.length < S.rows.length ? " (tylko oferty widoczne po filtrach)" : "") + ".";
+  }).catch(function () { $("sv").textContent = "Nie udało się wczytać modułu Excela – sprawdź internet i spróbuj ponownie." });
+};
+
+$("imp").onclick = function () { xlsx().catch(function () { }); $("impf").click() };
+var NAMES = { wartosc: "kwota", nroferty: "nr", zakresprac: "zakres", zapresprac: "zakres", kwota: "kwota", koszty: "koszty", zgloszeniesingu: "singu", singu: "singu", idoodo: "ido", wykonawca: "wyk", klient: "kli", akcepsingu: "aS", akcepwebcon: "aW", zamowienie: "zam", wykonanie: "wyko", protokol: "prot", pwf: "pwf", wnpremiowy: "wnp", wniosekpremiowy: "wnp" };
+function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/[^a-z]/g, "") }
+function bool(v) { if (typeof v === "boolean") return v; if (typeof v === "number") return v !== 0; v = norm(v); return v === "true" || v === "prawda" || v === "tak" || v === "x" }
+$("impf").onchange = function () {
+  var f = this.files[0]; this.value = ""; if (!f) return;
+  Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
+    var X = p[0], wb = X.read(p[1], { type: "array" });
+    var sn = wb.SheetNames.filter(function (n) { return norm(n) === "zestawienieofert" })[0] || wb.SheetNames[0];
+    var aoa = X.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: null, raw: true });
+    var hi = -1, map = null;
+    for (var i = 0; i < Math.min(aoa.length, 10) && hi < 0; i++) { var m = {}, c = 0; (aoa[i] || []).forEach(function (h, j) { var k = NAMES[norm(h)]; if (k && !(k in m)) { m[k] = j; c++ } }); if (c >= 3) { hi = i; map = m } }
+    var pr = premiaZArkusza(X, wb) || [];
+    if (hi < 0 && pr.length) { rows = []; hi = -2 }
+    if (hi === -1) { ask("Nie rozpoznano pliku", "<p>W arkuszu „" + esc(sn) + "” nie ma nagłówków takich jak „nr oferty”, „Wartość”, „Koszty”, „IDO/ODO”.</p>", [["OK"]]); return }
+    var rows = rows || [];
+    if (hi >= 0) aoa.slice(hi + 1).forEach(function (a) {
+      var r = {}, any = false;
+      for (var k in map) {
+        var v = a[map[k]]; if (v == null || v === "") continue;
+        var col = COLS.filter(function (c) { return c.k === k })[0];
+        if (col.t === "ck") { r[k] = bool(v); if (r[k]) any = true; continue }
+        if (col.t === "num") { v = num(v); if (v == null) continue } else v = String(v).trim();
+        if (v === "") continue; r[k] = v; any = true;
+      }
+      CK.forEach(function (c) { if (!(c.k in r)) r[c.k] = false });
+      if (any && (r.nr || r.zakres || r.kwota != null || r.ido)) rows.push(r);
+    });
+    var kl = [], wy = [];
+    var dn = wb.SheetNames.filter(function (n) { return norm(n) === "dane" })[0];
+    if (dn) X.utils.sheet_to_json(wb.Sheets[dn], { header: 1, defval: null }).forEach(function (a, i) { if (!i || !a) return; a.forEach(function (v, j) { if (v == null || v === "") return; var h = norm((X.utils.sheet_to_json(wb.Sheets[dn], { header: 1 })[0] || [])[j]); if (h === "klient") kl.push(String(v).trim()); if (h === "wykonawca") wy.push(String(v).trim()) }) });
+    rows.forEach(function (r) { if (r.kli) kl.push(r.kli); if (r.wyk) wy.push(r.wyk) });
+    function merge(l, add) { add.forEach(function (x) { if (x && l.indexOf(x) < 0) l.push(x) }); l.sort(function (a, b) { return a.localeCompare(b, "pl") }) }
+    function apply(replace) {
+      if (replace) S.rows = [];
+      rows.forEach(function (r) { r.id = S.seq++; S.rows.push(r) });
+      if (pr.length) { if (replace) S.premia = []; pr.forEach(function (r) { r.id = S.seq++; S.premia.push(r) }) }
+      merge(S.klienci, kl); merge(S.wykonawcy, wy); save(); fillFilters(); render(); renderLists(); pFilters(); pRender();
+      $("sv").textContent = "Zaimportowano " + rows.length + " ofert" + (pr.length ? " i " + pr.length + " pozycji premii." : ".");
+    }
+    if (!rows.length && !pr.length) { ask("Brak ofert w pliku", "<p>W arkuszu „" + esc(sn) + "” nie znalazłem żadnych ofert.</p>", [["OK"]]); return }
+    if (!S.rows.length && !S.premia.length) { apply(true); return }
+    ask("Import z Excela", "<p>W pliku jest <b>" + rows.length + "</b> ofert" + (pr.length ? " i <b>" + pr.length + "</b> pozycji premii" : "") + ", w aplikacji jest teraz <b>" + S.rows.length + "</b> ofert i <b>" + S.premia.length + "</b> pozycji premii.</p><p>Zastąpić obecne zestawienie danymi z pliku czy dopisać oferty z pliku na końcu?</p>",
+      [["Anuluj", null, 1], ["Dopisz na końcu", function () { apply(false) }, 1], ["Zastąp", function () { apply(true) }]]);
+  }).catch(function () { ask("Nie udało się otworzyć pliku", "<p>Sprawdź, czy to plik Excela (.xlsx) i czy masz internet przy pierwszym imporcie.</p>", [["OK"]]) });
+};
+
+/* ===== Premia dla pracownika (arkusz „Premia dla pracownika”) ===== */
+var PCOLS = [
+  { k: "lp", h: "LP", t: "auto" },
+  { k: "ido", h: "IDO/ODO", t: "text", w: 200 },
+  { k: "zakres", h: "Zakres prac", t: "area", w: 320 },
+  { k: "koszt", h: "Koszty pracownicze", t: "num", w: 130 },
+  { k: "zaf", h: "Zafakturowano", t: "ck" },
+  { k: "wn", h: "Wniosek premiowy", t: "ck" },
+  { k: "uw", h: "Pracownicy", t: "text", w: 120 }
+];
+var pSortK = null, pSortD = 1;
+function pracownicy() { var a = []; S.premia.forEach(function (r) { String(r.uw || "").split(/[,;\/]+/).forEach(function (x) { x = x.trim(); if (x && a.indexOf(x) < 0) a.push(x) }) }); return a.sort(function (a, b) { return a.localeCompare(b, "pl") }) }
+function pFilters() {
+  opts($("pp"), "Pracownik: wszyscy", pracownicy().map(function (x) { return { v: x, t: x } }), true);
+  opts($("pe"), "Status: wszystkie", [{ v: "-zaf", t: "Niezafakturowane" }, { v: "+zaf", t: "Zafakturowane" }, { v: "-wn", t: "Bez wniosku premiowego" }, { v: "+wn", t: "Z wnioskiem premiowym" }, { v: "zafbezwn", t: "Zafakturowane, bez wniosku" }], true);
+}
+function pVisible() {
+  var q = $("pq").value.trim().toLowerCase(), pp = $("pp").value, pe = $("pe").value;
+  var a = S.premia.map(function (r, i) { r._lp = i + 1; return r }).filter(function (r) {
+    if (pp && String(r.uw || "").split(/[,;\/]+/).map(function (x) { return x.trim() }).indexOf(pp) < 0) return false;
+    if (pe === "zafbezwn") { if (!r.zaf || r.wn) return false } else if (pe) { var on = !!r[pe.slice(1)]; if (pe[0] === "-" ? on : !on) return false }
+    if (q && [r.ido, r.zakres, r.uw].join(" ").toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  if (pSortK) a.sort(function (x, y) {
+    var v = function (r) { var z = pSortK === "lp" ? r._lp : r[pSortK]; return typeof z === "boolean" ? (z ? 1 : 0) : z == null ? "" : z };
+    var p = v(x), q2 = v(y); return (typeof p === "number" && typeof q2 === "number" ? p - q2 : String(p).localeCompare(String(q2), "pl", { numeric: true })) * pSortD;
+  });
+  return a;
+}
+function pRender() {
+  var rows = pVisible();
+  var h = '<table class="z"><thead><tr>' + PCOLS.map(function (c) { return '<th data-s="' + c.k + '"' + (c.t === "ck" ? ' class="ck"' : "") + (c.w ? ' style="min-width:' + c.w + 'px"' : "") + ">" + esc(c.h) + (pSortK === c.k ? '<span class="ar">' + (pSortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>" }).join("") + "<th></th></tr></thead><tbody>";
+  h += rows.map(function (r) {
+    return '<tr data-pid="' + r.id + '">' + PCOLS.map(function (c) {
+      var a = ' data-pk="' + c.k + '" aria-label="' + esc(c.h) + '"';
+      if (c.k === "lp") return '<td class="ro">' + r._lp + "</td>";
+      if (c.t === "text") return "<td><input" + a + (c.k === "ido" ? ' list="pido"' : "") + ' value="' + esc(r[c.k]) + '"></td>';
+      if (c.t === "area") return '<td><textarea rows="1"' + a + ">" + esc(r[c.k]) + "</textarea></td>";
+      if (c.t === "num") return '<td class="n"><input inputmode="decimal"' + a + ' value="' + fmt(r[c.k]) + '"></td>';
+      if (c.k === "zaf" && r.zaf && r.zafWc) return '<td class="ck wc" title="Z WEBCON: Wystawiono fakturę"><input type="checkbox"' + a + " checked></td>";
+      return '<td class="ck"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
+    }).join("") + '<td class="del"><button class="s" type="button" data-pdel title="Usuń pozycję">✕</button></td></tr>';
+  }).join("");
+  h += '</tbody><tfoot><tr id="pft"></tr></tfoot></table>';
+  if (!rows.length) h += '<div class="empty">' + (S.premia.length ? "Żadna pozycja nie pasuje do filtrów." : "Brak pozycji – kliknij „+ Nowa pozycja”.") + "</div>";
+  $("pw").innerHTML = h; pTotals(rows);
+  var ids = []; S.rows.forEach(function (r) { if (r.ido && ids.indexOf(r.ido) < 0) ids.push(r.ido) }); (S.webcon ? S.webcon.rows : []).forEach(function (w) { if (ids.indexOf(w.s) < 0) ids.push(w.s) });
+  $("pido").innerHTML = ids.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("");
+}
+function pTotals(rows) {
+  rows = rows || pVisible(); var s = 0, sz = 0, sw = 0, nz = 0, nw = 0;
+  rows.forEach(function (r) { var k = r.koszt || 0; s += k; if (r.zaf) { sz += k; nz++ } if (r.wn) { sw += k; nw++ } });
+  $("pft").innerHTML = '<td></td><td>Razem: ' + rows.length + '</td><td></td><td style="text-align:right">' + fmt(s) + ' zł</td><td style="text-align:center" title="liczba / suma kosztów">' + nz + "/" + rows.length + "<br>" + fmt(sz) + ' zł</td><td style="text-align:center">' + nw + "/" + rows.length + "<br>" + fmt(sw) + " zł</td><td></td><td></td>";
+  var bez = 0; rows.forEach(function (r) { if (r.zaf && !r.wn) bez += r.koszt || 0 });
+  $("pinfo").textContent = bez ? "Zafakturowane bez wniosku premiowego: " + fmt(bez) + " zł" : "";
+}
+function pRowOf(el) { var tr = el.closest("tr[data-pid]"); if (!tr) return null; var id = +tr.dataset.pid; return S.premia.filter(function (r) { return r.id === id })[0] }
+function pUpd(t, live) {
+  var r = pRowOf(t); if (!r) return; var k = t.dataset.pk;
+  if (t.type === "checkbox") r[k] = t.checked; else if (t.inputMode === "decimal") r[k] = num(t.value); else r[k] = t.value.trim() ? t.value : null;
+  if (r[k] == null) delete r[k];
+  if (k === "ido" && r.ido && !r.zakres) { var z = S.rows.filter(function (x) { return x.ido === r.ido.trim() })[0]; if (z && z.zakres) { r.zakres = z.zakres; var ta = t.closest("tr").querySelector('[data-pk="zakres"]'); if (ta) ta.value = z.zakres } }
+  if (k === "zaf" && !r.zaf) { delete r.zafWc; var td = t.closest("td"); td.classList.remove("wc"); td.title = "" }
+  if (k === "ido" && !live && r.ido && wcZaf(r.ido) && !r.zaf) { r.zaf = true; r.zafWc = true; pRender() }
+  if (k === "wn" || (k === "ido" && !live)) syncWnp();
+  save(); pTotals(); if (!live && k === "uw") pFilters();
+}
+var pw = $("pw");
+pw.addEventListener("input", function (e) { if (e.target.dataset.pk) pUpd(e.target, true) });
+pw.addEventListener("change", function (e) { var t = e.target; if (!t.dataset.pk) return; pUpd(t); if (t.inputMode === "decimal") { var r = pRowOf(t); t.value = fmt(r[t.dataset.pk]) } });
+pw.addEventListener("focusin", function (e) { var t = e.target; if (t.inputMode === "decimal" && t.value) t.value = t.value.replace(/ /g, "") });
+pw.addEventListener("keydown", function (e) {
+  var t = e.target; if (e.key !== "Enter" || !t.dataset.pk || t.tagName === "TEXTAREA" && e.shiftKey) return;
+  e.preventDefault(); t.dispatchEvent(new Event("change", { bubbles: true }));
+  var tr = t.closest("tr"), nx = e.shiftKey ? tr.previousElementSibling : tr.nextElementSibling;
+  if (nx) { var n = nx.querySelector('[data-pk="' + t.dataset.pk + '"]'); if (n) { n.focus(); if (n.select) n.select() } } else t.blur();
+});
+pw.addEventListener("click", function (e) {
+  var th = e.target.closest("th[data-s]");
+  if (th) { var k = th.dataset.s; if (pSortK !== k) { pSortK = k; pSortD = 1 } else if (pSortD > 0) pSortD = -1; else pSortK = null; pRender(); return }
+  var b = e.target.closest("[data-pdel]"); if (!b) return;
+  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.textContent = "✕" } }, 3000); return }
+  var r = pRowOf(b); S.premia = S.premia.filter(function (x) { return x !== r }); save(); pRender();
+});
+["pq", "pp", "pe"].forEach(function (i) { $(i).addEventListener("input", function () { pRender() }) });
+function premiaZArkusza(X, wb) {
+  var sn = wb.SheetNames.filter(function (n) { return norm(n) === "premiadlapracownika" })[0]; if (!sn) return null;
+  var aoa = X.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: null, raw: true }), map = {}, PN = { idoodo: "ido", zakresprac: "zakres", kosztypracownicze: "koszt", koszty: "koszt", zafakturowano: "zaf", wniosekpremiowy: "wn", wnpremiowy: "wn", kolumna: "uw", pracownicy: "uw", pracownik: "uw", uwagi: "uw" };
+  (aoa[0] || []).forEach(function (h, j) { var k = PN[norm(h)]; if (k && !(k in map)) map[k] = j });
+  if (!("ido" in map) && !("zakres" in map)) return null;
+  var out = [];
+  aoa.slice(1).forEach(function (a) {
+    var r = { zaf: false, wn: false }, any = false;
+    for (var k in map) { var v = a[map[k]]; if (v == null || v === "") continue; if (k === "zaf" || k === "wn") { r[k] = bool(v); continue } if (k === "koszt") { v = num(v); if (v == null) continue } else v = String(v).trim(); r[k] = v; any = true }
+    if (any) out.push(r);
+  });
+  return out;
+}
+
+/* ===== Import z WEBCON (plik „Zlecenia dodatkowe (IDOODO)”) – dopasowanie po nr IDO/ODO ===== */
+function idoKey(s) { return String(s || "").replace(/\s+/g, "").toUpperCase() }
+function wcDiff(r) { return r.wc && r.wc.wart != null && Math.abs((r.kwota || 0) - r.wc.wart) > 0.005 }
+function wcKwTitle(r) { return wcDiff(r) ? "WEBCON: " + fmt(r.wc.wart) + " zł (różnica " + fmt((r.kwota || 0) - r.wc.wart) + " zł)" : r.wc && r.wc.wart != null ? "Zgodne z WEBCON" : "" }
+function wcMark(tr, r) {
+  var kw = tr.querySelector('[data-k="kwota"]'); if (kw) { var td = kw.closest("td"); td.classList.toggle("diff", wcDiff(r)); td.title = wcKwTitle(r) }
+}
+function wcRej(r) { return !!(r.wc && norm(r.wc.krok) === "odrzuconeprzezklienta") }
+$("wcb").onclick = function () { xlsx().catch(function () { }); $("wcf").click() };
+$("wcf").onchange = function () {
+  var f = this.files[0]; this.value = ""; if (!f) return;
+  Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
+    var X = p[0], wb = X.read(p[1], { type: "array", cellDates: true }), ws = wb.Sheets[wb.SheetNames[0]];
+    var aoa = X.utils.sheet_to_json(ws, { header: 1, defval: null, raw: true }), hi = -1, m = {};
+    var KOL = { sygnatura: "s", idoodo: "s", nridoodo: "s", wartosc: "w", krok: "k", datautworzenia: "d", kontrahent: "kh", zafakturowano: "z", poleceniefakturowania: "pf", nrsap: "sap" };
+    for (var i = 0; i < Math.min(aoa.length, 10) && hi < 0; i++) {
+      var t = {}; (aoa[i] || []).forEach(function (h, j) { var k = KOL[norm(h)]; if (k && !(k in t)) t[k] = j });
+      if ("s" in t && ("w" in t || "k" in t)) { hi = i; m = t }
+    }
+    if (hi < 0) { ask("To nie wygląda na plik z WEBCON", "<p>Brak kolumn „Sygnatura”, „Wartość” i „Krok” w pierwszym arkuszu.</p>", [["OK"]]); return }
+    var dt = function (v) { if (v instanceof Date) { var d = new Date(v.getTime() + 30000); return ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + d.getFullYear() + " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) } return v == null ? "" : String(v) };
+    var W = {}, lista = [];
+    aoa.slice(hi + 1).forEach(function (a) {
+      var s = a[m.s]; if (!s) return;
+      var g = function (k) { return k in m ? a[m[k]] : null };
+      var w = { s: String(s).trim(), w: num(g("w")), k: g("k") != null ? String(g("k")).trim() : "", d: dt(g("d")), z: num(g("z")), pf: g("pf") ? String(g("pf")).trim() : "", sap: g("sap") != null ? String(g("sap")).trim() : "", kh: g("kh") != null ? String(g("kh")).trim() : "" };
+      W[idoKey(s)] = w; lista.push(w);
+    });
+    var pierwszy = !S.webcon; S.webcon = { t: today(), rows: lista, map: W };
+    var dzis = today(), dop = 0, nS = 0, nW = 0, rej = [], roz = [], brak = [], uzyte = {};
+    function zastosuj(r, w) {
+      r.wc = { krok: w.k, wart: w.w, t: dzis };
+      var k = norm(w.k);
+      if (k === "zlecenieotwarte") { if (!r.aS) nS++; r.aS = true }
+      if (k === "decyzjaklienta") { if (!r.aW) nW++; r.aW = true }
+      if (k === "odrzuconeprzezklienta") rej.push(r);
+      if (wcDiff(r)) roz.push(r);
+    }
+    S.rows.forEach(function (r) {
+      var w = r.ido && W[idoKey(r.ido)]; if (!w) { if (r.ido) brak.push(r); return }
+      uzyte[idoKey(r.ido)] = 1; dop++; zastosuj(r, w);
+    });
+    /* brakujące zlecenia z WEBCON jako nowe wiersze zestawienia (bez anulowanych przy wprowadzaniu) */
+    var anul = function (w) { return norm(w.k).indexOf("anulowane") >= 0 };
+    var doDodania = lista.filter(function (w) { return !uzyte[idoKey(w.s)] && !anul(w) }).reverse();
+    function dodajBrakujace(naPoczatek) {
+      var nowe = [];
+      doDodania.forEach(function (w) {
+        var r = { id: S.seq++, ido: w.s, aS: false, aW: false, zam: false, wyko: false, prot: false, pwf: false, wnp: false };
+        if (w.w != null) r.kwota = w.w;
+        var z = zakresIdo(w.s); if (z) r.zakres = z;
+        var kl = S.klienci.filter(function (x) { return w.kh && norm(w.kh).indexOf(norm(x)) >= 0 })[0]; if (kl) r.kli = kl;
+        nowe.push(r); uzyte[idoKey(w.s)] = 1; zastosuj(r, w);
+      });
+      S.rows = naPoczatek ? nowe.concat(S.rows) : S.rows.concat(nowe);
+      syncWnp();
+      return doDodania.length;
+    }
+    var dodano = 0; if (pierwszy && doDodania.length) dodano = dodajBrakujace(true);
+    /* premia: Zafakturowano z WEBCON, potem Wn. premiowy do zestawienia */
+    var nZ = 0;
+    S.premia.forEach(function (r) { if (r.ido && wcZaf(r.ido) && !r.zaf) { r.zaf = true; r.zafWc = true; nZ++ } else if (r.ido && wcZaf(r.ido)) r.zafWc = true });
+    var nWn = syncWnp();
+    var nowe = Object.keys(W).filter(function (k) { return !uzyte[k] }).map(function (k) { return W[k] });
+    save(); fillFilters(); render(); pFilters(); pRender(); iFilters(); iRender();
+    var li = function (l, f) { return "<ul style=\"margin:4px 0 8px;padding-left:18px;font-size:13px;max-height:160px;overflow:auto\">" + l.map(f).join("") + "</ul>" };
+    var nf = lista.filter(function (w) { var p = pfInfo(w.pf); return p && p.k === "fv" }).length, np = lista.filter(function (w) { var p = pfInfo(w.pf); return p && p.k === "pwf" }).length;
+    var h = (dodano ? "<p><b>Pierwsze wczytanie – dodano na początku zestawienia ofert " + dodano + " brakujących zleceń</b> (bez numeru oferty; IDO/ODO, wartość, krok i klient z WEBCON).</p>" : "") + "<p>Wczytano <b>" + lista.length + "</b> zleceń (faktura: " + nf + ", PWF: " + np + ") – są w zakładce „Zestawienie IDO/ODO”.</p>" +
+      "<p>Dopasowano po IDO/ODO <b>" + dop + "</b> z " + S.rows.length + " ofert.<br>Zaznaczono <b>Akcep. SINGU</b> (Zlecenie otwarte): " + nS + " nowych<br>Zaznaczono <b>Akcep. WEBCON</b> (Decyzja klienta): " + nW + " nowych<br>Odrzucone przez klienta (wiersz na czerwono): <b>" + rej.length + "</b></p>" +
+      "<p>Premia dla pracownika – zaznaczono <b>Zafakturowano</b>: " + nZ + " nowych<br>Zestawienie ofert – zmieniono <b>Wn. premiowy</b> według premii: " + nWn + "</p>";
+    if (roz.length) h += "<p><b>Różna wartość niż w WEBCON: " + roz.length + "</b></p>" + li(roz, function (r) { return "<li>" + esc(r.ido) + ": zestawienie " + fmt(r.kwota) + " zł, WEBCON " + fmt(r.wc.wart) + " zł</li>" });
+    else h += "<p>Wartości zgodne z WEBCON ✓</p>";
+    if (nowe.length) h += "<details><summary>Zlecenia z WEBCON bez oferty w zestawieniu: " + nowe.length + "</summary>" + li(nowe, function (w) { return "<li>" + esc(w.s) + " – " + esc(w.k) + (w.w != null ? ", " + fmt(w.w) + " zł" : "") + "</li>" }) + "</details>";
+    if (brak.length) h += "<details><summary>Oferty z IDO/ODO, którego nie ma w pliku: " + brak.length + "</summary>" + li(brak, function (r) { return "<li>" + esc(r.ido) + "</li>" }) + "</details>";
+    var b = [["OK"]];
+    if (!dodano && doDodania.length) b.unshift(["Dodaj brakujące na końcu zestawienia (" + doDodania.length + ")", function () { var n = dodajBrakujace(false); save(); fillFilters(); render(); $("sv").textContent = "Dodano " + n + " zleceń z WEBCON do zestawienia." }, 1]);
+    if (roz.length) b.unshift(["Przepisz wartości z WEBCON", function () { roz.forEach(function (r) { r.kwota = r.wc.wart }); save(); render(); $("sv").textContent = "Przepisano " + roz.length + " wartości z WEBCON." }, 1]);
+    ask("Import z WEBCON", h, b);
+  }).catch(function (e) { console.error(e); ask("Nie udało się otworzyć pliku", "<p>Sprawdź, czy to plik Excela (.xlsx) i czy masz internet przy pierwszym imporcie.</p>", [["OK"]]) });
+};
+
+/* ===== Zestawienie IDO/ODO (dane z ostatniego importu WEBCON) ===== */
+function pfInfo(v) {
+  var s = String(v || ""), m = /"([^"]*)"/.exec(s), t = m ? m[1] : s.trim(), st = /\[([^\]]+)\]/.exec(t);
+  var n = norm(st ? st[1] : t), nr = t.replace(/\s*\[[^\]]*\]\s*/, "").trim();
+  if (!t) return null;
+  if (n.indexOf("dozafakturowania") >= 0) return { k: "pwf", txt: "Wystawiono PWF", nr: nr, raw: t };
+  if (n.indexOf("zafakturowan") >= 0) return { k: "fv", txt: "Wystawiono fakturę", nr: nr, raw: t };
+  return { k: "", txt: st ? st[1] : t, nr: nr, raw: t };
+}
+function wcZaf(ido) { var w = S.webcon && S.webcon.map && S.webcon.map[idoKey(ido)]; return !!(w && w.pf && pfInfo(w.pf) && pfInfo(w.pf).k === "fv") }
+function wcFind(ido) { return S.webcon && S.webcon.map ? S.webcon.map[idoKey(ido)] : null }
+var ICOLS = [
+  { k: "s", h: "Sygnatura (IDO/ODO)" }, { k: "zak", h: "Zakres prac (z zestawienia)" }, { k: "w", h: "Wartość", n: 1 }, { k: "k", h: "Krok" },
+  { k: "d", h: "Data utworzenia" }, { k: "z", h: "Zafakturowano", n: 1 }, { k: "pf", h: "Polecenie Fakturowania" }, { k: "sap", h: "Nr SAP" }
+];
+var iSortK = null, iSortD = 1;
+function zakresIdo(ido) { var k = idoKey(ido), r = S.rows.filter(function (x) { return idoKey(x.ido) === k && x.zakres })[0]; if (r) return r.zakres; var p = S.premia.filter(function (x) { return idoKey(x.ido) === k && x.zakres })[0]; return p ? p.zakres : "" }
+function iFilters() {
+  var ks = []; (S.webcon ? S.webcon.rows : []).forEach(function (w) { if (w.k && ks.indexOf(w.k) < 0) ks.push(w.k) });
+  opts($("ik"), "Krok: wszystkie", ks.sort().map(function (x) { return { v: x, t: x } }), true);
+  opts($("if"), "Fakturowanie: wszystkie", [{ v: "fv", t: "Wystawiono fakturę" }, { v: "pwf", t: "Wystawiono PWF" }, { v: "brak", t: "Bez polecenia fakturowania" }], true);
+}
+function iRender() {
+  var W = S.webcon;
+  $("iinfo").textContent = W ? "Import z WEBCON: " + W.t + " · " + W.rows.length + " zleceń" : "";
+  if (!W || !W.rows.length) { $("iw").innerHTML = '<div class="empty">Brak danych – kliknij „Import z WEBCON” i wybierz plik wyeksportowany z WEBCON („Zlecenia dodatkowe (IDOODO)”).</div>'; return }
+  var q = $("iq").value.trim().toLowerCase(), fk = $("ik").value, ff = $("if").value;
+  var rows = W.rows.map(function (w, i) { w._i = i; w.zak = zakresIdo(w.s); return w }).filter(function (w) {
+    if (fk && w.k !== fk) return false;
+    var p = pfInfo(w.pf); if (ff === "brak" ? p : ff && (!p || p.k !== ff)) return false;
+    if (q && [w.s, w.k, w.zak, w.pf, w.sap].join(" ").toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  if (iSortK) rows.sort(function (a, b) { var x = a[iSortK], y = b[iSortK]; x = x == null ? "" : x; y = y == null ? "" : y; return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "pl", { numeric: true })) * iSortD });
+  var sw = 0, sz = 0, nf = 0, np = 0;
+  var h = '<table class="z"><thead><tr>' + ICOLS.map(function (c) { return '<th data-s="' + c.k + '">' + esc(c.h) + (iSortK === c.k ? '<span class="ar">' + (iSortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>" }).join("") + "</tr></thead><tbody>";
+  h += rows.map(function (w) {
+    sw += w.w || 0; sz += w.z || 0; var p = pfInfo(w.pf); if (p && p.k === "fv") nf++; if (p && p.k === "pwf") np++;
+    var rej = norm(w.k) === "odrzuconeprzezklienta";
+    return "<tr" + (rej ? ' class="rej"' : "") + ">" +
+      '<td class="ro tx" style="white-space:nowrap">' + esc(w.s) + "</td>" +
+      '<td class="ro tx" style="white-space:normal;min-width:240px">' + esc(w.zak) + "</td>" +
+      '<td class="ro n tx">' + fmt(w.w) + "</td>" +
+      '<td class="ro tx">' + esc(w.k) + "</td>" +
+      '<td class="ro tx">' + esc(w.d || "") + "</td>" +
+      '<td class="ro n tx">' + (w.z != null ? fmt(w.z) : "") + "</td>" +
+      (p ? '<td class="ro pf ' + p.k + '" title="' + esc(p.raw) + '">' + esc(p.txt) + (p.nr ? '<small>' + esc(p.nr) + "</small>" : "") + "</td>" : '<td class="ro"></td>') +
+      '<td class="ro tx">' + esc(w.sap || "") + "</td></tr>";
+  }).join("");
+  h += '</tbody><tfoot><tr><td>Razem: ' + rows.length + '</td><td></td><td style="text-align:right">' + fmt(sw) + ' zł</td><td></td><td></td><td style="text-align:right">' + fmt(sz) + ' zł</td><td>Faktura: ' + nf + " · PWF: " + np + "</td><td></td></tr></tfoot></table>";
+  if (!rows.length) h += '<div class="empty">Żadne zlecenie nie pasuje do filtrów.</div>';
+  $("iw").innerHTML = h;
+}
+$("iw").addEventListener("click", function (e) { var th = e.target.closest("th[data-s]"); if (!th) return; var k = th.dataset.s; if (iSortK !== k) { iSortK = k; iSortD = 1 } else if (iSortD > 0) iSortD = -1; else iSortK = null; iRender() });
+["iq", "ik", "if"].forEach(function (i) { $(i).addEventListener("input", iRender) });
+$("iwcb").onclick = function () { $("wcb").click() };
+
+/* Wn. premiowy w zestawieniu ofert = Wniosek premiowy z zakładki „Premia dla pracownika” (po IDO/ODO) */
+function premiaWn(ido) { var k = idoKey(ido), l = S.premia.filter(function (p) { return p.ido && idoKey(p.ido) === k }); return l.length ? l.some(function (p) { return p.wn }) : null }
+function syncWnp() { var n = 0; S.rows.forEach(function (r) { if (!r.ido) return; var v = premiaWn(r.ido); if (v === null) return; if (!!r.wnp !== v) n++; r.wnp = v }); return n }
+
+/* Wybór IDO/ODO przy dodawaniu pozycji premii */
+function idoLista() {
+  var m = {}, l = [];
+  var add = function (s, krok, w) { if (!s) return; var k = idoKey(s); if (!m[k]) { m[k] = { s: String(s).trim(), k: "", w: null }; l.push(m[k]) } if (krok) m[k].k = krok; if (w != null) m[k].w = w };
+  S.rows.forEach(function (r) { add(r.ido, r.wc && r.wc.krok, r.kwota) });
+  (S.webcon ? S.webcon.rows : []).forEach(function (w) { add(w.s, w.k, w.w) });
+  l.forEach(function (x) { x.zak = zakresIdo(x.s); x.jest = S.premia.some(function (p) { return idoKey(p.ido) === idoKey(x.s) }) });
+  return l.sort(function (a, b) { return b.s.localeCompare(a.s, "pl", { numeric: true }) });
+}
+function nowaPremia(ido) {
+  var r = { id: S.seq++, zaf: false, wn: false }; if ($("pp").value) r.uw = $("pp").value;
+  if (ido) { r.ido = ido; var z = zakresIdo(ido); if (z) r.zakres = z; if (wcZaf(ido)) { r.zaf = true; r.zafWc = true } }
+  S.premia.push(r); $("pq").value = ""; $("pe").value = ""; save(); pFilters(); pRender();
+  var tr = pw.querySelector('tr[data-pid="' + r.id + '"]'); if (tr) { tr.scrollIntoView({ block: "center" }); tr.querySelector('[data-pk="' + (ido ? "koszt" : "ido") + '"]').focus() }
+}
+$("padd").onclick = function () {
+  var L = idoLista();
+  ask("Nowa pozycja premii", '<input type="search" id="isq" placeholder="Szukaj nr IDO/ODO albo zakresu…" style="width:100%"><div id="isl" style="max-height:52vh;overflow:auto;margin-top:8px"></div>', [["Anuluj", null, 1], ["Bez numeru – wpiszę ręcznie", function () { nowaPremia(null) }, 1]]);
+  var draw = function () {
+    var q = $("isq").value.trim().toLowerCase(), f = L.filter(function (x) { return !q || (x.s + " " + x.zak + " " + x.k).toLowerCase().indexOf(q) >= 0 }).slice(0, 200);
+    $("isl").innerHTML = f.map(function (x, i) { return '<button type="button" class="o" data-ii="' + L.indexOf(x) + '" style="display:block;width:100%;text-align:left;margin:0 0 6px;padding:8px 10px;color:var(--tx)"><b>' + esc(x.s) + "</b>" + (x.jest ? ' <span class="note" style="margin:0">· już jest w premii</span>' : "") + '<br><span class="note" style="margin:0">' + esc(x.zak || "brak zakresu w zestawieniu") + (x.k ? " · " + esc(x.k) : "") + "</span></button>" }).join("") || '<p class="note">Nic nie pasuje.</p>';
+  };
+  $("isq").oninput = draw; draw(); setTimeout(function () { $("isq").focus() }, 50);
+  $("isl").onclick = function (e) { var b = e.target.closest("[data-ii]"); if (!b) return; $("ov").hidden = true; nowaPremia(L[+b.dataset.ii].s) };
+};
+
+/* ===== Statystyki ===== */
+var MIES = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"];
+function rowMies(r) {
+  var p = parseNr(r.nr); if (p) return p.rr + "-" + p.mm;
+  var w = r.ido && wcFind(r.ido), m = w && /(\d{2})\.(\d{2})\.(\d{4})/.exec(w.d || ""); return m ? m[3] + "-" + m[2] : "";
+}
+function miesTxt(k) { if (!k) return "bez daty"; var x = k.split("-"); return MIES[+x[1] - 1] + " " + x[0] }
+function zl(n) { return fmt(n || 0).replace(/,\d\d$/, "") + " zł" }
+function sFilters() {
+  var lata = []; S.rows.forEach(function (r) { var m = rowMies(r); if (m && lata.indexOf(m.slice(0, 4)) < 0) lata.push(m.slice(0, 4)) });
+  opts($("sy"), "Rok: wszystkie", lata.sort().reverse().map(function (x) { return { v: x, t: x } }), true);
+  var kl = []; S.rows.forEach(function (r) { if (r.kli && kl.indexOf(r.kli) < 0) kl.push(r.kli) });
+  opts($("sk"), "Klient: wszyscy", kl.sort().map(function (x) { return { v: x, t: x } }), true);
+}
+function agg(l) {
+  var a = { n: l.length, w: 0, wk: 0, k: 0, nk: 0, wyk: 0, wykW: 0, fv: 0, fvW: 0, pwf: 0, pwfW: 0, rej: 0, rejW: 0 };
+  l.forEach(function (r) {
+    var w = r.kwota || 0; a.w += w;
+    if (r.koszty != null) { a.wk += w; a.k += r.koszty; a.nk++ }
+    if (r.wyko) { a.wyk++; a.wykW += w }
+    var x = r.ido && wcFind(r.ido), p = x && pfInfo(x.pf);
+    if (p && p.k === "fv") { a.fv++; a.fvW += x.z != null ? x.z : w } else if (p && p.k === "pwf") { a.pwf++; a.pwfW += w }
+    if (wcRej(r)) { a.rej++; a.rejW += w }
+  });
+  a.zysk = a.wk - a.k; a.m = a.wk ? a.zysk / a.wk : null; return a;
+}
+function sRender() {
+  var y = $("sy").value, kl = $("sk").value;
+  var L = S.rows.filter(function (r) { var m = rowMies(r); if (y && m.slice(0, 4) !== y) return false; if (kl && r.kli !== kl) return false; return true });
+  var A = agg(L), el = $("sw");
+  if (!L.length) { el.innerHTML = '<div class="empty">Brak ofert dla wybranych filtrów.</div>'; return }
+  var tile = function (t, v, s, cls) { return '<div class="kp' + (cls ? " " + cls : "") + '"><span>' + t + "</span><b>" + v + "</b>" + (s ? "<small>" + s + "</small>" : "") + "</div>" };
+  var h = '<div class="kps">' +
+    tile("Wartość ofert z kosztami", zl(A.wk), A.nk + " ofert z wpisanymi kosztami", "hero") +
+    tile("Suma kosztów", zl(A.k), "") +
+    tile("Zysk", zl(A.zysk), "marża " + (A.m == null ? "—" : pct(A.m)), A.m == null ? "" : A.m < 0.1 ? "lo" : A.m >= 0.2 ? "hi" : "") +
+    tile("Wartość wszystkich ofert", zl(A.w), A.n + " ofert · średnio " + zl(A.n ? A.w / A.n : 0)) +
+    tile("Wykonane prace", A.wyk + " szt.", zl(A.wykW)) +
+    tile("Zafakturowane (WEBCON)", zl(A.fvW), A.fv + " zleceń · PWF: " + A.pwf + " (" + zl(A.pwfW) + ")") +
+    tile("Odrzucone przez klienta", A.rej + " szt.", zl(A.rejW)) +
+    "</div>";
+  // miesiące
+  var M = {}; L.forEach(function (r) { var k = rowMies(r); (M[k] = M[k] || []).push(r) });
+  var mk = Object.keys(M).sort(function (a, b) { return a === "" ? 1 : b === "" ? -1 : a.localeCompare(b) });
+  var MA = mk.map(function (k) { return { k: k, a: agg(M[k]) } }), mx = 1;
+  MA.forEach(function (x) { mx = Math.max(mx, x.a.wk, x.a.k) });
+  h += '<section><h2>Wartość ofert z kosztami i koszty w miesiącach</h2><div class="lg"><i style="background:var(--s1)"></i>Wartość ofert z kosztami<i style="background:var(--s2)"></i>Koszty</div><div class="mch">' +
+    MA.filter(function (x) { return x.k }).map(function (x) {
+      return '<div class="mc" title="' + esc(miesTxt(x.k)) + "\nWartość z kosztami: " + zl(x.a.wk) + "\nKoszty: " + zl(x.a.k) + "\nZysk: " + zl(x.a.zysk) + (x.a.m == null ? "" : " (" + pct(x.a.m) + ")") + '"><div class="bs"><div class="b1" style="height:' + (x.a.wk / mx * 100) + '%"></div><div class="b2" style="height:' + (x.a.k / mx * 100) + '%"></div></div><small>' + esc(MIES[+x.k.slice(5) - 1].slice(0, 3) + " ’" + x.k.slice(2, 4)) + "</small><b>" + zl(x.a.wk) + "</b></div>";
+    }).join("") + "</div></section>";
+  h += '<section><h2>Podsumowanie miesięczne</h2><div class="tw" style="max-height:none;min-height:0"><table class="z st"><thead><tr><th>Miesiąc</th><th>Oferty</th><th>Wartość ofert</th><th>Wartość z kosztami</th><th>Koszty</th><th>Zysk</th><th>Marża</th><th>Wykonane</th><th>Zafakturowano</th></tr></thead><tbody>' +
+    MA.map(function (x) { var a = x.a; return "<tr><td>" + esc(miesTxt(x.k)) + '</td><td class="n">' + a.n + '</td><td class="n">' + fmt(a.w) + '</td><td class="n">' + fmt(a.wk) + '</td><td class="n">' + fmt(a.k) + '</td><td class="n">' + fmt(a.zysk) + '</td><td class="n' + (a.m == null ? "" : a.m < 0.1 ? " lo" : a.m >= 0.2 ? " hi" : "") + '">' + pct(a.m) + '</td><td class="n">' + a.wyk + '</td><td class="n">' + fmt(a.fvW) + "</td></tr>" }).join("") +
+    '</tbody><tfoot><tr><td>Razem</td><td class="n">' + A.n + '</td><td class="n">' + fmt(A.w) + '</td><td class="n">' + fmt(A.wk) + '</td><td class="n">' + fmt(A.k) + '</td><td class="n">' + fmt(A.zysk) + '</td><td class="n">' + pct(A.m) + '</td><td class="n">' + A.wyk + '</td><td class="n">' + fmt(A.fvW) + "</td></tr></tfoot></table></div></section>";
+  // etapy
+  var E = [["Wszystkie oferty", function () { return true }]].concat(CK.map(function (c) { return [c.h, function (r) { return r[c.k] }] }));
+  h += '<div class="two"><section><h2>Etapy realizacji</h2>' + E.map(function (e) {
+    var l = L.filter(e[1]), w = 0; l.forEach(function (r) { w += r.kwota || 0 });
+    return '<div class="hb" title="' + esc(e[0]) + ": " + l.length + " ofert, " + zl(w) + '"><span>' + esc(e[0]) + '</span><div><i style="width:' + (l.length / L.length * 100) + '%"></i></div><b>' + l.length + "</b><small>" + zl(w) + "</small></div>";
+  }).join("") + "</section>";
+  // klienci
+  var K = {}; L.forEach(function (r) { var k = r.kli || "(bez klienta)"; (K[k] = K[k] || []).push(r) });
+  var KA = Object.keys(K).map(function (k) { return { k: k, a: agg(K[k]) } }).sort(function (a, b) { return b.a.w - a.a.w });
+  h += '<section><h2>Klienci</h2><table class="z st"><thead><tr><th>Klient</th><th>Oferty</th><th>Wartość</th><th>Marża</th></tr></thead><tbody>' +
+    KA.map(function (x) { return "<tr><td>" + esc(x.k) + '</td><td class="n">' + x.a.n + '</td><td class="n">' + fmt(x.a.w) + '</td><td class="n">' + pct(x.a.m) + "</td></tr>" }).join("") + "</tbody></table>";
+  var Wy = {}; L.forEach(function (r) { if (r.wyk) (Wy[r.wyk] = Wy[r.wyk] || []).push(r) });
+  var WA = Object.keys(Wy).map(function (k) { return { k: k, a: agg(Wy[k]) } }).sort(function (a, b) { return b.a.k - a.a.k });
+  if (WA.length) h += '<h2 style="margin-top:16px">Wykonawcy</h2><table class="z st"><thead><tr><th>Wykonawca</th><th>Prace</th><th>Koszty</th><th>Wartość</th></tr></thead><tbody>' +
+    WA.map(function (x) { return "<tr><td>" + esc(x.k) + '</td><td class="n">' + x.a.n + '</td><td class="n">' + fmt(x.a.k) + '</td><td class="n">' + fmt(x.a.wk) + "</td></tr>" }).join("") + "</tbody></table>";
+  h += "</section></div>";
+  // premie
+  var P = {}; S.premia.forEach(function (r) { var l = String(r.uw || "").split(/[,;\/]+/).map(function (x) { return x.trim() }).filter(Boolean); if (!l.length) l = ["(bez przypisania)"]; l.forEach(function (x) { var o = P[x] = P[x] || { n: 0, k: 0, z: 0, w: 0 }; o.n++; o.k += r.koszt || 0; if (r.zaf) o.z += r.koszt || 0; if (r.wn) o.w += r.koszt || 0 }) });
+  var pk = Object.keys(P).sort(function (a, b) { return P[b].k - P[a].k });
+  if (pk.length) h += '<section><h2>Premia dla pracownika</h2><table class="z st"><thead><tr><th>Pracownik</th><th>Pozycje</th><th>Koszty pracownicze</th><th>Zafakturowane</th><th>Z wnioskiem premiowym</th></tr></thead><tbody>' +
+    pk.map(function (k) { var o = P[k]; return "<tr><td>" + esc(k) + '</td><td class="n">' + o.n + '</td><td class="n">' + fmt(o.k) + '</td><td class="n">' + fmt(o.z) + '</td><td class="n">' + fmt(o.w) + "</td></tr>" }).join("") + '</tbody></table><p class="note">Pozycje przypisane kilku pracownikom liczą się u każdego z nich. Ta tabela nie zależy od filtrów roku i klienta.</p></section>';
+  el.innerHTML = h;
+}
+["sy", "sk"].forEach(function (i) { $(i).addEventListener("input", sRender) });
+
+/* ===== Formularz nowej oferty ===== */
+var LOGO = "data:image/jpeg;base64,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";
+var UKEY = "zestawienie-ofert-ustawienia", DKEY = "zestawienie-ofert-szkic";
+var DOM = {
+  plat: "Przelew 14 dni", term: "do ustalenia", zwrot: "Szanowni Państwo,",
+  uwagi: "Podane ceny nie zawierają podatku VAT, oraz kosztów ewentualnych innych napraw.\nOferta obejmuje prowadzenie prac w dni robocze w godzinach 8:00 – 16:00\nOferta nie obejmuje kosztów mediów zużytych do realizacji prac\nWycena nie obejmuje kosztów elementów uszkodzonych czy materiałów eksploatacyjnych nie ujętych w powyższej kalkulacji",
+  wazn: "30 dni", gmat: "producenta", grob: "12 miesięcy", kon: "Prosimy o przysłanie zamówienia zgodnie z ofertą.",
+  od: "Rafał Kowalewski", tel: "48 666 078 997", mail: "rafal.kowalewski@vinci-facilities.pl",
+  stan: "Kierownik techniczny obiektu", fpod: "VINCI Facilities Polska Sp. z o.o.",
+  nagl: "VINCI Facilities Polska Sp. z o.o.\nul. Domaniewska 32\n02-672 Warszawa\nNIP 701-024-95-78\nFax +48 22 567 64 01"
+};
+var POLA = ["data", "nr", "osoba", "frm", "firma", "adr1", "adr2", "plat", "term", "miej", "zwrot", "wstep", "uwagi", "czas", "wazn", "gmat", "grob", "kon", "od", "tel", "mail", "stan", "fpod", "nagl", "zak", "koszt", "singu", "ido", "kli", "wyk"];
+var STALE = ["plat", "term", "zwrot", "uwagi", "wazn", "gmat", "grob", "kon", "od", "tel", "mail", "stan", "fpod", "nagl"];
+var JM = ["szt.", "m.", "m²", "kpl", "kg", "godz.", "usł."];
+var fRow = null, nrRecznie = false, kosztRecznie = false;
+function isoDzis() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) }
+function ust() { var u = {}; try { u = JSON.parse(localStorage.getItem(UKEY) || "{}") } catch (e) { } var o = {}; STALE.forEach(function (k) { o[k] = u[k] != null ? u[k] : DOM[k] }); return o }
+function f2(n) { return (Math.round((n || 0) * 100) / 100).toFixed(2).replace(".", ",") }
+function pozRow(p) {
+  if (!p) { var l = getPozSafe(); p = { s: "", q: 1, u: "szt.", c: null, d: null, n: l.length ? l[l.length - 1].n : null } }
+  return '<tr><td><textarea data-p="s" rows="1" placeholder="Specyfikacja prac">' + esc(p.s) + '</textarea></td><td class="q"><input data-p="q" inputmode="decimal" placeholder="Ilość" value="' + esc(p.q == null ? "" : String(p.q).replace(".", ",")) + '"></td>' +
+    '<td class="u"><input data-p="u" list="o_jm" placeholder="J.M." value="' + esc(p.u) + '"></td><td class="d"><input data-p="d" inputmode="decimal" placeholder="Cena dostawcy" value="' + (p.d == null ? "" : f2(p.d)) + '"></td><td class="n"><input data-p="n" inputmode="decimal" placeholder="Narzut %" value="' + (p.n == null ? "" : String(p.n).replace(".", ",")) + '"></td><td class="c"><input data-p="c" inputmode="decimal" placeholder="Cena netto" value="' + (p.c == null ? "" : f2(p.c)) + '"></td><td class="v"></td><td><button class="s" type="button" data-px title="Usuń pozycję">✕</button></td></tr>';
+}
+function getPoz() {
+  return Array.prototype.map.call($("o_poz").rows, function (tr) {
+    var g = function (k) { return tr.querySelector('[data-p="' + k + '"]').value };
+    return { s: g("s").trim(), q: num(g("q")), u: g("u").trim(), d: num(g("d")), n: num(g("n")), c: num(g("c")) };
+  });
+}
+function getPozSafe() { try { return $("o_poz").rows.length ? getPoz() : [] } catch (e) { return [] } }
+function przelicz(tr) {
+  var g = function (k) { return tr.querySelector('[data-p="' + k + '"]') }, dd = num(g("d").value), n = num(g("n").value);
+  if (dd == null) return;
+  g("c").value = f2(Math.round(dd * (1 + (n || 0) / 100) * 100) / 100);
+}
+function kosztDost() { var s = 0, any = false; getPoz().forEach(function (p) { if (p.d != null) { any = true; s += (p.q || 0) * p.d } }); return any ? Math.round(s * 100) / 100 : null }
+function pokazMarze(s) {
+  if (s == null) { s = 0; getPoz().forEach(function (p) { s += (p.q || 0) * (p.c || 0) }) }
+  var k = num($("o_koszt").value), m = s && k != null ? (s - k) / s : null, el = $("o_marza");
+  el.value = m == null ? "" : pct(m) + "  (" + fmt(s - k) + " zł)";
+  el.style.color = m == null ? "" : m < 0.1 ? "var(--no)" : m >= 0.2 ? "var(--ok)" : "";
+}
+function kosztAuto() { if (kosztRecznie) return; var k = kosztDost(); if (k != null) $("o_koszt").value = f2(k); pokazMarze() }
+function sumuj() {
+  var s = 0;
+  Array.prototype.forEach.call($("o_poz").rows, function (tr, i) { var p = getPoz()[i], w = (p.q || 0) * (p.c || 0); s += w; tr.querySelector(".v").textContent = fmt(w) });
+  $("o_suma").textContent = fmt(s) + " zł"; s = Math.round(s * 100) / 100; pokazMarze(s); return s;
+}
+function getForm() { var o = {}; POLA.forEach(function (k) { o[k] = $("o_" + k).value }); o.poz = getPoz(); o.nrRecznie = nrRecznie; o.kosztRecznie = kosztRecznie; return o }
+function putForm(o) {
+  POLA.forEach(function (k) { if (k !== "kli" && k !== "wyk") $("o_" + k).value = o[k] == null ? "" : o[k] });
+  var sel = function (id, l, v) { var a = S[l].slice(); if (v && a.indexOf(v) < 0) a.push(v); $(id).innerHTML = '<option value=""></option>' + a.map(function (x) { return "<option" + (x === v ? " selected" : "") + ">" + esc(x) + "</option>" }).join("") };
+  sel("o_kli", "klienci", o.kli); sel("o_wyk", "wykonawcy", o.wyk);
+  var p = o.poz && o.poz.length ? o.poz : [null];
+  $("o_poz").innerHTML = ""; p.forEach(function (x) { $("o_poz").insertAdjacentHTML("beforeend", pozRow(x)) }); nrRecznie = !!o.nrRecznie; kosztRecznie = o.kosztRecznie != null ? !!o.kosztRecznie : !!(o.koszt && kosztDost() == null); sumuj();
+}
+function odbiorcy() {
+  var seen = {}, l = [];
+  S.rows.slice().reverse().forEach(function (r) { var o = r.of; if (!o || !(o.firma || o.osoba)) return; var k = [o.osoba, o.frm, o.firma, o.adr1, o.adr2].join("|"); if (seen[k]) return; seen[k] = 1; l.push(o) });
+  $("o_odb").innerHTML = '<option value="">' + (l.length ? "— wybierz —" : "— brak zapisanych ofert z odbiorcą —") + "</option>" + l.map(function (o, i) { return '<option value="' + i + '">' + esc([o.firma, o.osoba].filter(Boolean).join(" – ")) + "</option>" }).join("");
+  $("o_odb").onchange = function () { var o = l[+this.value]; if (!o) return; ["osoba", "frm", "firma", "adr1", "adr2", "miej", "kli"].forEach(function (k) { if (k === "kli") { if (o.kli) $("o_kli").value = o.kli } else $("o_" + k).value = o[k] || "" }); draftF() };
+}
+function openForm(r) {
+  fRow = r || null; var o, d = null;
+  if (r && r.of) o = JSON.parse(JSON.stringify(r.of));
+  else if (r) {
+    var p = parseNr(r.nr);
+    o = ust(); o.nr = r.nr || ""; o.data = p ? p.rr + "-" + p.mm + "-" + p.dd : isoDzis(); o.zak = r.zakres || ""; o.wstep = r.zakres ? "Poniżej przedstawiamy ofertę na " + r.zakres : "";
+    o.poz = r.kwota != null ? [{ s: r.zakres || "", q: 1, u: "szt.", c: r.kwota }] : []; o.koszt = r.koszty != null ? f2(r.koszty) : "";
+    o.kli = r.kli; o.wyk = r.wyk; o.singu = r.singu || ""; o.ido = r.ido || ""; o.nrRecznie = !!r.nr;
+  } else {
+    try { d = JSON.parse(localStorage.getItem(DKEY) || "null") } catch (e) { }
+    o = d || ust(); if (!d) { o.data = isoDzis(); o.poz = [] }
+  }
+  putForm(o);
+  if (!r && !nrRecznie) $("o_nr").value = nextNr($("o_data").value);
+  odbiorcy();
+  $("fot").textContent = r ? "Oferta " + (r.nr || "") : "Nowa oferta";
+  $("fmsg").textContent = d ? "Przywrócono niedokończoną ofertę." : "";
+  $("fo").hidden = false; $("fbar").hidden = false; $("fo").scrollTop = 0; document.body.style.overflow = "hidden";
+}
+function closeForm() { $("fo").hidden = true; $("fbar").hidden = true; document.body.style.overflow = ""; fRow = null }
+function draftF() { if (fRow) return; try { localStorage.setItem(DKEY, JSON.stringify(getForm())) } catch (e) { } }
+function zapamietaj(o) { var u = {}; STALE.forEach(function (k) { u[k] = o[k] }); try { localStorage.setItem(UKEY, JSON.stringify(u)) } catch (e) { } }
+$("fo").addEventListener("input", function (e) {
+  var t = e.target;
+  if (t.id === "o_nr") nrRecznie = !!t.value.trim();
+  if (t.id === "o_data" && !nrRecznie) $("o_nr").value = nextNr(t.value, fRow);
+  if (t.id === "o_koszt") { kosztRecznie = !!t.value.trim(); if (!kosztRecznie) kosztAuto(); pokazMarze() }
+  if (t.dataset.p === "d" || t.dataset.p === "n") przelicz(t.closest("tr"));
+  if (t.dataset.p) { sumuj(); kosztAuto() }
+  draftF();
+});
+$("fo").addEventListener("change", function (e) { var t = e.target; if (t.dataset.p === "c" || t.dataset.p === "d" || t.id === "o_koszt") { var n = num(t.value); t.value = n == null ? "" : f2(n) } draftF() });
+$("o_dodaj").onclick = function () { $("o_poz").insertAdjacentHTML("beforeend", pozRow()); sumuj(); $("o_poz").lastElementChild.querySelector("textarea").focus(); draftF() };
+$("o_poz").addEventListener("click", function (e) { var b = e.target.closest("[data-px]"); if (!b) return; b.closest("tr").remove(); if (!$("o_poz").rows.length) $("o_poz").insertAdjacentHTML("beforeend", pozRow()); sumuj(); kosztAuto(); draftF() });
+$("o_zam").onclick = closeForm;
+document.body.insertAdjacentHTML("beforeend", '<datalist id="o_jm">' + JM.map(function (x) { return "<option>" + x + "</option>" }).join("") + "</datalist>");
+
+function sprawdz(o) {
+  if (!o.nr.trim()) return "Wpisz numer oferty.";
+  var dup = S.rows.filter(function (r) { return r !== fRow && r.nr === o.nr.trim() })[0];
+  if (dup) return "Oferta o numerze " + o.nr + " jest już w zestawieniu (LP " + (S.rows.indexOf(dup) + 1) + "). Zmień numer albo otwórz tamtą ofertę.";
+  return "";
+}
+$("o_zap").onclick = function () {
+  var o = getForm(), err = sprawdz(o); if (err) { $("fmsg").textContent = err; return }
+  o.nr = o.nr.trim(); var suma = sumuj(), r = fRow;
+  if (!r) { r = { id: S.seq++, aS: false, aW: false, zam: false, wyko: false, prot: false, pwf: false, wnp: false }; S.rows.push(r) }
+  r.nr = o.nr; r.kwota = suma;
+  var zak = o.zak.trim() || (o.poz[0] && o.poz[0].s) || ""; if (zak) r.zakres = zak; else delete r.zakres;
+  var k = num(o.koszt); if (k == null) delete r.koszty; else r.koszty = k;
+  ["kli", "wyk", "singu", "ido"].forEach(function (x) { var v = o[x].trim(); if (v) r[x] = v; else delete r[x] });
+  if (r.kli && S.klienci.indexOf(r.kli) < 0) S.klienci.push(r.kli);
+  if (r.wyk && S.wykonawcy.indexOf(r.wyk) < 0) S.wykonawcy.push(r.wyk);
+  r.of = o; zapamietaj(o); save();
+  var nowa = !fRow; fRow = r;
+  if (nowa) { try { localStorage.removeItem(DKEY) } catch (e) { } }
+  $("fot").textContent = "Oferta " + r.nr;
+  fillFilters(); render();
+  $("fmsg").textContent = (nowa ? "Dodano do zestawienia jako LP " : "Zaktualizowano w zestawieniu, LP ") + (S.rows.indexOf(r) + 1) + ".";
+};
+
+/* ===== PDF oferty (układ jak w szablonie z Excela) ===== */
+var pdfP = null;
+function ladujPdf() {
+  var js = function (src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s) }) };
+  return pdfP || (pdfP = Promise.all([window.jspdf ? 0 : js("../../lib/jspdf.umd.min.js"), window.FONTY_OFERTA ? 0 : js("../../lib/fonty-oferta.js")]).catch(function (e) { pdfP = null; throw e }));
+}
+function fdata(iso) { var x = (iso || "").split("-"); return x.length === 3 ? x[2] + "." + x[1] + "." + x[0] : "" }
+function rysujPdf(o) {
+  var F = window.FONTY_OFERTA, d = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+  [["r", "A", "normal"], ["b", "A", "bold"], ["bi", "A", "bolditalic"], ["c", "C", "normal"]].forEach(function (f) { d.addFileToVFS(f[0] + ".ttf", F[f[0]]); d.addFont(f[0] + ".ttf", f[1], f[2]) });
+  var L = 18.7, X2 = 53.8, P = 192, strona = 1, dol = 276;
+  var font = function (f, st, pt) { d.setFont(f, st); d.setFontSize(pt) };
+  function naglowek() {
+    font("C", "normal", 11); d.setTextColor(0);
+    o.nagl.split("\n").forEach(function (t, i) { d.text(t, P, 12.3 + i * 5.08, { align: "right" }) });
+    d.text(fdata(o.data), P, 42.7, { align: "right" });
+    font("A", "normal", 10); d.text(String(strona), L, 287);
+  }
+  function nowaStrona() { d.addPage(); strona++; naglowek() }
+  naglowek();
+  try { d.addImage(LOGO, "JPEG", 21, 21.5, 41, 16) } catch (e) { }
+  font("A", "bold", 16); d.text("Oferta " + o.nr, L, 54.5);
+  font("A", "normal", 11); d.text("Do:", L, 65.2);
+  font("A", "bold", 12); if (o.osoba) d.text(o.osoba, X2, 64.8);
+  if (o.frm) { font("A", "normal", 12); d.text(o.frm, X2, o.osoba ? 70.9 : 64.8); font("A", "bold", 12) }
+  if (o.firma) d.text(o.firma, X2, 77.2);
+  font("A", "normal", 12); if (o.adr1) d.text(o.adr1, X2, 83.3); if (o.adr2) d.text(o.adr2, X2, 89.3);
+  font("A", "normal", 11);
+  [["Od:", o.od], ["Tel.:", o.tel], ["Mail:", o.mail]].forEach(function (a, i) { d.text(a[0], L, 98.9 + i * 4.85); if (a[1]) d.text(a[1], X2, 98.9 + i * 4.85) });
+  if (o.mail) { var mw = d.getTextWidth(o.mail); d.setTextColor(5, 99, 193); d.text(o.mail, X2, 108.6); d.setDrawColor(5, 99, 193); d.setLineWidth(0.2); d.line(X2, 109.2, X2 + mw, 109.2); d.setTextColor(0); d.setDrawColor(0) }
+  // warunki
+  d.setLineWidth(0.25); var T = 114.8, TL = 18, TR = 173, TS = 91.9;
+  [["Forma/warunki płatności", o.plat], ["Termin dostawy/ realizacji usługi:", o.term], ["Miejsce dostawy/ realizacji usługi:", o.miej]].forEach(function (a, i) {
+    var y = T + i * 6.9; d.rect(TL, y, TR - TL, 6.9); d.line(TS, y, TS, y + 6.9);
+    font("A", "bold", 10); d.text(a[0], TL + 0.8, y + 4.6);
+    font("A", "bold", 8.5); var v = d.splitTextToSize(a[1] || "", TR - TS - 1.5)[0] || ""; d.text(v, TS + 0.8, y + 4.5);
+  });
+  // zwrot i wstęp
+  var y = 144.4;
+  font("A", "bolditalic", 11); if (o.zwrot) { d.text(o.zwrot, L, y); d.setLineWidth(0.2); d.line(L, y + 0.7, L + d.getTextWidth(o.zwrot), y + 0.7) }
+  font("A", "normal", 11); y = 156.4;
+  d.splitTextToSize(o.wstep || "", TR - L).forEach(function (t, i) { d.text(t, L, y); y += 5 }); y += 4.5;
+  d.text("Zakres oferty:", L, y); y += 4.8;
+  // tabela pozycji
+  var C = [18, 109.7, 122.1, 135.1, 152.4, 172.9];
+  function glowkaTabeli() {
+    var h = 23; d.setLineWidth(0.25); d.rect(C[0], y, C[5] - C[0], h); for (var i = 1; i < 5; i++) d.line(C[i], y, C[i], y + h);
+    font("A", "bold", 10);
+    var kol = [["Specyfikacja prac"], ["Ilość"], ["J.M."], ["Cena", "jedn.", "netto", "PLN"], ["Wartość", "Netto PLN"]];
+    kol.forEach(function (lin, i) { var cx = (C[i] + C[i + 1]) / 2, y0 = y + h / 2 - (lin.length - 1) * 2.1 + 1.3 + (i === 4 ? 2.2 : 0); lin.forEach(function (t, j) { d.text(t, cx, y0 + j * 4.2, { align: "center" }) }) });
+    y += h;
+  }
+  glowkaTabeli();
+  var poz = o.poz.filter(function (p) { return p.s || (p.c && p.q) }), suma = 0;
+  font("A", "normal", 10);
+  poz.forEach(function (p) {
+    var lin = d.splitTextToSize(p.s || "", C[1] - C[0] - 1.6), h = Math.max(7.6, lin.length * 4.2 + 2.2), w = Math.round((p.q || 0) * (p.c || 0) * 100) / 100; suma += w;
+    if (y + h > dol) { nowaStrona(); y = 55; glowkaTabeli(); font("A", "normal", 10) }
+    d.setLineWidth(0.25); d.rect(C[0], y, C[5] - C[0], h); for (var i = 1; i < 5; i++) d.line(C[i], y, C[i], y + h);
+    lin.forEach(function (t, i) { d.text(t, C[0] + 0.6, y + 3.6 + i * 4.2) });
+    var cy = y + h / 2 + 1.3;
+    d.text(p.q == null ? "" : String(p.q).replace(".", ","), (C[1] + C[2]) / 2, cy, { align: "center" });
+    d.text(p.u || "", (C[2] + C[3]) / 2, cy, { align: "center" });
+    d.text(f2(p.c), C[4] - 0.8, cy, { align: "right" });
+    d.text(f2(w), C[5] - 0.8, cy, { align: "right" });
+    y += h;
+  });
+  if (y + 7.5 > dol) { nowaStrona(); y = 55 }
+  d.rect(C[0], y, C[5] - C[0], 7.5); d.line(C[4], y, C[4], y + 7.5);
+  font("A", "bold", 10); d.text("Razem", C[4] - 0.8, y + 6, { align: "right" });
+  d.text(f2(suma), (C[4] + C[5]) / 2, y + 4, { align: "center" });
+  y += 7.5;
+  // uwagi – jak w szablonie na drugiej stronie
+  var uw = (o.uwagi || "").split("\n").map(function (t) { return t.trim() }).filter(Boolean);
+  if (o.czas) uw.push("Czas realizacji: " + o.czas);
+  if (o.plat) uw.push("Forma i termin płatności: " + o.plat);
+  if (o.wazn) uw.push("Termin ważności oferty: " + o.wazn);
+  if (o.gmat) uw.push("Gwarancja na materiały : " + o.gmat);
+  if (o.grob) uw.push("Gwarancja na roboty: " + o.grob);
+  if (o.kon) uw.push(o.kon);
+  if (strona === 1) { nowaStrona(); y = 83 } else y += 12;
+  font("A", "normal", 11);
+  if (uw.length) {
+    if (y > dol - 10) { nowaStrona(); y = 83 }
+    d.text("Uwagi:", L, y); y += 5.1;
+    uw.forEach(function (t) { d.splitTextToSize(t, 148).forEach(function (s, i) { if (y > dol) { nowaStrona(); y = 55 } d.text(s, i ? L : L + 2.5, y); y += 5.1 }) });
+  }
+  y += 21; if (y + 20 > dol) { nowaStrona(); y = 70 }
+  d.text("Z wyrazami szacunku", L, y); y += 9.6;
+  font("A", "bold", 11); if (o.od) d.text(o.od, L, y); y += 4.9;
+  font("A", "normal", 11); if (o.stan) d.text(o.stan, L, y); y += 4.9;
+  font("A", "bold", 11); if (o.fpod) d.text(o.fpod, L, y);
+  return d;
+}
+$("o_pdf").onclick = function () {
+  var o = getForm(); if (!o.nr.trim()) { $("fmsg").textContent = "Wpisz numer oferty."; return }
+  o.nr = o.nr.trim(); $("fmsg").textContent = "Tworzę PDF…";
+  ladujPdf().then(function () {
+    var d = rysujPdf(o), fn = o.nr.replace(/[\\\/:*?"<>|]/g, "_") + ".pdf";
+    zapamietaj(o); d.save(fn);
+    $("fmsg").textContent = "Pobrano " + fn + (fRow ? "." : ". Pamiętaj o „Zapisz w zestawieniu”.");
+  }).catch(function () { $("fmsg").textContent = "Nie udało się utworzyć PDF – przy pierwszym użyciu potrzebny jest internet." });
+};
+
+/* ===== Start ===== */
+load(); fillFilters(); render(); renderLists(); pFilters(); pRender(); iFilters(); iRender();
+if (!localStorage.getItem(KEY)) save();
+</script>
+</body>
+</html>
