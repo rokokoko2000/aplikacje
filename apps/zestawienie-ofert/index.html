@@ -139,7 +139,7 @@ table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Zestawienie ofert</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 15.12.2026 11:35</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 15.12.2026 12:05</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zestawienie IDO/ODO</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="td">Klienci i wykonawcy</button></nav>
 
 <div id="tz">
@@ -241,6 +241,9 @@ table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
   <tfoot><tr><td colspan="6">Razem netto</td><td id="o_suma"></td><td></td></tr></tfoot></table>
   <button type="button" class="o mt" id="o_dodaj">+ Dodaj pozycję</button>
   <p class="note">Cena dostawcy i narzut nie trafiają do PDF. Po ich wpisaniu cena jedn. netto liczy się sama: cena dostawcy × (1 + narzut %).</p>
+</section>
+<section><h2>Szczegółowy opis zakresu wykonania prac podlegającej poniższej wycenie</h2>
+  <label>Opis (gdy jest wypełniony, trafia do oferty nad tabelą „Zakres oferty”)<textarea id="o_opis" style="min-height:120px" placeholder="np. demontaż uszkodzonego odcinka, spawanie, próba szczelności…"></textarea></label>
 </section>
 <section><h2>Uwagi</h2>
   <label>Uwagi (każda w osobnej linii)<textarea id="o_uwagi" style="min-height:96px"></textarea></label>
@@ -1049,7 +1052,7 @@ var DOM = {
   stan: "Kierownik techniczny obiektu", fpod: "VINCI Facilities Polska Sp. z o.o.",
   nagl: "VINCI Facilities Polska Sp. z o.o.\nul. Domaniewska 32\n02-672 Warszawa\nNIP 701-024-95-78\nFax +48 22 567 64 01"
 };
-var POLA = ["data", "nr", "osoba", "frm", "firma", "adr1", "adr2", "plat", "term", "miej", "zwrot", "wstep", "uwagi", "czas", "wazn", "gmat", "grob", "kon", "od", "tel", "mail", "stan", "fpod", "nagl", "zak", "koszt", "singu", "ido", "kli", "wyk"];
+var POLA = ["data", "nr", "osoba", "frm", "firma", "adr1", "adr2", "plat", "term", "miej", "zwrot", "wstep", "opis", "uwagi", "czas", "wazn", "gmat", "grob", "kon", "od", "tel", "mail", "stan", "fpod", "nagl", "zak", "koszt", "singu", "ido", "kli", "wyk"];
 var STALE = ["plat", "term", "zwrot", "uwagi", "wazn", "gmat", "grob", "kon", "od", "tel", "mail", "stan", "fpod", "nagl"];
 var JM = ["szt.", "m.", "m²", "kpl", "kg", "godz.", "usł."];
 var fRow = null, nrRecznie = false, kosztRecznie = false;
@@ -1173,10 +1176,12 @@ function rysujPdf(o) {
   [["r", "A", "normal"], ["b", "A", "bold"], ["bi", "A", "bolditalic"], ["c", "C", "normal"]].forEach(function (f) { d.addFileToVFS(f[0] + ".ttf", F[f[0]]); d.addFont(f[0] + ".ttf", f[1], f[2]) });
   var L = 18.7, X2 = 53.8, P = 192, strona = 1, dol = 276;
   var font = function (f, st, pt) { d.setFont(f, st); d.setFontSize(pt) };
+  var GORA = 44; // początek treści na kolejnych stronach – tuż pod nagłówkiem
   function naglowek() {
     font("C", "normal", 11); d.setTextColor(0);
     o.nagl.split("\n").forEach(function (t, i) { d.text(t, P, 12.3 + i * 5.08, { align: "right" }) });
-    d.text(fdata(o.data), P, 42.7, { align: "right" });
+    if (strona === 1) d.text(fdata(o.data), P, 42.7, { align: "right" });
+    else { font("A", "bold", 12); d.text("Oferta " + o.nr, L, 12.3) }
     font("A", "normal", 10); d.text(String(strona), L, 287);
   }
   function nowaStrona() { d.addPage(); strona++; naglowek() }
@@ -1203,7 +1208,17 @@ function rysujPdf(o) {
   font("A", "bolditalic", 11); if (o.zwrot) { d.text(o.zwrot, L, y); d.setLineWidth(0.2); d.line(L, y + 0.7, L + d.getTextWidth(o.zwrot), y + 0.7) }
   font("A", "normal", 11); y = 156.4;
   d.splitTextToSize(o.wstep || "", TR - L).forEach(function (t, i) { d.text(t, L, y); y += 5 }); y += 4.5;
-  d.text("Zakres oferty:", L, y); y += 4.8;
+  /* szczegółowy opis zakresu prac – tylko gdy wypełniony */
+  var opis = (o.opis || "").replace(/\s+$/, "");
+  if (opis.trim()) {
+    font("A", "bold", 11);
+    d.splitTextToSize("Szczegółowy opis zakresu wykonania prac podlegającej poniższej wycenie:", TR - L).forEach(function (t) { if (y > dol) { nowaStrona(); y = GORA; font("A", "bold", 11) } d.text(t, L, y); y += 5 });
+    font("A", "normal", 11); y += 0.5;
+    opis.split("\n").forEach(function (par) { var lin = par.trim() ? d.splitTextToSize(par, TR - L) : [""]; lin.forEach(function (t) { if (y > dol) { nowaStrona(); y = GORA; font("A", "normal", 11) } d.text(t, L, y); y += 5 }) });
+    y += 4.5;
+  }
+  if (y + 40 > dol) { nowaStrona(); y = GORA }
+  font("A", "normal", 11); d.text("Zakres oferty:", L, y); y += 4.8;
   // tabela pozycji
   var C = [18, 109.7, 122.1, 135.1, 152.4, 172.9];
   function glowkaTabeli() {
@@ -1218,7 +1233,7 @@ function rysujPdf(o) {
   font("A", "normal", 10);
   poz.forEach(function (p) {
     var lin = d.splitTextToSize(p.s || "", C[1] - C[0] - 1.6), h = Math.max(7.6, lin.length * 4.2 + 2.2), w = Math.round((p.q || 0) * (p.c || 0) * 100) / 100; suma += w;
-    if (y + h > dol) { nowaStrona(); y = 55; glowkaTabeli(); font("A", "normal", 10) }
+    if (y + h > dol) { nowaStrona(); y = GORA; glowkaTabeli(); font("A", "normal", 10) }
     d.setLineWidth(0.25); d.rect(C[0], y, C[5] - C[0], h); for (var i = 1; i < 5; i++) d.line(C[i], y, C[i], y + h);
     lin.forEach(function (t, i) { d.text(t, C[0] + 0.6, y + 3.6 + i * 4.2) });
     var cy = y + h / 2 + 1.3;
@@ -1228,7 +1243,7 @@ function rysujPdf(o) {
     d.text(f2(w), C[5] - 0.8, cy, { align: "right" });
     y += h;
   });
-  if (y + 7.5 > dol) { nowaStrona(); y = 55 }
+  if (y + 7.5 > dol) { nowaStrona(); y = GORA }
   d.rect(C[0], y, C[5] - C[0], 7.5); d.line(C[4], y, C[4], y + 7.5);
   font("A", "bold", 10); d.text("Razem", C[4] - 0.8, y + 6, { align: "right" });
   d.text(f2(suma), (C[4] + C[5]) / 2, y + 4, { align: "center" });
@@ -1241,14 +1256,14 @@ function rysujPdf(o) {
   if (o.gmat) uw.push("Gwarancja na materiały : " + o.gmat);
   if (o.grob) uw.push("Gwarancja na roboty: " + o.grob);
   if (o.kon) uw.push(o.kon);
-  if (strona === 1) { nowaStrona(); y = 83 } else y += 12;
+  if (strona === 1) { nowaStrona(); y = GORA } else y += 12;
   font("A", "normal", 11);
   if (uw.length) {
-    if (y > dol - 10) { nowaStrona(); y = 83 }
+    if (y > dol - 10) { nowaStrona(); y = GORA }
     d.text("Uwagi:", L, y); y += 5.1;
-    uw.forEach(function (t) { d.splitTextToSize(t, 154).forEach(function (s) { if (y > dol) { nowaStrona(); y = 55 } d.text(s, L, y); y += 5.1 }) });
+    uw.forEach(function (t) { d.splitTextToSize(t, 154).forEach(function (s) { if (y > dol) { nowaStrona(); y = GORA } d.text(s, L, y); y += 5.1 }) });
   }
-  y += 21; if (y + 20 > dol) { nowaStrona(); y = 70 }
+  y += 21; if (y + 20 > dol) { nowaStrona(); y = GORA }
   d.text("Z wyrazami szacunku", L, y); y += 9.6;
   font("A", "bold", 11); if (o.od) d.text(o.od, L, y); y += 4.9;
   font("A", "normal", 11); if (o.stan) d.text(o.stan, L, y); y += 4.9;
