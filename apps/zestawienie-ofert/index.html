@@ -66,7 +66,14 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100
 .z tbody tr:hover td{background:var(--bg)}
 .z td.del{padding:0 6px}
 .z .w-nr{min-width:150px}.z .w-zak{min-width:300px}.z .w-num{min-width:118px}.z .w-txt{min-width:110px}.z .w-ido{min-width:200px}.z .w-sel{min-width:130px}
-@media(max-width:700px){.z .c1,.z .c2,.z .c3{position:static;box-shadow:none}}
+#tw.nofr .c1,#tw.nofr .c2,#tw.nofr .c3{position:static;box-shadow:none}
+#ffr[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}
+@media(max-width:700px){main{padding:10px}
+  .z .c0{width:30px;min-width:30px}.z thead th.c0{padding:7px 3px}.z td.c0{padding:6px 3px}
+  .z .w-nr{min-width:0}.z td.c1 input{width:108px;font-size:11px;padding:6px 2px;letter-spacing:-.2px}
+  .z td.c2,.z th.c2{font-size:11px;padding:6px 3px;width:68px;min-width:68px}
+  .z td.c3,.z th.c3{width:100px;min-width:100px;max-width:100px}.z td.c3 textarea{font-size:11.5px;padding:6px 4px}
+  .z thead th.c1,.z thead th.c2,.z thead th.c3{white-space:normal;font-size:11.5px}}
 .z tr.new td{animation:fl 1.6s}
 @keyframes fl{from{background:#fff3b0}}
 .empty{padding:30px;text-align:center;color:var(--mu)}
@@ -92,10 +99,11 @@ table.st{width:100%}.st th{position:static;cursor:default}.st td{padding:6px;whi
 .st tfoot td{position:static}
 #ts section{overflow-x:auto}
 /* ===== Dane ===== */
-.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.dl ul{list-style:none;margin:0 0 10px;padding:0}
-.dl li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}
-.dl form{display:flex;gap:8px}.dl form input{flex:1}
+.kl{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 28px}
+.kl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd)}
+.df{display:flex;gap:8px;max-width:640px}.df input{flex:1}.mt{margin-top:10px}
+table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:600;white-space:nowrap}
+.wt td input{min-width:110px}.wt td.f-pelna input,.wt td.f-adres input{min-width:220px}.wt td.f-mail input{min-width:200px}.wt td.f-kod input{min-width:80px;width:90px}
 /* ===== Formularz oferty ===== */
 .fo{position:fixed;inset:0;background:var(--bg);z-index:40;overflow:auto}.fo[hidden]{display:none}
 .fo .in{max-width:980px;margin:0 auto;padding:16px 16px 110px}
@@ -126,7 +134,7 @@ table.st{width:100%}.st th{position:static;cursor:default}.st td{padding:6px;whi
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Zestawienie ofert</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 15.12.2026 11:00</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 15.12.2026 11:15</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zestawienie IDO/ODO</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="td">Klienci i wykonawcy</button></nav>
 
 <div id="tz">
@@ -144,7 +152,7 @@ table.st{width:100%}.st th{position:static;cursor:default}.st td{padding:6px;whi
     <select id="fk"></select>
     <select id="fw"></select>
     <select id="fe"></select>
-    <span class="dr"><label>Od<input type="date" id="fod"></label><label>Do<input type="date" id="fdo"></label><button type="button" class="o" id="fbez" aria-pressed="false">Pomiń bez daty</button><button type="button" class="o" id="fbof" aria-pressed="false">Pomiń bez oferty</button><button type="button" class="o" id="fdx" title="Wyczyść zakres dat" hidden>✕</button></span>
+    <span class="dr"><label>Od<input type="date" id="fod"></label><label>Do<input type="date" id="fdo"></label><button type="button" class="o" id="fbez" aria-pressed="false">Pomiń bez daty</button><button type="button" class="o" id="fbof" aria-pressed="false">Pomiń bez oferty</button><button type="button" class="o" id="ffr" aria-pressed="true" title="Blokuje kolumny od LP do Zakresu prac przy przewijaniu w bok">Zablokuj kolumny</button><button type="button" class="o" id="fdx" title="Wyczyść zakres dat" hidden>✕</button></span>
   </div>
   <div class="tw" id="tw"></div>
   <p class="note">Data oferty liczy się z numeru oferty (liczba porządkowa dnia + DDMMRRRR + VFA0167), a marża z kwoty i kosztów. Kliknij nagłówek kolumny, żeby posortować. Dane zapisują się same w tej przeglądarce – żeby przenieść je na inne urządzenie, użyj „Eksport do Excela” i „Import z Excela”.</p>
@@ -186,11 +194,12 @@ table.st{width:100%}.st th{position:static;cursor:default}.st td{padding:6px;whi
 </div>
 
 <div id="td" hidden>
-  <div class="dl">
-    <section><h2>Klienci</h2><ul id="lk"></ul><form data-l="klienci"><input placeholder="Nowy klient" required><button>Dodaj</button></form></section>
-    <section><h2>Wykonawcy</h2><ul id="lw"></ul><form data-l="wykonawcy"><input placeholder="Nowy wykonawca" required><button>Dodaj</button></form></section>
-  </div>
-  <p class="note">Te listy podpowiadają się w kolumnach „Klient” i „Wykonawca”. Usunięcie pozycji z listy nie zmienia ofert, w których już jest wpisana.</p>
+  <section><h2>Klienci</h2><ul id="lk" class="kl"></ul><form data-l="klienci" class="df"><input placeholder="Nowy klient" required><button>Dodaj</button></form></section>
+  <section><h2>Wykonawcy</h2>
+    <div class="tw" style="max-height:none;min-height:0"><table class="z wt"><thead><tr><th>Nazwa (lista)</th><th>Pełna nazwa</th><th>Adres</th><th>Kod pocztowy</th><th>Miejscowość</th><th>Osoba kontaktowa</th><th>Telefon</th><th>E-mail</th><th></th></tr></thead><tbody id="lw"></tbody></table></div>
+    <form data-l="wykonawcy" class="df mt"><input placeholder="Nowy wykonawca (krótka nazwa do listy)" required><button>Dodaj</button></form>
+  </section>
+  <p class="note">Klienci i krótkie nazwy wykonawców podpowiadają się w kolumnach „Klient” i „Wykonawca”. Dane teleadresowe wykonawców zapisują się same i są w eksporcie do Excela (arkusz „Wykonawcy”). Usunięcie pozycji z listy nie zmienia ofert, w których już jest wpisana.</p>
 </div>
 </main>
 
@@ -295,19 +304,19 @@ var COLS = [
 var CK = COLS.filter(function (c) { return c.t === "ck" });
 
 /* ===== Stan i zapis ===== */
-var S = { rows: [], premia: [], klienci: [], wykonawcy: [], webcon: null, seq: 1 };
+var S = { rows: [], premia: [], klienci: [], wykonawcy: [], wykDane: {}, webcon: null, seq: 1 };
 function load() {
   var o = null; try { o = JSON.parse(localStorage.getItem(KEY) || "null") } catch (e) { }
   if (!o && SEED) o = { rows: SEED.rows, premia: SEED.premia, klienci: SEED.klienci, wykonawcy: SEED.wykonawcy };
   if (o && !o.premia && SEED && !o.premiaOk) o.premia = SEED.premia;
-  if (o) { S.rows = o.rows || []; S.premia = o.premia || []; S.klienci = o.klienci || []; S.wykonawcy = o.wykonawcy || []; S.webcon = o.webcon || null }
+  if (o) { S.rows = o.rows || []; S.premia = o.premia || []; S.klienci = o.klienci || []; S.wykonawcy = o.wykonawcy || []; S.wykDane = o.wykDane || {}; S.webcon = o.webcon || null }
   if (S.webcon) { S.webcon.map = {}; S.webcon.rows.forEach(function (w) { S.webcon.map[idoKey(w.s)] = w }) }
   S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++ }); S.premia.forEach(function (r) { r.id = S.seq++ });
 }
 var svT = null;
 function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id") c[k] = r[k]; return c }), premia: S.premia.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), premiaOk: 1, webcon: S.webcon ? { t: S.webcon.t, rows: S.webcon.rows.map(function (w) { var c = {}; for (var k in w) if (k !== "_i" && k !== "zak") c[k] = w[k]; return c }) } : null, klienci: S.klienci, wykonawcy: S.wykonawcy }));
+    localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id") c[k] = r[k]; return c }), premia: S.premia.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), premiaOk: 1, webcon: S.webcon ? { t: S.webcon.t, rows: S.webcon.rows.map(function (w) { var c = {}; for (var k in w) if (k !== "_i" && k !== "zak") c[k] = w[k]; return c }) } : null, klienci: S.klienci, wykonawcy: S.wykonawcy, wykDane: S.wykDane }));
     $("sv").textContent = "Zapisano ✓";
   } catch (e) { $("sv").textContent = "Nie udało się zapisać w przeglądarce – zrób eksport do Excela." }
   clearTimeout(svT); svT = setTimeout(function () { $("sv").textContent = "" }, 2500);
@@ -481,6 +490,8 @@ tw.addEventListener("click", function (e) {
   var r = rowOf(b); S.rows = S.rows.filter(function (x) { return x !== r }); save(); render();
 });
 ["q", "fk", "fw", "fe", "fod", "fdo"].forEach(function (i) { $(i).addEventListener("input", function () { $("fdx").hidden = !($("fod").value || $("fdo").value); render() }) });
+(function () { var off = false; try { off = localStorage.getItem("zestawienie-ofert-blokada") === "0" } catch (e) { } $("ffr").setAttribute("aria-pressed", off ? "false" : "true"); $("tw").classList.toggle("nofr", off) })();
+$("ffr").onclick = function () { var on = this.getAttribute("aria-pressed") !== "true"; this.setAttribute("aria-pressed", on ? "true" : "false"); $("tw").classList.toggle("nofr", !on); try { localStorage.setItem("zestawienie-ofert-blokada", on ? "1" : "0") } catch (e) { } stick() };
 $("fbof").onclick = function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") === "true" ? "false" : "true"); render() };
 $("fbez").onclick = function () { this.setAttribute("aria-pressed", this.getAttribute("aria-pressed") === "true" ? "false" : "true"); render() };
 $("fdx").onclick = function () { $("fod").value = ""; $("fdo").value = ""; this.hidden = true; render() };
@@ -488,7 +499,7 @@ $("fdx").onclick = function () { $("fod").value = ""; $("fdo").value = ""; this.
 function fit() {
   ["tw", "pw", "iw"].forEach(function (id) {
     var e = $(id); if (!e || !e.offsetParent) return;
-    var top = e.getBoundingClientRect().top + (window.scrollY || 0), h = Math.max(180, window.innerHeight - top - 16);
+    var top = e.getBoundingClientRect().top + (window.scrollY || 0), h = window.innerWidth < 700 ? window.innerHeight - 70 : Math.max(180, window.innerHeight - top - 16);
     e.style.maxHeight = h + "px";
   });
 }
@@ -509,15 +520,23 @@ document.querySelectorAll(".tabs button").forEach(function (b) {
 });
 
 /* ===== Klienci i wykonawcy ===== */
+var WF = [["pelna", "Pełna nazwa"], ["adres", "Adres"], ["kod", "Kod pocztowy"], ["miasto", "Miejscowość"], ["osoba", "Osoba kontaktowa"], ["tel", "Telefon"], ["mail", "E-mail"]];
 function renderLists() {
-  [["klienci", "lk"], ["wykonawcy", "lw"]].forEach(function (p) {
-    $(p[1]).innerHTML = S[p[0]].map(function (x, i) { return "<li><span>" + esc(x) + '</span><button class="s" type="button" data-l="' + p[0] + '" data-i="' + i + '">Usuń</button></li>' }).join("") || '<li class="note">Lista jest pusta.</li>';
-  });
+  $("lk").innerHTML = S.klienci.map(function (x, i) { return "<li><span>" + esc(x) + '</span><button class="s" type="button" data-l="klienci" data-i="' + i + '">Usuń</button></li>' }).join("") || '<li class="note">Lista jest pusta.</li>';
+  $("lw").innerHTML = S.wykonawcy.map(function (x, i) {
+    var d = S.wykDane[x] || {};
+    return '<tr><td class="nm">' + esc(x) + "</td>" + WF.map(function (f) { return '<td class="f-' + f[0] + '"><input data-w="' + esc(x) + '" data-f="' + f[0] + '" aria-label="' + esc(f[1] + " – " + x) + '"' + (f[0] === "tel" ? ' inputmode="tel"' : f[0] === "mail" ? ' inputmode="email"' : "") + ' value="' + esc(d[f[0]] || "") + '"></td>' }).join("") +
+      '<td class="del"><button class="s" type="button" data-l="wykonawcy" data-i="' + i + '">Usuń</button></td></tr>';
+  }).join("") || '<tr><td colspan="9" class="empty">Lista jest pusta.</td></tr>';
 }
-document.querySelectorAll(".dl form").forEach(function (f) {
+$("lw").addEventListener("input", function (e) {
+  var t = e.target; if (!t.dataset.w) return; var d = S.wykDane[t.dataset.w] = S.wykDane[t.dataset.w] || {};
+  if (t.value.trim()) d[t.dataset.f] = t.value; else delete d[t.dataset.f]; save();
+});
+document.querySelectorAll("#td form").forEach(function (f) {
   f.onsubmit = function (e) { e.preventDefault(); var i = f.querySelector("input"), v = i.value.trim(), l = S[f.dataset.l]; if (v && l.indexOf(v) < 0) { l.push(v); l.sort(function (a, b) { return a.localeCompare(b, "pl") }); save() } i.value = ""; renderLists() };
 });
-$("td").addEventListener("click", function (e) { var b = e.target.closest("button[data-i]"); if (!b) return; S[b.dataset.l].splice(+b.dataset.i, 1); save(); renderLists() });
+$("td").addEventListener("click", function (e) { var b = e.target.closest("button[data-i]"); if (!b) return; if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.textContent = "Usuń" } }, 3000); return } var x = S[b.dataset.l].splice(+b.dataset.i, 1)[0]; if (b.dataset.l === "wykonawcy") delete S.wykDane[x]; save(); renderLists() });
 
 /* ===== Okno z pytaniem ===== */
 function ask(title, body, btns) {
@@ -550,7 +569,9 @@ $("exp").onclick = function () {
     for (var j = 0; j < L; j++) dn.push([S.klienci[j] || null, null, S.wykonawcy[j] || null]);
     var wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Zestawienie ofert"); var pa = [["IDO/ODO", "Zakres prac", "Koszty pracownicze", "Zafakturowano", "Wniosek Premiowy", "Pracownicy"]].concat(S.premia.map(function (r) { return [r.ido || null, r.zakres || null, r.koszt == null ? null : r.koszt, !!r.zaf, !!r.wn, r.uw || null] }));
     var pws = X.utils.aoa_to_sheet(pa); pws["!cols"] = [24, 45, 18, 14, 16, 12].map(function (w) { return { wch: w } }); pws["!autofilter"] = { ref: "A1:F" + pa.length };
-    X.utils.book_append_sheet(wb, pws, "Premia dla pracownika"); X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(dn), "Dane");
+    X.utils.book_append_sheet(wb, pws, "Premia dla pracownika");
+    var wa = [["Wykonawca"].concat(WF.map(function (f) { return f[1] }))].concat(S.wykonawcy.map(function (x) { var d = S.wykDane[x] || {}; return [x].concat(WF.map(function (f) { return d[f[0]] || null })) }));
+    var wws = X.utils.aoa_to_sheet(wa); wws["!cols"] = [18, 36, 30, 12, 18, 22, 16, 28].map(function (w) { return { wch: w } }); X.utils.book_append_sheet(wb, wws, "Wykonawcy"); X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(dn), "Dane");
     X.writeFile(wb, "Zestawienie ofert " + today() + ".xlsx");
     $("sv").textContent = "Pobrano plik Excela" + (rows.length < S.rows.length ? " (tylko oferty widoczne po filtrach)" : "") + ".";
   }).catch(function () { $("sv").textContent = "Nie udało się wczytać modułu Excela – sprawdź internet i spróbuj ponownie." });
@@ -593,7 +614,11 @@ $("impf").onchange = function () {
       if (replace) S.rows = [];
       rows.forEach(function (r) { r.id = S.seq++; S.rows.push(r) });
       if (pr.length) { if (replace) S.premia = []; pr.forEach(function (r) { r.id = S.seq++; S.premia.push(r) }) }
-      merge(S.klienci, kl); merge(S.wykonawcy, wy); save(); fillFilters(); render(); renderLists(); pFilters(); pRender();
+      merge(S.klienci, kl); merge(S.wykonawcy, wy);
+      var wsn = wb.SheetNames.filter(function (n) { return norm(n) === "wykonawcy" })[0];
+      if (wsn) { var wa = X.utils.sheet_to_json(wb.Sheets[wsn], { header: 1, defval: null }), wh = (wa[0] || []).map(norm), map = {}; WF.forEach(function (f) { var j = wh.indexOf(norm(f[1])); if (j >= 0) map[f[0]] = j });
+        wa.slice(1).forEach(function (a) { var x = a && a[0] != null ? String(a[0]).trim() : ""; if (!x) return; merge(S.wykonawcy, [x]); var d = S.wykDane[x] = S.wykDane[x] || {}; for (var k in map) { var v = a[map[k]]; if (v != null && String(v).trim()) d[k] = String(v).trim() } }) }
+      save(); fillFilters(); render(); renderLists(); pFilters(); pRender();
       $("sv").textContent = "Zaimportowano " + rows.length + " ofert" + (pr.length ? " i " + pr.length + " pozycji premii." : ".");
     }
     /* tylko zaznaczenia: checkboxy jak w pliku, reszta danych bez zmian */
