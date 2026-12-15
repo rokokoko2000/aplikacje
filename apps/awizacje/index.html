@@ -32,18 +32,18 @@ button.s{background:transparent;color:var(--no);border:1px solid var(--bd);paddi
 .tw{overflow:auto;max-height:calc(100vh - 230px);min-height:200px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
 table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100%}
 .z th,.z td{border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:0;vertical-align:middle;background:var(--card)}
-.z thead th{position:sticky;top:0;z-index:2;background:var(--hd);font-weight:600;font-size:12.5px;padding:7px 6px;text-align:left;white-space:nowrap;cursor:pointer;user-select:none}
+.z thead th{position:sticky;top:0;z-index:2;background:var(--hd);font-weight:600;font-size:12px;line-height:1.25;padding:6px 5px;text-align:left;white-space:normal;vertical-align:bottom;cursor:pointer;user-select:none}
 .z thead th.ck{text-align:center}.z thead th .ar{color:var(--ac);font-size:10px;margin-left:3px}
 .z tfoot td{position:sticky;bottom:0;z-index:2;background:var(--ft);font-weight:700;padding:7px 6px;white-space:nowrap}
 .z td input,.z td textarea{border:0;border-radius:0;background:transparent;width:100%;padding:6px;font-size:13.5px}
 .z td input:focus,.z td textarea:focus{outline:2px solid var(--ac);outline-offset:-2px;background:var(--bg)}
 .z td textarea{resize:none;field-sizing:content;min-height:31px;display:block;line-height:1.35}
 .z td.lp{padding:6px;text-align:right;color:var(--mu);width:44px;min-width:44px}
-.z td.d input{width:140px}.z td.fi{min-width:180px}
-.z td.os,.z td.te{padding:0;vertical-align:top}.z td.os{min-width:190px}.z td.te{min-width:150px}
+.z td.d input{width:112px;padding:6px 3px;font-size:13px}.z td.fi{min-width:120px}.z td.tm{min-width:130px}
+.z td.os,.z td.te{padding:0;vertical-align:top}.z td.os{min-width:130px}.z td.te{min-width:100px}
 .z .pr{display:flex;align-items:center;border-bottom:1px dashed var(--bd);height:32px}.z .pr:last-of-type{border-bottom:0}.z .pr input{height:31px}
-.z .pr .s{padding:1px 6px;margin-right:4px;flex:none}.z .padd{background:transparent;color:var(--ac);border:0;font-size:12px;padding:2px 6px;height:auto}.z td.zak{min-width:340px}.z td.do{min-width:220px}
-.z td.ck{text-align:center;width:96px}.z td.ck input{width:18px;height:18px;margin:6px auto;display:block;accent-color:var(--ac);cursor:pointer}
+.z .pr .s{padding:1px 6px;margin-right:4px;flex:none}.z .padd{background:transparent;color:var(--ac);border:0;font-size:12px;padding:2px 6px;height:auto}.z td.zak{min-width:200px}.z td.do{min-width:120px}
+.z td.ck{text-align:center;width:60px}.z td.ck input{width:18px;height:18px;margin:6px auto;display:block;accent-color:var(--ac);cursor:pointer}
 .z td.del{padding:0 6px;white-space:nowrap}
 .z tbody tr:hover td{background:var(--bg)}
 .z tr.ok td{background:#e8f6ec}.z tbody tr.ok:hover td{background:#dcf1e2}
@@ -68,6 +68,13 @@ table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 .at input.badm{color:var(--no)}
 .z.at td.hl .chip input{width:14px;min-width:0;height:14px;padding:0;margin:0;flex:none}
 .pola{display:flex;flex-wrap:wrap;gap:6px}.pola button{height:25px;padding:0 8px;font-size:12.5px}
+.stp{min-height:90px;background:#fff;color:#000;border:1px solid var(--bd);border-radius:8px;padding:10px;font:11pt Calibri,Arial,sans-serif;max-width:820px;outline:none}
+.stp img{cursor:pointer}.stp img.sel{outline:2px solid #2563eb}
+.stb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.stb button{height:25px;padding:0 9px;font-size:12.5px}
+.stp:focus{border-color:var(--ac,#2563eb)}
+.logo-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}.logo-row img{max-height:70px;border:1px dashed var(--bd);border-radius:6px;padding:4px;background:#fff}
+.logo-row input[type=number]{width:80px}
+#u_pvs{margin-top:8px;background:#fff;color:#000;border:1px solid var(--bd);border-radius:8px;padding:12px;max-width:820px}
 .pv{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;white-space:pre-wrap;font:13px/1.5 system-ui,sans-serif;max-width:820px;margin:0}
 .z td.ed .o + .o{margin-left:4px}
 .empty{padding:30px;text-align:center;color:var(--mu)}
@@ -90,6 +97,7 @@ table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.a
     <label class="fl">Data od:<input type="date" id="f_od"></label>
     <label class="fl">Data do:<input type="date" id="f_do"></label>
   </div>
+  <label class="fl mt">Temat<input id="f_temat" list="teml" placeholder="np. Przegląd instalacji tryskaczowej"></label><datalist id="teml"></datalist>
   <label class="fl mt">Zakres wykonywanych prac<textarea id="f_zakres" placeholder="np. naprawa rurociągu ppoż. w pompowni tryskaczowej, praca z ogniem"></textarea></label>
   <label class="fl mt">Firma<input id="f_firma" list="firml" placeholder="firma wykonująca prace"></label>
   <datalist id="firml"></datalist>
@@ -126,8 +134,28 @@ table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.a
   <div class="pola" id="u_pola"></div>
   <div class="fbtn"><button type="button" class="o" id="u_def">Przywróć domyślną treść</button><span id="umsg" class="note" style="margin:0"></span></div>
 </section>
+<section class="mt">
+  <h2 style="margin:0 0 8px;font-size:17px">Stopka maila</h2>
+  <p class="note" style="margin:0 0 6px">Najprościej: <b>Importuj z Outlooka</b> – wskaż plik stopki <code>.htm</code> razem z obrazkami z folderu <code>…_files</code> (folder stopek Outlooka: wpisz <code>%APPDATA%\Microsoft\Signatures</code> w pasku Eksploratora). Możesz też pisać i wstawiać obrazki ręcznie; kliknięcie obrazka pozwala zmienić jego szerokość, link albo go usunąć.</p>
+  <div class="stb">
+    <button type="button" class="o" data-cmd="bold"><b>B</b></button><button type="button" class="o" data-cmd="italic"><i>I</i></button><button type="button" class="o" data-cmd="underline"><u>U</u></button>
+    <button type="button" class="o" id="st_link">Link</button><button type="button" class="o" id="st_img">Wstaw obrazek</button><button type="button" class="o" data-cmd="removeFormat">Usuń formatowanie</button>
+    <button type="button" id="st_imp">Importuj z Outlooka (.htm)</button><button type="button" class="o" id="st_clr">Wyczyść stopkę</button>
+    <input type="file" id="st_imgf" accept="image/*" hidden><input type="file" id="st_impf" accept=".htm,.html,image/*" multiple hidden>
+  </div>
+  <div id="u_stopka" class="stp" contenteditable="true"></div>
+  <div class="logo-row">
+    <label class="fl" style="margin:0">Dodatkowe logo (opcjonalnie)<input type="file" id="u_logof" accept="image/*"></label>
+    <img id="u_logoimg" alt="logo" hidden>
+    <label class="fl" style="margin:0">Szerokość logo (px)<input type="number" id="u_logow" min="40" max="600" step="10"></label>
+    <label class="fl" style="margin:0">Położenie<select id="u_logop"><option value="pod">pod tekstem</option><option value="nad">nad tekstem</option><option value="obok">obok tekstu (z lewej)</option></select></label>
+    <button type="button" class="o" id="u_logodel">Usuń logo</button>
+  </div>
+  <p class="note">Gdy stopka jest uzupełniona, przycisk „Mail” otwiera wiadomość z adresatami i tematem, a pełną treść razem ze stopką i logo kopiuje do schowka. W Outlooku naciśnij <b>Ctrl+A</b>, a potem <b>Ctrl+V</b>. Domyślny podpis Outlooka nie zostanie wtedy dodany, więc stopka się nie zdubluje.</p>
+</section>
 <h2 style="font-size:15px;margin:16px 0 6px">Podgląd dla ostatniej awizacji</h2>
 <pre id="u_pv" class="pv"></pre>
+<div id="u_pvs" hidden></div>
 </div>
 
 <div id="tze" hidden>
@@ -139,7 +167,7 @@ table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.a
   <span class="sp"></span><span id="sv"></span>
 </div>
 <div class="flt">
-  <input type="search" id="q" placeholder="Szukaj: zakres prac, do kogo wysłane…">
+  <input type="search" id="q" placeholder="Szukaj: temat, zakres prac, firma, do kogo wysłane…">
   <select id="fs"><option value="">Status: wszystkie</option><option value="-wys">Niewysłane</option><option value="+wys">Wysłane</option><option value="-poz">Bez pozwolenia na prace</option><option value="wysbezpoz">Wysłane, bez pozwolenia</option><option value="tr">Trwające dziś</option><option value="nad">Nadchodzące</option></select>
   <label>Prace od<input type="date" id="fod"></label><label>do<input type="date" id="fdo"></label>
 </div>
@@ -157,6 +185,7 @@ var COLS = [
   { k: "wys_d", h: "Data wysłania awizacji", t: "date" },
   { k: "od", h: "Data od:", t: "date" },
   { k: "do", h: "Data do:", t: "date" },
+  { k: "temat", h: "Temat", t: "area", c: "tm" },
   { k: "zakres", h: "Zakres wykonywanych prac", t: "area", c: "zak" },
   { k: "firma", h: "Firma", t: "area", c: "fi" },
   { k: "osoby", h: "Osoby wykonujące", t: "os" },
@@ -187,7 +216,7 @@ function visible() {
     else if (fs === "nad") { if (!r.od || r.od <= t) return false }
     else if (fs) { var on = !!r[fs.slice(1)]; if (fs[0] === "-" ? on : !on) return false }
     if (od || dd) { var a1 = r.od || r.do, b1 = r.do || r.od; if (!a1) return false; if (od && b1 < od) return false; if (dd && a1 > dd) return false }
-    if (q && [r.zakres, r.komu, r.firma, (r.osoby || []).map(function (o) { return (o.osoba || "") + " " + (o.tel || "") }).join(" "), pl(r.wys_d), pl(r.od), pl(r.do)].join(" ").toLowerCase().indexOf(q) < 0) return false;
+    if (q && [r.temat, r.zakres, r.komu, r.firma, (r.osoby || []).map(function (o) { return (o.osoba || "") + " " + (o.tel || "") }).join(" "), pl(r.wys_d), pl(r.od), pl(r.do)].join(" ").toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
   if (sortK) a.sort(function (x, y) { var p = sortK === "lp" ? x._lp : x[sortK], q2 = sortK === "lp" ? y._lp : y[sortK]; if (typeof p === "boolean" || typeof q2 === "boolean") { p = p ? 1 : 0; q2 = q2 ? 1 : 0 } if (typeof p === "number" && typeof q2 === "number") return (p - q2) * sortD; return String(p == null ? "" : p).localeCompare(String(q2 == null ? "" : q2), "pl", { numeric: true }) * sortD });
@@ -209,7 +238,7 @@ function render() {
       return '<td class="ck"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
     }).join("") + '<td class="ed"><button class="o" type="button" data-ed>Edytuj</button><button class="o" type="button" data-mail title="Otwórz maila z awizacją w programie pocztowym">Mail</button></td><td class="del"><button class="s" type="button" data-del title="Usuń awizację">✕</button></td></tr>';
   }).join("");
-  h += '</tbody><tfoot><tr><td></td><td colspan="8" id="ft"></td><td style="text-align:center" id="f1"></td><td style="text-align:center" id="f2"></td><td></td><td></td></tr></tfoot></table>';
+  h += '</tbody><tfoot><tr><td></td><td colspan="' + (COLS.length - 3) + '" id="ft"></td><td style="text-align:center" id="f1"></td><td style="text-align:center" id="f2"></td><td></td><td></td></tr></tfoot></table>';
   if (!rows.length) h += '<div class="empty">' + (S.rows.length ? "Żadna awizacja nie pasuje do filtrów." : "Brak awizacji – kliknij „+ Nowa awizacja”.") + "</div>";
   $("tw").innerHTML = h; totals(rows); fit();
 }
@@ -253,7 +282,7 @@ tw.addEventListener("click", function (e) {
 /* ===== Zakładki i formularz ===== */
 function tab(t) { document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); if (t === "tze") render(); else if (t === "ta") aRender(); else if (t === "tu") uLoad(); else { komuL(); setWyb(getWyb()) } }
 document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { tab(b.dataset.t) } });
-var FP = ["wys_d", "od", "do", "zakres", "firma", "komu"], edRow = null;
+var FP = ["wys_d", "od", "do", "temat", "zakres", "firma", "komu"], edRow = null;
 function osRow(o) { return '<div class="fos"><input data-fo="osoba" list="osl" placeholder="imię i nazwisko" value="' + esc(o.osoba) + '"><input data-fo="tel" inputmode="tel" placeholder="000-000-000" value="' + esc(fmtTel(o.tel)) + '"><button type="button" class="s" data-fdel title="Usuń osobę">✕</button></div>' }
 function setOs(L) { $("f_os").innerHTML = (L && L.length ? L : [{}]).map(osRow).join("") }
 function getOs() { return Array.prototype.map.call($("f_os").querySelectorAll(".fos"), function (d) { return { osoba: d.querySelector('[data-fo="osoba"]').value.trim(), tel: d.querySelector('[data-fo="tel"]').value.trim() } }).filter(function (o) { return o.osoba || o.tel }) }
@@ -267,13 +296,14 @@ $("f_os").addEventListener("input", function (e) {
 function komuL() {
   var f = [], o = []; S.rows.forEach(function (r) { var v = (r.firma || "").trim(); if (v && f.indexOf(v) < 0) f.push(v); (r.osoby || []).forEach(function (x) { var n = (x.osoba || "").trim(); if (n && o.indexOf(n) < 0) o.push(n) }) });
   $("firml").innerHTML = f.map(function (x) { return "<option>" + esc(x) + "</option>" }).join(""); $("osl").innerHTML = o.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("");
+  var tl = []; S.rows.forEach(function (r) { var v = (r.temat || "").trim(); if (v && tl.indexOf(v) < 0) tl.push(v) }); $("teml").innerHTML = tl.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("");
   var l = []; S.rows.forEach(function (r) { var v = (r.komu || "").trim(); if (v && l.indexOf(v) < 0) l.push(v) }); $("komul").innerHTML = l.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("") }
 function wyczysc() { edRow = null; FP.forEach(function (k) { $("f_" + k).value = "" }); $("f_wys_d").value = dzis(); setOs([]); setWyb({}); $("f_wys").checked = false; $("f_poz").checked = false; $("fsave").textContent = "Dodaj do zestawienia"; $("fot").textContent = "Nowa awizacja"; $("fclr").textContent = "Wyczyść" }
 function edytuj(r) { edRow = r; FP.forEach(function (k) { $("f_" + k).value = r[k] || "" }); setOs(r.osoby); setWyb(r.adr); $("f_wys").checked = !!r.wys; $("f_poz").checked = !!r.poz; $("fsave").textContent = "Zapisz zmiany"; $("fclr").textContent = "Anuluj edycję"; $("fot").textContent = "Edycja awizacji (Lp. " + (S.rows.indexOf(r) + 1) + ")"; $("fmsg").textContent = ""; tab("tfo"); scrollTo(0, 0) }
 $("f_od").addEventListener("change", function () { if (this.value && (!$("f_do").value || $("f_do").value < this.value)) $("f_do").value = this.value });
 function zapisz() {
   var o = {}; FP.forEach(function (k) { var v = $("f_" + k).value; if (v.trim()) o[k] = v });
-  if (!o.od && !o.zakres) { $("fmsg").textContent = "Wpisz co najmniej datę od albo zakres prac."; return null }
+  if (!o.od && !o.zakres && !o.temat) { $("fmsg").textContent = "Wpisz co najmniej datę od, temat albo zakres prac."; return null }
   if (o.od && o.do && o.do < o.od) { $("fmsg").textContent = "„Data do” jest wcześniejsza niż „Data od”."; return null }
   o.wys = $("f_wys").checked; o.poz = $("f_poz").checked; o.osoby = getOs(); o.adr = getWyb();
   var r = edRow, nowa = !r;
@@ -294,10 +324,10 @@ function xlsx() { return xP || (xP = new Promise(function (ok, no) { if (window.
 function toDate(s) { return s ? new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8)) : null }
 $("exp").onclick = function () {
   xlsx().then(function (X) {
-    var rows = visible(), aoa = [COLS.map(function (c) { return c.h })].concat(rows.map(function (r) { return [r._lp, toDate(r.wys_d), toDate(r.od), toDate(r.do), r.zakres || null, r.firma || null, (r.osoby || []).map(function (o) { return o.osoba || "" }).join("\n") || null, (r.osoby || []).map(function (o) { return o.tel || "" }).join("\n") || null, r.komu || null, !!r.wys, !!r.poz] }));
+    var rows = visible(), aoa = [COLS.map(function (c) { return c.h })].concat(rows.map(function (r) { return [r._lp, toDate(r.wys_d), toDate(r.od), toDate(r.do), r.temat || null, r.zakres || null, r.firma || null, (r.osoby || []).map(function (o) { return o.osoba || "" }).join("\n") || null, (r.osoby || []).map(function (o) { return o.tel || "" }).join("\n") || null, r.komu || null, !!r.wys, !!r.poz] }));
     var ws = X.utils.aoa_to_sheet(aoa, { cellDates: true });
     for (var i = 2; i <= aoa.length; i++) ["B", "C", "D"].forEach(function (L) { var c = ws[L + i]; if (c) c.z = "dd.mm.yyyy" });
-    ws["!cols"] = [6, 14, 12, 12, 50, 28, 26, 16, 30, 10, 12].map(function (w) { return { wch: w } }); ws["!autofilter"] = { ref: "A1:K" + aoa.length };
+    ws["!cols"] = [6, 14, 12, 12, 30, 50, 28, 26, 16, 30, 10, 12].map(function (w) { return { wch: w } }); ws["!autofilter"] = { ref: "A1:L" + aoa.length };
     var wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Awizacje");
     var aa = [["Imię i nazwisko", "Najemca", "Hala", "Adres e-mail", "Nr telefonu"]].concat(S.adr.map(function (a) { return [a.imie || null, a.naj || null, (a.hale || []).join(", ") || null, a.mail || null, fmtTel(a.tel) || null] }));
     var wa = X.utils.aoa_to_sheet(aa); wa["!cols"] = [24, 26, 24, 30, 14].map(function (w) { return { wch: w } }); X.utils.book_append_sheet(wb, wa, "Adresaci"); X.writeFile(wb, "Awizacje " + pl(dzis()) + ".xlsx");
@@ -310,7 +340,7 @@ function dIso(v) {
   m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(v || "")); return m ? m[0] : "";
 }
 function bool(v) { if (typeof v === "boolean") return v; if (typeof v === "number") return v !== 0; v = norm(v); return v === "true" || v === "prawda" || v === "tak" || v === "x" }
-var NAMES = { datawyslaniaawizacji: "wys_d", datawyslania: "wys_d", dataod: "od", datado: "do", zakreswykonywanychprac: "zakres", zakresprac: "zakres", wyslanedo: "komu", wyslana: "wys", pozwolenienaprace: "poz", firma: "firma", osobywykonujace: "osoby", telefon: "tel" };
+var NAMES = { datawyslaniaawizacji: "wys_d", datawyslania: "wys_d", dataod: "od", datado: "do", temat: "temat", zakreswykonywanychprac: "zakres", zakresprac: "zakres", wyslanedo: "komu", wyslana: "wys", pozwolenienaprace: "poz", firma: "firma", osobywykonujace: "osoby", telefon: "tel" };
 $("impf").onchange = function () {
   var f = this.files[0]; this.value = ""; if (!f) return;
   Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
@@ -335,6 +365,7 @@ var HALE = ["DC1", "DC2", "DC3", "DC4", "DC5", "DC6A", "DC6B", "DC7"];
 var UKEY = "awizacje-ustawienia";
 var UDOM = {
   to: "", dw: "", prefix: "Awizacja prac –",
+  stopka: "", logo: "", logow: 180, logop: "pod",
   tresc: "Dzień dobry,\n\nuprzejmie informujemy, że w dniach [Data od:] – [Data do:] firma [Firma] będzie wykonywała prace: [Zakres wykonywanych prac].\n\nOsoby wykonujące:\n[Osoby z telefonami]\n\nPozdrawiam"
 };
 function ust() { var u = {}; try { u = JSON.parse(localStorage.getItem(UKEY) || "{}") } catch (e) { } var o = {}; for (var k in UDOM) o[k] = u[k] != null ? u[k] : UDOM[k]; return o }
@@ -402,9 +433,75 @@ function pokazWyb() {
 $("f_wyb").addEventListener("change", function () { pokazWyb(); var d = opisWyb(getWyb()); if (d) $("f_komu").value = d });
 
 /* ===== Ustawienia ===== */
-var POLA_MAIL = ["Lp.", "Data wysłania awizacji", "Data od:", "Data do:", "Zakres wykonywanych prac", "Firma", "Osoby wykonujące", "Telefon", "Osoby z telefonami", "Wysłane do:"];
-function uLoad() { var u = ust(); ["to", "dw", "prefix", "tresc"].forEach(function (k) { $("u_" + k).value = u[k] }); uPodglad() }
-function uSave() { var u = {}; ["to", "dw", "prefix", "tresc"].forEach(function (k) { u[k] = $("u_" + k).value }); try { localStorage.setItem(UKEY, JSON.stringify(u)) } catch (e) { } $("umsg").textContent = "Zapisano ✓"; setTimeout(function () { $("umsg").textContent = "" }, 2000); uPodglad() }
+var POLA_MAIL = ["Lp.", "Data wysłania awizacji", "Data od:", "Data do:", "Zakres dat", "Temat", "Zakres wykonywanych prac", "Firma", "Osoby wykonujące", "Telefon", "Osoby z telefonami", "Wysłane do:"];
+var LOGO = "";
+function uLoad() { var u = ust(); ["to", "dw", "prefix", "tresc"].forEach(function (k) { $("u_" + k).value = u[k] }); $("u_stopka").innerHTML = u.stopka; LOGO = u.logo || ""; $("u_logow").value = u.logow; $("u_logop").value = u.logop; logoPok(); uPodglad() }
+function uSave() {
+  var u = {}; ["to", "dw", "prefix", "tresc"].forEach(function (k) { u[k] = $("u_" + k).value });
+  u.stopka = czysc($("u_stopka").innerHTML); u.logo = LOGO; u.logow = +$("u_logow").value || 180; u.logop = $("u_logop").value;
+  var ok = true; try { localStorage.setItem(UKEY, JSON.stringify(u)) } catch (e) { ok = false }
+  $("umsg").textContent = ok ? "Zapisano ✓" : "Nie udało się zapisać – logo jest za duże."; setTimeout(function () { $("umsg").textContent = "" }, 2500); uPodglad()
+}
+function czysc(h) { var d = document.createElement("div"); d.innerHTML = h; d.querySelectorAll("script,style,meta,link,iframe,object,o\\:p,title,xml").forEach(function (e) { e.remove() }); d.querySelectorAll("img").forEach(function (e) { if (!/^(data:image\/|https?:)/i.test(e.getAttribute("src") || "")) e.remove(); e.classList.remove("sel") }); d.querySelectorAll("*").forEach(function (e) { [].slice.call(e.attributes).forEach(function (a) { if (/^on/i.test(a.name) || a.name === "class" || a.name === "id") e.removeAttribute(a.name); if (a.name === "href" && /^\s*javascript:/i.test(a.value)) e.removeAttribute("href") }) }); var t = d.innerHTML.trim(); return d.textContent.trim() || d.querySelector("img") ? t : "" }
+function logoPok() { var i = $("u_logoimg"); i.hidden = !LOGO; if (LOGO) i.src = LOGO; else i.removeAttribute("src"); $("u_logodel").hidden = !LOGO }
+$("u_stopka").addEventListener("input", uSave);
+var stSel = null;
+function stZapRange() { var s = getSelection(); if (s.rangeCount && $("u_stopka").contains(s.anchorNode)) stSel = s.getRangeAt(0).cloneRange() }
+document.addEventListener("selectionchange", stZapRange);
+function stWstaw(html) { var e = $("u_stopka"); e.focus(); var s = getSelection(); s.removeAllRanges(); if (stSel) s.addRange(stSel); else { var r = document.createRange(); r.selectNodeContents(e); r.collapse(false); s.addRange(r) } document.execCommand("insertHTML", false, html); uSave() }
+document.querySelectorAll(".stb [data-cmd]").forEach(function (b) { b.addEventListener("mousedown", function (e) { e.preventDefault() }); b.onclick = function () { document.execCommand(b.dataset.cmd); uSave() } });
+$("st_link").addEventListener("mousedown", function (e) { e.preventDefault() });
+$("st_link").onclick = function () { var u = prompt("Adres linku (np. https://www.vinci-facilities.pl/ albo mailto:adres@firma.pl):", "https://"); if (!u || u === "https://") return; if (!/^(https?:|mailto:|tel:)/i.test(u)) u = (/@/.test(u) ? "mailto:" : "https://") + u; var s = getSelection(); if (stSel && !stSel.collapsed) { s.removeAllRanges(); s.addRange(stSel); document.execCommand("createLink", false, u); uSave() } else stWstaw('<a href="' + esc(u) + '">' + esc(u.replace(/^mailto:/, "")) + "</a>") };
+function obrazDataURL(f, cb) { var rd = new FileReader(); rd.onload = function () { var d = rd.result; if (d.length < 250000 || /svg/.test(f.type)) return cb(d); var im = new Image(); im.onload = function () { var sc = Math.min(1, 900 / im.width), c = document.createElement("canvas"); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc); var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); var p = c.toDataURL("image/png"); cb(p.length < 300000 ? p : c.toDataURL("image/jpeg", .88)) }; im.src = d }; rd.readAsDataURL(f) }
+$("st_img").addEventListener("mousedown", function (e) { e.preventDefault() });
+$("st_img").onclick = function () { $("st_imgf").click() };
+$("st_imgf").onchange = function () { var f = this.files[0]; this.value = ""; if (!f) return; obrazDataURL(f, function (d) { var im = new Image(); im.onload = function () { var w = Math.min(im.width, 700); stWstaw('<img src="' + d + '" width="' + w + '" style="width:' + w + 'px;height:auto;border:0">') }; im.src = d }) };
+$("st_clr").onclick = function () { ask("Wyczyścić stopkę?", "<p>Tekst i obrazki stopki zostaną usunięte.</p>", [["Anuluj", null, 1], ["Wyczyść", function () { $("u_stopka").innerHTML = ""; uSave() }]]) };
+$("u_stopka").addEventListener("click", function (e) {
+  var im = e.target.closest("img"); if (!im) return; this.querySelectorAll("img.sel").forEach(function (x) { x.classList.remove("sel") }); im.classList.add("sel");
+  var ix = [].indexOf.call(this.querySelectorAll("img"), im), ed = this, cur = function () { im = ed.querySelectorAll("img")[ix]; a = im && im.closest("a"); return im };
+  var a = im.closest("a"), w = im.getAttribute("width") || im.width;
+  ask("Obrazek w stopce", '<label class="fl">Szerokość (px)<input id="ob_w" type="number" min="10" max="1200" value="' + Math.round(w) + '"></label><label class="fl mt">Link po kliknięciu (opcjonalnie)<input id="ob_l" value="' + esc(a ? a.getAttribute("href") : "") + '" placeholder="https://…"></label>', [
+    ["Usuń obrazek", function () { if (!cur()) return; (a && a.textContent.trim() === "" && a.querySelectorAll("img").length === 1 ? a : im).remove(); uSave() }, 1],
+    ["Anuluj", function () { if (cur()) im.classList.remove("sel") }, 1],
+    ["Zapisz", function () { if (!cur()) return; var nw = +$("ob_w").value; if (nw > 0) { im.setAttribute("width", nw); im.style.width = nw + "px"; im.style.height = "auto"; im.removeAttribute("height") } var l = $("ob_l").value.trim();
+      if (l && !/^(https?:|mailto:|tel:)/i.test(l)) l = "https://" + l;
+      if (l) { if (a) a.setAttribute("href", l); else { var na = document.createElement("a"); na.href = l; im.parentNode.insertBefore(na, im); na.appendChild(im) } } else if (a) { a.parentNode.insertBefore(im, a); if (!a.textContent.trim() && !a.querySelector("img")) a.remove() }
+      im.classList.remove("sel"); uSave() }]]);
+});
+$("st_imp").onclick = function () { $("st_impf").click() };
+$("st_impf").onchange = function () {
+  var fs = [].slice.call(this.files); this.value = ""; var htm = fs.filter(function (f) { return /\.html?$/i.test(f.name) })[0];
+  if (!htm) { ask("Brak pliku stopki", "<p>Zaznacz plik stopki <b>.htm</b> (oraz obrazki z folderu <b>…_files</b> obok niego – można zaznaczyć wszystko naraz z Ctrl).</p>", [["OK"]]); return }
+  var obr = {}, czeka = 0;
+  var koniec = function () {
+    var rd = new FileReader(); rd.onload = function () {
+      var raw = rd.result; var m = raw.match(/charset=["']?([\w-]+)/i); var cs = m ? m[1].toLowerCase() : "utf-8";
+      var txt; try { txt = new TextDecoder(cs).decode(new Uint8Array(raw0)) } catch (e) { txt = new TextDecoder("utf-8").decode(new Uint8Array(raw0)) }
+      var doc = new DOMParser().parseFromString(txt, "text/html"), brak = 0;
+      doc.querySelectorAll("img").forEach(function (im) { var src = decodeURIComponent(im.getAttribute("src") || ""), n = src.split(/[\\/]/).pop().toLowerCase(); if (/^(data:|https?:)/i.test(src)) return; if (obr[n]) { im.setAttribute("src", obr[n]); var w = im.getAttribute("width"); if (w) im.style.width = w + "px"; im.style.height = "auto"; im.removeAttribute("height") } else { brak++; im.remove() } });
+      doc.querySelectorAll("p").forEach(function (p) { if (!p.getAttribute("style") || !/margin/i.test(p.getAttribute("style"))) p.style.margin = "0" });
+      $("u_stopka").innerHTML = czysc(doc.body.innerHTML); uSave();
+      ask("Zaimportowano stopkę", "<p>Stopka została wczytana" + (brak ? ", ale <b>" + brak + "</b> obrazków nie znalazłem – zaznacz przy imporcie także pliki z folderu <b>…_files</b>." : " razem z obrazkami.") + "</p>", [["OK"]]);
+    };
+    var raw0; var rb = new FileReader(); rb.onload = function () { raw0 = rb.result; rd.readAsText(htm, "latin1") }; rb.readAsArrayBuffer(htm);
+  };
+  var img = fs.filter(function (f) { return /^image\//.test(f.type) || /\.(png|jpe?g|gif|bmp)$/i.test(f.name) });
+  if (!img.length) return koniec(); czeka = img.length;
+  img.forEach(function (f) { obrazDataURL(f, function (d) { obr[f.name.toLowerCase()] = d; if (--czeka === 0) koniec() }) });
+};
+$("u_stopka").addEventListener("blur", function () { var c = czysc(this.innerHTML); if (c !== this.innerHTML) this.innerHTML = c });
+["u_logow", "u_logop"].forEach(function (id) { $(id).addEventListener("input", uSave); $(id).addEventListener("change", uSave) });
+$("u_logodel").onclick = function () { LOGO = ""; $("u_logof").value = ""; logoPok(); uSave() };
+$("u_logof").onchange = function () {
+  var f = this.files[0]; if (!f) return; var rd = new FileReader();
+  rd.onload = function () { var im = new Image(); im.onload = function () {
+    var mw = 600, sc = Math.min(1, mw / im.width), c = document.createElement("canvas"); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+    var x = c.getContext("2d"); x.drawImage(im, 0, 0, c.width, c.height);
+    var png = c.toDataURL("image/png"); if (png.length > 300000) { x.globalCompositeOperation = "destination-over"; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); png = c.toDataURL("image/jpeg", .9) }
+    LOGO = png; if (!+$("u_logow").value || !ust().logo) $("u_logow").value = Math.min(180, c.width); logoPok(); uSave() }; im.src = rd.result };
+  rd.readAsDataURL(f);
+};
 ["to", "dw", "prefix", "tresc"].forEach(function (k) { $("u_" + k).addEventListener("input", uSave) });
 $("u_pola").innerHTML = POLA_MAIL.map(function (p) { return '<button type="button" class="o" data-pole="' + esc(p) + '">[' + esc(p) + "]</button>" }).join("");
 $("u_pola").addEventListener("click", function (e) {
@@ -412,7 +509,16 @@ $("u_pola").addEventListener("click", function (e) {
   t.value = t.value.slice(0, a) + w + t.value.slice(z); t.focus(); t.selectionStart = t.selectionEnd = a + w.length; uSave();
 });
 $("u_def").onclick = function () { $("u_tresc").value = UDOM.tresc; uSave() };
-function uPodglad() { var r = S.rows[S.rows.length - 1]; if (!r) { $("u_pv").textContent = "Podgląd pojawi się po dodaniu pierwszej awizacji."; return } var m = mail(r); $("u_pv").textContent = "Do: " + m.to + "\nDW: " + m.cc + "\nUDW: " + m.bcc.join("; ") + "\nTemat: " + m.subject + "\n\n" + m.body }
+function uPodglad() { var r = S.rows[S.rows.length - 1]; var st = stopkaHtml(); if (!r) { $("u_pv").textContent = "Podgląd pojawi się po dodaniu pierwszej awizacji."; $("u_pvs").hidden = !st; $("u_pvs").innerHTML = st; return } var m = mail(r); $("u_pv").textContent = "Do: " + m.to + "\nDW: " + m.cc + "\nUDW: " + m.bcc.join("; ") + "\nTemat: " + m.subject + (st ? "" : "\n\n" + m.body); $("u_pvs").hidden = !st; if (st) $("u_pvs").innerHTML = trescHtml(m.body) }
+function stopkaHtml() {
+  var u = ust(), t = u.stopka || "", w = +u.logow || 180;
+  var img = u.logo ? '<img src="' + u.logo + '" width="' + w + '" style="width:' + w + 'px;height:auto;border:0;display:block" alt="logo">' : "";
+  if (!t && !img) return "";
+  var tx = t ? '<div style="font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000">' + t + "</div>" : "";
+  if (img && t && u.logop === "obok") return '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="vertical-align:top;padding:0 14px 0 0">' + img + '</td><td style="vertical-align:top;border-left:1px solid #bbb;padding:0 0 0 14px">' + tx + "</td></tr></table>";
+  return u.logop === "nad" ? img + (img && tx ? '<div style="height:8px"></div>' : "") + tx : tx + (img && tx ? '<div style="height:8px"></div>' : "") + img;
+}
+function trescHtml(body) { return '<div style="font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000">' + esc(body).replace(/\r?\n/g, "<br>") + "</div><br>" + stopkaHtml() }
 
 /* ===== Mail ===== */
 function wartosc(r, pole) {
@@ -422,6 +528,8 @@ function wartosc(r, pole) {
   if (n === "dataod") return pl(r.od);
   if (n === "datado") return pl(r.do || r.od);
   if (n === "zakreswykonywanychprac") return r.zakres || "";
+  if (n === "temat") return r.temat || "";
+  if (n === "zakresdat") return zakresDat(r.od, r.do);
   if (n === "firma") return r.firma || "";
   if (n === "osobywykonujace") return L.map(function (o) { return o.osoba }).filter(Boolean).join(", ");
   if (n === "telefon") return L.map(function (o) { return fmtTel(o.tel) }).filter(Boolean).join(", ");
@@ -430,6 +538,13 @@ function wartosc(r, pole) {
   if (n === "pozwolenienaprace") return r.poz ? "tak" : "nie";
   return null;
 }
+function zakresDat(a, b) {
+  if (!a) a = b; if (!b || b === a) return pl(a); if (!a) return "";
+  if (b < a) { var t = a; a = b; b = t }
+  if (a.slice(0, 4) !== b.slice(0, 4)) return pl(a) + "-" + pl(b);
+  if (a.slice(5, 7) !== b.slice(5, 7)) return a.slice(8) + "." + a.slice(5, 7) + "-" + pl(b);
+  return a.slice(8) + "-" + pl(b);
+}
 function mail(r) {
   var u = ust(), fill = function (t) { return t.replace(/\[([^\]]+)\]/g, function (m, p) { var v = wartosc(r, p); return v == null ? m : v }) };
   var dt = r.od ? (pl(r.od) + (r.do && r.do !== r.od ? " – " + pl(r.do) : "")) : "";
@@ -437,9 +552,25 @@ function mail(r) {
   var bcc = odbiorcy(r.adr).map(function (a) { return a.mail });
   return { to: u.to.trim(), cc: u.dw.trim(), bcc: bcc, subject: subject, body: fill(u.tresc).replace(/([^.])\.\.(?!\.)/g, "$1.") };
 }
+function kopiujHtml(html, txt) {
+  var stary = function () { var d = document.createElement("div"); d.style.cssText = "position:fixed;left:-9999px;top:0;background:#fff"; d.innerHTML = html; document.body.appendChild(d); var rg = document.createRange(); rg.selectNodeContents(d); var sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); var ok = false; try { ok = document.execCommand("copy") } catch (e) { } sl.removeAllRanges(); d.remove(); return ok };
+  if (stary()) return Promise.resolve(true);
+  try { return navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([txt], { type: "text/plain" }) })]).then(function () { return true }, function () { return false }) } catch (e) { return Promise.resolve(false) }
+}
 function wyslij(r) {
   var m = mail(r), enc = encodeURIComponent, sep = function (s) { return s.split(/[;,\s]+/).filter(Boolean).join(";") };
   if (!m.to && !m.cc && !m.bcc.length) { ask("Brak adresatów", "<p>Uzupełnij „Adres do:” w zakładce „Ustawienia” albo wybierz adresatów awizacji.</p>", [["OK"]]); return false }
+  if (stopkaHtml()) {
+    var h = trescHtml(m.body), tx = m.body + "\n\n" + (function () { var d = document.createElement("div"); d.innerHTML = ust().stopka; return d.innerText || d.textContent })();
+    var q2 = []; if (m.cc) q2.push("cc=" + enc(sep(m.cc))); if (m.bcc.length) q2.push("bcc=" + enc(m.bcc.join(";"))); q2.push("subject=" + enc(m.subject)); q2.push("body=" + enc("Wklej treść awizacji: Ctrl+A, następnie Ctrl+V"));
+    var u2 = "mailto:" + enc(sep(m.to)).replace(/%40/g, "@").replace(/%3B/g, ";") + "?" + q2.join("&");
+    kopiujHtml(h, tx).then(function (ok) {
+      if (!ok) { ask("Nie udało się skopiować", "<p>Przeglądarka nie pozwoliła skopiować treści do schowka. Zaznacz ją poniżej (Ctrl+A w ramce), skopiuj (Ctrl+C) i wklej w Outlooku.</p><div contenteditable style='background:#fff;color:#000;border:1px solid #ccc;padding:8px;max-height:300px;overflow:auto'>" + h + "</div>", [["Otwórz maila", function () { location.href = u2; oznacz(r) }]]); return }
+      location.href = u2; oznacz(r);
+      ask("Treść ze stopką jest w schowku", "<p>W otwartej wiadomości w Outlooku kliknij w treść, naciśnij <b>Ctrl+A</b>, a potem <b>Ctrl+V</b> – wklei się awizacja ze stopką i logo.</p>", [["OK"]]);
+    });
+    return true;
+  }
   var q = []; if (m.cc) q.push("cc=" + enc(sep(m.cc))); if (m.bcc.length) q.push("bcc=" + enc(m.bcc.join(";"))); q.push("subject=" + enc(m.subject)); q.push("body=" + enc(m.body.replace(/\n/g, "\r\n")));
   var url = "mailto:" + enc(sep(m.to)).replace(/%40/g, "@").replace(/%3B/g, ";") + "?" + q.join("&");
   if (url.length > 1900) {
