@@ -39,7 +39,10 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100
 .z td input:focus,.z td textarea:focus{outline:2px solid var(--ac);outline-offset:-2px;background:var(--bg)}
 .z td textarea{resize:none;field-sizing:content;min-height:31px;display:block;line-height:1.35}
 .z td.lp{padding:6px;text-align:right;color:var(--mu);width:44px;min-width:44px}
-.z td.d input{width:140px}.z td.zak{min-width:340px}.z td.do{min-width:220px}
+.z td.d input{width:140px}.z td.fi{min-width:180px}
+.z td.os,.z td.te{padding:0;vertical-align:top}.z td.os{min-width:190px}.z td.te{min-width:150px}
+.z .pr{display:flex;align-items:center;border-bottom:1px dashed var(--bd);height:32px}.z .pr:last-of-type{border-bottom:0}.z .pr input{height:31px}
+.z .pr .s{padding:1px 6px;margin-right:4px;flex:none}.z .padd{background:transparent;color:var(--ac);border:0;font-size:12px;padding:2px 6px;height:auto}.z td.zak{min-width:340px}.z td.do{min-width:220px}
 .z td.ck{text-align:center;width:96px}.z td.ck input{width:18px;height:18px;margin:6px auto;display:block;accent-color:var(--ac);cursor:pointer}
 .z td.del{padding:0 6px;white-space:nowrap}
 .z tbody tr:hover td{background:var(--bg)}
@@ -53,9 +56,20 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100
 section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;max-width:820px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .fl{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mu)}.fl input,.fl textarea{width:100%;font-size:15px}.fl textarea{min-height:90px;resize:vertical}
-.mt{margin-top:12px}.cks{display:flex;gap:24px;flex-wrap:wrap}.cks label{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--tx);cursor:pointer}.cks input{width:20px;height:20px;accent-color:var(--ac)}
+.mt{margin-top:12px}
+.fos{display:grid;grid-template-columns:minmax(0,1fr) 170px 34px;gap:8px;margin-bottom:6px}.fos input{font-size:15px;width:100%}.fos .s{height:36px}.cks{display:flex;gap:24px;flex-wrap:wrap}.cks label{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--tx);cursor:pointer}.cks input{width:20px;height:20px;accent-color:var(--ac)}
 .fbtn{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}.fbtn button{height:32px;padding:0 16px}#fmsg{font-size:13px;color:var(--mu)}
 .z td.ed{padding:0 6px;white-space:nowrap}.z td.ed .o{height:25px;padding:0 8px;font-size:12.5px}
+.rad{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0}.rad label{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--tx);cursor:pointer}.rad input{width:18px;height:18px;accent-color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:14px;padding:2px 10px 2px 6px;font-size:13px;color:var(--tx);cursor:pointer;background:var(--card);white-space:nowrap}.chip input{width:15px;height:15px;margin:0;accent-color:var(--ac)}
+.chip:has(input:checked){background:var(--hd);border-color:var(--ac)}
+table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.at td.hl{padding:4px 6px;min-width:300px}.at td.hl .chip{margin:2px 2px;padding:1px 8px 1px 5px;font-size:12px}.at th{cursor:default}
+.at input.badm{color:var(--no)}
+.z.at td.hl .chip input{width:14px;min-width:0;height:14px;padding:0;margin:0;flex:none}
+.pola{display:flex;flex-wrap:wrap;gap:6px}.pola button{height:25px;padding:0 8px;font-size:12.5px}
+.pv{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;white-space:pre-wrap;font:13px/1.5 system-ui,sans-serif;max-width:820px;margin:0}
+.z td.ed .o + .o{margin-left:4px}
 .empty{padding:30px;text-align:center;color:var(--mu)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.ov[hidden]{display:none}
 .box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;max-width:460px;width:100%}.box h2{margin:0 0 8px;font-size:17px}.box .bar{margin:14px 0 0;justify-content:flex-end}
@@ -66,7 +80,7 @@ section{background:var(--card);border:1px solid var(--bd);border-radius:10px;pad
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Awizacje</h1>
 <p class="sub">Zestawienie wysłanych awizacji prac i pozwoleń na prace.</p>
-<nav class="tabs"><button type="button" class="on" data-t="tfo">Nowa awizacja</button><button type="button" data-t="tze">Zestawienie awizacji</button></nav>
+<nav class="tabs"><button type="button" class="on" data-t="tfo">Nowa awizacja</button><button type="button" data-t="tze">Zestawienie awizacji</button><button type="button" data-t="ta">Adresaci</button><button type="button" data-t="tu">Ustawienia</button></nav>
 
 <div id="tfo">
 <section>
@@ -77,12 +91,43 @@ section{background:var(--card);border:1px solid var(--bd);border-radius:10px;pad
     <label class="fl">Data do:<input type="date" id="f_do"></label>
   </div>
   <label class="fl mt">Zakres wykonywanych prac<textarea id="f_zakres" placeholder="np. naprawa rurociągu ppoż. w pompowni tryskaczowej, praca z ogniem"></textarea></label>
+  <label class="fl mt">Firma<input id="f_firma" list="firml" placeholder="firma wykonująca prace"></label>
+  <datalist id="firml"></datalist>
+  <div class="fl mt">Osoby wykonujące i telefony<div id="f_os"></div><button type="button" class="o" id="f_padd" style="align-self:flex-start;height:28px;padding:0 12px;margin-top:4px">+ Dodaj osobę</button></div>
+  <datalist id="osl"></datalist>
+  <div class="fl mt" id="f_wyb">Do kogo wysłać (adresaci trafią do pola UDW)
+    <div class="rad"><label><input type="radio" name="ftr" value="wsz">Wszyscy</label><label><input type="radio" name="ftr" value="naj">Najemca</label><label><input type="radio" name="ftr" value="hala">Hala</label><label><input type="radio" name="ftr" value="">Nikt</label></div>
+    <div class="chips" id="f_najl" hidden></div><div class="chips" id="f_halal" hidden></div>
+    <div id="f_adrinfo" class="note" style="margin:2px 0 0"></div>
+  </div>
   <label class="fl mt">Wysłane do:<input id="f_komu" list="komul" placeholder="np. ochrona obiektu, najemca, administrator"></label>
   <datalist id="komul"></datalist>
   <div class="cks mt"><label><input type="checkbox" id="f_wys">Wysłana</label><label><input type="checkbox" id="f_poz">Pozwolenie na prace</label></div>
-  <div class="fbtn"><button type="button" id="fsave">Dodaj do zestawienia</button><button type="button" class="o" id="fclr">Wyczyść</button><span id="fmsg"></span></div>
+  <div class="fbtn"><button type="button" id="fsave">Dodaj do zestawienia</button><button type="button" id="fmail">Zapisz i wyślij mailem</button><button type="button" class="o" id="fclr">Wyczyść</button><span id="fmsg"></span></div>
 </section>
-<p class="note">„Wysłane do” podpowiada adresatów z wcześniejszych awizacji. Po dodaniu formularz jest gotowy na kolejną awizację; poprawki zrobisz w zestawieniu (przycisk „Edytuj” albo bezpośrednio w komórkach).</p>
+<p class="note">„Firma”, osoby i „Wysłane do” podpowiadają się z wcześniejszych awizacji; po wpisaniu znanej osoby jej telefon uzupełnia się sam (format 000-000-000). Po dodaniu formularz jest gotowy na kolejną awizację; poprawki zrobisz w zestawieniu (przycisk „Edytuj” albo bezpośrednio w komórkach).</p>
+</div>
+
+<div id="ta" hidden>
+  <div class="bar"><button type="button" id="aadd">+ Nowy adresat</button><span class="sp"></span><span id="ainfo" class="note" style="margin:0"></span></div>
+  <div class="flt"><input type="search" id="aq" placeholder="Szukaj: osoba, najemca, e-mail…"><select id="ah"></select></div>
+  <div class="tw" id="aw" style="max-height:none"></div><datalist id="najl"></datalist>
+  <p class="note">Jeden najemca może mieć kilka hal – zaznacz wszystkie, w których jest. Przy awizacji wybierasz adresatów: wszystkich, wybranych najemców albo wybrane hale. Adresy trafiają do pola UDW maila.</p>
+</div>
+
+<div id="tu" hidden>
+<section>
+  <h2 style="margin:0 0 12px;font-size:17px">Ustawienia wysyłania maila</h2>
+  <div class="g"><label class="fl">Adres do:<input id="u_to" inputmode="email" placeholder="np. ochrona@obiekt.pl"></label><label class="fl">Adres DW:<input id="u_dw" inputmode="email" placeholder="kilka adresów oddziel średnikiem"></label></div>
+  <label class="fl mt">Przedrostek tematu<input id="u_prefix"></label>
+  <p class="note">Temat = przedrostek + daty prac + firma, np. „Awizacja prac – 17.12.2026 – 18.12.2026 – CALANBAU TPI Sp. z o.o.”</p>
+  <label class="fl mt">Treść maila<textarea id="u_tresc" style="min-height:200px"></textarea></label>
+  <div class="note" style="margin:6px 0 4px">Kliknij, aby wstawić pole z tabeli w miejscu kursora (wpisane w nawiasach kwadratowych zamienia się na wartość z awizacji):</div>
+  <div class="pola" id="u_pola"></div>
+  <div class="fbtn"><button type="button" class="o" id="u_def">Przywróć domyślną treść</button><span id="umsg" class="note" style="margin:0"></span></div>
+</section>
+<h2 style="font-size:15px;margin:16px 0 6px">Podgląd dla ostatniej awizacji</h2>
+<pre id="u_pv" class="pv"></pre>
 </div>
 
 <div id="tze" hidden>
@@ -113,20 +158,25 @@ var COLS = [
   { k: "od", h: "Data od:", t: "date" },
   { k: "do", h: "Data do:", t: "date" },
   { k: "zakres", h: "Zakres wykonywanych prac", t: "area", c: "zak" },
+  { k: "firma", h: "Firma", t: "area", c: "fi" },
+  { k: "osoby", h: "Osoby wykonujące", t: "os" },
+  { k: "tel", h: "Telefon", t: "te" },
   { k: "komu", h: "Wysłane do:", t: "area", c: "do" },
   { k: "wys", h: "Wysłana", t: "ck" },
   { k: "poz", h: "Pozwolenie na prace", t: "ck" }
 ];
-var S = { rows: [], seq: 1 }, sortK = null, sortD = 1, newId = null;
+var S = { rows: [], adr: [], seq: 1 }, sortK = null, sortD = 1, newId = null;
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
 function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/[^a-z]/g, "") }
 function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) }
 function dzis() { return iso(new Date()) }
 function pl(s) { return s ? s.slice(8) + "." + s.slice(5, 7) + "." + s.slice(0, 4) : "" }
-function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o) S.rows = o.rows || [] } catch (e) { } S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++ }) }
+function fmtTel(v) { var d = String(v || "").replace(/\D/g, ""); if (!d) return String(v || ""); if (d.length > 9 && d.indexOf("48") === 0) d = d.slice(2); d = d.slice(0, 9); return d.replace(/(\d{3})(?=\d)/g, "$1-") }
+function telOsoby() { var m = {}; S.rows.forEach(function (r) { (r.osoby || []).forEach(function (o) { if (o.osoba && o.tel) m[o.osoba.trim().toLowerCase()] = o.tel }) }); return m }
+function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o) { S.rows = o.rows || []; S.adr = o.adr || [] } } catch (e) { } S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++ }) }
 var svT;
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }) })); $("sv").textContent = "Zapisano ✓" } catch (e) { $("sv").textContent = "Nie udało się zapisać – zrób eksport do Excela." }
+  try { localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), adr: S.adr })); $("sv").textContent = "Zapisano ✓" } catch (e) { $("sv").textContent = "Nie udało się zapisać – zrób eksport do Excela." }
   clearTimeout(svT); svT = setTimeout(function () { $("sv").textContent = "" }, 2500);
 }
 function visible() {
@@ -137,7 +187,7 @@ function visible() {
     else if (fs === "nad") { if (!r.od || r.od <= t) return false }
     else if (fs) { var on = !!r[fs.slice(1)]; if (fs[0] === "-" ? on : !on) return false }
     if (od || dd) { var a1 = r.od || r.do, b1 = r.do || r.od; if (!a1) return false; if (od && b1 < od) return false; if (dd && a1 > dd) return false }
-    if (q && [r.zakres, r.komu, pl(r.wys_d), pl(r.od), pl(r.do)].join(" ").toLowerCase().indexOf(q) < 0) return false;
+    if (q && [r.zakres, r.komu, r.firma, (r.osoby || []).map(function (o) { return (o.osoba || "") + " " + (o.tel || "") }).join(" "), pl(r.wys_d), pl(r.od), pl(r.do)].join(" ").toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
   if (sortK) a.sort(function (x, y) { var p = sortK === "lp" ? x._lp : x[sortK], q2 = sortK === "lp" ? y._lp : y[sortK]; if (typeof p === "boolean" || typeof q2 === "boolean") { p = p ? 1 : 0; q2 = q2 ? 1 : 0 } if (typeof p === "number" && typeof q2 === "number") return (p - q2) * sortD; return String(p == null ? "" : p).localeCompare(String(q2 == null ? "" : q2), "pl", { numeric: true }) * sortD });
@@ -153,10 +203,13 @@ function render() {
       if (c.t === "lp") return '<td class="lp">' + r._lp + "</td>";
       if (c.t === "date") return '<td class="d' + (c.k === "do" && r.do && r.od && r.do < r.od ? " bad" : "") + '"><input type="date"' + a + ' value="' + esc(r[c.k]) + '"></td>';
       if (c.t === "area") return '<td class="' + c.c + '"><textarea rows="1"' + a + ">" + esc(r[c.k]) + "</textarea></td>";
+      var L = r.osoby && r.osoby.length ? r.osoby : [{}];
+      if (c.t === "os") return '<td class="os">' + L.map(function (o, j) { return '<div class="pr"><input data-o="osoba" data-j="' + j + '" aria-label="Osoba wykonująca" value="' + esc(o.osoba) + '"></div>' }).join("") + '<button type="button" class="padd" data-padd>+ osoba</button></td>';
+      if (c.t === "te") return '<td class="te">' + L.map(function (o, j) { return '<div class="pr"><input data-o="tel" data-j="' + j + '" inputmode="tel" aria-label="Telefon" value="' + esc(fmtTel(o.tel)) + '">' + (L.length > 1 ? '<button type="button" class="s" data-pdel="' + j + '" title="Usuń osobę">✕</button>' : "") + "</div>" }).join("") + "</td>";
       return '<td class="ck"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
-    }).join("") + '<td class="ed"><button class="o" type="button" data-ed>Edytuj</button></td><td class="del"><button class="s" type="button" data-del title="Usuń awizację">✕</button></td></tr>';
+    }).join("") + '<td class="ed"><button class="o" type="button" data-ed>Edytuj</button><button class="o" type="button" data-mail title="Otwórz maila z awizacją w programie pocztowym">Mail</button></td><td class="del"><button class="s" type="button" data-del title="Usuń awizację">✕</button></td></tr>';
   }).join("");
-  h += '</tbody><tfoot><tr><td></td><td colspan="5" id="ft"></td><td style="text-align:center" id="f1"></td><td style="text-align:center" id="f2"></td><td></td><td></td></tr></tfoot></table>';
+  h += '</tbody><tfoot><tr><td></td><td colspan="8" id="ft"></td><td style="text-align:center" id="f1"></td><td style="text-align:center" id="f2"></td><td></td><td></td></tr></tfoot></table>';
   if (!rows.length) h += '<div class="empty">' + (S.rows.length ? "Żadna awizacja nie pasuje do filtrów." : "Brak awizacji – kliknij „+ Nowa awizacja”.") + "</div>";
   $("tw").innerHTML = h; totals(rows); fit();
 }
@@ -175,7 +228,12 @@ function upd(t) {
   save(); totals();
 }
 var tw = $("tw");
-tw.addEventListener("input", function (e) { if (e.target.dataset.k) upd(e.target) });
+tw.addEventListener("input", function (e) {
+  var t = e.target; if (t.dataset.k) { upd(t); return }
+  if (t.dataset.o) { var r = rowOf(t); r.osoby = r.osoby || []; var j = +t.dataset.j, o = r.osoby[j] = r.osoby[j] || {};
+    if (t.dataset.o === "tel") { var nv = fmtTel(t.value); if (/^[\d-]*$/.test(t.value.replace(/\s|\+/g, "")) && nv !== t.value) t.value = nv }
+    o[t.dataset.o] = t.value.trim() ? t.value : ""; save() }
+});
 tw.addEventListener("change", function (e) {
   var t = e.target; if (!t.dataset.k) return; upd(t);
   if (t.dataset.k === "od") { var r = rowOf(t); if (r.od && !r.do) { r.do = r.od; t.closest("tr").querySelector('[data-k="do"]').value = r.od; save() } }
@@ -184,30 +242,49 @@ tw.addEventListener("click", function (e) {
   var th = e.target.closest("th[data-s]");
   if (th) { var k = th.dataset.s; if (sortK !== k) { sortK = k; sortD = 1 } else if (sortD > 0) sortD = -1; else sortK = null; render(); return }
   var ed = e.target.closest("[data-ed]"); if (ed) { edytuj(rowOf(ed)); return }
+  var ml = e.target.closest("[data-mail]"); if (ml) { wyslij(rowOf(ml)); return }
+  var pa = e.target.closest("[data-padd]"); if (pa) { var r = rowOf(pa); r.osoby = r.osoby || []; if (!r.osoby.length) r.osoby.push({}); r.osoby.push({}); save(); render(); var tr = tw.querySelector('tr[data-id="' + r.id + '"]'), ins = tr.querySelectorAll('[data-o="osoba"]'); ins[ins.length - 1].focus(); return }
+  var pd = e.target.closest("[data-pdel]"); if (pd) { var r2 = rowOf(pd); r2.osoby.splice(+pd.dataset.pdel, 1); save(); render(); return }
   var b = e.target.closest("[data-del]"); if (!b) return;
   if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.textContent = "✕" } }, 3000); return }
   var r = rowOf(b); S.rows = S.rows.filter(function (x) { return x !== r }); save(); render();
 });
 ["q", "fs", "fod", "fdo"].forEach(function (i) { $(i).addEventListener("input", render) });
 /* ===== Zakładki i formularz ===== */
-function tab(t) { document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); if (t === "tze") render(); else komuL() }
+function tab(t) { document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); if (t === "tze") render(); else if (t === "ta") aRender(); else if (t === "tu") uLoad(); else { komuL(); setWyb(getWyb()) } }
 document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { tab(b.dataset.t) } });
-var FP = ["wys_d", "od", "do", "zakres", "komu"], edRow = null;
-function komuL() { var l = []; S.rows.forEach(function (r) { var v = (r.komu || "").trim(); if (v && l.indexOf(v) < 0) l.push(v) }); $("komul").innerHTML = l.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("") }
-function wyczysc() { edRow = null; FP.forEach(function (k) { $("f_" + k).value = "" }); $("f_wys_d").value = dzis(); $("f_wys").checked = false; $("f_poz").checked = false; $("fsave").textContent = "Dodaj do zestawienia"; $("fot").textContent = "Nowa awizacja"; $("fclr").textContent = "Wyczyść" }
-function edytuj(r) { edRow = r; FP.forEach(function (k) { $("f_" + k).value = r[k] || "" }); $("f_wys").checked = !!r.wys; $("f_poz").checked = !!r.poz; $("fsave").textContent = "Zapisz zmiany"; $("fclr").textContent = "Anuluj edycję"; $("fot").textContent = "Edycja awizacji (Lp. " + (S.rows.indexOf(r) + 1) + ")"; $("fmsg").textContent = ""; tab("tfo"); scrollTo(0, 0) }
+var FP = ["wys_d", "od", "do", "zakres", "firma", "komu"], edRow = null;
+function osRow(o) { return '<div class="fos"><input data-fo="osoba" list="osl" placeholder="imię i nazwisko" value="' + esc(o.osoba) + '"><input data-fo="tel" inputmode="tel" placeholder="000-000-000" value="' + esc(fmtTel(o.tel)) + '"><button type="button" class="s" data-fdel title="Usuń osobę">✕</button></div>' }
+function setOs(L) { $("f_os").innerHTML = (L && L.length ? L : [{}]).map(osRow).join("") }
+function getOs() { return Array.prototype.map.call($("f_os").querySelectorAll(".fos"), function (d) { return { osoba: d.querySelector('[data-fo="osoba"]').value.trim(), tel: d.querySelector('[data-fo="tel"]').value.trim() } }).filter(function (o) { return o.osoba || o.tel }) }
+$("f_padd").onclick = function () { $("f_os").insertAdjacentHTML("beforeend", osRow({})); var l = $("f_os").querySelectorAll('[data-fo="osoba"]'); l[l.length - 1].focus() };
+$("f_os").addEventListener("click", function (e) { var b = e.target.closest("[data-fdel]"); if (!b) return; b.closest(".fos").remove(); if (!$("f_os").children.length) setOs([]) });
+$("f_os").addEventListener("input", function (e) {
+  var t = e.target;
+  if (t.dataset.fo === "tel") { var nv = fmtTel(t.value); if (/^[\d-]*$/.test(t.value.replace(/\s|\+/g, "")) && nv !== t.value) t.value = nv }
+  if (t.dataset.fo === "osoba") { var tl = t.parentNode.querySelector('[data-fo="tel"]'), m = telOsoby()[t.value.trim().toLowerCase()]; if (m && !tl.value) tl.value = fmtTel(m) }
+});
+function komuL() {
+  var f = [], o = []; S.rows.forEach(function (r) { var v = (r.firma || "").trim(); if (v && f.indexOf(v) < 0) f.push(v); (r.osoby || []).forEach(function (x) { var n = (x.osoba || "").trim(); if (n && o.indexOf(n) < 0) o.push(n) }) });
+  $("firml").innerHTML = f.map(function (x) { return "<option>" + esc(x) + "</option>" }).join(""); $("osl").innerHTML = o.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("");
+  var l = []; S.rows.forEach(function (r) { var v = (r.komu || "").trim(); if (v && l.indexOf(v) < 0) l.push(v) }); $("komul").innerHTML = l.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("") }
+function wyczysc() { edRow = null; FP.forEach(function (k) { $("f_" + k).value = "" }); $("f_wys_d").value = dzis(); setOs([]); setWyb({}); $("f_wys").checked = false; $("f_poz").checked = false; $("fsave").textContent = "Dodaj do zestawienia"; $("fot").textContent = "Nowa awizacja"; $("fclr").textContent = "Wyczyść" }
+function edytuj(r) { edRow = r; FP.forEach(function (k) { $("f_" + k).value = r[k] || "" }); setOs(r.osoby); setWyb(r.adr); $("f_wys").checked = !!r.wys; $("f_poz").checked = !!r.poz; $("fsave").textContent = "Zapisz zmiany"; $("fclr").textContent = "Anuluj edycję"; $("fot").textContent = "Edycja awizacji (Lp. " + (S.rows.indexOf(r) + 1) + ")"; $("fmsg").textContent = ""; tab("tfo"); scrollTo(0, 0) }
 $("f_od").addEventListener("change", function () { if (this.value && (!$("f_do").value || $("f_do").value < this.value)) $("f_do").value = this.value });
-$("fsave").onclick = function () {
+function zapisz() {
   var o = {}; FP.forEach(function (k) { var v = $("f_" + k).value; if (v.trim()) o[k] = v });
-  if (!o.od && !o.zakres) { $("fmsg").textContent = "Wpisz co najmniej datę od albo zakres prac."; return }
-  if (o.od && o.do && o.do < o.od) { $("fmsg").textContent = "„Data do” jest wcześniejsza niż „Data od”."; return }
-  o.wys = $("f_wys").checked; o.poz = $("f_poz").checked;
+  if (!o.od && !o.zakres) { $("fmsg").textContent = "Wpisz co najmniej datę od albo zakres prac."; return null }
+  if (o.od && o.do && o.do < o.od) { $("fmsg").textContent = "„Data do” jest wcześniejsza niż „Data od”."; return null }
+  o.wys = $("f_wys").checked; o.poz = $("f_poz").checked; o.osoby = getOs(); o.adr = getWyb();
   var r = edRow, nowa = !r;
-  if (nowa) { r = { id: S.seq++ }; S.rows.push(r) } else FP.forEach(function (k) { delete r[k] });
+  if (nowa) { r = { id: S.seq++ }; S.rows.push(r) } else { FP.forEach(function (k) { delete r[k] }); delete r.osoby; delete r.adr }
   for (var k in o) r[k] = o[k];
   save(); var lp = S.rows.indexOf(r) + 1; wyczysc(); komuL();
   $("fmsg").textContent = nowa ? "Dodano do zestawienia jako Lp. " + lp + "." : "Zapisano zmiany w Lp. " + lp + ".";
-};
+  return r;
+}
+$("fsave").onclick = function () { zapisz() };
+$("fmail").onclick = function () { var r = zapisz(); if (r && wyslij(r)) $("fmsg").textContent += " Otworzono wiadomość w programie pocztowym."; };
 $("fclr").onclick = function () { wyczysc(); $("fmsg").textContent = "" };
 $("add").onclick = function () { wyczysc(); $("fmsg").textContent = ""; tab("tfo"); $("f_od").focus() };
 /* ===== Excel ===== */
@@ -217,11 +294,13 @@ function xlsx() { return xP || (xP = new Promise(function (ok, no) { if (window.
 function toDate(s) { return s ? new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8)) : null }
 $("exp").onclick = function () {
   xlsx().then(function (X) {
-    var rows = visible(), aoa = [COLS.map(function (c) { return c.h })].concat(rows.map(function (r) { return [r._lp, toDate(r.wys_d), toDate(r.od), toDate(r.do), r.zakres || null, r.komu || null, !!r.wys, !!r.poz] }));
+    var rows = visible(), aoa = [COLS.map(function (c) { return c.h })].concat(rows.map(function (r) { return [r._lp, toDate(r.wys_d), toDate(r.od), toDate(r.do), r.zakres || null, r.firma || null, (r.osoby || []).map(function (o) { return o.osoba || "" }).join("\n") || null, (r.osoby || []).map(function (o) { return o.tel || "" }).join("\n") || null, r.komu || null, !!r.wys, !!r.poz] }));
     var ws = X.utils.aoa_to_sheet(aoa, { cellDates: true });
     for (var i = 2; i <= aoa.length; i++) ["B", "C", "D"].forEach(function (L) { var c = ws[L + i]; if (c) c.z = "dd.mm.yyyy" });
-    ws["!cols"] = [6, 14, 12, 12, 50, 30, 10, 12].map(function (w) { return { wch: w } }); ws["!autofilter"] = { ref: "A1:H" + aoa.length };
-    var wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Awizacje"); X.writeFile(wb, "Awizacje " + pl(dzis()) + ".xlsx");
+    ws["!cols"] = [6, 14, 12, 12, 50, 28, 26, 16, 30, 10, 12].map(function (w) { return { wch: w } }); ws["!autofilter"] = { ref: "A1:K" + aoa.length };
+    var wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Awizacje");
+    var aa = [["Imię i nazwisko", "Najemca", "Hala", "Adres e-mail", "Nr telefonu"]].concat(S.adr.map(function (a) { return [a.imie || null, a.naj || null, (a.hale || []).join(", ") || null, a.mail || null, fmtTel(a.tel) || null] }));
+    var wa = X.utils.aoa_to_sheet(aa); wa["!cols"] = [24, 26, 24, 30, 14].map(function (w) { return { wch: w } }); X.utils.book_append_sheet(wb, wa, "Adresaci"); X.writeFile(wb, "Awizacje " + pl(dzis()) + ".xlsx");
   }).catch(function () { $("sv").textContent = "Nie udało się wczytać modułu Excela – sprawdź internet." });
 };
 $("imp").onclick = function () { xlsx().catch(function () { }); $("impf").click() };
@@ -231,7 +310,7 @@ function dIso(v) {
   m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(v || "")); return m ? m[0] : "";
 }
 function bool(v) { if (typeof v === "boolean") return v; if (typeof v === "number") return v !== 0; v = norm(v); return v === "true" || v === "prawda" || v === "tak" || v === "x" }
-var NAMES = { datawyslaniaawizacji: "wys_d", datawyslania: "wys_d", dataod: "od", datado: "do", zakreswykonywanychprac: "zakres", zakresprac: "zakres", wyslanedo: "komu", wyslana: "wys", pozwolenienaprace: "poz" };
+var NAMES = { datawyslaniaawizacji: "wys_d", datawyslania: "wys_d", dataod: "od", datado: "do", zakreswykonywanychprac: "zakres", zakresprac: "zakres", wyslanedo: "komu", wyslana: "wys", pozwolenienaprace: "poz", firma: "firma", osobywykonujace: "osoby", telefon: "tel" };
 $("impf").onchange = function () {
   var f = this.files[0]; this.value = ""; if (!f) return;
   Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
@@ -241,13 +320,136 @@ $("impf").onchange = function () {
     var rows = aoa.slice(hi + 1).map(function (a) {
       var r = { wys: false, poz: false }, any = false;
       for (var k in map) { var v = a[map[k]]; if (v == null || v === "") continue; if (k === "wys" || k === "poz") { r[k] = bool(v); continue } if (k === "wys_d" || k === "od" || k === "do") { v = dIso(v); if (!v) continue } else v = String(v).trim(); r[k] = v; any = true }
+      if (r.osoby != null || r.tel != null) { var on = String(r.osoby || "").split(/\n|;/), tn = String(r.tel || "").split(/\n|;/), L = []; for (var q = 0; q < Math.max(on.length, tn.length); q++) { var a2 = (on[q] || "").trim(), b2 = (tn[q] || "").trim(); if (a2 || b2) L.push({ osoba: a2, tel: b2 }) } r.osoby = L; delete r.tel }
       return any ? r : null;
     }).filter(Boolean);
-    var apply = function (zast) { if (zast) S.rows = []; rows.forEach(function (r) { r.id = S.seq++; S.rows.push(r) }); save(); render(); $("sv").textContent = "Zaimportowano " + rows.length + " awizacji." };
+    var asn = wb.SheetNames.filter(function (n) { return norm(n) === "adresaci" })[0], adr = [];
+    if (asn) X.utils.sheet_to_json(wb.Sheets[asn], { header: 1, defval: null }).slice(1).forEach(function (a) { if (!a || !(a[0] || a[3])) return; adr.push({ imie: String(a[0] || "").trim(), naj: String(a[1] || "").trim(), hale: String(a[2] || "").split(/[,;\s]+/).map(function (h) { return h.toUpperCase() }).filter(function (h) { return HALE.indexOf(h) >= 0 }), mail: String(a[3] || "").trim(), tel: String(a[4] || "").trim() }) });
+    var apply = function (zast) { if (adr.length) { if (zast) S.adr = []; adr.forEach(function (a) { if (!S.adr.some(function (b) { return b.mail && b.mail === a.mail && b.imie === a.imie })) S.adr.push(a) }) } if (zast) S.rows = []; rows.forEach(function (r) { r.id = S.seq++; S.rows.push(r) }); save(); render(); $("sv").textContent = "Zaimportowano " + rows.length + " awizacji." };
     if (!S.rows.length) { apply(true); return }
     ask("Import z Excela", "<p>W pliku jest <b>" + rows.length + "</b> awizacji, w aplikacji <b>" + S.rows.length + "</b>. Zastąpić czy dopisać na końcu?</p>", [["Anuluj", null, 1], ["Dopisz na końcu", function () { apply(false) }, 1], ["Zastąp", function () { apply(true) }]]);
   }).catch(function () { ask("Nie udało się otworzyć pliku", "<p>Sprawdź, czy to plik Excela (.xlsx).</p>", [["OK"]]) });
 };
+/* ===== Adresaci ===== */
+var HALE = ["DC1", "DC2", "DC3", "DC4", "DC5", "DC6A", "DC6B", "DC7"];
+var UKEY = "awizacje-ustawienia";
+var UDOM = {
+  to: "", dw: "", prefix: "Awizacja prac –",
+  tresc: "Dzień dobry,\n\nuprzejmie informujemy, że w dniach [Data od:] – [Data do:] firma [Firma] będzie wykonywała prace: [Zakres wykonywanych prac].\n\nOsoby wykonujące:\n[Osoby z telefonami]\n\nPozdrawiam"
+};
+function ust() { var u = {}; try { u = JSON.parse(localStorage.getItem(UKEY) || "{}") } catch (e) { } var o = {}; for (var k in UDOM) o[k] = u[k] != null ? u[k] : UDOM[k]; return o }
+function najemcy() { var l = []; S.adr.forEach(function (a) { var n = (a.naj || "").trim(); if (n && l.indexOf(n) < 0) l.push(n) }); return l.sort(function (a, b) { return a.localeCompare(b, "pl") }) }
+function aRender() {
+  var q = $("aq").value.trim().toLowerCase(), fh = $("ah").value;
+  var L = S.adr.map(function (a, i) { return { a: a, i: i } }).filter(function (x) { var a = x.a; if (fh && (a.hale || []).indexOf(fh) < 0) return false; if (q && [a.imie, a.naj, a.mail, a.tel, (a.hale || []).join(" ")].join(" ").toLowerCase().indexOf(q) < 0) return false; return true });
+  $("aw").innerHTML = '<table class="z at"><thead><tr><th>Imię i nazwisko</th><th>Najemca</th><th>Hala</th><th>Adres e-mail</th><th>Nr telefonu</th><th></th></tr></thead><tbody>' +
+    L.map(function (x) { var a = x.a; return '<tr data-ai="' + x.i + '"><td><input data-a="imie" value="' + esc(a.imie) + '" aria-label="Imię i nazwisko"></td><td><input data-a="naj" list="najl" value="' + esc(a.naj) + '" aria-label="Najemca"></td><td class="hl">' +
+      HALE.map(function (h) { return '<label class="chip"><input type="checkbox" data-h="' + h + '"' + ((a.hale || []).indexOf(h) >= 0 ? " checked" : "") + ">" + h + "</label>" }).join("") +
+      '</td><td><input data-a="mail" inputmode="email" value="' + esc(a.mail) + '" aria-label="Adres e-mail"' + (a.mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.mail) ? ' class="badm"' : "") + '></td><td><input data-a="tel" inputmode="tel" placeholder="000-000-000" value="' + esc(fmtTel(a.tel)) + '" aria-label="Nr telefonu"></td><td class="del"><button class="s" type="button" data-adel>✕</button></td></tr>' }).join("") +
+    "</tbody></table>" + (L.length ? "" : '<div class="empty">' + (S.adr.length ? "Nikt nie pasuje do filtrów." : "Brak adresatów – kliknij „+ Nowy adresat”.") + "</div>");
+  $("najl").innerHTML = najemcy().map(function (x) { return "<option>" + esc(x) + "</option>" }).join("");
+  $("ainfo").textContent = S.adr.length + " adresatów · najemców: " + najemcy().length;
+}
+$("aw").addEventListener("input", function (e) {
+  var t = e.target, tr = t.closest("tr[data-ai]"); if (!tr) return; var a = S.adr[+tr.dataset.ai];
+  if (t.dataset.h) { a.hale = HALE.filter(function (h) { return tr.querySelector('[data-h="' + h + '"]').checked }) }
+  else { if (t.dataset.a === "tel") { var nv = fmtTel(t.value); if (/^[\d-]*$/.test(t.value.replace(/\s|\+/g, "")) && nv !== t.value) t.value = nv } a[t.dataset.a] = t.value.trim() ? t.value.trim() : ""; if (t.dataset.a === "mail") t.classList.toggle("badm", !!(a.mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.mail))) }
+  save(); $("ainfo").textContent = S.adr.length + " adresatów · najemców: " + najemcy().length;
+});
+$("aw").addEventListener("change", function (e) { if (e.target.dataset.a === "naj") $("najl").innerHTML = najemcy().map(function (x) { return "<option>" + esc(x) + "</option>" }).join("") });
+$("aw").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-adel]"); if (!b) return;
+  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.textContent = "✕" } }, 3000); return }
+  S.adr.splice(+b.closest("tr").dataset.ai, 1); save(); aRender();
+});
+$("aadd").onclick = function () { S.adr.push({ imie: "", naj: "", hale: [], mail: "", tel: "" }); $("aq").value = ""; $("ah").value = ""; save(); aRender(); var ins = $("aw").querySelectorAll('[data-a="imie"]'); ins[ins.length - 1].focus() };
+["aq", "ah"].forEach(function (i) { $(i).addEventListener("input", aRender) });
+$("ah").innerHTML = '<option value="">Hala: wszystkie</option>' + HALE.map(function (h) { return "<option>" + h + "</option>" }).join("");
+
+/* ===== Wybór adresatów w awizacji ===== */
+function odbiorcy(w) {
+  if (!w || !w.tryb) return [];
+  return S.adr.filter(function (a) {
+    if (!a.mail) return false;
+    if (w.tryb === "wsz") return true;
+    if (w.tryb === "naj") return (w.naj || []).indexOf((a.naj || "").trim()) >= 0;
+    if (w.tryb === "hala") return (a.hale || []).some(function (h) { return (w.hale || []).indexOf(h) >= 0 });
+    return false;
+  });
+}
+function opisWyb(w) {
+  if (!w || !w.tryb) return "";
+  if (w.tryb === "wsz") return "Wszyscy adresaci";
+  if (w.tryb === "naj") return (w.naj || []).length ? "Najemca: " + w.naj.join(", ") : "";
+  return (w.hale || []).length ? "Hala: " + w.hale.join(", ") : "";
+}
+function getWyb() {
+  var t = (document.querySelector('input[name="ftr"]:checked') || {}).value || "";
+  return { tryb: t, naj: Array.prototype.map.call($("f_najl").querySelectorAll("input:checked"), function (i) { return i.value }), hale: Array.prototype.map.call($("f_halal").querySelectorAll("input:checked"), function (i) { return i.value }) };
+}
+function setWyb(w) {
+  w = w || {};
+  document.querySelectorAll('input[name="ftr"]').forEach(function (i) { i.checked = i.value === (w.tryb || "") });
+  $("f_najl").innerHTML = najemcy().map(function (n) { return '<label class="chip"><input type="checkbox" value="' + esc(n) + '"' + ((w.naj || []).indexOf(n) >= 0 ? " checked" : "") + ">" + esc(n) + "</label>" }).join("") || '<span class="note" style="margin:0">Brak najemców – dodaj adresatów w zakładce „Adresaci”.</span>';
+  $("f_halal").innerHTML = HALE.map(function (h) { return '<label class="chip"><input type="checkbox" value="' + h + '"' + ((w.hale || []).indexOf(h) >= 0 ? " checked" : "") + ">" + h + "</label>" }).join("");
+  pokazWyb();
+}
+function pokazWyb() {
+  var w = getWyb(); $("f_najl").hidden = w.tryb !== "naj"; $("f_halal").hidden = w.tryb !== "hala";
+  var o = odbiorcy(w);
+  $("f_adrinfo").innerHTML = !w.tryb ? "Nie wybrano – mail pójdzie tylko na adresy z ustawień (Do/DW)." : o.length ? "UDW (" + o.length + "): " + o.map(function (a) { return esc(a.imie || a.mail) + (a.naj ? " (" + esc(a.naj) + ")" : "") }).join(", ") : '<span style="color:var(--no)">Brak adresatów z adresem e-mail dla tego wyboru.</span>';
+}
+$("f_wyb").addEventListener("change", function () { pokazWyb(); var d = opisWyb(getWyb()); if (d) $("f_komu").value = d });
+
+/* ===== Ustawienia ===== */
+var POLA_MAIL = ["Lp.", "Data wysłania awizacji", "Data od:", "Data do:", "Zakres wykonywanych prac", "Firma", "Osoby wykonujące", "Telefon", "Osoby z telefonami", "Wysłane do:"];
+function uLoad() { var u = ust(); ["to", "dw", "prefix", "tresc"].forEach(function (k) { $("u_" + k).value = u[k] }); uPodglad() }
+function uSave() { var u = {}; ["to", "dw", "prefix", "tresc"].forEach(function (k) { u[k] = $("u_" + k).value }); try { localStorage.setItem(UKEY, JSON.stringify(u)) } catch (e) { } $("umsg").textContent = "Zapisano ✓"; setTimeout(function () { $("umsg").textContent = "" }, 2000); uPodglad() }
+["to", "dw", "prefix", "tresc"].forEach(function (k) { $("u_" + k).addEventListener("input", uSave) });
+$("u_pola").innerHTML = POLA_MAIL.map(function (p) { return '<button type="button" class="o" data-pole="' + esc(p) + '">[' + esc(p) + "]</button>" }).join("");
+$("u_pola").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-pole]"); if (!b) return; var t = $("u_tresc"), w = "[" + b.dataset.pole + "]", a = t.selectionStart || t.value.length, z = t.selectionEnd || a;
+  t.value = t.value.slice(0, a) + w + t.value.slice(z); t.focus(); t.selectionStart = t.selectionEnd = a + w.length; uSave();
+});
+$("u_def").onclick = function () { $("u_tresc").value = UDOM.tresc; uSave() };
+function uPodglad() { var r = S.rows[S.rows.length - 1]; if (!r) { $("u_pv").textContent = "Podgląd pojawi się po dodaniu pierwszej awizacji."; return } var m = mail(r); $("u_pv").textContent = "Do: " + m.to + "\nDW: " + m.cc + "\nUDW: " + m.bcc.join("; ") + "\nTemat: " + m.subject + "\n\n" + m.body }
+
+/* ===== Mail ===== */
+function wartosc(r, pole) {
+  var n = norm(pole), L = (r.osoby || []).filter(function (o) { return o.osoba || o.tel });
+  if (n === "lp") return String(S.rows.indexOf(r) + 1);
+  if (n === "datawyslaniaawizacji") return pl(r.wys_d);
+  if (n === "dataod") return pl(r.od);
+  if (n === "datado") return pl(r.do || r.od);
+  if (n === "zakreswykonywanychprac") return r.zakres || "";
+  if (n === "firma") return r.firma || "";
+  if (n === "osobywykonujace") return L.map(function (o) { return o.osoba }).filter(Boolean).join(", ");
+  if (n === "telefon") return L.map(function (o) { return fmtTel(o.tel) }).filter(Boolean).join(", ");
+  if (n === "osobyztelefonami") return L.map(function (o) { return (o.osoba || "") + (o.tel ? ", tel. " + fmtTel(o.tel) : "") }).join("\n");
+  if (n === "wyslanedo") return r.komu || "";
+  if (n === "pozwolenienaprace") return r.poz ? "tak" : "nie";
+  return null;
+}
+function mail(r) {
+  var u = ust(), fill = function (t) { return t.replace(/\[([^\]]+)\]/g, function (m, p) { var v = wartosc(r, p); return v == null ? m : v }) };
+  var dt = r.od ? (pl(r.od) + (r.do && r.do !== r.od ? " – " + pl(r.do) : "")) : "";
+  var subject = [u.prefix.trim(), [dt, r.firma].filter(Boolean).join(" – ")].filter(Boolean).join(" ");
+  var bcc = odbiorcy(r.adr).map(function (a) { return a.mail });
+  return { to: u.to.trim(), cc: u.dw.trim(), bcc: bcc, subject: subject, body: fill(u.tresc).replace(/([^.])\.\.(?!\.)/g, "$1.") };
+}
+function wyslij(r) {
+  var m = mail(r), enc = encodeURIComponent, sep = function (s) { return s.split(/[;,\s]+/).filter(Boolean).join(";") };
+  if (!m.to && !m.cc && !m.bcc.length) { ask("Brak adresatów", "<p>Uzupełnij „Adres do:” w zakładce „Ustawienia” albo wybierz adresatów awizacji.</p>", [["OK"]]); return false }
+  var q = []; if (m.cc) q.push("cc=" + enc(sep(m.cc))); if (m.bcc.length) q.push("bcc=" + enc(m.bcc.join(";"))); q.push("subject=" + enc(m.subject)); q.push("body=" + enc(m.body.replace(/\n/g, "\r\n")));
+  var url = "mailto:" + enc(sep(m.to)).replace(/%40/g, "@").replace(/%3B/g, ";") + "?" + q.join("&");
+  if (url.length > 1900) {
+    ask("Długa wiadomość", "<p>Wiadomość ma dużo adresatów albo długą treść – niektóre programy pocztowe mogą jej nie otworzyć w całości. Adresy UDW skopiuję do schowka, żebyś mógł je wkleić ręcznie.</p>", [["Anuluj", null, 1], ["Kopiuj UDW i otwórz", function () { try { navigator.clipboard.writeText(m.bcc.join("; ")) } catch (e) { } location.href = "mailto:" + sep(m.to) + "?" + q.filter(function (x) { return x.indexOf("bcc=") !== 0 }).join("&"); oznacz(r) }]]);
+    return true;
+  }
+  location.href = url; oznacz(r); return true;
+}
+function oznacz(r) { r.wys = true; r.wys_d = dzis(); save(); if (!$("tze").hidden) render(); $("sv").textContent = "Otworzono wiadomość w programie pocztowym – awizacja oznaczona jako wysłana." }
+
 load(); wyczysc(); komuL(); render();
 }
 </script>
