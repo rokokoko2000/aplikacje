@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Awizacje</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#1f5fbf">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--tx:#1c1c1a;--mu:#6b6b66;--bd:#d8d8d2;--ac:#1f5fbf;--ok:#17703a;--no:#b3261e;--hd:#eef2f9;--ft:#f3f3ee}
+@media(prefers-color-scheme:dark){:root{--bg:#171716;--card:#222221;--tx:#ececE8;--mu:#a0a09a;--bd:#3a3a37;--ac:#6ea0f0;--ok:#5fcf8a;--no:#ff8a80;--hd:#26303f;--ft:#2a2a28}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+main{max-width:1500px;margin:0 auto;padding:16px}
+.back{display:inline-block;color:var(--ac);text-decoration:none;margin-bottom:6px}
+h1{font-size:22px;margin:2px 0}
+.sub{color:var(--mu);margin:0 0 14px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:7px 8px}
+button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+button.o{background:transparent;color:var(--ac);border:1px solid var(--bd)}
+button.s{background:transparent;color:var(--no);border:1px solid var(--bd);padding:3px 8px;font-size:13px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.bar .sp{flex:1}
+.flt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.flt input[type=search]{flex:1 1 220px;max-width:360px}
+.flt label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu)}
+/* przyciski i pola wyboru – 25 px, jak w „Zestawieniu ofert” */
+.bar button,.flt input,.flt select,.flt button{height:25px;padding:0 10px;font-size:13.5px;line-height:23px}.flt select,.flt input[type=date]{padding:0 6px}
+.flt button[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}
+#sv{font-size:13px;color:var(--mu)}
+.note{font-size:12px;color:var(--mu);margin:8px 0 0}
+.tw{overflow:auto;max-height:calc(100vh - 230px);min-height:200px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100%}
+.z th,.z td{border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:0;vertical-align:middle;background:var(--card)}
+.z thead th{position:sticky;top:0;z-index:2;background:var(--hd);font-weight:600;font-size:12.5px;padding:7px 6px;text-align:left;white-space:nowrap;cursor:pointer;user-select:none}
+.z thead th.ck{text-align:center}.z thead th .ar{color:var(--ac);font-size:10px;margin-left:3px}
+.z tfoot td{position:sticky;bottom:0;z-index:2;background:var(--ft);font-weight:700;padding:7px 6px;white-space:nowrap}
+.z td input,.z td textarea{border:0;border-radius:0;background:transparent;width:100%;padding:6px;font-size:13.5px}
+.z td input:focus,.z td textarea:focus{outline:2px solid var(--ac);outline-offset:-2px;background:var(--bg)}
+.z td textarea{resize:none;field-sizing:content;min-height:31px;display:block;line-height:1.35}
+.z td.lp{padding:6px;text-align:right;color:var(--mu);width:44px;min-width:44px}
+.z td.d input{width:140px}.z td.zak{min-width:340px}.z td.do{min-width:220px}
+.z td.ck{text-align:center;width:96px}.z td.ck input{width:18px;height:18px;margin:6px auto;display:block;accent-color:var(--ac);cursor:pointer}
+.z td.del{padding:0 6px;white-space:nowrap}
+.z tbody tr:hover td{background:var(--bg)}
+.z tr.ok td{background:#e8f6ec}.z tbody tr.ok:hover td{background:#dcf1e2}
+@media(prefers-color-scheme:dark){.z tr.ok td{background:#1b3324}.z tbody tr.ok:hover td{background:#1f3a29}}
+.z td.bad input{color:var(--no)}
+.z tr.new td{animation:fl 1.6s}@keyframes fl{from{background:#fff3b0}}
+.tabs{display:flex;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--bd);overflow-x:auto}
+.tabs button{background:transparent;color:var(--mu);border:0;border-bottom:3px solid transparent;border-radius:0;padding:0 12px;height:25px;line-height:22px;font-size:14px;font-weight:600;white-space:nowrap}
+.tabs button.on{color:var(--ac);border-bottom-color:var(--ac)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;max-width:820px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fl{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mu)}.fl input,.fl textarea{width:100%;font-size:15px}.fl textarea{min-height:90px;resize:vertical}
+.mt{margin-top:12px}.cks{display:flex;gap:24px;flex-wrap:wrap}.cks label{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--tx);cursor:pointer}.cks input{width:20px;height:20px;accent-color:var(--ac)}
+.fbtn{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}.fbtn button{height:32px;padding:0 16px}#fmsg{font-size:13px;color:var(--mu)}
+.z td.ed{padding:0 6px;white-space:nowrap}.z td.ed .o{height:25px;padding:0 8px;font-size:12.5px}
+.empty{padding:30px;text-align:center;color:var(--mu)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.ov[hidden]{display:none}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;max-width:460px;width:100%}.box h2{margin:0 0 8px;font-size:17px}.box .bar{margin:14px 0 0;justify-content:flex-end}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../../">← Moje aplikacje</a>
+<h1>Awizacje</h1>
+<p class="sub">Zestawienie wysłanych awizacji prac i pozwoleń na prace.</p>
+<nav class="tabs"><button type="button" class="on" data-t="tfo">Nowa awizacja</button><button type="button" data-t="tze">Zestawienie awizacji</button></nav>
+
+<div id="tfo">
+<section>
+  <h2 id="fot" style="margin:0 0 12px;font-size:17px">Nowa awizacja</h2>
+  <div class="g">
+    <label class="fl">Data wysłania awizacji<input type="date" id="f_wys_d"></label>
+    <label class="fl">Data od:<input type="date" id="f_od"></label>
+    <label class="fl">Data do:<input type="date" id="f_do"></label>
+  </div>
+  <label class="fl mt">Zakres wykonywanych prac<textarea id="f_zakres" placeholder="np. naprawa rurociągu ppoż. w pompowni tryskaczowej, praca z ogniem"></textarea></label>
+  <label class="fl mt">Wysłane do:<input id="f_komu" list="komul" placeholder="np. ochrona obiektu, najemca, administrator"></label>
+  <datalist id="komul"></datalist>
+  <div class="cks mt"><label><input type="checkbox" id="f_wys">Wysłana</label><label><input type="checkbox" id="f_poz">Pozwolenie na prace</label></div>
+  <div class="fbtn"><button type="button" id="fsave">Dodaj do zestawienia</button><button type="button" class="o" id="fclr">Wyczyść</button><span id="fmsg"></span></div>
+</section>
+<p class="note">„Wysłane do” podpowiada adresatów z wcześniejszych awizacji. Po dodaniu formularz jest gotowy na kolejną awizację; poprawki zrobisz w zestawieniu (przycisk „Edytuj” albo bezpośrednio w komórkach).</p>
+</div>
+
+<div id="tze" hidden>
+<div class="bar">
+  <button type="button" id="add">+ Nowa awizacja</button>
+  <button type="button" class="o" id="exp">Eksport do Excela</button>
+  <button type="button" class="o" id="imp">Import z Excela</button>
+  <input type="file" id="impf" accept=".xlsx,.xlsm,.xls" hidden>
+  <span class="sp"></span><span id="sv"></span>
+</div>
+<div class="flt">
+  <input type="search" id="q" placeholder="Szukaj: zakres prac, do kogo wysłane…">
+  <select id="fs"><option value="">Status: wszystkie</option><option value="-wys">Niewysłane</option><option value="+wys">Wysłane</option><option value="-poz">Bez pozwolenia na prace</option><option value="wysbezpoz">Wysłane, bez pozwolenia</option><option value="tr">Trwające dziś</option><option value="nad">Nadchodzące</option></select>
+  <label>Prace od<input type="date" id="fod"></label><label>do<input type="date" id="fdo"></label>
+</div>
+<div class="tw" id="tw"></div>
+<p class="note" id="zenote">Wiersze z zaznaczonym „Wysłana” i „Pozwolenie na prace” są na zielono. Datę „Do” wcześniejszą niż „Od” pokazuję na czerwono. Zakres „Prace od/do” pokazuje awizacje, których prace trwają choć jeden dzień w tym okresie. Kliknij nagłówek, żeby posortować. Dane zapisują się same w tej przeglądarce – na inne urządzenie przeniesiesz je eksportem i importem Excela.</p>
+</div>
+</main>
+<div class="ov" id="ov" hidden><div class="box" role="dialog" aria-modal="true"><h2 id="ovt"></h2><div id="ovb"></div><div class="bar" id="ovk"></div></div></div>
+<script>
+{
+var $ = function (i) { return document.getElementById(i) };
+var KEY = "awizacje-v1";
+var COLS = [
+  { k: "lp", h: "Lp.", t: "lp" },
+  { k: "wys_d", h: "Data wysłania awizacji", t: "date" },
+  { k: "od", h: "Data od:", t: "date" },
+  { k: "do", h: "Data do:", t: "date" },
+  { k: "zakres", h: "Zakres wykonywanych prac", t: "area", c: "zak" },
+  { k: "komu", h: "Wysłane do:", t: "area", c: "do" },
+  { k: "wys", h: "Wysłana", t: "ck" },
+  { k: "poz", h: "Pozwolenie na prace", t: "ck" }
+];
+var S = { rows: [], seq: 1 }, sortK = null, sortD = 1, newId = null;
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
+function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/[^a-z]/g, "") }
+function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) }
+function dzis() { return iso(new Date()) }
+function pl(s) { return s ? s.slice(8) + "." + s.slice(5, 7) + "." + s.slice(0, 4) : "" }
+function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o) S.rows = o.rows || [] } catch (e) { } S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++ }) }
+var svT;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }) })); $("sv").textContent = "Zapisano ✓" } catch (e) { $("sv").textContent = "Nie udało się zapisać – zrób eksport do Excela." }
+  clearTimeout(svT); svT = setTimeout(function () { $("sv").textContent = "" }, 2500);
+}
+function visible() {
+  var q = $("q").value.trim().toLowerCase(), fs = $("fs").value, od = $("fod").value, dd = $("fdo").value, t = dzis();
+  var a = S.rows.map(function (r, i) { r._lp = i + 1; return r }).filter(function (r) {
+    if (fs === "wysbezpoz") { if (!r.wys || r.poz) return false }
+    else if (fs === "tr") { if (!r.od || r.od > t || (r.do || r.od) < t) return false }
+    else if (fs === "nad") { if (!r.od || r.od <= t) return false }
+    else if (fs) { var on = !!r[fs.slice(1)]; if (fs[0] === "-" ? on : !on) return false }
+    if (od || dd) { var a1 = r.od || r.do, b1 = r.do || r.od; if (!a1) return false; if (od && b1 < od) return false; if (dd && a1 > dd) return false }
+    if (q && [r.zakres, r.komu, pl(r.wys_d), pl(r.od), pl(r.do)].join(" ").toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  if (sortK) a.sort(function (x, y) { var p = sortK === "lp" ? x._lp : x[sortK], q2 = sortK === "lp" ? y._lp : y[sortK]; if (typeof p === "boolean" || typeof q2 === "boolean") { p = p ? 1 : 0; q2 = q2 ? 1 : 0 } if (typeof p === "number" && typeof q2 === "number") return (p - q2) * sortD; return String(p == null ? "" : p).localeCompare(String(q2 == null ? "" : q2), "pl", { numeric: true }) * sortD });
+  return a;
+}
+function rowCls(r) { return (r.wys && r.poz ? "ok" : "") + (r.id === newId ? " new" : "") }
+function render() {
+  var rows = visible();
+  var h = '<table class="z"><thead><tr>' + COLS.map(function (c) { return '<th data-s="' + c.k + '"' + (c.t === "ck" ? ' class="ck"' : "") + ">" + esc(c.h) + (sortK === c.k ? '<span class="ar">' + (sortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>" }).join("") + "<th></th><th></th></tr></thead><tbody>";
+  h += rows.map(function (r) {
+    return '<tr data-id="' + r.id + '" class="' + rowCls(r) + '">' + COLS.map(function (c) {
+      var a = ' data-k="' + c.k + '" aria-label="' + esc(c.h) + '"';
+      if (c.t === "lp") return '<td class="lp">' + r._lp + "</td>";
+      if (c.t === "date") return '<td class="d' + (c.k === "do" && r.do && r.od && r.do < r.od ? " bad" : "") + '"><input type="date"' + a + ' value="' + esc(r[c.k]) + '"></td>';
+      if (c.t === "area") return '<td class="' + c.c + '"><textarea rows="1"' + a + ">" + esc(r[c.k]) + "</textarea></td>";
+      return '<td class="ck"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
+    }).join("") + '<td class="ed"><button class="o" type="button" data-ed>Edytuj</button></td><td class="del"><button class="s" type="button" data-del title="Usuń awizację">✕</button></td></tr>';
+  }).join("");
+  h += '</tbody><tfoot><tr><td></td><td colspan="5" id="ft"></td><td style="text-align:center" id="f1"></td><td style="text-align:center" id="f2"></td><td></td><td></td></tr></tfoot></table>';
+  if (!rows.length) h += '<div class="empty">' + (S.rows.length ? "Żadna awizacja nie pasuje do filtrów." : "Brak awizacji – kliknij „+ Nowa awizacja”.") + "</div>";
+  $("tw").innerHTML = h; totals(rows); fit();
+}
+function totals(rows) {
+  rows = rows || visible(); var w = 0, p = 0; rows.forEach(function (r) { if (r.wys) w++; if (r.poz) p++ });
+  $("ft").textContent = "Razem: " + rows.length; $("f1").textContent = w + "/" + rows.length; $("f2").textContent = p + "/" + rows.length;
+}
+function fit() { var e = $("tw"), top = e.getBoundingClientRect().top + (window.scrollY || 0); e.style.maxHeight = (window.innerWidth < 700 ? window.innerHeight - 70 : Math.max(200, window.innerHeight - top - 16)) + "px" }
+addEventListener("resize", fit);
+function rowOf(el) { var tr = el.closest("tr[data-id]"); if (!tr) return null; var id = +tr.dataset.id; return S.rows.filter(function (r) { return r.id === id })[0] }
+function upd(t) {
+  var r = rowOf(t); if (!r) return; var k = t.dataset.k;
+  if (t.type === "checkbox") r[k] = t.checked; else if (t.value.trim()) r[k] = t.value; else delete r[k];
+  var tr = t.closest("tr"); tr.className = rowCls(r).replace(" new", "").trim();
+  var dt = tr.querySelector('[data-k="do"]').closest("td"); dt.classList.toggle("bad", !!(r.do && r.od && r.do < r.od));
+  save(); totals();
+}
+var tw = $("tw");
+tw.addEventListener("input", function (e) { if (e.target.dataset.k) upd(e.target) });
+tw.addEventListener("change", function (e) {
+  var t = e.target; if (!t.dataset.k) return; upd(t);
+  if (t.dataset.k === "od") { var r = rowOf(t); if (r.od && !r.do) { r.do = r.od; t.closest("tr").querySelector('[data-k="do"]').value = r.od; save() } }
+});
+tw.addEventListener("click", function (e) {
+  var th = e.target.closest("th[data-s]");
+  if (th) { var k = th.dataset.s; if (sortK !== k) { sortK = k; sortD = 1 } else if (sortD > 0) sortD = -1; else sortK = null; render(); return }
+  var ed = e.target.closest("[data-ed]"); if (ed) { edytuj(rowOf(ed)); return }
+  var b = e.target.closest("[data-del]"); if (!b) return;
+  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.textContent = "✕" } }, 3000); return }
+  var r = rowOf(b); S.rows = S.rows.filter(function (x) { return x !== r }); save(); render();
+});
+["q", "fs", "fod", "fdo"].forEach(function (i) { $(i).addEventListener("input", render) });
+/* ===== Zakładki i formularz ===== */
+function tab(t) { document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); if (t === "tze") render(); else komuL() }
+document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { tab(b.dataset.t) } });
+var FP = ["wys_d", "od", "do", "zakres", "komu"], edRow = null;
+function komuL() { var l = []; S.rows.forEach(function (r) { var v = (r.komu || "").trim(); if (v && l.indexOf(v) < 0) l.push(v) }); $("komul").innerHTML = l.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("") }
+function wyczysc() { edRow = null; FP.forEach(function (k) { $("f_" + k).value = "" }); $("f_wys_d").value = dzis(); $("f_wys").checked = false; $("f_poz").checked = false; $("fsave").textContent = "Dodaj do zestawienia"; $("fot").textContent = "Nowa awizacja"; $("fclr").textContent = "Wyczyść" }
+function edytuj(r) { edRow = r; FP.forEach(function (k) { $("f_" + k).value = r[k] || "" }); $("f_wys").checked = !!r.wys; $("f_poz").checked = !!r.poz; $("fsave").textContent = "Zapisz zmiany"; $("fclr").textContent = "Anuluj edycję"; $("fot").textContent = "Edycja awizacji (Lp. " + (S.rows.indexOf(r) + 1) + ")"; $("fmsg").textContent = ""; tab("tfo"); scrollTo(0, 0) }
+$("f_od").addEventListener("change", function () { if (this.value && (!$("f_do").value || $("f_do").value < this.value)) $("f_do").value = this.value });
+$("fsave").onclick = function () {
+  var o = {}; FP.forEach(function (k) { var v = $("f_" + k).value; if (v.trim()) o[k] = v });
+  if (!o.od && !o.zakres) { $("fmsg").textContent = "Wpisz co najmniej datę od albo zakres prac."; return }
+  if (o.od && o.do && o.do < o.od) { $("fmsg").textContent = "„Data do” jest wcześniejsza niż „Data od”."; return }
+  o.wys = $("f_wys").checked; o.poz = $("f_poz").checked;
+  var r = edRow, nowa = !r;
+  if (nowa) { r = { id: S.seq++ }; S.rows.push(r) } else FP.forEach(function (k) { delete r[k] });
+  for (var k in o) r[k] = o[k];
+  save(); var lp = S.rows.indexOf(r) + 1; wyczysc(); komuL();
+  $("fmsg").textContent = nowa ? "Dodano do zestawienia jako Lp. " + lp + "." : "Zapisano zmiany w Lp. " + lp + ".";
+};
+$("fclr").onclick = function () { wyczysc(); $("fmsg").textContent = "" };
+$("add").onclick = function () { wyczysc(); $("fmsg").textContent = ""; tab("tfo"); $("f_od").focus() };
+/* ===== Excel ===== */
+function ask(t, b, k) { $("ovt").textContent = t; $("ovb").innerHTML = b; $("ovk").innerHTML = ""; k.forEach(function (x) { var e = document.createElement("button"); e.type = "button"; e.textContent = x[0]; if (x[2]) e.className = "o"; e.onclick = function () { $("ov").hidden = true; if (x[1]) x[1]() }; $("ovk").appendChild(e) }); $("ov").hidden = false }
+var xP = null;
+function xlsx() { return xP || (xP = new Promise(function (ok, no) { if (window.XLSX) return ok(window.XLSX); var s = document.createElement("script"); s.src = "../../lib/xlsx.full.min.js"; s.onload = function () { ok(window.XLSX) }; s.onerror = function () { xP = null; no() }; document.head.appendChild(s) })) }
+function toDate(s) { return s ? new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8)) : null }
+$("exp").onclick = function () {
+  xlsx().then(function (X) {
+    var rows = visible(), aoa = [COLS.map(function (c) { return c.h })].concat(rows.map(function (r) { return [r._lp, toDate(r.wys_d), toDate(r.od), toDate(r.do), r.zakres || null, r.komu || null, !!r.wys, !!r.poz] }));
+    var ws = X.utils.aoa_to_sheet(aoa, { cellDates: true });
+    for (var i = 2; i <= aoa.length; i++) ["B", "C", "D"].forEach(function (L) { var c = ws[L + i]; if (c) c.z = "dd.mm.yyyy" });
+    ws["!cols"] = [6, 14, 12, 12, 50, 30, 10, 12].map(function (w) { return { wch: w } }); ws["!autofilter"] = { ref: "A1:H" + aoa.length };
+    var wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Awizacje"); X.writeFile(wb, "Awizacje " + pl(dzis()) + ".xlsx");
+  }).catch(function () { $("sv").textContent = "Nie udało się wczytać modułu Excela – sprawdź internet." });
+};
+$("imp").onclick = function () { xlsx().catch(function () { }); $("impf").click() };
+function dIso(v) {
+  if (v instanceof Date) { var d = new Date(v.getTime() + 43200000); return iso(d) }
+  var m = /(\d{1,2})[.\-\/](\d{1,2})[.\-\/](\d{4})/.exec(String(v || "")); if (m) return m[3] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[1]).slice(-2);
+  m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(v || "")); return m ? m[0] : "";
+}
+function bool(v) { if (typeof v === "boolean") return v; if (typeof v === "number") return v !== 0; v = norm(v); return v === "true" || v === "prawda" || v === "tak" || v === "x" }
+var NAMES = { datawyslaniaawizacji: "wys_d", datawyslania: "wys_d", dataod: "od", datado: "do", zakreswykonywanychprac: "zakres", zakresprac: "zakres", wyslanedo: "komu", wyslana: "wys", pozwolenienaprace: "poz" };
+$("impf").onchange = function () {
+  var f = this.files[0]; this.value = ""; if (!f) return;
+  Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
+    var X = p[0], wb = X.read(p[1], { type: "array", cellDates: true }), aoa = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: null, raw: true }), hi = -1, map = {};
+    for (var i = 0; i < Math.min(10, aoa.length) && hi < 0; i++) { var m = {}, c = 0; (aoa[i] || []).forEach(function (h, j) { var k = NAMES[norm(h)]; if (k && !(k in m)) { m[k] = j; c++ } }); if (c >= 3) { hi = i; map = m } }
+    if (hi < 0) { ask("Nie rozpoznano pliku", "<p>Brak nagłówków takich jak „Data od:”, „Data do:”, „Zakres wykonywanych prac”.</p>", [["OK"]]); return }
+    var rows = aoa.slice(hi + 1).map(function (a) {
+      var r = { wys: false, poz: false }, any = false;
+      for (var k in map) { var v = a[map[k]]; if (v == null || v === "") continue; if (k === "wys" || k === "poz") { r[k] = bool(v); continue } if (k === "wys_d" || k === "od" || k === "do") { v = dIso(v); if (!v) continue } else v = String(v).trim(); r[k] = v; any = true }
+      return any ? r : null;
+    }).filter(Boolean);
+    var apply = function (zast) { if (zast) S.rows = []; rows.forEach(function (r) { r.id = S.seq++; S.rows.push(r) }); save(); render(); $("sv").textContent = "Zaimportowano " + rows.length + " awizacji." };
+    if (!S.rows.length) { apply(true); return }
+    ask("Import z Excela", "<p>W pliku jest <b>" + rows.length + "</b> awizacji, w aplikacji <b>" + S.rows.length + "</b>. Zastąpić czy dopisać na końcu?</p>", [["Anuluj", null, 1], ["Dopisz na końcu", function () { apply(false) }, 1], ["Zastąp", function () { apply(true) }]]);
+  }).catch(function () { ask("Nie udało się otworzyć pliku", "<p>Sprawdź, czy to plik Excela (.xlsx).</p>", [["OK"]]) });
+};
+load(); wyczysc(); komuL(); render();
+}
+</script>
+</body>
+</html>
