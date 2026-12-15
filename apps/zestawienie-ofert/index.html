@@ -59,6 +59,8 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100
 @media(prefers-color-scheme:dark){.z td.diff,.z tbody tr:hover td.diff,.z td.pwfc,.z tbody tr:hover td.pwfc{background:#5a3f12}.z td.wc,.z tbody tr:hover td.wc{background:#1f3557}}
 .z tr.rej td,.z tr.rej input,.z tr.rej select,.z tr.rej textarea{color:var(--no)}
 .z td.kr{font-size:12px;white-space:nowrap}
+.z td.uzup,.z tbody tr:hover td.uzup{background:#ffe2b8}
+@media(prefers-color-scheme:dark){.z td.uzup,.z tbody tr:hover td.uzup{background:#5a3f12}}
 .zt td.zop{white-space:pre-line;min-width:300px;max-width:440px;font-size:12.5px}.zt .ik{display:inline-flex;vertical-align:middle;padding:4px}
 .zt tr.zan td.tx{color:var(--mu)}.zt td.zpr{white-space:nowrap;padding:4px 6px}.zt td.zpr .o{padding:4px 10px;font-size:13px}.zt td.zpr .o:disabled{opacity:.4;cursor:default}
 .zt td.zpr,.zt thead th:last-child,.zt tfoot td:last-child{position:sticky;right:0;box-shadow:-2px 0 0 var(--bd)}.zt td.zpr{z-index:1;background:var(--card)}.zt thead th:last-child,.zt tfoot td:last-child{z-index:3}
@@ -145,7 +147,7 @@ table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Zestawienie ofert</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 15.12.2026 15:45</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 15.12.2026 18:15</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zestawienie IDO/ODO</button><button type="button" data-t="tz2">Zestawienie zamówień</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="td">Klienci i wykonawcy</button></nav>
 
 <div id="tz">
@@ -383,6 +385,7 @@ function nextNr(iso, pomin) {
 }
 function dataKey(nr) { var d = dataOf(nr); return d ? d.slice(6) + d.slice(3, 5) + d.slice(0, 2) : "" }
 /* data wiersza: z numeru oferty, a gdy go brak – data utworzenia zlecenia w WEBCON (RRRR-MM-DD) */
+function uzup(k) { return norm(k) === "uzupelnieniedanych" }
 function rowIso(r) { var p = parseNr(r.nr); if (p) return p.rr + "-" + p.mm + "-" + p.dd; var w = r.ido && wcFind(r.ido), m = w && /(\d{2})\.(\d{2})\.(\d{4})/.exec(w.d || ""); return m ? m[3] + "-" + m[2] + "-" + m[1] : "" }
 function marza(r) { return r.kwota && r.koszty != null && r.koszty !== "" ? (r.kwota - r.koszty) / r.kwota : null }
 function pct(m) { return m == null ? "" : (m * 100).toFixed(2).replace(".", ",") + "%" }
@@ -428,7 +431,7 @@ function cell(r, c) {
   var a = ' data-k="' + c.k + '" aria-label="' + esc(c.h) + '"';
   if (c.k === "lp") return "<td" + cl + ">" + r._lp + "</td>";
   if (c.k === "data") { if (dataOf(r.nr)) return '<td class="c2 ro" data-o="data">' + dataOf(r.nr) + "</td>"; var wi = rowIso(r); return '<td class="c2 ro' + (wi ? ' wcd" title="Data utworzenia zlecenia w WEBCON' : "") + '" data-o="data">' + (wi ? wi.slice(8) + "." + wi.slice(5, 7) + "." + wi.slice(0, 4) : "") + "</td>" }
-  if (c.k === "krok") return '<td class="ro kr"' + (r.wc ? ' title="Import z WEBCON: ' + esc(r.wc.t) + '"' : "") + ">" + esc(r.wc ? r.wc.krok : "") + "</td>";
+  if (c.k === "krok") return '<td class="ro kr' + (r.wc && uzup(r.wc.krok) ? " uzup" : "") + '"' + (r.wc ? ' title="Import z WEBCON: ' + esc(r.wc.t) + '"' : "") + ">" + esc(r.wc ? r.wc.krok : "") + "</td>";
   if (c.k === "kwota") return '<td class="' + c.c + (wcDiff(r) ? " diff" : "") + '" title="' + esc(wcKwTitle(r)) + '"><input inputmode="decimal"' + a + ' value="' + fmt(r[c.k]) + '"></td>';
   if (c.t === "ck" && r.wc && ((c.k === "aS" && norm(r.wc.krok) === "zlecenieotwarte") || (c.k === "aW" && norm(r.wc.krok) === "decyzjaklienta"))) return '<td class="ck wc" title="WEBCON: ' + esc(r.wc.krok) + (r[c.k] ? "" : " – jeszcze nie zaznaczone") + '"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
   if (c.k === "marza") { var m = marza(r); return '<td class="' + c.c + ' ro' + (m == null ? "" : m < 0.1 ? " lo" : m >= 0.2 ? " hi" : "") + '" data-o="marza">' + pct(m) + "</td>" }
@@ -945,7 +948,7 @@ function iRender() {
       '<td class="ro tx" style="white-space:nowrap">' + esc(w.s) + "</td>" +
       '<td class="ro tx" style="white-space:normal;min-width:240px">' + esc(w.zak) + "</td>" +
       '<td class="ro n tx">' + fmt(w.w) + "</td>" +
-      '<td class="ro tx">' + esc(w.k) + "</td>" +
+      '<td class="ro tx' + (uzup(w.k) ? " uzup" : "") + '">' + esc(w.k) + "</td>" +
       '<td class="ro tx">' + esc(w.d || "") + "</td>" +
       '<td class="ro n tx">' + (w.z != null ? fmt(w.z) : "") + "</td>" +
       (p ? '<td class="ro pf ' + p.k + '" title="' + esc(p.raw) + '">' + esc(p.txt) + (p.nr ? '<small>' + esc(p.nr) + "</small>" : "") + "</td>" : '<td class="ro"></td>') +
