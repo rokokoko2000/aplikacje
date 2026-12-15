@@ -59,6 +59,12 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100
 @media(prefers-color-scheme:dark){.z td.diff,.z tbody tr:hover td.diff,.z td.pwfc,.z tbody tr:hover td.pwfc{background:#5a3f12}.z td.wc,.z tbody tr:hover td.wc{background:#1f3557}}
 .z tr.rej td,.z tr.rej input,.z tr.rej select,.z tr.rej textarea{color:var(--no)}
 .z td.kr{font-size:12px;white-space:nowrap}
+.zt td.zop{white-space:pre-line;min-width:300px;max-width:440px;font-size:12.5px}.zt .ik{display:inline-flex;vertical-align:middle;padding:4px}
+.zt tr.zan td.tx{color:var(--mu)}.zt td.zpr{white-space:nowrap;padding:4px 6px}.zt td.zpr .o{padding:4px 10px;font-size:13px}.zt td.zpr .o:disabled{opacity:.4;cursor:default}
+.zt td.zpr,.zt thead th:last-child,.zt tfoot td:last-child{position:sticky;right:0;box-shadow:-2px 0 0 var(--bd)}.zt td.zpr{z-index:1;background:var(--card)}.zt thead th:last-child,.zt tfoot td:last-child{z-index:3}
+.zt td:first-child,.zt th:first-child{position:sticky;left:0;box-shadow:2px 0 0 var(--bd)}.zt td:first-child{z-index:1;background:var(--card)}.zt thead th:first-child,.zt tfoot td:first-child{z-index:3}
+@media(max-width:700px){.zt td:first-child,.zt th:first-child{position:static;box-shadow:none}}
+.zdoc{background:transparent;border:0;padding:2px 4px;margin-left:4px;vertical-align:middle;cursor:pointer;border-radius:4px}.zdoc:hover{background:var(--hd)}
 .z td.tx{color:var(--tx)}
 .z td.pf{font-weight:600;white-space:nowrap;color:var(--tx)}.z td.pf small{display:block;font-weight:400;font-size:11px;opacity:.75}
 .z td.pf.fv,.z tbody tr:hover td.pf.fv{background:#cdeccf}.z td.pf.pwf,.z tbody tr:hover td.pf.pwf{background:#ffe2b8}
@@ -139,8 +145,8 @@ table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Zestawienie ofert</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 15.12.2026 12:05</span></p>
-<nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zestawienie IDO/ODO</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="td">Klienci i wykonawcy</button></nav>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 15.12.2026 15:45</span></p>
+<nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zestawienie IDO/ODO</button><button type="button" data-t="tz2">Zestawienie zamówień</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="td">Klienci i wykonawcy</button></nav>
 
 <div id="tz">
   <div class="bar">
@@ -197,6 +203,21 @@ table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
   <div id="sw"></div>
   <p class="note">Miesiąc oferty pochodzi z numeru oferty, a gdy go brak – z daty utworzenia zlecenia w WEBCON. „Wartość ofert z kosztami”, zysk i marża liczą tylko oferty z wpisanymi kosztami. Zafakturowane według ostatniego importu z WEBCON.</p>
 </div>
+
+<div id="tz2" hidden>
+  <div class="bar">
+    <button type="button" id="zwcb">Import z WEBCON</button>
+    <span class="sp"></span><span id="zinfo" class="note" style="margin:0"></span>
+  </div>
+  <div class="flt">
+    <input type="search" id="zq" placeholder="Szukaj: nr zamówienia, kontrahent, IDO/ODO, opis…">
+    <select id="zk"></select><select id="zr"></select><select id="zp"></select>
+  </div>
+  <div class="tw" id="zw"></div>
+  <p class="note">Zestawienie z plików „Zamówienia” z WEBCON – każde kolejne wczytanie dopisuje brakujące zamówienia i aktualizuje istniejące. Pominięte kolumny: „Przypisane do”, „Projekt”, „Nazwa projektu”. Krok: ✓ zamówienie utworzone, ✕ anulowane, ● w trakcie. „Protokół” otwiera nowy protokół z danymi zamówienia; ikonka dokumentu oznacza, że protokół już jest – kliknięcie pokazuje go na liście protokołów. Przycisk „Import z WEBCON” sam rozpoznaje, czy to plik zamówień, czy zleceń IDO/ODO.</p>
+</div>
+
+<div id="tf" hidden><iframe id="pfr" title="Protokół finansowy odbioru usług" style="width:100%;border:0;display:block;min-height:500px"></iframe></div>
 
 <div id="td" hidden>
   <div class="kw">
@@ -319,14 +340,14 @@ function load() {
   var o = null; try { o = JSON.parse(localStorage.getItem(KEY) || "null") } catch (e) { }
   if (!o && SEED) o = { rows: SEED.rows, premia: SEED.premia, klienci: SEED.klienci, wykonawcy: SEED.wykonawcy };
   if (o && !o.premia && SEED && !o.premiaOk) o.premia = SEED.premia;
-  if (o) { S.rows = o.rows || []; S.premia = o.premia || []; S.klienci = o.klienci || []; S.wykonawcy = o.wykonawcy || []; S.wykDane = o.wykDane || {}; migrujKontakty(); S.webcon = o.webcon || null }
+  if (o) { S.rows = o.rows || []; S.premia = o.premia || []; S.klienci = o.klienci || []; S.wykonawcy = o.wykonawcy || []; S.wykDane = o.wykDane || {}; migrujKontakty(); S.webcon = o.webcon || null; S.zam = o.zam || null }
   if (S.webcon) { S.webcon.map = {}; S.webcon.rows.forEach(function (w) { S.webcon.map[idoKey(w.s)] = w }) }
   S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++ }); S.premia.forEach(function (r) { r.id = S.seq++ });
 }
 var svT = null;
 function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id") c[k] = r[k]; return c }), premia: S.premia.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), premiaOk: 1, webcon: S.webcon ? { t: S.webcon.t, rows: S.webcon.rows.map(function (w) { var c = {}; for (var k in w) if (k !== "_i" && k !== "zak") c[k] = w[k]; return c }) } : null, klienci: S.klienci, wykonawcy: S.wykonawcy, wykDane: S.wykDane }));
+    localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id") c[k] = r[k]; return c }), premia: S.premia.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), premiaOk: 1, webcon: S.webcon ? { t: S.webcon.t, rows: S.webcon.rows.map(function (w) { var c = {}; for (var k in w) if (k !== "_i" && k !== "zak") c[k] = w[k]; return c }) } : null, zam: S.zam, klienci: S.klienci, wykonawcy: S.wykonawcy, wykDane: S.wykDane }));
     $("sv").textContent = "Zapisano ✓";
   } catch (e) { $("sv").textContent = "Nie udało się zapisać w przeglądarce – zrób eksport do Excela." }
   clearTimeout(svT); svT = setTimeout(function () { $("sv").textContent = "" }, 2500);
@@ -507,13 +528,15 @@ $("fbez").onclick = function () { this.setAttribute("aria-pressed", this.getAttr
 $("fdx").onclick = function () { $("fod").value = ""; $("fdo").value = ""; this.hidden = true; render() };
 /* tabela mieści się w oknie, więc poziomy pasek przewijania jest zawsze widoczny */
 function fit() {
-  ["tw", "pw", "iw"].forEach(function (id) {
+  ["tw", "pw", "iw", "zw"].forEach(function (id) {
     var e = $(id); if (!e || !e.offsetParent) return;
     var top = e.getBoundingClientRect().top + (window.scrollY || 0), h = window.innerWidth < 700 ? window.innerHeight - 70 : Math.max(180, window.innerHeight - top - 16);
     e.style.maxHeight = h + "px";
   });
 }
 window.addEventListener("resize", fit);
+function fitPf() { var f = $("pfr"); if (!f.offsetParent) return; var top = f.getBoundingClientRect().top + (window.scrollY || 0); f.style.height = Math.max(500, window.innerHeight - top - 8) + "px" }
+window.addEventListener("resize", fitPf);
 /* przesunięcia zablokowanych kolumn liczone z ich rzeczywistej szerokości */
 function stick() {
   var t = $("tw").querySelector("table.z"); if (!t) return;
@@ -526,7 +549,7 @@ $("add").onclick = function () { openForm(null) };
 
 /* ===== Zakładki ===== */
 document.querySelectorAll(".tabs button").forEach(function (b) {
-  b.onclick = function () { document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x === b); $(x.dataset.t).hidden = x !== b }); if (b.dataset.t === "tz") { fillFilters(); render() } if (b.dataset.t === "tp") { pFilters(); pRender() } if (b.dataset.t === "ti") { iFilters(); iRender() } if (b.dataset.t === "ts") { sFilters(); sRender() } fit() };
+  b.onclick = function () { document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x === b); $(x.dataset.t).hidden = x !== b }); if (b.dataset.t === "tz") { fillFilters(); render() } if (b.dataset.t === "tp") { pFilters(); pRender() } if (b.dataset.t === "ti") { iFilters(); iRender() } if (b.dataset.t === "ts") { sFilters(); sRender() } if (b.dataset.t === "tz2") { zFilters(); zRender() } if (b.dataset.t === "tf") { if (!$("pfr").src) $("pfr").src = "protokol/"; fitPf() } fit() };
 });
 
 /* ===== Klienci i wykonawcy ===== */
@@ -808,6 +831,9 @@ $("wcf").onchange = function () {
   Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
     var X = p[0], wb = X.read(p[1], { type: "array", cellDates: true }), ws = wb.Sheets[wb.SheetNames[0]];
     var aoa = X.utils.sheet_to_json(ws, { header: 1, defval: null, raw: true }), hi = -1, m = {};
+    /* plik „Zamówienia” – osobne zestawienie */
+    var zr = zamImport(aoa);
+    if (zr) { ask("Import zamówień z WEBCON", "<p>Dopisano <b>" + zr.nowe + "</b> brakujących zamówień" + (zr.zm ? ", zaktualizowano " + zr.zm : "") + ". W zestawieniu jest teraz <b>" + zr.n + "</b> zamówień.</p>", [["Pokaż zestawienie zamówień", function () { document.querySelector('.tabs button[data-t="tz2"]').click() }, 1], ["OK"]]); return }
     var KOL = { sygnatura: "s", idoodo: "s", nridoodo: "s", wartosc: "w", krok: "k", datautworzenia: "d", kontrahent: "kh", zafakturowano: "z", poleceniefakturowania: "pf", nrsap: "sap" };
     for (var i = 0; i < Math.min(aoa.length, 10) && hi < 0; i++) {
       var t = {}; (aoa[i] || []).forEach(function (h, j) { var k = KOL[norm(h)]; if (k && !(k in t)) t[k] = j });
@@ -1040,6 +1066,99 @@ function sRender() {
   el.innerHTML = h;
 }
 ["sy", "sk"].forEach(function (i) { $(i).addEventListener("input", sRender) });
+
+/* ===== Zestawienie zamówień (plik „Zamówienia” z WEBCON) ===== */
+var ZPOMIN = ["przypisanedo", "projekt", "nazwaprojektu"];
+var IKO = {
+  ok: '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="none" stroke="#17803d" stroke-width="2"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#17803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  no: '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="none" stroke="#c0281f" stroke-width="2"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" fill="none" stroke="#c0281f" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  in: '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="none" stroke="#8a8a84" stroke-width="2"/><circle cx="10" cy="10" r="2.2" fill="#8a8a84"/></svg>',
+  doc: '<svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M3 1.5h8l4.5 4.5v12.5H3z" fill="#fff" stroke="#1f5fbf" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 1.5V6h4.5M6 10h6M6 13h6M6 16h4" fill="none" stroke="#1f5fbf" stroke-width="1.6" stroke-linecap="round"/></svg>'
+};
+function krokTyp(k) { k = norm(k); return k.indexOf("anulowan") >= 0 ? "no" : k.indexOf("utworzon") >= 0 ? "ok" : "in" }
+function zKey(s) { return String(s || "").replace(/\s+/g, "").toUpperCase() }
+function protLista() { try { return JSON.parse(localStorage.getItem("protokol_fin_lista") || "[]") } catch (e) { return [] } }
+function protDo(syg) { var k = zKey(syg); return protLista().filter(function (p) { return p.zam && zKey(p.zam) === k }) }
+/* rozpoznanie pliku zamówień i scalenie z zestawieniem – dopisuje brakujące wiersze, aktualizuje istniejące */
+function zamImport(aoa) {
+  var hi = -1;
+  for (var i = 0; i < Math.min(aoa.length, 10) && hi < 0; i++) { var h = (aoa[i] || []).map(norm); if (h.indexOf("sygnatura") >= 0 && (h.indexOf("zamowieniedoumowy") >= 0 || h.indexOf("zleceniepracedodatkowe") >= 0)) hi = i }
+  if (hi < 0) return null;
+  var H = aoa[hi].map(function (x) { return x == null ? "" : String(x).trim() }), si = H.map(norm).indexOf("sygnatura");
+  var Z = S.zam || { cols: [], rows: [] }, idx = {}, nowe = 0, zm = 0;
+  H.forEach(function (h) { if (h && Z.cols.indexOf(h) < 0) Z.cols.push(h) });
+  Z.rows.forEach(function (r, i) { idx[zKey(r.Sygnatura)] = r });
+  aoa.slice(hi + 1).forEach(function (a) {
+    var s = a && a[si]; if (!s) return;
+    var o = {}; H.forEach(function (h, j) { if (!h) return; var v = a[j]; o[h] = v == null ? "" : typeof v === "number" ? v : String(v).trim() }); o.Sygnatura = String(s).trim();
+    var r = idx[zKey(s)];
+    if (r) { var ch = false; for (var k in o) if (String(r[k]) !== String(o[k])) { r[k] = o[k]; ch = true } if (ch) zm++ } else { Z.rows.push(o); idx[zKey(s)] = o; nowe++ }
+  });
+  Z.rows.sort(function (a, b) { return zKey(b.Sygnatura).localeCompare(zKey(a.Sygnatura), "pl", { numeric: true }) });
+  Z.t = today(); S.zam = Z; save(); zFilters(); zRender();
+  return { nowe: nowe, zm: zm, n: Z.rows.length };
+}
+function zCols() { return (S.zam ? S.zam.cols : []).filter(function (h) { return ZPOMIN.indexOf(norm(h)) < 0 && norm(h) !== "sygnatura" && norm(h) !== "krok" }) }
+function zFilters() {
+  var rr = [], Z = S.zam; if (Z) Z.rows.forEach(function (r) { var v = r["Rodzaj rozliczenia"]; if (v && rr.indexOf(v) < 0) rr.push(v) });
+  opts($("zk"), "Krok: wszystkie", [{ v: "ok", t: "Zamówienie utworzone" }, { v: "no", t: "Anulowane" }, { v: "in", t: "W trakcie" }], true);
+  opts($("zr"), "Rozliczenie: wszystkie", rr.map(function (x) { return { v: x, t: x } }), true);
+  opts($("zp"), "Protokół: wszystkie", [{ v: "jest", t: "Z protokołem" }, { v: "brak", t: "Bez protokołu" }], true);
+}
+var zSortK = null, zSortD = 1;
+function zRender() {
+  var Z = S.zam, el = $("zw");
+  $("zinfo").textContent = Z ? "Import z WEBCON: " + Z.t + " · " + Z.rows.length + " zamówień" : "";
+  if (!Z || !Z.rows.length) { el.innerHTML = '<div class="empty">Brak danych – kliknij „Import z WEBCON” i wybierz plik zamówień wyeksportowany z WEBCON („Zamówienia”).</div>'; return }
+  var q = $("zq").value.trim().toLowerCase(), fk = $("zk").value, fr = $("zr").value, fp = $("zp").value, C = zCols();
+  var rows = Z.rows.filter(function (r) {
+    if (fk && krokTyp(r.Krok) !== fk) return false;
+    if (fr && r["Rodzaj rozliczenia"] !== fr) return false;
+    if (fp) { var j = protDo(r.Sygnatura).length > 0; if (fp === "jest" ? !j : j) return false }
+    if (q) { var t = Object.keys(r).map(function (k) { return r[k] }).join(" ").toLowerCase(); if (t.indexOf(q) < 0) return false }
+    return true;
+  });
+  if (zSortK) rows = rows.slice().sort(function (a, b) { var x = a[zSortK], y = b[zSortK]; x = x == null ? "" : x; y = y == null ? "" : y; return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "pl", { numeric: true })) * zSortD });
+  var sw = 0, n = 0, nb = 0;
+  var th = function (k, t, c) { return '<th data-s="' + esc(k) + '"' + (c ? ' class="' + c + '"' : "") + ">" + esc(t) + (zSortK === k ? '<span class="ar">' + (zSortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>" };
+  var h = '<table class="z zt"><thead><tr>' + th("Sygnatura", "Sygnatura") + th("Krok", "Krok", "ck") + C.map(function (k) { return th(k, k) }).join("") + "<th>Protokół</th></tr></thead><tbody>";
+  h += rows.map(function (r) {
+    var typ = krokTyp(r.Krok), pr = protDo(r.Sygnatura);
+    if (typ !== "no") { sw += +r["Wartość"] || 0; n++; if (!pr.length) nb++ }
+    return "<tr" + (typ === "no" ? ' class="zan"' : "") + ">" +
+      '<td class="ro tx" style="white-space:nowrap;font-weight:600">' + esc(r.Sygnatura) + "</td>" +
+      '<td class="ck" title="' + esc(r.Krok) + '"><span class="ik">' + IKO[typ] + "</span></td>" +
+      C.map(function (k) {
+        var v = r[k], nk = norm(k);
+        if (nk === "wartosc") return '<td class="ro n tx" style="white-space:nowrap">' + (v === "" || v == null ? "" : fmt(+v)) + "</td>";
+        if (nk.indexOf("opis") === 0) return '<td class="ro tx zop">' + esc(String(v || "").trim()) + "</td>";
+        return '<td class="ro tx"' + (nk === "kontrahent" ? ' style="min-width:180px"' : ' style="white-space:nowrap"') + ">" + esc(v) + "</td>";
+      }).join("") +
+      '<td class="zpr"><button type="button" class="o" data-zp="' + esc(r.Sygnatura) + '"' + (typ === "no" ? " disabled" : "") + ">Protokół</button>" +
+      (pr.length ? '<button type="button" class="zdoc" data-zd="' + esc(r.Sygnatura) + '" title="Protokół ' + esc(pr.map(function (p) { return p.nr }).join(", ")) + ' – pokaż na liście protokołów">' + IKO.doc + "</button>" : "") + "</td></tr>";
+  }).join("");
+  h += '</tbody><tfoot><tr><td colspan="2">Razem: ' + rows.length + "</td>" + C.map(function (k) { return norm(k) === "wartosc" ? '<td style="text-align:right;white-space:nowrap" title="bez anulowanych">' + fmt(sw) + " zł</td>" : "<td></td>" }).join("") + "<td>bez protokołu: " + nb + "</td></tr></tfoot></table>";
+  if (!rows.length) h += '<div class="empty">Żadne zamówienie nie pasuje do filtrów.</div>';
+  el.innerHTML = h; fit();
+}
+$("zw").addEventListener("click", function (e) {
+  var t = e.target.closest("th[data-s]");
+  if (t) { var k = t.dataset.s; if (zSortK !== k) { zSortK = k; zSortD = 1 } else if (zSortD > 0) zSortD = -1; else zSortK = null; zRender(); return }
+  var b = e.target.closest("[data-zp],[data-zd]"); if (!b || b.disabled) return;
+  var syg = b.dataset.zp || b.dataset.zd, r = S.zam.rows.filter(function (x) { return x.Sygnatura === syg })[0];
+  if (b.dataset.zd || protDo(syg).length) { doProtokolu(function (w) { w.pokazProtokol(syg) }); return }
+  doProtokolu(function (w) { w.zZamowienia({ zam: r.Sygnatura, zd: r["Zlecenie - prace dodatkowe"] || "", kwota: +r["Wartość"] || null, obiekt: r["Nazwa projektu"] || "", kontrahent: r.Kontrahent || "", opis: String(r["Opis szczegółowy [wiersze]"] || "").trim() }) });
+});
+["zq", "zk", "zr", "zp"].forEach(function (i) { $(i).addEventListener("input", zRender) });
+$("zwcb").onclick = function () { $("wcb").click() };
+/* przejście do zakładki protokołu i wywołanie funkcji w jej oknie */
+function doProtokolu(cb) {
+  var f = $("pfr"); document.querySelector('.tabs button[data-t="tf"]').click();
+  var run = function () { try { cb(f.contentWindow) } catch (e) { } };
+  var gotowe = function () { try { return !!f.contentWindow.zZamowienia } catch (e) { return false } };
+  if (gotowe()) run(); else f.addEventListener("load", function h() { f.removeEventListener("load", h); setTimeout(run, 50) });
+}
+window.addEventListener("storage", function (e) { if (e.key === "protokol_fin_lista" && !$("tz2").hidden) zRender() });
 
 /* ===== Formularz nowej oferty ===== */
 var LOGO = "data:image/jpeg;base64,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";
