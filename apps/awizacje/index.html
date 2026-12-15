@@ -127,10 +127,11 @@ table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 <section>
   <h2 style="margin:0 0 12px;font-size:17px">Ustawienia wysyłania maila</h2>
   <div class="g"><label class="fl">Adres do:<input id="u_to" inputmode="email" placeholder="np. ochrona@obiekt.pl"></label><label class="fl">Adres DW:<input id="u_dw" inputmode="email" placeholder="kilka adresów oddziel średnikiem"></label></div>
-  <label class="fl mt">Przedrostek tematu<input id="u_prefix"></label>
-  <p class="note">Temat = przedrostek + daty prac + firma, np. „Awizacja prac – 17.12.2026 – 18.12.2026 – CALANBAU TPI Sp. z o.o.”</p>
+  <label class="fl mt">Temat maila<input id="u_temat"></label>
+  <div class="pola" id="u_polat" style="margin-top:6px"></div>
+  <div class="fbtn" style="margin-top:6px"><button type="button" class="o" id="u_deft">Przywróć domyślny temat</button></div>
   <label class="fl mt">Treść maila<textarea id="u_tresc" style="min-height:200px"></textarea></label>
-  <div class="note" style="margin:6px 0 4px">Kliknij, aby wstawić pole z tabeli w miejscu kursora (wpisane w nawiasach kwadratowych zamienia się na wartość z awizacji):</div>
+  <div class="note" style="margin:6px 0 4px">Kliknij znacznik, aby wstawić pole z tabeli w miejscu kursora – w temacie i w treści wpisane w nawiasach kwadratowych zamienia się na wartość z awizacji:</div>
   <div class="pola" id="u_pola"></div>
   <div class="fbtn"><button type="button" class="o" id="u_def">Przywróć domyślną treść</button><span id="umsg" class="note" style="margin:0"></span></div>
 </section>
@@ -364,11 +365,11 @@ $("impf").onchange = function () {
 var HALE = ["DC1", "DC2", "DC3", "DC4", "DC5", "DC6A", "DC6B", "DC7"];
 var UKEY = "awizacje-ustawienia";
 var UDOM = {
-  to: "", dw: "", prefix: "Awizacja prac –",
+  to: "", dw: "", temat: "Awizacja prac – [Zakres dat] – [Firma]",
   stopka: "", logo: "", logow: 180, logop: "pod",
   tresc: "Dzień dobry,\n\nuprzejmie informujemy, że w dniach [Data od:] – [Data do:] firma [Firma] będzie wykonywała prace: [Zakres wykonywanych prac].\n\nOsoby wykonujące:\n[Osoby z telefonami]\n\nPozdrawiam"
 };
-function ust() { var u = {}; try { u = JSON.parse(localStorage.getItem(UKEY) || "{}") } catch (e) { } var o = {}; for (var k in UDOM) o[k] = u[k] != null ? u[k] : UDOM[k]; return o }
+function ust() { var u = {}; try { u = JSON.parse(localStorage.getItem(UKEY) || "{}") } catch (e) { } var o = {}; for (var k in UDOM) o[k] = u[k] != null ? u[k] : UDOM[k]; if (u.temat == null && u.prefix != null && u.prefix.trim()) o.temat = u.prefix.trim() + " [Zakres dat] – [Firma]"; return o }
 function najemcy() { var l = []; S.adr.forEach(function (a) { var n = (a.naj || "").trim(); if (n && l.indexOf(n) < 0) l.push(n) }); return l.sort(function (a, b) { return a.localeCompare(b, "pl") }) }
 function aRender() {
   var q = $("aq").value.trim().toLowerCase(), fh = $("ah").value;
@@ -435,9 +436,9 @@ $("f_wyb").addEventListener("change", function () { pokazWyb(); var d = opisWyb(
 /* ===== Ustawienia ===== */
 var POLA_MAIL = ["Lp.", "Data wysłania awizacji", "Data od:", "Data do:", "Zakres dat", "Temat", "Zakres wykonywanych prac", "Firma", "Osoby wykonujące", "Telefon", "Osoby z telefonami", "Wysłane do:"];
 var LOGO = "";
-function uLoad() { var u = ust(); ["to", "dw", "prefix", "tresc"].forEach(function (k) { $("u_" + k).value = u[k] }); $("u_stopka").innerHTML = u.stopka; LOGO = u.logo || ""; $("u_logow").value = u.logow; $("u_logop").value = u.logop; logoPok(); uPodglad() }
+function uLoad() { var u = ust(); ["to", "dw", "temat", "tresc"].forEach(function (k) { $("u_" + k).value = u[k] }); $("u_stopka").innerHTML = u.stopka; LOGO = u.logo || ""; $("u_logow").value = u.logow; $("u_logop").value = u.logop; logoPok(); uPodglad() }
 function uSave() {
-  var u = {}; ["to", "dw", "prefix", "tresc"].forEach(function (k) { u[k] = $("u_" + k).value });
+  var u = {}; ["to", "dw", "temat", "tresc"].forEach(function (k) { u[k] = $("u_" + k).value });
   u.stopka = czysc($("u_stopka").innerHTML); u.logo = LOGO; u.logow = +$("u_logow").value || 180; u.logop = $("u_logop").value;
   var ok = true; try { localStorage.setItem(UKEY, JSON.stringify(u)) } catch (e) { ok = false }
   $("umsg").textContent = ok ? "Zapisano ✓" : "Nie udało się zapisać – logo jest za duże."; setTimeout(function () { $("umsg").textContent = "" }, 2500); uPodglad()
@@ -502,8 +503,16 @@ $("u_logof").onchange = function () {
     LOGO = png; if (!+$("u_logow").value || !ust().logo) $("u_logow").value = Math.min(180, c.width); logoPok(); uSave() }; im.src = rd.result };
   rd.readAsDataURL(f);
 };
-["to", "dw", "prefix", "tresc"].forEach(function (k) { $("u_" + k).addEventListener("input", uSave) });
+["to", "dw", "temat", "tresc"].forEach(function (k) { $("u_" + k).addEventListener("input", uSave) });
 $("u_pola").innerHTML = POLA_MAIL.map(function (p) { return '<button type="button" class="o" data-pole="' + esc(p) + '">[' + esc(p) + "]</button>" }).join("");
+$("u_polat").innerHTML = POLA_MAIL.filter(function (p) { return p !== "Osoby z telefonami" }).map(function (p) { return '<button type="button" class="o" data-pole="' + esc(p) + '">[' + esc(p) + "]</button>" }).join("");
+$("u_deft").onclick = function () { $("u_temat").value = UDOM.temat; uSave() };
+$("u_polat").addEventListener("mousedown", function (e) { e.preventDefault() });
+$("u_polat").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-pole]"); if (!b) return; var t = $("u_temat"), w = "[" + b.dataset.pole + "]", a = t.selectionStart != null && document.activeElement === t ? t.selectionStart : t.value.length, z = document.activeElement === t ? t.selectionEnd : a;
+  if (a && t.value[a - 1] && t.value[a - 1] !== " ") w = " " + w;
+  t.value = t.value.slice(0, a) + w + t.value.slice(z); t.focus(); t.selectionStart = t.selectionEnd = a + w.length; uSave();
+});
 $("u_pola").addEventListener("click", function (e) {
   var b = e.target.closest("[data-pole]"); if (!b) return; var t = $("u_tresc"), w = "[" + b.dataset.pole + "]", a = t.selectionStart || t.value.length, z = t.selectionEnd || a;
   t.value = t.value.slice(0, a) + w + t.value.slice(z); t.focus(); t.selectionStart = t.selectionEnd = a + w.length; uSave();
@@ -547,8 +556,7 @@ function zakresDat(a, b) {
 }
 function mail(r) {
   var u = ust(), fill = function (t) { return t.replace(/\[([^\]]+)\]/g, function (m, p) { var v = wartosc(r, p); return v == null ? m : v }) };
-  var dt = r.od ? (pl(r.od) + (r.do && r.do !== r.od ? " – " + pl(r.do) : "")) : "";
-  var subject = [u.prefix.trim(), [dt, r.firma].filter(Boolean).join(" – ")].filter(Boolean).join(" ");
+  var subject = fill(u.temat).replace(/\s*\n\s*/g, ", ").replace(/\s+/g, " ").replace(/(\s*[–-]\s*){2,}/g, " – ").replace(/^\s*[–-]\s*|\s*[–-]\s*$/g, "").trim();
   var bcc = odbiorcy(r.adr).map(function (a) { return a.mail });
   return { to: u.to.trim(), cc: u.dw.trim(), bcc: bcc, subject: subject, body: fill(u.tresc).replace(/([^.])\.\.(?!\.)/g, "$1.") };
 }
