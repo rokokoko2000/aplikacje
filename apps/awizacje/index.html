@@ -43,7 +43,7 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100
 .z td.os,.z td.te{padding:0;vertical-align:top}.z td.os{min-width:130px}.z td.te{min-width:100px}
 .z .pr{display:flex;align-items:center;border-bottom:1px dashed var(--bd);height:32px}.z .pr:last-of-type{border-bottom:0}.z .pr input{height:31px}
 .z .pr .s{padding:1px 6px;margin-right:4px;flex:none}.z .padd{background:transparent;color:var(--ac);border:0;font-size:12px;padding:2px 6px;height:auto}.z td.zak{min-width:200px}.z td.do{min-width:120px}
-.z td.ck{text-align:center;width:60px}.z td.ck input{width:18px;height:18px;margin:6px auto;display:block;accent-color:var(--ac);cursor:pointer}
+.z td.ck{text-align:center;width:60px}.z td.ck .wd{display:block;font-size:10.5px;line-height:1.1;color:var(--mu);margin:-3px 0 4px;white-space:nowrap}.z td.ck .wd:empty{display:none}.z td.ck input{width:18px;height:18px;margin:6px auto;display:block;accent-color:var(--ac);cursor:pointer}
 .z td.del{padding:0 6px;white-space:nowrap}
 .z tbody tr:hover td{background:var(--bg)}
 .z tr.ok td{background:#e8f6ec}.z tbody tr.ok:hover td{background:#dcf1e2}
@@ -93,7 +93,7 @@ table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 <section>
   <h2 id="fot" style="margin:0 0 12px;font-size:17px">Nowa awizacja</h2>
   <div class="g">
-    <label class="fl">Data wysłania awizacji<input type="date" id="f_wys_d"></label>
+    <label class="fl">Data zgłoszenia awizacji<input type="date" id="f_wys_d"></label>
     <label class="fl">Data od:<input type="date" id="f_od"></label>
     <label class="fl">Data do:<input type="date" id="f_do"></label>
   </div>
@@ -183,7 +183,7 @@ var $ = function (i) { return document.getElementById(i) };
 var KEY = "awizacje-v1";
 var COLS = [
   { k: "lp", h: "Lp.", t: "lp" },
-  { k: "wys_d", h: "Data wysłania awizacji", t: "date" },
+  { k: "wys_d", h: "Data zgłoszenia awizacji", t: "date" },
   { k: "od", h: "Data od:", t: "date" },
   { k: "do", h: "Data do:", t: "date" },
   { k: "temat", h: "Temat", t: "area", c: "tm" },
@@ -236,7 +236,7 @@ function render() {
       var L = r.osoby && r.osoby.length ? r.osoby : [{}];
       if (c.t === "os") return '<td class="os">' + L.map(function (o, j) { return '<div class="pr"><input data-o="osoba" data-j="' + j + '" aria-label="Osoba wykonująca" value="' + esc(o.osoba) + '"></div>' }).join("") + '<button type="button" class="padd" data-padd>+ osoba</button></td>';
       if (c.t === "te") return '<td class="te">' + L.map(function (o, j) { return '<div class="pr"><input data-o="tel" data-j="' + j + '" inputmode="tel" aria-label="Telefon" value="' + esc(fmtTel(o.tel)) + '">' + (L.length > 1 ? '<button type="button" class="s" data-pdel="' + j + '" title="Usuń osobę">✕</button>' : "") + "</div>" }).join("") + "</td>";
-      return '<td class="ck"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
+      return '<td class="ck"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + ">" + (c.k === "wys" ? '<span class="wd">' + wysData(r) + "</span>" : "") + "</td>";
     }).join("") + '<td class="ed"><button class="o" type="button" data-ed>Edytuj</button><button class="o" type="button" data-mail title="Otwórz maila z awizacją w programie pocztowym">Mail</button></td><td class="del"><button class="s" type="button" data-del title="Usuń awizację">✕</button></td></tr>';
   }).join("");
   h += '</tbody><tfoot><tr><td></td><td colspan="' + (COLS.length - 3) + '" id="ft"></td><td style="text-align:center" id="f1"></td><td style="text-align:center" id="f2"></td><td></td><td></td></tr></tfoot></table>';
@@ -249,10 +249,12 @@ function totals(rows) {
 }
 function fit() { var e = $("tw"), top = e.getBoundingClientRect().top + (window.scrollY || 0); e.style.maxHeight = (window.innerWidth < 700 ? window.innerHeight - 70 : Math.max(200, window.innerHeight - top - 16)) + "px" }
 addEventListener("resize", fit);
+function wysData(r) { var d = r.wys ? (r.mail_d || r.wys_d) : ""; return d ? pl(d) : "" }
 function rowOf(el) { var tr = el.closest("tr[data-id]"); if (!tr) return null; var id = +tr.dataset.id; return S.rows.filter(function (r) { return r.id === id })[0] }
 function upd(t) {
   var r = rowOf(t); if (!r) return; var k = t.dataset.k;
   if (t.type === "checkbox") r[k] = t.checked; else if (t.value.trim()) r[k] = t.value; else delete r[k];
+  if (k === "wys") { if (!t.checked) delete r.mail_d; else if (!r.mail_d) r.mail_d = dzis(); var wd = t.parentNode.querySelector(".wd"); if (wd) wd.textContent = wysData(r) }
   var tr = t.closest("tr"); tr.className = rowCls(r).replace(" new", "").trim();
   var dt = tr.querySelector('[data-k="do"]').closest("td"); dt.classList.toggle("bad", !!(r.do && r.od && r.do < r.od));
   save(); totals();
@@ -310,6 +312,7 @@ function zapisz() {
   var r = edRow, nowa = !r;
   if (nowa) { r = { id: S.seq++ }; S.rows.push(r) } else { FP.forEach(function (k) { delete r[k] }); delete r.osoby; delete r.adr }
   for (var k in o) r[k] = o[k];
+  if (!r.wys) delete r.mail_d; else if (!r.mail_d) r.mail_d = dzis();
   save(); var lp = S.rows.indexOf(r) + 1; wyczysc(); komuL();
   $("fmsg").textContent = nowa ? "Dodano do zestawienia jako Lp. " + lp + "." : "Zapisano zmiany w Lp. " + lp + ".";
   return r;
@@ -341,7 +344,7 @@ function dIso(v) {
   m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(v || "")); return m ? m[0] : "";
 }
 function bool(v) { if (typeof v === "boolean") return v; if (typeof v === "number") return v !== 0; v = norm(v); return v === "true" || v === "prawda" || v === "tak" || v === "x" }
-var NAMES = { datawyslaniaawizacji: "wys_d", datawyslania: "wys_d", dataod: "od", datado: "do", temat: "temat", zakreswykonywanychprac: "zakres", zakresprac: "zakres", wyslanedo: "komu", wyslana: "wys", pozwolenienaprace: "poz", firma: "firma", osobywykonujace: "osoby", telefon: "tel" };
+var NAMES = { datazgloszeniaawizacji: "wys_d", datazgloszenia: "wys_d", datawyslaniaawizacji: "wys_d", datawyslania: "wys_d", dataod: "od", datado: "do", temat: "temat", zakreswykonywanychprac: "zakres", zakresprac: "zakres", wyslanedo: "komu", wyslana: "wys", pozwolenienaprace: "poz", firma: "firma", osobywykonujace: "osoby", telefon: "tel" };
 $("impf").onchange = function () {
   var f = this.files[0]; this.value = ""; if (!f) return;
   Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
@@ -369,7 +372,7 @@ var UDOM = {
   stopka: "", logo: "", logow: 180, logop: "pod",
   tresc: "Dzień dobry,\n\nuprzejmie informujemy, że w dniach [Data od:] – [Data do:] firma [Firma] będzie wykonywała prace: [Zakres wykonywanych prac].\n\nOsoby wykonujące:\n[Osoby z telefonami]\n\nPozdrawiam"
 };
-function ust() { var u = {}; try { u = JSON.parse(localStorage.getItem(UKEY) || "{}") } catch (e) { } var o = {}; for (var k in UDOM) o[k] = u[k] != null ? u[k] : UDOM[k]; if (u.temat == null && u.prefix != null && u.prefix.trim()) o.temat = u.prefix.trim() + " [Zakres dat] – [Firma]"; return o }
+function ust() { var u = {}; try { u = JSON.parse(localStorage.getItem(UKEY) || "{}") } catch (e) { } var o = {}; for (var k in UDOM) o[k] = u[k] != null ? u[k] : UDOM[k]; ["temat", "tresc"].forEach(function (k) { o[k] = String(o[k]).replace(/\[Data wysłania awizacji\]/g, "[Data zgłoszenia awizacji]") }); if (u.temat == null && u.prefix != null && u.prefix.trim()) o.temat = u.prefix.trim() + " [Zakres dat] – [Firma]"; return o }
 function najemcy() { var l = []; S.adr.forEach(function (a) { var n = (a.naj || "").trim(); if (n && l.indexOf(n) < 0) l.push(n) }); return l.sort(function (a, b) { return a.localeCompare(b, "pl") }) }
 function aRender() {
   var q = $("aq").value.trim().toLowerCase(), fh = $("ah").value;
@@ -434,7 +437,7 @@ function pokazWyb() {
 $("f_wyb").addEventListener("change", function () { pokazWyb(); var d = opisWyb(getWyb()); if (d) $("f_komu").value = d });
 
 /* ===== Ustawienia ===== */
-var POLA_MAIL = ["Lp.", "Data wysłania awizacji", "Data od:", "Data do:", "Zakres dat", "Temat", "Zakres wykonywanych prac", "Firma", "Osoby wykonujące", "Telefon", "Osoby z telefonami", "Wysłane do:"];
+var POLA_MAIL = ["Lp.", "Data zgłoszenia awizacji", "Data od:", "Data do:", "Zakres dat", "Temat", "Zakres wykonywanych prac", "Firma", "Osoby wykonujące", "Telefon", "Osoby z telefonami", "Wysłane do:"];
 var LOGO = "";
 function uLoad() { var u = ust(); ["to", "dw", "temat", "tresc"].forEach(function (k) { $("u_" + k).value = u[k] }); $("u_stopka").innerHTML = u.stopka; LOGO = u.logo || ""; $("u_logow").value = u.logow; $("u_logop").value = u.logop; logoPok(); uPodglad() }
 function uSave() {
@@ -533,7 +536,7 @@ function trescHtml(body) { return '<div style="font-family:Calibri,Arial,sans-se
 function wartosc(r, pole) {
   var n = norm(pole), L = (r.osoby || []).filter(function (o) { return o.osoba || o.tel });
   if (n === "lp") return String(S.rows.indexOf(r) + 1);
-  if (n === "datawyslaniaawizacji") return pl(r.wys_d);
+  if (n === "datazgloszeniaawizacji" || n === "datawyslaniaawizacji") return pl(r.wys_d);
   if (n === "dataod") return pl(r.od);
   if (n === "datado") return pl(r.do || r.od);
   if (n === "zakreswykonywanychprac") return r.zakres || "";
@@ -587,7 +590,7 @@ function wyslij(r) {
   }
   location.href = url; oznacz(r); return true;
 }
-function oznacz(r) { r.wys = true; r.wys_d = dzis(); save(); if (!$("tze").hidden) render(); $("sv").textContent = "Otworzono wiadomość w programie pocztowym – awizacja oznaczona jako wysłana." }
+function oznacz(r) { r.wys = true; if (!r.wys_d) r.wys_d = dzis(); r.mail_d = dzis(); save(); if (!$("tze").hidden) render(); $("sv").textContent = "Otworzono wiadomość w programie pocztowym – awizacja oznaczona jako wysłana." }
 
 load(); wyczysc(); komuL(); render();
 }
