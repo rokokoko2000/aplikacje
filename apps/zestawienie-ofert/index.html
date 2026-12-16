@@ -321,13 +321,14 @@ table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 </section>
 <section><h2>Do zestawienia ofert</h2><div class="g">
   <label>Zakres prac (krótko)<input id="o_zak"></label>
-  <label>Koszty (zł) – suma cen dostawcy × ilość<input id="o_koszt" inputmode="decimal"></label>
+  <label>Premia pracownicza (zł)<input id="o_prem" inputmode="decimal"></label>
+  <label>Koszty (zł) – ceny dostawcy × ilość + premia<input id="o_koszt" inputmode="decimal"></label>
   <label>Marża<input id="o_marza" readonly tabindex="-1" style="font-weight:600"></label>
   <label>Klient<select id="o_kli"></select></label>
   <label>Wykonawca<select id="o_wyk"></select></label>
   <label>Zgłoszenie Singu<input id="o_singu"></label>
   <label>IDO/ODO<input id="o_ido"></label>
-</div><p class="note">Wartość w zestawieniu = „Razem netto” z zakresu oferty. Gdy „Zakres prac” jest pusty, trafia tam pierwsza pozycja oferty.</p></section>
+</div><p class="note">Premia pracownicza powiększa koszty i po zapisaniu trafia do zestawienia „Premia dla pracownika” (pod tym samym IDO/ODO). Wartość w zestawieniu = „Razem netto” z zakresu oferty. Gdy „Zakres prac” jest pusty, trafia tam pierwsza pozycja oferty.</p></section>
 </div></div>
 <div class="fbar" id="fbar" hidden>
   <button type="button" id="o_pdf">Generuj PDF</button>
@@ -1006,6 +1007,15 @@ function idoLista() {
   l.forEach(function (x) { x.zak = zakresIdo(x.s); x.jest = S.premia.some(function (p) { return idoKey(p.ido) === idoKey(x.s) }) });
   return l.sort(function (a, b) { return b.s.localeCompare(a.s, "pl", { numeric: true }) });
 }
+/* premia pracownicza z oferty → zestawienie „Premia dla pracownika” (powiązanie po nr oferty, a gdy go brak – po IDO/ODO) */
+function premiaDoZestawienia(r, stNr, pr) {
+  var p = S.premia.filter(function (x) { return x.nrOf && (x.nrOf === r.nr || (stNr && x.nrOf === stNr)) })[0];
+  if (!p && r.ido) p = S.premia.filter(function (x) { return !x.nrOf && x.ido && idoKey(x.ido) === idoKey(r.ido) })[0];
+  if (!pr) { if (p && p.auto && !p.zaf && !p.wn) S.premia = S.premia.filter(function (x) { return x !== p }); else if (p && p.auto) delete p.koszt; return }
+  if (!p) { p = { id: S.seq++, zaf: false, wn: false, auto: true }; S.premia.push(p) }
+  p.nrOf = r.nr; p.koszt = pr; if (r.ido) p.ido = r.ido; if (!p.zakres && r.zakres) p.zakres = r.zakres;
+  if (typeof pFilters === "function") { pFilters(); pRender() }
+}
 function nowaPremia(ido) {
   var r = { id: S.seq++, zaf: false, wn: false }; if ($("pp").value) r.uw = $("pp").value;
   if (ido) { r.ido = ido; var z = zakresIdo(ido); if (z) r.zakres = z; }
@@ -1268,7 +1278,7 @@ var DOM = {
   stan: "Kierownik techniczny obiektu", fpod: "VINCI Facilities Polska Sp. z o.o.",
   nagl: "VINCI Facilities Polska Sp. z o.o.\nul. Domaniewska 32\n02-672 Warszawa\nNIP 701-024-95-78\nFax +48 22 567 64 01"
 };
-var POLA = ["data", "nr", "osoba", "frm", "firma", "adr1", "adr2", "plat", "term", "miej", "zwrot", "wstep", "opis", "uwagi", "czas", "wazn", "gmat", "grob", "kon", "od", "tel", "mail", "stan", "fpod", "nagl", "zak", "koszt", "singu", "ido", "kli", "wyk"];
+var POLA = ["data", "nr", "osoba", "frm", "firma", "adr1", "adr2", "plat", "term", "miej", "zwrot", "wstep", "opis", "uwagi", "czas", "wazn", "gmat", "grob", "kon", "od", "tel", "mail", "stan", "fpod", "nagl", "zak", "prem", "koszt", "singu", "ido", "kli", "wyk"];
 var STALE = ["plat", "term", "zwrot", "uwagi", "wazn", "gmat", "grob", "kon", "od", "tel", "mail", "stan", "fpod", "nagl"];
 var JM = ["szt.", "m.", "m²", "kpl", "kg", "godz.", "usł."];
 var fRow = null, nrRecznie = false, kosztRecznie = false;
@@ -1299,7 +1309,14 @@ function pokazMarze(s) {
   el.value = m == null ? "" : pct(m) + "  (" + fmt(s - k) + " zł)";
   el.style.color = m == null ? "" : m < 0.1 ? "var(--no)" : m >= 0.2 ? "var(--ok)" : "";
 }
-function kosztAuto() { if (kosztRecznie) return; var k = kosztDost(); if (k != null) $("o_koszt").value = f2(k); pokazMarze() }
+var premPrev = 0;
+function premia() { return num($("o_prem").value) || 0 }
+function kosztAuto() { if (kosztRecznie) return; var k = kosztDost(), p = premia(); if (k != null || p) $("o_koszt").value = f2(Math.round(((k || 0) + p) * 100) / 100); pokazMarze() }
+function premZmiana() { /* premia zmienia koszty o różnicę, także gdy koszty wpisano ręcznie */
+  var p = premia(); if (p === premPrev) return;
+  if (kosztRecznie) { var k = num($("o_koszt").value) || 0; $("o_koszt").value = f2(Math.round((k - premPrev + p) * 100) / 100) } else kosztAuto();
+  premPrev = p; pokazMarze();
+}
 function sumuj() {
   var s = 0;
   Array.prototype.forEach.call($("o_poz").rows, function (tr, i) { var p = getPoz()[i], w = (p.q || 0) * (p.c || 0); s += w; tr.querySelector(".v").textContent = fmt(w) });
@@ -1311,7 +1328,7 @@ function putForm(o) {
   var sel = function (id, l, v) { var a = S[l].slice(); if (v && a.indexOf(v) < 0) a.push(v); $(id).innerHTML = '<option value=""></option>' + a.map(function (x) { return "<option" + (x === v ? " selected" : "") + ">" + esc(x) + "</option>" }).join("") };
   sel("o_kli", "klienci", o.kli); sel("o_wyk", "wykonawcy", o.wyk);
   var p = o.poz && o.poz.length ? o.poz : [null];
-  $("o_poz").innerHTML = ""; p.forEach(function (x) { $("o_poz").insertAdjacentHTML("beforeend", pozRow(x)) }); nrRecznie = !!o.nrRecznie; kosztRecznie = o.kosztRecznie != null ? !!o.kosztRecznie : !!(o.koszt && kosztDost() == null); sumuj();
+  $("o_poz").innerHTML = ""; p.forEach(function (x) { $("o_poz").insertAdjacentHTML("beforeend", pozRow(x)) }); nrRecznie = !!o.nrRecznie; kosztRecznie = o.kosztRecznie != null ? !!o.kosztRecznie : !!(o.koszt && kosztDost() == null); premPrev = num(o.prem) || 0; sumuj();
 }
 function odbiorcy() {
   var seen = {}, l = [];
@@ -1346,11 +1363,12 @@ $("fo").addEventListener("input", function (e) {
   if (t.id === "o_nr") nrRecznie = !!t.value.trim();
   if (t.id === "o_data" && !nrRecznie) $("o_nr").value = nextNr(t.value, fRow);
   if (t.id === "o_koszt") { kosztRecznie = !!t.value.trim(); if (!kosztRecznie) kosztAuto(); pokazMarze() }
+  if (t.id === "o_prem") premZmiana();
   if (t.dataset.p === "d" || t.dataset.p === "n") przelicz(t.closest("tr"));
   if (t.dataset.p) { sumuj(); kosztAuto() }
   draftF();
 });
-$("fo").addEventListener("change", function (e) { var t = e.target; if (t.dataset.p === "c" || t.dataset.p === "d" || t.id === "o_koszt") { var n = num(t.value); t.value = n == null ? "" : f2(n) } draftF() });
+$("fo").addEventListener("change", function (e) { var t = e.target; if (t.dataset.p === "c" || t.dataset.p === "d" || t.id === "o_koszt" || t.id === "o_prem") { var n = num(t.value); t.value = n == null ? "" : f2(n) } draftF() });
 $("o_dodaj").onclick = function () { $("o_poz").insertAdjacentHTML("beforeend", pozRow()); sumuj(); $("o_poz").lastElementChild.querySelector("textarea").focus(); draftF() };
 $("o_poz").addEventListener("click", function (e) { var b = e.target.closest("[data-px]"); if (!b) return; b.closest("tr").remove(); if (!$("o_poz").rows.length) $("o_poz").insertAdjacentHTML("beforeend", pozRow()); sumuj(); kosztAuto(); draftF() });
 $("o_zam").onclick = closeForm;
@@ -1372,6 +1390,8 @@ $("o_zap").onclick = function () {
   ["kli", "wyk", "singu", "ido"].forEach(function (x) { var v = o[x].trim(); if (v) r[x] = v; else delete r[x] });
   if (r.kli && S.klienci.indexOf(r.kli) < 0) S.klienci.push(r.kli);
   if (r.wyk && S.wykonawcy.indexOf(r.wyk) < 0) S.wykonawcy.push(r.wyk);
+  var stNr = fRow && fRow.nr, pr = num(o.prem); if (pr) r.premia = pr; else delete r.premia;
+  premiaDoZestawienia(r, stNr, pr);
   r.of = o; zapamietaj(o); save();
   var nowa = !fRow; fRow = r;
   if (nowa) { try { localStorage.removeItem(DKEY) } catch (e) { } }
