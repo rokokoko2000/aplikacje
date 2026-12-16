@@ -123,6 +123,9 @@ table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 .pzg .wide{grid-column:1/-1}.pzg select{width:100%;font-size:15px}
 .pzg .chips{margin:2px 0 0}
 .pzh{font-size:17px;margin:22px 0 8px}
+.pzsub{margin:0 0 14px}.pzsub button{height:30px;padding:0 16px;font-size:14px}.pzsub button[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}
+.instr{max-width:900px;font-size:14.5px;line-height:1.5}.instr h1{font-size:20px;margin:0 0 4px}.instr h2{font-size:16.5px;margin:22px 0 8px;color:var(--ac)}.instr p{margin:6px 0}.instr ul,.instr ol{margin:6px 0 6px 22px;padding:0}.instr li{margin:3px 0}
+.instr table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}.instr th,.instr td{border:1px solid var(--bd);padding:5px 7px;vertical-align:top;text-align:left}.instr th{background:var(--hd)}.instr .cl{list-style:none;margin-left:0}.instr .cl li:before{content:"☐ ";color:var(--mu)}
 .pzbrak{outline:2px solid var(--no);outline-offset:1px}.pzsek{grid-column:1/-1;font-weight:600;font-size:14.5px;margin-top:10px;padding-bottom:4px;border-bottom:1px solid var(--bd);color:var(--ac)}
 .z td.tx{padding:6px;font-size:13px;vertical-align:top}.z td.tx.nr{font-weight:600;white-space:nowrap}
 </style>
@@ -221,28 +224,42 @@ table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 <p class="note" id="zenote">Wiersze z zaznaczonym „Wysłana” i „Pozwolenie na prace” są na zielono. Datę „Do” wcześniejszą niż „Od” pokazuję na czerwono. Zakres „Prace od/do” pokazuje awizacje, których prace trwają choć jeden dzień w tym okresie. Kliknij nagłówek, żeby posortować. Dane zapisują się same w tej przeglądarce – na inne urządzenie przeniesiesz je eksportem i importem Excela.</p>
 </div>
 <div id="tpz" hidden>
+<div class="pzsub seg" role="tablist" data-pt="poz"><button type="button" class="o" data-ps="f" aria-pressed="true">Formularz</button><button type="button" class="o" data-ps="z">Zestawienie</button></div>
+<div class="pzpan" data-pp="f">
 <section style="max-width:900px">
   <h2 id="pzh_poz" style="margin:0 0 4px;font-size:17px"></h2>
   <p class="note" id="pzi_poz" style="margin:0 0 12px"></p>
   <div class="g pzg" id="pzf_poz"></div>
   <div class="fbtn"><button type="button" id="pzs_poz">Zapisz</button><button type="button" id="pzp_poz">Zapisz i generuj PDF</button><button type="button" class="o" id="pzn_poz">Nowe pozwolenie</button><span id="pzm_poz" style="font-size:13px;color:var(--mu)"></span></div>
 </section>
+</div>
+<div class="pzpan" data-pp="z" hidden>
 <h2 class="pzh">Zestawienie pozwoleń na prace</h2>
 <div class="flt"><input type="search" id="pzq_poz" placeholder="Szukaj: numer, firma, miejsce, zakres…"></div>
 <div class="tw" id="pzl_poz" style="max-height:none"></div>
 <p class="note">Numer nadaje się sam przy pierwszym zapisie w formacie nn/mm/rrrr – nn to kolejny numer w miesiącu daty wystawienia. Ikona dokumentu oznacza, że PDF został już wygenerowany (kliknij, aby pobrać go ponownie).</p>
 </div>
+</div>
 <div id="tpp" hidden>
+<div class="pzsub seg" role="tablist" data-pt="ppoz"><button type="button" class="o" data-ps="f" aria-pressed="true">Formularz</button><button type="button" class="o" data-ps="z">Zestawienie</button><button type="button" class="o" data-ps="i">Instrukcja</button></div>
+<div class="pzpan" data-pp="f">
 <section style="max-width:900px">
   <h2 id="pzh_ppoz" style="margin:0 0 4px;font-size:17px"></h2>
   <p class="note" id="pzi_ppoz" style="margin:0 0 12px"></p>
   <div class="g pzg" id="pzf_ppoz"></div>
   <div class="fbtn"><button type="button" id="pzs_ppoz">Zapisz</button><button type="button" id="pzp_ppoz">Zapisz i generuj PDF</button><button type="button" class="o" id="pzn_ppoz">Nowy protokół</button><span id="pzm_ppoz" style="font-size:13px;color:var(--mu)"></span></div>
 </section>
+</div>
+<div class="pzpan" data-pp="z" hidden>
 <h2 class="pzh">Zestawienie protokołów zabezpieczenia ppoż. (prace pożarowo niebezpieczne)</h2>
 <div class="flt"><input type="search" id="pzq_ppoz" placeholder="Szukaj: numer, firma, miejsce, zakres…"></div>
 <div class="tw" id="pzl_ppoz" style="max-height:none"></div>
 <p class="note">Numer nadaje się sam przy pierwszym zapisie w formacie nn/mm/rrrr – nn to kolejny numer w miesiącu daty wystawienia. Ikona dokumentu oznacza, że PDF został już wygenerowany (kliknij, aby pobrać go ponownie).</p>
+</div>
+<div class="pzpan" data-pp="i" hidden>
+<div class="fbtn" style="margin:0 0 10px"><button type="button" id="instr_pdf">Pobierz instrukcję (PDF)</button><span id="instr_m" style="font-size:13px;color:var(--mu)"></span></div>
+<article class="instr" id="instr"></article>
+</div>
 </div>
 <div id="tk" hidden>
 <div class="kb">
@@ -847,7 +864,7 @@ function pzPozarowe(p) { return !!p && pzMa(p.rodzaj, "Prace pożarowo niebezpie
 function pzProtDla(p) { if (!p) return null; for (var i = 0; i < S.pz.length; i++) { var q = S.pz[i]; if (q.typ === "ppoz" && (q.pozw === p.uid || (p.aw && q.aw === p.aw))) return q } return null }
 var PZWYM = null; /* pozwolenie, dla którego wymuszono protokół: { uid, pdf } */
 function pzWymus(p, zPdf) {
-  PZWYM = { uid: p.uid, pdf: !!zPdf }; var r = rowByUid(p.aw); tab("tpp");
+  PZWYM = { uid: p.uid, pdf: !!zPdf }; var r = rowByUid(p.aw); tab("tpp"); pzSub("ppoz", "f");
   var q = pzProtDla(p);
   if (q) pzEdytuj(q); else {
     pzNowe("ppoz", r); var set = function (k, v) { var e = $(pzId("ppoz", k)); if (e && v && !e.value) e.value = v };
@@ -874,7 +891,7 @@ function pzBuduj(t) {
   pzPola(t).forEach(function (c) { if (c.t === "tel") $(pzId(t, c.k)).addEventListener("input", function () { var nv = fmtTel(this.value); if (/^[\d-]*$/.test(this.value.replace(/\s|\+/g, "")) && nv !== this.value) this.value = nv }) });
   $("pzs_" + t).onclick = function () { pzZapisz(t) };
   $("pzp_" + t).onclick = function () { var p = pzZapisz(t); if (p) pzPdf(p); else if (t === "poz" && PZWYM && !$("tpp").hidden && !PZWYM.pdf) { PZWYM.pdf = true; $("pzm_ppoz").innerHTML += " Potem PDF pozwolenia wygeneruje się sam." } };
-  $("pzn_" + t).onclick = function () { pzNowe(t, null); $("pzm_" + t).textContent = "" };
+  $("pzn_" + t).onclick = function () { pzNowe(t, null); pzSub(t, "f"); $("pzm_" + t).textContent = "" };
   $("pzq_" + t).addEventListener("input", function () { pzLista(t) });
   $("pzl_" + t).addEventListener("click", function (e) {
     var tr = e.target.closest("tr[data-u]"); if (!tr) return; var p = S.pz.filter(function (x) { return x.uid === tr.dataset.u })[0]; if (!p) return;
@@ -924,8 +941,8 @@ function pzNowe(t, r) {
   PE[t] = null; PA[t] = r ? r.uid : ""; var m = pzPam(t); m.data = dzis(); pzSet(t, m); if (r) pzWypelnij(t, r, false);
   pzAwOpcje(t); pzNagl(t);
 }
-function pzEdytuj(p) { var t = p.typ; PE[t] = p; PA[t] = p.aw || ""; pzSet(t, p); pzAwOpcje(t); pzNagl(t); $("pzm_" + t).textContent = "" }
-function pzOtworz(t, r) { tab(PT[t].tab); var p = pzOf(r, t); if (p) pzEdytuj(p); else { pzNowe(t, r); $("pzm_" + t).textContent = "Uzupełnij formularz i kliknij „Zapisz” – wtedy nadany zostanie numer." } scrollTo(0, 0) }
+function pzEdytuj(p) { var t = p.typ; pzSub(t, "f"); PE[t] = p; PA[t] = p.aw || ""; pzSet(t, p); pzAwOpcje(t); pzNagl(t); $("pzm_" + t).textContent = "" }
+function pzOtworz(t, r) { tab(PT[t].tab); pzSub(t, "f"); var p = pzOf(r, t); if (p) pzEdytuj(p); else { pzNowe(t, r); $("pzm_" + t).textContent = "Uzupełnij formularz i kliknij „Zapisz” – wtedy nadany zostanie numer." } scrollTo(0, 0) }
 var pzGot = {};
 function pzWejdz(t) { if (!pzGot[t]) { pzBuduj(t); pzGot[t] = 1; pzNowe(t, null) } else { pzAwOpcje(t); pzNagl(t) } komuL(); pzLista(t) }
 function pzZapisz(t) {
@@ -1251,6 +1268,71 @@ function pzXlsxImport(X, wb) {
   });
   return out;
 }
+
+/* ===== podzakładki Formularz / Zestawienie / Instrukcja ===== */
+function pzSub(t, k) {
+  var nav = document.querySelector('.pzsub[data-pt="' + t + '"]'); if (!nav) return; var box = nav.parentNode;
+  nav.querySelectorAll("[data-ps]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.ps === k) });
+  box.querySelectorAll(".pzpan").forEach(function (p) { p.hidden = p.dataset.pp !== k });
+  if (k === "z" && pzGot[t]) pzLista(t); if (k === "i") instrRender();
+}
+document.querySelectorAll(".pzsub").forEach(function (nav) { nav.addEventListener("click", function (e) { var b = e.target.closest("[data-ps]"); if (b) { pzSub(nav.dataset.pt, b.dataset.ps); scrollTo(0, 0) } }) });
+/* ===== instrukcja wypełniania ===== */
+var INSTR = [{"h1": "Instrukcja wypełniania – pozwolenie na prace (2.1e) i protokół ppoż. (2.1f)"}, {"h": "Do czego służą dokumenty"}, {"p": "Pozwolenie na prace na obiekcie (Załącznik nr 2.1e) wystawia się przed każdą pracą wykonawcy na obiekcie Prologis. Protokół zabezpieczenia przeciwpożarowego (Załącznik nr 2.1f) jest obowiązkowy, gdy w pozwoleniu zaznaczono „Prace pożarowo niebezpieczne”: spawanie, cięcie, szlifowanie, lutowanie, pracę z otwartym ogniem."}, {"p": "Oba dokumenty wypełnia się w aplikacji Awizacje, w zakładkach Pozwolenia na prace i Prace pożarowe. Najszybciej zaczyna się od awizacji, bo dane wykonawcy przepisują się same."}, {"h": "Wystawienie pozwolenia krok po kroku"}, {"ol": ["Wpisz awizację w zakładce Nowa awizacja: daty od–do, temat, zakres prac, firmę oraz osoby wykonujące z telefonami.", "W Zestawieniu awizacji kliknij przycisk Pozwolenie w wierszu tej awizacji. Otworzy się formularz z przepisaną firmą, wykonawcą, telefonem, datami, zakresem prac i listą osób.", "Uzupełnij brakujące pola: e-mail wykonawcy, budynek, miejsce, rodzaj pozwolenia, punkty A i B. Dane zlecającego i park podpowiadają się z poprzedniego pozwolenia.", "Kliknij Zapisz – pozwolenie dostaje numer nn/mm/rrrr.", "Jeśli zaznaczono „Prace pożarowo niebezpieczne”, aplikacja sama przejdzie do protokołu ppoż. Wypełnij go i zapisz – wrócisz do pozwolenia.", "Kliknij Zapisz i generuj PDF, wydrukuj oba dokumenty i zbierz podpisy: zlecającego, wykonawcy, osoby składającej oświadczenie (C) i osób upoważnionych (D)."]}, {"h": "Pozwolenie 2.1e – co wpisać w pola"}, {"tab": {"cols": ["Pole na wydruku", "Co wpisać", "Skąd się bierze"], "w": [0.26, 0.44, 0.3], "rows": [["NO.", "Numer nn/mm/rrrr, np. 03/12/2026", "Nadawany przy pierwszym zapisie"], ["DATA", "Dzień wystawienia pozwolenia", "Dzisiejsza data"], ["Jednorazowe / Stałe", "Jednorazowe – konkretna praca w podanym terminie; Stałe – prace cykliczne tej samej firmy (np. serwis)", "Domyślnie Jednorazowe"], ["Ważne od / do", "Okres prac, nie dłuższy niż w awizacji", "Z awizacji"], ["Zlecający: Firma, Nazwisko i Imię, Tel., Email", "Firma zarządzająca obiektem i osoba wystawiająca pozwolenie", "Z poprzedniego pozwolenia"], ["Wykonawca: Firma, Nazwisko i Imię, Tel., Email", "Firma wykonująca i jej kierownik prac na miejscu", "Firma i pierwsza osoba z awizacji; e-mail wpisz ręcznie"], ["Podpis / Data", "Zostaw puste – podpisy odręczne po wydruku", "—"], ["Park Prologis", "Nazwa parku, np. Błonie", "Z poprzedniego pozwolenia"], ["Budynek", "Oznaczenie hali, np. DC2", "Ręcznie"], ["Miejsce", "Pomieszczenie lub strefa, np. pompownia, dach, rampa 12", "Ręcznie"], ["Zakres prac", "Co dokładnie będzie robione i jakim sprzętem", "Temat i zakres z awizacji"], ["A. Prace wysokiego ryzyka", "Zaznacz każdy rodzaj, który wystąpi. „Inne” opisz w polu pod tabelą", "Ręcznie; „Prace pożarowo niebezpieczne” zaznacza się samo, gdy jest protokół 2.1f"], ["B. Sprzęt ochrony indywidualnej", "Zaznacz środki wymagane przy tych pracach, np. kask i szelki przy pracy na wysokości", "Ręcznie"], ["C. Oświadczenie – Imię i nazwisko", "Osoba z firmy wykonawcy, która podpisuje oświadczenie", "Pierwsza osoba z awizacji"], ["D. Lista osób upoważnionych", "Wszyscy pracownicy wykonawcy, jedna osoba w wierszu", "Osoby z awizacji"], ["E. Załączniki", "Np. protokół ppoż., instrukcja BHP, uprawnienia SEP / UDT", "Protokół 2.1f dopisuje się sam"]]}}, {"p": "Wzór ma 3 wiersze na osoby upoważnione. Przy większej liczbie osób nazwiska trafiają do tych samych wierszy, rozdzielone przecinkami."}, {"h": "Protokół ppoż. 2.1f – co wpisać w punkty"}, {"p": "Protokół sporządza się przed rozpoczęciem prac. Aplikacja nie zapisze go, dopóki miejscowość i wszystkie punkty 1–10 nie są wypełnione; brakujące pola mają czerwoną ramkę."}, {"tab": {"cols": ["Punkt", "Co wpisać", "Przykład"], "w": [0.25, 0.42, 0.33], "rows": [["Miejscowość, dnia", "Miejscowość parku i data protokołu", "Błonie, 16.12.2026"], ["1. Miejsce prac", "Park, budynek, pomieszczenie, dokładne miejsce", "Prologis Park Błonie, DC2, pompownia tryskaczowa, oś 3–4/A"], ["2. Kategoria zagrożenia, obciążenie ogniowe, materiały palne", "Kategoria strefy (hale zwykle PM), obciążenie ogniowe w MJ/m² i materiały palne przy miejscu prac – z instrukcji bezpieczeństwa pożarowego budynku", "PM, Q < 500 MJ/m², palety, folia, izolacje rur"], ["3. Elementy budowlane i ich palność", "Z czego są ściany, strop, dach w miejscu prac i czy są palne", "Ściany z płyt warstwowych z wełną – niepalne; dach z membraną PVC – palny"], ["4. Sposób zabezpieczenia", "Zaznacz gotowe zabezpieczenia i dopisz własne", "Usunięto materiały palne w promieniu 10 m; odizolowano czujki SAP w strefie"], ["5. Sprzęt gaśniczy", "Ilość i typ", "2 × GP-6x ABC, 1 × GS-5x, koc gaśniczy"], ["6. Alarmowanie", "ROP, telefony alarmowe, powiadomienie ochrony i najemcy; przy wyłączonych czujkach – alarm ręczny", "Najbliższy ROP przy bramie 12, tel. 112, ochrona obiektu"], ["7. Odpowiedzialny za przygotowanie zabezpieczenia", "Osoba po stronie zarządcy obiektu", "Imię i nazwisko, firma, telefon"], ["8. Nadzór w trakcie prac", "Kierownik prac lub osoba asekurująca wykonawcy, obecna przez cały czas", "Jan Nowak – Fire-Tech"], ["9. Kontrola zaraz po zakończeniu", "Zwykle osoba asekurująca wykonawcy", "Adam Kowal – Fire-Tech"], ["10. Kontrole po 0,5 h, 2 h i 6 h", "Ktoś, kto będzie wtedy na obiekcie", "Ochrona obiektu"], ["Członkowie komisji", "Zarządca, wykonawca, najemca – jedna osoba w wierszu", "Nazwiska drukują się pod liniami podpisów"]]}}, {"p": "Punkty 2, 3 i 6, miejscowość i skład komisji zapamiętują się z poprzedniego protokołu. Wydruk ma zawsze 2 strony: punkty 1–7 na pierwszej, 8–10 i podpisy na drugiej."}, {"h": "Numeracja, PDF i zestawienie"}, {"ul": [["Numer", "nn/mm/rrrr nadaje się przy pierwszym zapisie; nn liczy się od 01 w każdym miesiącu daty wystawienia. Pozwolenia i protokoły ppoż. mają osobne numeracje."], ["Wymuszenie protokołu:", "dopóki pozwolenie z pracami pożarowymi nie ma protokołu, PDF pozwolenia się nie wygeneruje, a w Zestawieniu awizacji pod przyciskiem Pożarowe widać czerwone „wymagany”."], ["PDF:", "po wygenerowaniu obok przycisku pojawia się ikonka dokumentu, a pod nim numer. Kliknięcie ikonki pobiera PDF ponownie, np. po poprawkach."], ["Zestawienia", "w zakładkach Pozwolenia na prace i Prace pożarowe (podzakładka Zestawienie) mają wyszukiwarkę po numerze, firmie, miejscu i zakresie; Edytuj otwiera dokument w formularzu."], ["Przenoszenie na inne urządzenie:", "Eksport do Excela zapisuje pozwolenia i protokoły w osobnych arkuszach, a Import je odtwarza."]]}, {"h": "Lista kontrolna przed wydrukiem"}, {"cl": ["Daty „Ważne od / do” mieszczą się w terminie z awizacji.", "Budynek i miejsce są na tyle dokładne, żeby ochrona trafiła na miejsce prac.", "W punkcie A zaznaczono wszystkie rodzaje prac, w tym prace na dachu i z podnośnikiem.", "Sprzęt z punktu B pasuje do zaznaczonych prac (wysokość = kask i szelki).", "Przy pracach pożarowych protokół 2.1f jest zapisany i ma numer, a punkt 10 wskazuje kogoś obecnego na obiekcie 6 h po pracach.", "Lista D obejmuje wszystkich pracowników wykonawcy, którzy wejdą na obiekt.", "Pola podpisów zostają puste – podpisy składa się odręcznie na wydruku."]}];
+function instrRender() {
+  var h = "";
+  INSTR.forEach(function (b) {
+    if (b.h1) h += "<h1>" + esc(b.h1) + "</h1>";
+    else if (b.h) h += "<h2>" + esc(b.h) + "</h2>";
+    else if (b.p) h += "<p>" + esc(b.p) + "</p>";
+    else if (b.ol) h += "<ol>" + b.ol.map(function (x) { return "<li>" + esc(x) + "</li>" }).join("") + "</ol>";
+    else if (b.ul) h += "<ul>" + b.ul.map(function (x) { return "<li><b>" + esc(x[0]) + "</b> " + esc(x[1]) + "</li>" }).join("") + "</ul>";
+    else if (b.cl) h += '<ul class="cl">' + b.cl.map(function (x) { return "<li>" + esc(x) + "</li>" }).join("") + "</ul>";
+    else if (b.tab) h += '<div class="tw" style="max-height:none;min-height:0"><table><thead><tr>' + b.tab.cols.map(function (c) { return "<th>" + esc(c) + "</th>" }).join("") + "</tr></thead><tbody>" + b.tab.rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return "<td>" + (i === 0 ? "<b>" + esc(c) + "</b>" : esc(c)) + "</td>" }).join("") + "</tr>" }).join("") + "</tbody></table></div>";
+  });
+  $("instr").innerHTML = h;
+}
+function instrPdf() {
+  var m = $("instr_m"); m.textContent = "Tworzę PDF…";
+  Promise.all([ladujPdf(), pzCarlito()]).then(function () {
+    var C = window.FONTY_CARLITO, d = new window.jspdf.jsPDF({ unit: "mm", format: "a4" }), FN = "A";
+    if (C) { [["cr", "C", "normal", C.r], ["cb", "C", "bold", C.b]].forEach(function (f) { d.addFileToVFS(f[0] + ".ttf", f[3]); d.addFont(f[0] + ".ttf", f[1], f[2]) }); FN = "C" }
+    else { var F = window.FONTY_OFERTA; [["r", "A", "normal"], ["b", "A", "bold"]].forEach(function (f) { d.addFileToVFS(f[0] + ".ttf", F[f[0]]); d.addFont(f[0] + ".ttf", f[1], f[2]) }) }
+    var L = 18, R = 192, W = R - L, y = 20, f = function (st, pt, c) { d.setFont(FN, st); d.setFontSize(pt); d.setTextColor(c == null ? 0 : c) }, tx = FN === "C" ? function (v) { return String(v) } : pzTxt;
+    var nowa = function () { d.addPage(); y = 18 }, need = function (h) { if (y + h > 282) nowa() };
+    var akap = function (str, x, w, pt, st, lh) { f(st || "normal", pt); var Ls = d.splitTextToSize(tx(str), w); Ls.forEach(function (ln) { need(lh); d.text(ln, x, y); y += lh }) };
+    INSTR.forEach(function (b) {
+      if (b.h1) { f("bold", 16); var Ls = d.splitTextToSize(tx(b.h1), W); d.text(Ls, L, y); y += Ls.length * 7 + 1; f("normal", 9.5, 110); d.text("Aplikacja Awizacje – stan na " + pl(dzis()), L, y); y += 7 }
+      else if (b.h) { need(16); y += 4; f("bold", 13); d.setTextColor(20, 60, 120); d.text(tx(b.h), L, y); d.setTextColor(0); y += 6.5 }
+      else if (b.p) { akap(b.p, L, W, 10.5, "normal", 5); y += 2 }
+      else if (b.ol || b.ul || b.cl) {
+        var it = b.ol || b.ul || b.cl;
+        it.forEach(function (x, k) {
+          var mk = b.ol ? (k + 1) + "." : b.cl ? "" : "•", txt = b.ul ? x[0] + " " + x[1] : x;
+          f("normal", 10.5); var Ls2 = d.splitTextToSize(tx(txt), W - 8); need(Ls2.length * 5 + 1);
+          if (b.cl) { d.setLineWidth(0.25); d.rect(L + 0.5, y - 3, 3.2, 3.2) } else { f(b.ol ? "bold" : "normal", 10.5); d.text(mk, L + 1, y) }
+          if (b.ul) { f("bold", 10.5); var bw = d.getTextWidth(tx(x[0]) + " "); if (d.getTextWidth(Ls2[0]) <= W - 8) { d.text(tx(x[0]), L + 7, y); f("normal", 10.5); var rest = d.splitTextToSize(tx(x[1]), W - 8 - bw); d.text(rest[0], L + 7 + bw, y); var r2 = d.splitTextToSize(tx(x[1]).slice(rest[0].length).trim(), W - 8); y += 5; r2.forEach(function (ln) { if (!ln) return; need(5); d.text(ln, L + 7, y); y += 5 }); y += 1; return } }
+          f("normal", 10.5); Ls2.forEach(function (ln) { d.text(ln, L + 7, y); y += 5 }); y += 1;
+        }); y += 1;
+      }
+      else if (b.tab) {
+        var cw = b.tab.w.map(function (q) { return q * W }), pad = 1.6, lh = 4.3;
+        var rowH = function (r, st) { var h = 0; r.forEach(function (c, i) { f(i === 0 || st ? "bold" : "normal", 9); h = Math.max(h, d.splitTextToSize(tx(c), cw[i] - 2 * pad).length) }); return h * lh + 2 * pad + 0.6 };
+        var rysuj = function (r, head) {
+          var h = rowH(r, head), x = L; if (y + h > 282) { nowa(); if (!head) rysuj(b.tab.cols, true) }
+          if (head) { d.setFillColor(232, 236, 242); d.rect(L, y, W, h, "F") }
+          d.setDrawColor(170); d.setLineWidth(0.2);
+          r.forEach(function (c, i) { d.rect(x, y, cw[i], h); f(head || i === 0 ? "bold" : "normal", 9); d.text(d.splitTextToSize(tx(c), cw[i] - 2 * pad), x + pad, y + pad + 3, { lineHeightFactor: 1.2 }); x += cw[i] });
+          y += h;
+        };
+        y += 1; rysuj(b.tab.cols, true); b.tab.rows.forEach(function (r) { rysuj(r) }); y += 4;
+      }
+    });
+    var n = d.getNumberOfPages(); for (var i = 1; i <= n; i++) { d.setPage(i); f("normal", 8, 120); d.text("Instrukcja wypełniania 2.1e / 2.1f – strona " + i + " z " + n, 105, 290, { align: "center" }) }
+    d.save("Instrukcja wypelniania 2.1e 2.1f.pdf"); m.textContent = "Pobrano instrukcję.";
+  }).catch(function () { m.textContent = "Nie udało się utworzyć PDF – przy pierwszym użyciu potrzebny jest internet." });
+}
+$("instr_pdf").onclick = instrPdf;
 
 load(); wyczysc(); komuL(); render();
 }
