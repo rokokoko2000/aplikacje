@@ -501,18 +501,19 @@ function odbiorcy(w) {
 }
 function opisWyb(w) {
   if (!w || !w.tryb) return "";
-  if (w.tryb === "wsz") return "Wszyscy adresaci";
-  if (w.tryb === "naj") return (w.naj || []).length ? "Najemca: " + w.naj.join(", ") : "";
-  return (w.hale || []).length ? "Hala: " + w.hale.join(", ") : "";
+  var o = odbiorcy(w), lista = o.map(function (a) { return a.imie || a.mail }).join(", ");
+  if (w.tryb === "wsz") return lista ? "Wszyscy: " + lista : "";
+  if (w.tryb === "naj") return (w.naj || []).length ? w.naj.join(", ") + (lista ? ": " + lista : "") : "";
+  return (w.hale || []).length ? "Hala " + w.hale.join(", ") + (lista ? ": " + lista : "") : "";
 }
 function getWyb() {
   var t = (document.querySelector('input[name="ftr"]:checked') || {}).value || "";
-  return { tryb: t, naj: Array.prototype.map.call($("f_najl").querySelectorAll("input:checked"), function (i) { return i.value }), hale: Array.prototype.map.call($("f_halal").querySelectorAll("input:checked"), function (i) { return i.value }) };
+  var ns = $("f_najs"); return { tryb: t, naj: ns && ns.value ? [ns.value] : [], hale: Array.prototype.map.call($("f_halal").querySelectorAll("input:checked"), function (i) { return i.value }) };
 }
 function setWyb(w) {
   w = w || {};
   document.querySelectorAll('input[name="ftr"]').forEach(function (i) { i.checked = i.value === (w.tryb || "") });
-  $("f_najl").innerHTML = najemcy().map(function (n) { return '<label class="chip"><input type="checkbox" value="' + esc(n) + '"' + ((w.naj || []).indexOf(n) >= 0 ? " checked" : "") + ">" + esc(n) + "</label>" }).join("") || '<span class="note" style="margin:0">Brak najemców – dodaj adresatów w zakładce „Adresaci”.</span>';
+  var NJ = najemcy(); $("f_najl").innerHTML = NJ.length ? '<select id="f_najs" aria-label="Najemca" style="min-width:240px;font-size:15px"><option value="">— wybierz najemcę —</option>' + NJ.map(function (n) { var k = S.adr.filter(function (a) { return (a.naj || "").trim() === n && a.mail }).length; return '<option value="' + esc(n) + '"' + ((w.naj || [])[0] === n ? " selected" : "") + ">" + esc(n) + " (" + k + ")</option>" }).join("") + "</select>" : '<span class="note" style="margin:0">Brak najemców – dodaj adresatów w zakładce „Adresaci”.</span>';
   $("f_halal").innerHTML = HALE.map(function (h) { return '<label class="chip"><input type="checkbox" value="' + h + '"' + ((w.hale || []).indexOf(h) >= 0 ? " checked" : "") + ">" + h + "</label>" }).join("");
   pokazWyb();
 }
@@ -521,7 +522,7 @@ function pokazWyb() {
   var o = odbiorcy(w);
   $("f_adrinfo").innerHTML = !w.tryb ? "Nie wybrano – mail pójdzie tylko na adresy z ustawień (Do/DW)." : o.length ? "UDW (" + o.length + "): " + o.map(function (a) { return esc(a.imie || a.mail) + (a.naj ? " (" + esc(a.naj) + ")" : "") }).join(", ") : '<span style="color:var(--no)">Brak adresatów z adresem e-mail dla tego wyboru.</span>';
 }
-$("f_wyb").addEventListener("change", function () { pokazWyb(); var d = opisWyb(getWyb()); if (d) $("f_komu").value = d });
+$("f_wyb").addEventListener("change", function () { pokazWyb(); var w = getWyb(); $("f_komu").value = opisWyb(w) || (w.tryb === "naj" ? "" : $("f_komu").value) });
 
 /* ===== Ustawienia ===== */
 var POLA_MAIL = ["Lp.", "Data zgłoszenia awizacji", "Data od:", "Data do:", "Zakres dat", "Temat", "Zakres wykonywanych prac", "Firma", "Osoby wykonujące", "Telefon", "Osoby z telefonami", "Wysłane do:"];
@@ -1089,12 +1090,46 @@ function pzRysujF(p) {
   var n = d.getNumberOfPages(); for (i = 1; i <= n; i++) { d.setPage(i); pzStrona(d, i, n) }
   return d;
 }
+/* wydruk 2.1e na oryginalnym wzorze (skan stron jako tło, dane wpisane w pola) */
+var PZ_WZOR = null;
+function pzWzorE() {
+  if (PZ_WZOR) return PZ_WZOR;
+  var wez = function (f) { return fetch(f).then(function (r) { if (!r.ok) throw 0; return r.blob() }).then(function (b) { return new Promise(function (ok) { var rd = new FileReader(); rd.onload = function () { ok(rd.result) }; rd.readAsDataURL(b) }) }) };
+  return PZ_WZOR = Promise.all([wez("wzor-2.1e-1.jpg"), wez("wzor-2.1e-2.jpg")]).catch(function () { PZ_WZOR = null; return null });
+}
+function pzX(d, cx, cy) { d.setLineWidth(0.4); d.setDrawColor(0); d.line(cx - 1.05, cy - 1.05, cx + 1.05, cy + 1.05); d.line(cx + 1.05, cy - 1.05, cx - 1.05, cy + 1.05); d.setLineWidth(0.25) }
+function pzRysujEWzor(p, bg) {
+  var d = pzDoc(), sel = function (k, v) { return pzMa(p[k], v) }, ppz = pzProtDla(p);
+  d.addImage(bg[0], "JPEG", 0, 0, 210, 297);
+  pzCell(d, p.nr, 59.3, 77, 47.6, 5.7, 10, "bold"); pzCell(d, pl(p.data), 132.4, 77, 47.6, 5.7, 10);
+  pzCell(d, pl(p.od), 132.4, 82.7, 47.6, 6.1, 10); pzCell(d, pl(p.do), 132.4, 88.8, 47.6, 6.3, 10);
+  if ((p.jedn || "Jednorazowe") === "Jednorazowe") pzX(d, 38.2, 85.9); else pzX(d, 38.2, 92.1);
+  var Y = [108.9, 114.5, 120.1, 125.7, 131.4];
+  [[p.z_firma, p.firma], [p.wyst, p.kier], [p.z_tel, p.kier_tel], [p.z_mail, p.w_mail]].forEach(function (w, i) { pzCell(d, w[0], 48.3, Y[i], 58.8, Y[i + 1] - Y[i], 9.5); pzCell(d, w[1], 134.8, Y[i], 59.6, Y[i + 1] - Y[i], 9.5) });
+  pzCell(d, p.park, 48.3, 142.6, 58.8, 5.6, 9.5); pzCell(d, p.bud, 48.3, 148.2, 58.8, 5.7, 9.5); pzBlok(d, p.miejsce, 48.3, 153.9, 58.8, 10.1, 9.5);
+  pzBlok(d, p.zakres, 107.3, 142.6, 87, 21.4, 9.5);
+  var A = PT.poz.pola.filter(function (c) { return c.k === "rodzaj" })[0].o, AY = [172.1, 177.7, 183.3, 188.8, 194.4, 200.0];
+  for (var i = 0; i < 6; i++) { if (sel("rodzaj", A[i]) || (i === 0 && ppz)) pzX(d, 24.7, AY[i]); if (sel("rodzaj", A[i + 6])) pzX(d, 94.9, AY[i]) }
+  pzBlok(d, p.rodzaj_inne, 21.3, 202.9, 173, 10.2, 9.5);
+  var B = PT.poz.pola.filter(function (c) { return c.k === "sio" })[0].o, BY = [221.3, 226.8, 232.4, 237.9];
+  for (i = 0; i < 4; i++) { if (sel("sio", B[i])) pzX(d, 24.9, BY[i]); if (sel("sio", B[i + 4])) pzX(d, 95.1, BY[i]) }
+  /* strona 2 */
+  d.addPage(); d.addImage(bg[1], "JPEG", 0, 0, 210, 297);
+  pzCell(d, p.osw, 21.5, 53.6, 69.3, 6, 10);
+  var os = String(p.osoby || "").split(/\n/).map(function (v) { return v.trim() }).filter(Boolean), gr = [[], [], []];
+  os.forEach(function (v, k) { gr[os.length <= 3 ? k : Math.floor(k * 3 / os.length)].push(v) });
+  [65.3, 75.5, 85.7].forEach(function (y, k) { pzCell(d, gr[k].join(", "), 21.5, y + 4, 69.3, 6, 10) });
+  var zal = [p.zal1, p.zal2, p.zal3].map(function (v) { return v || "" });
+  if (ppz && !zal.some(function (v) { return v.indexOf(ppz.nr) >= 0 })) { var k0 = zal.indexOf(""); if (k0 >= 0) zal[k0] = "Załącznik nr 2.1f - Protokół zabezpieczenia przeciwpożarowego nr " + ppz.nr }
+  [101.3, 111.6, 121.7].forEach(function (y, k) { pzBlok(d, zal[k], 91.2, y, 102.9, 10.2, 9.5) });
+  return d;
+}
 function pzRysuj(p) { return p.typ === "ppoz" ? pzRysujF(p) : pzRysujE(p) }
 function pzPdf(p) {
   if (p.typ === "poz" && pzPozarowe(p) && !pzProtDla(p)) { pzWymus(p, true); return }
   var t = p.typ, m = $("pzm_" + t); if (m) m.textContent = "Tworzę PDF…";
-  ladujPdf().then(function () {
-    var d = pzRysuj(p), fn = PT[t].plik + " " + p.nr.replace(/\//g, "-") + ".pdf"; d.save(fn); p.pdf = dzis(); save();
+  Promise.all([ladujPdf(), p.typ === "poz" ? pzWzorE() : null]).then(function (wz) {
+    var d = p.typ === "poz" && wz[1] ? pzRysujEWzor(p, wz[1]) : pzRysuj(p), fn = PT[t].plik + " " + p.nr.replace(/\//g, "-") + ".pdf"; d.save(fn); p.pdf = dzis(); save();
     if (pzGot[t]) { pzLista(t); if (m) m.textContent = "Pobrano " + fn + "." } if (!$("tze").hidden) render(); else $("sv").textContent = "Pobrano " + fn + ".";
   }).catch(function () { if (m) m.textContent = "Nie udało się utworzyć PDF – przy pierwszym użyciu potrzebny jest internet." });
 }
