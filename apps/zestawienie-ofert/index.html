@@ -136,7 +136,7 @@ table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 /* ===== Formularz oferty ===== */
 .fo{position:fixed;inset:0;background:var(--bg);z-index:40;overflow:auto}.fo[hidden]{display:none}
 .fo .in{max-width:980px;margin:0 auto;padding:16px 16px 110px}
-.fo .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.fo .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;align-items:end}
 .fo label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:3px}
 .fo input,.fo select,.fo textarea{width:100%}
 .fo textarea{min-height:60px;resize:vertical}
@@ -322,13 +322,13 @@ table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 <section><h2>Do zestawienia ofert</h2><div class="g">
   <label>Zakres prac (krótko)<input id="o_zak"></label>
   <label>Premia pracownicza (zł)<input id="o_prem" inputmode="decimal"></label>
-  <label>Koszty (zł) – ceny dostawcy × ilość + premia<input id="o_koszt" inputmode="decimal"></label>
+  <label title="Ceny dostawcy × ilość + premia pracownicza">Koszty z premią (zł)<input id="o_koszt" inputmode="decimal"></label>
   <label>Marża<input id="o_marza" readonly tabindex="-1" style="font-weight:600"></label>
   <label>Klient<select id="o_kli"></select></label>
   <label>Wykonawca<select id="o_wyk"></select></label>
   <label>Zgłoszenie Singu<input id="o_singu"></label>
   <label>IDO/ODO<input id="o_ido"></label>
-</div><p class="note">Premia pracownicza powiększa koszty i po zapisaniu trafia do zestawienia „Premia dla pracownika” (pod tym samym IDO/ODO). Wartość w zestawieniu = „Razem netto” z zakresu oferty. Gdy „Zakres prac” jest pusty, trafia tam pierwsza pozycja oferty.</p></section>
+</div><p class="note">Koszty = ceny dostawcy × ilość + premia pracownicza. Premia po zapisaniu trafia do zestawienia „Premia dla pracownika” (pod tym samym IDO/ODO). Wartość w zestawieniu = „Razem netto” z zakresu oferty. Gdy „Zakres prac” jest pusty, trafia tam pierwsza pozycja oferty.</p></section>
 </div></div>
 <div class="fbar" id="fbar" hidden>
   <button type="button" id="o_pdf">Generuj PDF</button>
