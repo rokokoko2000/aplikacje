@@ -157,6 +157,10 @@ table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.ov[hidden]{display:none}
 .box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;max-width:460px;width:100%}
 .box h2{margin:0 0 8px}.box .bar{margin:14px 0 0;justify-content:flex-end}
+/* zaznaczona linijka i linijki z nią powiązane (we wszystkich zakładkach) */
+.z tbody tr.sel>td:not(.diff):not(.wc):not(.pwfc),.z tbody tr.sel:hover>td:not(.diff):not(.wc):not(.pwfc){background:#ffe6c4!important}
+.z tbody tr.sel>td:first-child{box-shadow:inset 3px 0 0 #f08a24}
+@media(prefers-color-scheme:dark){.z tbody tr.sel>td:not(.diff):not(.wc):not(.pwfc),.z tbody tr.sel:hover>td:not(.diff):not(.wc):not(.pwfc){background:#55391a!important}}
 </style>
 </head>
 <body>
@@ -971,7 +975,7 @@ function iRender() {
   h += rows.map(function (w) {
     sw += w.w || 0; sz += w.z || 0; var p = pfInfo(w.pf); if (p && p.k === "fv") nf++; if (p && p.k === "pwf") np++;
     var rej = norm(w.k) === "odrzuconeprzezklienta";
-    return "<tr" + (rej ? ' class="rej"' : "") + ">" +
+    return '<tr data-i="' + w._i + '"' + (rej ? ' class="rej"' : "") + ">" +
       '<td class="ro tx" style="white-space:nowrap">' + esc(w.s) + "</td>" +
       '<td class="ro tx" style="white-space:normal;min-width:240px">' + esc(w.zak) + "</td>" +
       '<td class="ro n tx">' + fmt(w.w) + "</td>" +
@@ -1155,7 +1159,7 @@ function zRender() {
   h += rows.map(function (r) {
     var typ = krokTyp(r.Krok), pr = protDo(r.Sygnatura);
     if (typ !== "no") { sw += +r["Wartość"] || 0; n++; if (!pr.length) nb++ }
-    return "<tr" + (typ === "no" ? ' class="zan"' : "") + ">" +
+    return '<tr data-zs="' + esc(r.Sygnatura) + '"' + (typ === "no" ? ' class="zan"' : "") + ">" +
       '<td class="ro tx" style="white-space:nowrap;font-weight:600">' + esc(r.Sygnatura) + "</td>" +
       '<td class="ck" title="' + esc(r.Krok) + '"><span class="ik">' + IKO[typ] + "</span></td>" +
       C.map(function (k) {
@@ -1495,6 +1499,41 @@ $("o_pdf").onclick = function () {
 /* ===== Start ===== */
 load(); fillFilters(); render(); renderLists(); pFilters(); pRender(); iFilters(); iRender();
 if (!localStorage.getItem(KEY)) save();
+/* ===== Podświetlenie zaznaczonej linijki i linijek powiązanych (po IDO/ODO, zamówieniu, protokole) ===== */
+var SEL = null; /* { t: zakładka, id: wiersz, ido: klucz IDO/ODO, zam: [klucze zamówień] } */
+var ZDK = "Zlecenie - prace dodatkowe";
+function selZamDlaIdo(k) { var a = []; if (!k) return a; (S.zam ? S.zam.rows : []).forEach(function (r) { if (idoKey(r[ZDK]) === k) a.push(zKey(r.Sygnatura)) }); protLista().forEach(function (p) { if (p.zam && idoKey(p.zd) === k && a.indexOf(zKey(p.zam)) < 0) a.push(zKey(p.zam)) }); return a }
+function selUstaw(t, id, ido, zam) {
+  ido = ido ? idoKey(ido) : ""; zam = (zam || []).filter(Boolean).map(zKey);
+  selZamDlaIdo(ido).forEach(function (z) { if (zam.indexOf(z) < 0) zam.push(z) });
+  SEL = { t: t, id: String(id), ido: ido, zam: zam }; oHl();
+}
+function selPasuje(t, id, ido, zam) {
+  if (!SEL) return false; if (SEL.t === t && SEL.id === String(id)) return true;
+  if (SEL.ido && ido && idoKey(ido) === SEL.ido) return true;
+  if (zam && SEL.zam.indexOf(zKey(zam)) >= 0) return true; return false;
+}
+window.oSelProt = function (p) { return selPasuje("tf", p.nr + "|" + p.zam, p.zd, p.zam) };
+window.oWybierzProt = function (p) { var z = p.zam ? (S.zam ? S.zam.rows : []).filter(function (r) { return zKey(r.Sygnatura) === zKey(p.zam) })[0] : null; selUstaw("tf", p.nr + "|" + p.zam, p.zd || (z && z[ZDK]) || "", [p.zam]) };
+function oHl() {
+  var tg = function (tr, on) { tr.classList.toggle("sel", !!on) };
+  $("tw").querySelectorAll("tbody tr[data-id]").forEach(function (tr) { var r = rowOf(tr); tg(tr, r && selPasuje("tz", r.id, r.ido)) });
+  $("pw").querySelectorAll("tbody tr[data-pid]").forEach(function (tr) { var r = pRowOf(tr); tg(tr, r && selPasuje("tp", r.id, r.ido)) });
+  $("iw").querySelectorAll("tbody tr[data-i]").forEach(function (tr) { var w = S.webcon && S.webcon.rows[+tr.dataset.i]; tg(tr, w && selPasuje("ti", tr.dataset.i, w.s)) });
+  $("zw").querySelectorAll("tbody tr[data-zs]").forEach(function (tr) { var r = (S.zam ? S.zam.rows : []).filter(function (x) { return x.Sygnatura === tr.dataset.zs })[0]; tg(tr, r && selPasuje("tz2", r.Sygnatura, r[ZDK], r.Sygnatura)) });
+  try { var fw = $("pfr").contentWindow; if (fw && fw.renderHist && fw.document.getElementById("hist")) fw.renderHist() } catch (e) { }
+}
+function oKlik(e) {
+  if (e.target.closest("thead,tfoot")) return; var tr = e.target.closest("tbody tr"); if (!tr) return; var r;
+  if (tr.dataset.id) { r = rowOf(tr); if (r) selUstaw("tz", r.id, r.ido) }
+  else if (tr.dataset.pid) { r = pRowOf(tr); if (r) selUstaw("tp", r.id, r.ido) }
+  else if (tr.dataset.i) { r = S.webcon && S.webcon.rows[+tr.dataset.i]; if (r) selUstaw("ti", tr.dataset.i, r.s) }
+  else if (tr.dataset.zs) { r = (S.zam ? S.zam.rows : []).filter(function (x) { return x.Sygnatura === tr.dataset.zs })[0]; if (r) selUstaw("tz2", r.Sygnatura, r[ZDK], [r.Sygnatura]) }
+}
+["tw", "pw", "iw", "zw"].forEach(function (i) { $(i).addEventListener("click", oKlik); $(i).addEventListener("focusin", oKlik) });
+addEventListener("keydown", function (e) { if (e.key === "Escape" && SEL && (!$("ov") || $("ov").hidden)) { SEL = null; oHl() } });
+[["render"], ["pRender"], ["iRender"], ["zRender"]].forEach(function (n) { var f = window[n[0]]; window[n[0]] = function () { var x = f.apply(this, arguments); oHl(); return x } });
+document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { if (!SEL) return; setTimeout(function () { var c = $(b.dataset.t); var tr = c && c.querySelector("tbody tr.sel"); if (tr) tr.scrollIntoView({ block: "nearest" }) }, 30) }) });
 </script>
 </body>
 </html>

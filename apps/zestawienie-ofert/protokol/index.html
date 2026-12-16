@@ -42,7 +42,7 @@ details{margin-top:8px;font-size:12px}details pre{white-space:pre-wrap;max-heigh
 #sv{font-size:13px;color:var(--mu)}
 .hist{width:100%;border-collapse:collapse;font-size:13px}.hist td,.hist th{padding:5px 4px;border-bottom:1px solid var(--bd);text-align:left}.hist th{color:var(--mu);font-weight:600}
 .hist td:last-child{white-space:nowrap;text-align:right}
-.hist tr.hl td{background:var(--hl)}
+.hist tr.hl td{background:var(--hl)}.hist tr[data-hi]{cursor:pointer}.hist tr.sel td{background:#ffe6c4}.hist tr.sel td:first-child{box-shadow:inset 3px 0 0 #f08a24}@media(prefers-color-scheme:dark){.hist tr.sel td{background:#55391a}}
 .pvw{position:sticky;top:10px}
 .tabs{display:flex;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--bd)}
 .tabs button{background:transparent;color:var(--mu);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 14px;font-weight:600}
@@ -444,11 +444,12 @@ function renderHist() {
   if (!L.length) { $("hist").innerHTML = '<p class="note">Brak zapisanych protokołów. Protokół trafia tutaj po kliknięciu „Pobierz PDF” albo „Zapisz na liście”.</p>'; return }
   var rows = L.map(function (p, i) { return { p: p, i: i } }).filter(function (r) { var p = r.p; return !q || [p.wn, p.wsn, p.wsnip, p.zam, p.zd, p.nr, p.obiekt].join(" ").toLowerCase().indexOf(q) >= 0 });
   $("hist").innerHTML = '<table class="hist"><tr><th>Wykonawca</th><th>Nr zamówienia</th><th>Nr zlecenia dodatkowego</th><th>Nr protokołu</th><th>Data</th><th>Obiekt</th><th></th></tr>' +
-    rows.map(function (r) { var p = r.p; return "<tr" + (HL && p.zam && p.zam.replace(/\s+/g, "").toUpperCase() === HL ? ' class="hl"' : "") + "><td>" + (p.wsn ? esc(p.wsn) + (p.wn ? '<br><span class="note">' + esc(p.wn) + "</span>" : "") : esc(p.wn)) + "</td><td>" + esc(p.zam) + "</td><td>" + esc(p.zd) + "</td><td>" + esc(p.nr) + "</td><td>" + esc(fd(p.data)) + "</td><td>" + esc(p.obiekt) + '</td><td><button class="o" data-o="' + r.i + '">Otwórz</button> <button class="s" data-d="' + r.i + '">Usuń</button></td></tr>' }).join("") + "</table>" +
+    rows.map(function (r) { var p = r.p, sl = false; try { sl = parent !== window && parent.oSelProt && parent.oSelProt(p) } catch (e) { } return '<tr data-hi="' + r.i + '" class="' + (HL && p.zam && p.zam.replace(/\s+/g, "").toUpperCase() === HL ? "hl" : "") + (sl ? " sel" : "") + '">' + "<td>" + (p.wsn ? esc(p.wsn) + (p.wn ? '<br><span class="note">' + esc(p.wn) + "</span>" : "") : esc(p.wn)) + "</td><td>" + esc(p.zam) + "</td><td>" + esc(p.zd) + "</td><td>" + esc(p.nr) + "</td><td>" + esc(fd(p.data)) + "</td><td>" + esc(p.obiekt) + '</td><td><button class="o" data-o="' + r.i + '">Otwórz</button> <button class="s" data-d="' + r.i + '">Usuń</button></td></tr>' }).join("") + "</table>" +
     (rows.length ? "" : '<p class="note">Nic nie pasuje do wyszukiwania.</p>');
 }
 $("q").addEventListener("input", renderHist);
 $("hist").onclick = function (e) {
+  var tr0 = e.target.closest("tr[data-hi]"); if (tr0) { try { if (parent !== window && parent.oWybierzProt) parent.oWybierzProt(list()[+tr0.dataset.hi]) } catch (er) { } }
   var b = e.target.closest("button"); if (!b) return; var L = list();
   if (b.dataset.o !== undefined) { put(L[+b.dataset.o]); nrAuto = false; upd(); tab("tp"); $("sv").textContent = "Otwarto protokół " + L[+b.dataset.o].nr + "."; scrollTo(0, 0) }
   if (b.dataset.d !== undefined) { if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Na pewno?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.textContent = "Usuń" } }, 3000); return } L.splice(+b.dataset.d, 1); localStorage.setItem(LKEY, JSON.stringify(L)); renderHist() }
