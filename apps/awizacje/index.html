@@ -80,6 +80,50 @@ table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 .empty{padding:30px;text-align:center;color:var(--mu)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.ov[hidden]{display:none}
 .box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;max-width:460px;width:100%}.box h2{margin:0 0 8px;font-size:17px}.box .bar{margin:14px 0 0;justify-content:flex-end}
+
+/* ===== Kalendarz ===== */
+.kb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.kb button,.kb select,.kb input{height:25px;padding:0 10px;font-size:13.5px;line-height:23px}.kb select{padding:0 6px}.kb input[type=search]{flex:1 1 180px;max-width:280px}
+.kb .kt{font-size:17px;font-weight:600;min-width:170px;text-align:center}
+.kb .seg{display:inline-flex}.kb .seg button{border-radius:0;margin-left:-1px}.kb .seg button:first-child{border-radius:6px 0 0 6px}.kb .seg button:last-child{border-radius:0 6px 6px 0}
+.kb .seg button[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}
+.kal{border:1px solid var(--bd);border-radius:8px;background:var(--card);overflow:hidden}
+.kh{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--hd);font-size:12px;font-weight:600;color:var(--mu)}.kh div{padding:6px 8px;border-right:1px solid var(--bd)}.kh div:last-child{border-right:0}
+.kw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;border-top:1px solid var(--bd);min-height:96px}
+.kd{border-right:1px solid var(--bd)}.kw .kd:nth-child(13){border-right:0}
+.kd.we{background:var(--bg)}.kd.ho{background:#fdeeee}.kd.out{opacity:.55}.kd.td{box-shadow:inset 0 0 0 2px var(--ac)}
+@media(prefers-color-scheme:dark){.kd.ho{background:#3a2222}}
+.kn{grid-row:1;display:flex;align-items:center;gap:4px;padding:3px 6px 2px;font-size:12.5px;color:var(--mu);min-width:0}
+.kn b{font-weight:600;color:var(--tx)}.kn.ho b,.kn.su b{color:var(--no)}.kn .hn{font-size:10.5px;color:var(--no);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kn.td b{background:var(--ac);color:#fff;border-radius:10px;padding:0 6px}
+.kn .kp{margin-left:auto;background:transparent;color:var(--ac);border:0;padding:0 5px;height:18px;line-height:18px;font-size:15px;opacity:0}.kw:hover .kn .kp,.kn .kp:focus{opacity:1}
+@media(hover:none){.kn .kp{opacity:.8}}
+.ke{margin:1px 3px;padding:2px 6px;border-radius:4px;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border:1px solid transparent;z-index:1;min-width:0;text-align:left;height:auto;font-weight:400}
+.ke.c0{background:#dbe7fb;color:#173b75;border-color:#b6cdf3}.ke.c1{background:#fdf0cc;color:#6b4a00;border-color:#efd68c}.ke.c2{background:#d7f0df;color:#0f4d27;border-color:#a9dcba}
+@media(prefers-color-scheme:dark){.ke.c0{background:#22344f;color:#cfe0ff;border-color:#2f4a70}.ke.c1{background:#4a3b13;color:#ffe7a6;border-color:#6b561d}.ke.c2{background:#1b3a27;color:#bff0cf;border-color:#2b5a3c}}
+.ke.cl{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}.ke.cr{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+.ke:hover{filter:brightness(.95)}
+.ke .tm{opacity:.75}
+.kwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--bd)}
+.kwk>div{border-right:1px solid var(--bd);min-height:260px;padding:4px 0}.kwk>div:last-child{border-right:0}
+.kwk .ke{white-space:normal;margin:3px 4px;display:block;width:calc(100% - 8px)}.kwk .ke small{display:block;opacity:.8}
+.kls{padding:4px 0}.kls .dz{display:flex;gap:12px;padding:8px 12px;border-bottom:1px solid var(--bd)}.kls .dz:last-child{border-bottom:0}
+.kls .dh{width:92px;flex:none;font-size:13px;color:var(--mu)}.kls .dh b{display:block;font-size:15px;color:var(--tx)}.kls .dh.ho b{color:var(--no)}
+.kls .dl{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.kls .ke{white-space:normal;margin:0;font-size:13px}.kls .ke small{display:block;opacity:.8}
+.kleg{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mu);margin-top:8px}.kleg span{display:inline-flex;align-items:center;gap:5px}.kleg i{width:14px;height:10px;border-radius:3px;display:inline-block;border:1px solid}
+.kdet{font-size:14px}.kdet table{border-collapse:collapse;width:100%}.kdet td{padding:3px 0;vertical-align:top}.kdet td:first-child{color:var(--mu);width:120px;padding-right:8px}
+@media(max-width:700px){.kn .hn{display:none}.ke{font-size:11px;padding:1px 4px}.kb .kt{min-width:0;flex:1 1 100%;order:-1;text-align:left}}
+
+/* ===== Pozwolenia ===== */
+.z td.pzc{text-align:center;min-width:118px;padding:4px 6px}
+.pzb{display:flex;align-items:center;justify-content:center;gap:4px}
+.pzb button{height:25px;padding:0 8px;font-size:12.5px}.pzb button.o.on{background:var(--hd);border-color:var(--ac)}
+.pzb .doc{background:transparent;border:0;padding:0 2px;height:25px;color:var(--ac);display:inline-flex;align-items:center}
+.pzn{display:block;font-size:11.5px;color:var(--tx);font-weight:600;margin-top:2px;white-space:nowrap}.pzn.mu{color:var(--mu);font-weight:400}
+.pzg .wide{grid-column:1/-1}.pzg select{width:100%;font-size:15px}
+.pzg .chips{margin:2px 0 0}
+.pzh{font-size:17px;margin:22px 0 8px}
+.z td.tx{padding:6px;font-size:13px;vertical-align:top}.z td.tx.nr{font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -87,7 +131,7 @@ table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Awizacje</h1>
 <p class="sub">Zestawienie wysłanych awizacji prac i pozwoleń na prace.</p>
-<nav class="tabs"><button type="button" class="on" data-t="tfo">Nowa awizacja</button><button type="button" data-t="tze">Zestawienie awizacji</button><button type="button" data-t="ta">Adresaci</button><button type="button" data-t="tu">Ustawienia</button></nav>
+<nav class="tabs"><button type="button" class="on" data-t="tfo">Nowa awizacja</button><button type="button" data-t="tze">Zestawienie awizacji</button><button type="button" data-t="tk">Kalendarz</button><button type="button" data-t="tpz">Pozwolenia na prace</button><button type="button" data-t="tpp">Prace pożarowe</button><button type="button" data-t="ta">Adresaci</button><button type="button" data-t="tu">Ustawienia</button></nav>
 
 <div id="tfo">
 <section>
@@ -110,7 +154,7 @@ table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.a
   </div>
   <label class="fl mt">Wysłane do:<input id="f_komu" list="komul" placeholder="np. ochrona obiektu, najemca, administrator"></label>
   <datalist id="komul"></datalist>
-  <div class="cks mt"><label><input type="checkbox" id="f_wys">Wysłana</label><label><input type="checkbox" id="f_poz">Pozwolenie na prace</label></div>
+  <div class="cks mt"><label><input type="checkbox" id="f_wys">Wysłana</label></div>
   <div class="fbtn"><button type="button" id="fsave">Dodaj do zestawienia</button><button type="button" id="fmail">Zapisz i wyślij mailem</button><button type="button" class="o" id="fclr">Wyczyść</button><span id="fmsg"></span></div>
 </section>
 <p class="note">„Firma”, osoby i „Wysłane do” podpowiadają się z wcześniejszych awizacji; po wpisaniu znanej osoby jej telefon uzupełnia się sam (format 000-000-000). Po dodaniu formularz jest gotowy na kolejną awizację; poprawki zrobisz w zestawieniu (przycisk „Edytuj” albo bezpośrednio w komórkach).</p>
@@ -175,6 +219,44 @@ table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 <div class="tw" id="tw"></div>
 <p class="note" id="zenote">Wiersze z zaznaczonym „Wysłana” i „Pozwolenie na prace” są na zielono. Datę „Do” wcześniejszą niż „Od” pokazuję na czerwono. Zakres „Prace od/do” pokazuje awizacje, których prace trwają choć jeden dzień w tym okresie. Kliknij nagłówek, żeby posortować. Dane zapisują się same w tej przeglądarce – na inne urządzenie przeniesiesz je eksportem i importem Excela.</p>
 </div>
+<div id="tpz" hidden>
+<section style="max-width:900px">
+  <h2 id="pzh_poz" style="margin:0 0 4px;font-size:17px"></h2>
+  <p class="note" id="pzi_poz" style="margin:0 0 12px"></p>
+  <div class="g pzg" id="pzf_poz"></div>
+  <div class="fbtn"><button type="button" id="pzs_poz">Zapisz</button><button type="button" id="pzp_poz">Zapisz i generuj PDF</button><button type="button" class="o" id="pzn_poz">Nowe pozwolenie</button><span id="pzm_poz" style="font-size:13px;color:var(--mu)"></span></div>
+</section>
+<h2 class="pzh">Zestawienie pozwoleń na prace</h2>
+<div class="flt"><input type="search" id="pzq_poz" placeholder="Szukaj: numer, firma, miejsce, zakres…"></div>
+<div class="tw" id="pzl_poz" style="max-height:none"></div>
+<p class="note">Numer nadaje się sam przy pierwszym zapisie w formacie nn/mm/rrrr – nn to kolejny numer w miesiącu daty wystawienia. Ikona dokumentu oznacza, że PDF został już wygenerowany (kliknij, aby pobrać go ponownie).</p>
+</div>
+<div id="tpp" hidden>
+<section style="max-width:900px">
+  <h2 id="pzh_ppoz" style="margin:0 0 4px;font-size:17px"></h2>
+  <p class="note" id="pzi_ppoz" style="margin:0 0 12px"></p>
+  <div class="g pzg" id="pzf_ppoz"></div>
+  <div class="fbtn"><button type="button" id="pzs_ppoz">Zapisz</button><button type="button" id="pzp_ppoz">Zapisz i generuj PDF</button><button type="button" class="o" id="pzn_ppoz">Nowe zezwolenie</button><span id="pzm_ppoz" style="font-size:13px;color:var(--mu)"></span></div>
+</section>
+<h2 class="pzh">Zestawienie zezwoleń na prace pożarowe</h2>
+<div class="flt"><input type="search" id="pzq_ppoz" placeholder="Szukaj: numer, firma, miejsce, zakres…"></div>
+<div class="tw" id="pzl_ppoz" style="max-height:none"></div>
+<p class="note">Numer nadaje się sam przy pierwszym zapisie w formacie nn/mm/rrrr – nn to kolejny numer w miesiącu daty wystawienia. Ikona dokumentu oznacza, że PDF został już wygenerowany (kliknij, aby pobrać go ponownie).</p>
+</div>
+<div id="tk" hidden>
+<div class="kb">
+  <button type="button" class="o" id="k_prev" title="Poprzedni okres">‹</button>
+  <button type="button" class="o" id="k_dzis">Dziś</button>
+  <button type="button" class="o" id="k_next" title="Następny okres">›</button>
+  <span class="kt" id="k_tyt"></span>
+  <span class="seg" role="group" aria-label="Widok"><button type="button" class="o" data-kv="m">Miesiąc</button><button type="button" class="o" data-kv="t">Tydzień</button><button type="button" class="o" data-kv="l">Lista</button></span>
+  <select id="k_fs" aria-label="Status"><option value="">Wszystkie</option><option value="nw">Niewysłane</option><option value="bp">Bez pozwolenia</option><option value="ok">Wysłane z pozwoleniem</option></select>
+  <input type="search" id="k_q" placeholder="Szukaj: firma, temat…">
+</div>
+<div class="kal" id="k_kal"></div>
+<div class="kleg"><span><i style="background:#dbe7fb;border-color:#b6cdf3"></i>niewysłana</span><span><i style="background:#fdf0cc;border-color:#efd68c"></i>wysłana, bez pozwolenia</span><span><i style="background:#d7f0df;border-color:#a9dcba"></i>wysłana z pozwoleniem</span><span><i style="background:#fdeeee;border-color:#f3c9c9"></i>święto</span><span id="k_info"></span></div>
+<p class="note">Kliknij pracę, żeby zobaczyć szczegóły, edytować ją albo wysłać maila. „+” przy dniu otwiera nową awizację z tą datą. Prace bez daty „od” nie trafiają do kalendarza.</p>
+</div>
 </main>
 <div class="ov" id="ov" hidden><div class="box" role="dialog" aria-modal="true"><h2 id="ovt"></h2><div id="ovb"></div><div class="bar" id="ovk"></div></div></div>
 <script>
@@ -193,9 +275,10 @@ var COLS = [
   { k: "tel", h: "Telefon", t: "te" },
   { k: "komu", h: "Wysłane do:", t: "area", c: "do" },
   { k: "wys", h: "Wysłana", t: "ck" },
-  { k: "poz", h: "Pozwolenie na prace", t: "ck" }
+  { k: "poz", h: "Pozwolenie na prace", t: "pz" },
+  { k: "ppoz", h: "Prace pożarowe", t: "pz" }
 ];
-var S = { rows: [], adr: [], seq: 1 }, sortK = null, sortD = 1, newId = null;
+var S = { rows: [], adr: [], pz: [], seq: 1 }, sortK = null, sortD = 1, newId = null;
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
 function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/[^a-z]/g, "") }
 function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) }
@@ -203,27 +286,27 @@ function dzis() { return iso(new Date()) }
 function pl(s) { return s ? s.slice(8) + "." + s.slice(5, 7) + "." + s.slice(0, 4) : "" }
 function fmtTel(v) { var d = String(v || "").replace(/\D/g, ""); if (!d) return String(v || ""); if (d.length > 9 && d.indexOf("48") === 0) d = d.slice(2); d = d.slice(0, 9); return d.replace(/(\d{3})(?=\d)/g, "$1-") }
 function telOsoby() { var m = {}; S.rows.forEach(function (r) { (r.osoby || []).forEach(function (o) { if (o.osoba && o.tel) m[o.osoba.trim().toLowerCase()] = o.tel }) }); return m }
-function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o) { S.rows = o.rows || []; S.adr = o.adr || [] } } catch (e) { } S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++ }) }
+function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o) { S.rows = o.rows || []; S.adr = o.adr || []; S.pz = o.pz || [] } } catch (e) { } S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++; if (!r.uid) r.uid = nuid() }) }
 var svT;
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), adr: S.adr })); $("sv").textContent = "Zapisano ✓" } catch (e) { $("sv").textContent = "Nie udało się zapisać – zrób eksport do Excela." }
+  try { localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), adr: S.adr, pz: S.pz })); $("sv").textContent = "Zapisano ✓" } catch (e) { $("sv").textContent = "Nie udało się zapisać – zrób eksport do Excela." }
   clearTimeout(svT); svT = setTimeout(function () { $("sv").textContent = "" }, 2500);
 }
 function visible() {
   var q = $("q").value.trim().toLowerCase(), fs = $("fs").value, od = $("fod").value, dd = $("fdo").value, t = dzis();
   var a = S.rows.map(function (r, i) { r._lp = i + 1; return r }).filter(function (r) {
-    if (fs === "wysbezpoz") { if (!r.wys || r.poz) return false }
+    if (fs === "wysbezpoz") { if (!r.wys || hasPoz(r)) return false }
     else if (fs === "tr") { if (!r.od || r.od > t || (r.do || r.od) < t) return false }
     else if (fs === "nad") { if (!r.od || r.od <= t) return false }
-    else if (fs) { var on = !!r[fs.slice(1)]; if (fs[0] === "-" ? on : !on) return false }
+    else if (fs) { var on = fs.slice(1) === "poz" ? hasPoz(r) : !!r[fs.slice(1)]; if (fs[0] === "-" ? on : !on) return false }
     if (od || dd) { var a1 = r.od || r.do, b1 = r.do || r.od; if (!a1) return false; if (od && b1 < od) return false; if (dd && a1 > dd) return false }
     if (q && [r.temat, r.zakres, r.komu, r.firma, (r.osoby || []).map(function (o) { return (o.osoba || "") + " " + (o.tel || "") }).join(" "), pl(r.wys_d), pl(r.od), pl(r.do)].join(" ").toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
-  if (sortK) a.sort(function (x, y) { var p = sortK === "lp" ? x._lp : x[sortK], q2 = sortK === "lp" ? y._lp : y[sortK]; if (typeof p === "boolean" || typeof q2 === "boolean") { p = p ? 1 : 0; q2 = q2 ? 1 : 0 } if (typeof p === "number" && typeof q2 === "number") return (p - q2) * sortD; return String(p == null ? "" : p).localeCompare(String(q2 == null ? "" : q2), "pl", { numeric: true }) * sortD });
+  if (sortK) a.sort(function (x, y) { var p = sortK === "lp" ? x._lp : PT[sortK] ? pzKlucz(x, sortK) : x[sortK], q2 = sortK === "lp" ? y._lp : PT[sortK] ? pzKlucz(y, sortK) : y[sortK]; if (typeof p === "boolean" || typeof q2 === "boolean") { p = p ? 1 : 0; q2 = q2 ? 1 : 0 } if (typeof p === "number" && typeof q2 === "number") return (p - q2) * sortD; return String(p == null ? "" : p).localeCompare(String(q2 == null ? "" : q2), "pl", { numeric: true }) * sortD });
   return a;
 }
-function rowCls(r) { return (r.wys && r.poz ? "ok" : "") + (r.id === newId ? " new" : "") }
+function rowCls(r) { return (r.wys && hasPoz(r) ? "ok" : "") + (r.id === newId ? " new" : "") }
 function render() {
   var rows = visible();
   var h = '<table class="z"><thead><tr>' + COLS.map(function (c) { return '<th data-s="' + c.k + '"' + (c.t === "ck" ? ' class="ck"' : "") + ">" + esc(c.h) + (sortK === c.k ? '<span class="ar">' + (sortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>" }).join("") + "<th></th><th></th></tr></thead><tbody>";
@@ -236,16 +319,17 @@ function render() {
       var L = r.osoby && r.osoby.length ? r.osoby : [{}];
       if (c.t === "os") return '<td class="os">' + L.map(function (o, j) { return '<div class="pr"><input data-o="osoba" data-j="' + j + '" aria-label="Osoba wykonująca" value="' + esc(o.osoba) + '"></div>' }).join("") + '<button type="button" class="padd" data-padd>+ osoba</button></td>';
       if (c.t === "te") return '<td class="te">' + L.map(function (o, j) { return '<div class="pr"><input data-o="tel" data-j="' + j + '" inputmode="tel" aria-label="Telefon" value="' + esc(fmtTel(o.tel)) + '">' + (L.length > 1 ? '<button type="button" class="s" data-pdel="' + j + '" title="Usuń osobę">✕</button>' : "") + "</div>" }).join("") + "</td>";
+      if (c.t === "pz") return pzKom(r, c.k);
       return '<td class="ck"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + ">" + (c.k === "wys" ? '<span class="wd">' + wysData(r) + "</span>" : "") + "</td>";
     }).join("") + '<td class="ed"><button class="o" type="button" data-ed>Edytuj</button><button class="o" type="button" data-mail title="Otwórz maila z awizacją w programie pocztowym">Mail</button></td><td class="del"><button class="s" type="button" data-del title="Usuń awizację">✕</button></td></tr>';
   }).join("");
-  h += '</tbody><tfoot><tr><td></td><td colspan="' + (COLS.length - 3) + '" id="ft"></td><td style="text-align:center" id="f1"></td><td style="text-align:center" id="f2"></td><td></td><td></td></tr></tfoot></table>';
+  h += '</tbody><tfoot><tr><td></td><td colspan="' + (COLS.length - 4) + '" id="ft"></td><td style="text-align:center" id="f1"></td><td style="text-align:center" id="f2"></td><td style="text-align:center" id="f3"></td><td></td><td></td></tr></tfoot></table>';
   if (!rows.length) h += '<div class="empty">' + (S.rows.length ? "Żadna awizacja nie pasuje do filtrów." : "Brak awizacji – kliknij „+ Nowa awizacja”.") + "</div>";
   $("tw").innerHTML = h; totals(rows); fit();
 }
 function totals(rows) {
-  rows = rows || visible(); var w = 0, p = 0; rows.forEach(function (r) { if (r.wys) w++; if (r.poz) p++ });
-  $("ft").textContent = "Razem: " + rows.length; $("f1").textContent = w + "/" + rows.length; $("f2").textContent = p + "/" + rows.length;
+  rows = rows || visible(); var w = 0, p = 0, pp = 0; rows.forEach(function (r) { if (r.wys) w++; if (hasPoz(r)) p++; if (pzOf(r, "ppoz")) pp++ });
+  $("ft").textContent = "Razem: " + rows.length; $("f1").textContent = w + "/" + rows.length; $("f2").textContent = p + "/" + rows.length; $("f3").textContent = pp + "/" + rows.length;
 }
 function fit() { var e = $("tw"), top = e.getBoundingClientRect().top + (window.scrollY || 0); e.style.maxHeight = (window.innerWidth < 700 ? window.innerHeight - 70 : Math.max(200, window.innerHeight - top - 16)) + "px" }
 addEventListener("resize", fit);
@@ -273,6 +357,8 @@ tw.addEventListener("change", function (e) {
 tw.addEventListener("click", function (e) {
   var th = e.target.closest("th[data-s]");
   if (th) { var k = th.dataset.s; if (sortK !== k) { sortK = k; sortD = 1 } else if (sortD > 0) sortD = -1; else sortK = null; render(); return }
+  var pzb = e.target.closest("[data-pz]"); if (pzb) { pzOtworz(pzb.dataset.pz, rowOf(pzb)); return }
+  var pzd = e.target.closest("[data-pzpdf]"); if (pzd) { var pp0 = pzOf(rowOf(pzd), pzd.dataset.pzpdf); if (pp0) pzPdf(pp0); return }
   var ed = e.target.closest("[data-ed]"); if (ed) { edytuj(rowOf(ed)); return }
   var ml = e.target.closest("[data-mail]"); if (ml) { wyslij(rowOf(ml)); return }
   var pa = e.target.closest("[data-padd]"); if (pa) { var r = rowOf(pa); r.osoby = r.osoby || []; if (!r.osoby.length) r.osoby.push({}); r.osoby.push({}); save(); render(); var tr = tw.querySelector('tr[data-id="' + r.id + '"]'), ins = tr.querySelectorAll('[data-o="osoba"]'); ins[ins.length - 1].focus(); return }
@@ -283,7 +369,7 @@ tw.addEventListener("click", function (e) {
 });
 ["q", "fs", "fod", "fdo"].forEach(function (i) { $(i).addEventListener("input", render) });
 /* ===== Zakładki i formularz ===== */
-function tab(t) { document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); if (t === "tze") render(); else if (t === "ta") aRender(); else if (t === "tu") uLoad(); else { komuL(); setWyb(getWyb()) } }
+function tab(t) { document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); if (t === "tze") render(); else if (t === "tk") kRender(); else if (t === "tpz") pzWejdz("poz"); else if (t === "tpp") pzWejdz("ppoz"); else if (t === "ta") aRender(); else if (t === "tu") uLoad(); else { komuL(); setWyb(getWyb()) } }
 document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { tab(b.dataset.t) } });
 var FP = ["wys_d", "od", "do", "temat", "zakres", "firma", "komu"], edRow = null;
 function osRow(o) { return '<div class="fos"><input data-fo="osoba" list="osl" placeholder="imię i nazwisko" value="' + esc(o.osoba) + '"><input data-fo="tel" inputmode="tel" placeholder="000-000-000" value="' + esc(fmtTel(o.tel)) + '"><button type="button" class="s" data-fdel title="Usuń osobę">✕</button></div>' }
@@ -301,16 +387,16 @@ function komuL() {
   $("firml").innerHTML = f.map(function (x) { return "<option>" + esc(x) + "</option>" }).join(""); $("osl").innerHTML = o.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("");
   var tl = []; S.rows.forEach(function (r) { var v = (r.temat || "").trim(); if (v && tl.indexOf(v) < 0) tl.push(v) }); $("teml").innerHTML = tl.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("");
   var l = []; S.rows.forEach(function (r) { var v = (r.komu || "").trim(); if (v && l.indexOf(v) < 0) l.push(v) }); $("komul").innerHTML = l.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("") }
-function wyczysc() { edRow = null; FP.forEach(function (k) { $("f_" + k).value = "" }); $("f_wys_d").value = dzis(); setOs([]); setWyb({}); $("f_wys").checked = false; $("f_poz").checked = false; $("fsave").textContent = "Dodaj do zestawienia"; $("fot").textContent = "Nowa awizacja"; $("fclr").textContent = "Wyczyść" }
-function edytuj(r) { edRow = r; FP.forEach(function (k) { $("f_" + k).value = r[k] || "" }); setOs(r.osoby); setWyb(r.adr); $("f_wys").checked = !!r.wys; $("f_poz").checked = !!r.poz; $("fsave").textContent = "Zapisz zmiany"; $("fclr").textContent = "Anuluj edycję"; $("fot").textContent = "Edycja awizacji (Lp. " + (S.rows.indexOf(r) + 1) + ")"; $("fmsg").textContent = ""; tab("tfo"); scrollTo(0, 0) }
+function wyczysc() { edRow = null; FP.forEach(function (k) { $("f_" + k).value = "" }); $("f_wys_d").value = dzis(); setOs([]); setWyb({}); $("f_wys").checked = false; $("fsave").textContent = "Dodaj do zestawienia"; $("fot").textContent = "Nowa awizacja"; $("fclr").textContent = "Wyczyść" }
+function edytuj(r) { edRow = r; FP.forEach(function (k) { $("f_" + k).value = r[k] || "" }); setOs(r.osoby); setWyb(r.adr); $("f_wys").checked = !!r.wys; $("fsave").textContent = "Zapisz zmiany"; $("fclr").textContent = "Anuluj edycję"; $("fot").textContent = "Edycja awizacji (Lp. " + (S.rows.indexOf(r) + 1) + ")"; $("fmsg").textContent = ""; tab("tfo"); scrollTo(0, 0) }
 $("f_od").addEventListener("change", function () { if (this.value && (!$("f_do").value || $("f_do").value < this.value)) $("f_do").value = this.value });
 function zapisz() {
   var o = {}; FP.forEach(function (k) { var v = $("f_" + k).value; if (v.trim()) o[k] = v });
   if (!o.od && !o.zakres && !o.temat) { $("fmsg").textContent = "Wpisz co najmniej datę od, temat albo zakres prac."; return null }
   if (o.od && o.do && o.do < o.od) { $("fmsg").textContent = "„Data do” jest wcześniejsza niż „Data od”."; return null }
-  o.wys = $("f_wys").checked; o.poz = $("f_poz").checked; o.osoby = getOs(); o.adr = getWyb();
+  o.wys = $("f_wys").checked; o.osoby = getOs(); o.adr = getWyb();
   var r = edRow, nowa = !r;
-  if (nowa) { r = { id: S.seq++ }; S.rows.push(r) } else { FP.forEach(function (k) { delete r[k] }); delete r.osoby; delete r.adr }
+  if (nowa) { r = { id: S.seq++, uid: nuid() }; S.rows.push(r) } else { FP.forEach(function (k) { delete r[k] }); delete r.osoby; delete r.adr }
   for (var k in o) r[k] = o[k];
   if (!r.wys) delete r.mail_d; else if (!r.mail_d) r.mail_d = dzis();
   save(); var lp = S.rows.indexOf(r) + 1; wyczysc(); komuL();
@@ -328,13 +414,13 @@ function xlsx() { return xP || (xP = new Promise(function (ok, no) { if (window.
 function toDate(s) { return s ? new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8)) : null }
 $("exp").onclick = function () {
   xlsx().then(function (X) {
-    var rows = visible(), aoa = [COLS.map(function (c) { return c.h })].concat(rows.map(function (r) { return [r._lp, toDate(r.wys_d), toDate(r.od), toDate(r.do), r.temat || null, r.zakres || null, r.firma || null, (r.osoby || []).map(function (o) { return o.osoba || "" }).join("\n") || null, (r.osoby || []).map(function (o) { return o.tel || "" }).join("\n") || null, r.komu || null, !!r.wys, !!r.poz] }));
+    var rows = visible(), aoa = [COLS.map(function (c) { return c.h }).concat(["ID"])].concat(rows.map(function (r) { return [r._lp, toDate(r.wys_d), toDate(r.od), toDate(r.do), r.temat || null, r.zakres || null, r.firma || null, (r.osoby || []).map(function (o) { return o.osoba || "" }).join("\n") || null, (r.osoby || []).map(function (o) { return o.tel || "" }).join("\n") || null, r.komu || null, !!r.wys, pzOf(r, "poz") ? pzOf(r, "poz").nr : !!r.poz, pzOf(r, "ppoz") ? pzOf(r, "ppoz").nr : null, r.uid] }));
     var ws = X.utils.aoa_to_sheet(aoa, { cellDates: true });
     for (var i = 2; i <= aoa.length; i++) ["B", "C", "D"].forEach(function (L) { var c = ws[L + i]; if (c) c.z = "dd.mm.yyyy" });
-    ws["!cols"] = [6, 14, 12, 12, 30, 50, 28, 26, 16, 30, 10, 12].map(function (w) { return { wch: w } }); ws["!autofilter"] = { ref: "A1:L" + aoa.length };
+    ws["!cols"] = [6, 14, 12, 12, 30, 50, 28, 26, 16, 30, 10, 14, 14, 14].map(function (w) { return { wch: w } }); ws["!autofilter"] = { ref: "A1:N" + aoa.length };
     var wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Awizacje");
     var aa = [["Imię i nazwisko", "Najemca", "Hala", "Adres e-mail", "Nr telefonu"]].concat(S.adr.map(function (a) { return [a.imie || null, a.naj || null, (a.hale || []).join(", ") || null, a.mail || null, fmtTel(a.tel) || null] }));
-    var wa = X.utils.aoa_to_sheet(aa); wa["!cols"] = [24, 26, 24, 30, 14].map(function (w) { return { wch: w } }); X.utils.book_append_sheet(wb, wa, "Adresaci"); X.writeFile(wb, "Awizacje " + pl(dzis()) + ".xlsx");
+    var wa = X.utils.aoa_to_sheet(aa); wa["!cols"] = [24, 26, 24, 30, 14].map(function (w) { return { wch: w } }); X.utils.book_append_sheet(wb, wa, "Adresaci"); pzXlsxEksport(X, wb); X.writeFile(wb, "Awizacje " + pl(dzis()) + ".xlsx");
   }).catch(function () { $("sv").textContent = "Nie udało się wczytać modułu Excela – sprawdź internet." });
 };
 $("imp").onclick = function () { xlsx().catch(function () { }); $("impf").click() };
@@ -344,7 +430,7 @@ function dIso(v) {
   m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(v || "")); return m ? m[0] : "";
 }
 function bool(v) { if (typeof v === "boolean") return v; if (typeof v === "number") return v !== 0; v = norm(v); return v === "true" || v === "prawda" || v === "tak" || v === "x" }
-var NAMES = { datazgloszeniaawizacji: "wys_d", datazgloszenia: "wys_d", datawyslaniaawizacji: "wys_d", datawyslania: "wys_d", dataod: "od", datado: "do", temat: "temat", zakreswykonywanychprac: "zakres", zakresprac: "zakres", wyslanedo: "komu", wyslana: "wys", pozwolenienaprace: "poz", firma: "firma", osobywykonujace: "osoby", telefon: "tel" };
+var NAMES = { datazgloszeniaawizacji: "wys_d", datazgloszenia: "wys_d", datawyslaniaawizacji: "wys_d", datawyslania: "wys_d", dataod: "od", datado: "do", temat: "temat", zakreswykonywanychprac: "zakres", zakresprac: "zakres", wyslanedo: "komu", wyslana: "wys", pozwolenienaprace: "poz", pracepozarowe: "ppoz", id: "uid", firma: "firma", osobywykonujace: "osoby", telefon: "tel" };
 $("impf").onchange = function () {
   var f = this.files[0]; this.value = ""; if (!f) return;
   Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
@@ -353,13 +439,13 @@ $("impf").onchange = function () {
     if (hi < 0) { ask("Nie rozpoznano pliku", "<p>Brak nagłówków takich jak „Data od:”, „Data do:”, „Zakres wykonywanych prac”.</p>", [["OK"]]); return }
     var rows = aoa.slice(hi + 1).map(function (a) {
       var r = { wys: false, poz: false }, any = false;
-      for (var k in map) { var v = a[map[k]]; if (v == null || v === "") continue; if (k === "wys" || k === "poz") { r[k] = bool(v); continue } if (k === "wys_d" || k === "od" || k === "do") { v = dIso(v); if (!v) continue } else v = String(v).trim(); r[k] = v; any = true }
+      for (var k in map) { var v = a[map[k]]; if (v == null || v === "") continue; if (k === "wys" || k === "poz") { r[k] = bool(v) || /\d+\/\d+\/\d{4}/.test(String(v)); continue } if (k === "ppoz") continue; if (k === "uid") { r.uid = String(v).trim(); continue } if (k === "wys_d" || k === "od" || k === "do") { v = dIso(v); if (!v) continue } else v = String(v).trim(); r[k] = v; any = true }
       if (r.osoby != null || r.tel != null) { var on = String(r.osoby || "").split(/\n|;/), tn = String(r.tel || "").split(/\n|;/), L = []; for (var q = 0; q < Math.max(on.length, tn.length); q++) { var a2 = (on[q] || "").trim(), b2 = (tn[q] || "").trim(); if (a2 || b2) L.push({ osoba: a2, tel: b2 }) } r.osoby = L; delete r.tel }
-      return any ? r : null;
+      if (any && !r.uid) r.uid = nuid(); return any ? r : null;
     }).filter(Boolean);
     var asn = wb.SheetNames.filter(function (n) { return norm(n) === "adresaci" })[0], adr = [];
     if (asn) X.utils.sheet_to_json(wb.Sheets[asn], { header: 1, defval: null }).slice(1).forEach(function (a) { if (!a || !(a[0] || a[3])) return; adr.push({ imie: String(a[0] || "").trim(), naj: String(a[1] || "").trim(), hale: String(a[2] || "").split(/[,;\s]+/).map(function (h) { return h.toUpperCase() }).filter(function (h) { return HALE.indexOf(h) >= 0 }), mail: String(a[3] || "").trim(), tel: String(a[4] || "").trim() }) });
-    var apply = function (zast) { if (adr.length) { if (zast) S.adr = []; adr.forEach(function (a) { if (!S.adr.some(function (b) { return b.mail && b.mail === a.mail && b.imie === a.imie })) S.adr.push(a) }) } if (zast) S.rows = []; rows.forEach(function (r) { r.id = S.seq++; S.rows.push(r) }); save(); render(); $("sv").textContent = "Zaimportowano " + rows.length + " awizacji." };
+    var pzi = pzXlsxImport(X, wb); var apply = function (zast) { if (zast) S.pz = []; pzi.forEach(function (p) { if (!S.pz.some(function (q) { return q.uid === p.uid })) S.pz.push(p) }); if (adr.length) { if (zast) S.adr = []; adr.forEach(function (a) { if (!S.adr.some(function (b) { return b.mail && b.mail === a.mail && b.imie === a.imie })) S.adr.push(a) }) } if (zast) S.rows = []; rows.forEach(function (r) { r.id = S.seq++; S.rows.push(r) }); save(); render(); $("sv").textContent = "Zaimportowano " + rows.length + " awizacji." };
     if (!S.rows.length) { apply(true); return }
     ask("Import z Excela", "<p>W pliku jest <b>" + rows.length + "</b> awizacji, w aplikacji <b>" + S.rows.length + "</b>. Zastąpić czy dopisać na końcu?</p>", [["Anuluj", null, 1], ["Dopisz na końcu", function () { apply(false) }, 1], ["Zastąp", function () { apply(true) }]]);
   }).catch(function () { ask("Nie udało się otworzyć pliku", "<p>Sprawdź, czy to plik Excela (.xlsx).</p>", [["OK"]]) });
@@ -547,7 +633,8 @@ function wartosc(r, pole) {
   if (n === "telefon") return L.map(function (o) { return fmtTel(o.tel) }).filter(Boolean).join(", ");
   if (n === "osobyztelefonami") return L.map(function (o) { return (o.osoba || "") + (o.tel ? ", tel. " + fmtTel(o.tel) : "") }).join("\n");
   if (n === "wyslanedo") return r.komu || "";
-  if (n === "pozwolenienaprace") return r.poz ? "tak" : "nie";
+  if (n === "pozwolenienaprace") { var pq = pzOf(r, "poz"); return pq ? pq.nr : r.poz ? "tak" : "nie" }
+  if (n === "pracepozarowe") { var pq2 = pzOf(r, "ppoz"); return pq2 ? pq2.nr : "nie" }
   return null;
 }
 function zakresDat(a, b) {
@@ -591,6 +678,316 @@ function wyslij(r) {
   location.href = url; oznacz(r); return true;
 }
 function oznacz(r) { r.wys = true; if (!r.wys_d) r.wys_d = dzis(); r.mail_d = dzis(); save(); if (!$("tze").hidden) render(); $("sv").textContent = "Otworzono wiadomość w programie pocztowym – awizacja oznaczona jako wysłana." }
+
+/* ===== Kalendarz ===== */
+var K = { v: (innerWidth < 700 ? "l" : "m"), d: dzis() };
+try { var kv0 = localStorage.getItem("awizacje-kal-widok"); if (kv0) K.v = kv0 } catch (e) { }
+var MS = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"];
+var MSD = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+var DN = ["Pon", "Wt", "Śr", "Czw", "Pt", "Sob", "Nd"], DNP = ["poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela"];
+function kD(s) { return new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) }
+function kAdd(s, n) { var d = kD(s); d.setDate(d.getDate() + n); return iso(d) }
+function kDow(s) { return (kD(s).getDay() + 6) % 7 }
+function kPon(s) { return kAdd(s, -kDow(s)) }
+var kHC = {};
+function kSw(y) {
+  if (kHC[y]) return kHC[y];
+  var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+  var wl = iso(new Date(y, mo - 1, da)), o = {}, f2 = function (md, n) { o[y + "-" + md] = n };
+  f2("01-01", "Nowy Rok"); f2("01-06", "Trzech Króli"); f2("05-01", "Święto Pracy"); f2("05-03", "Święto Konstytucji 3 Maja"); f2("08-15", "Wniebowzięcie NMP"); f2("11-01", "Wszystkich Świętych"); f2("11-11", "Święto Niepodległości"); f2("12-25", "Boże Narodzenie"); f2("12-26", "Boże Narodzenie (2. dzień)");
+  if (y >= 2025) f2("12-24", "Wigilia");
+  o[wl] = "Wielkanoc"; o[kAdd(wl, 1)] = "Poniedziałek Wielkanocny"; o[kAdd(wl, 49)] = "Zielone Świątki"; o[kAdd(wl, 60)] = "Boże Ciało";
+  return kHC[y] = o;
+}
+function kHol(s) { return kSw(+s.slice(0, 4))[s] || "" }
+function kSt(r) { return r.wys && hasPoz(r) ? 2 : r.wys ? 1 : 0 }
+function kZak(r) { var a = r.od, b = r.do && r.do >= r.od ? r.do : r.od; return [a, b] }
+function kLista() {
+  var q = $("k_q").value.trim().toLowerCase(), fs = $("k_fs").value;
+  return S.rows.filter(function (r) {
+    if (!r.od) return false;
+    if (fs === "nw" && r.wys) return false; if (fs === "bp" && r.poz) return false; if (fs === "ok" && !(r.wys && r.poz)) return false;
+    if (q && [r.temat, r.zakres, r.firma, r.komu, (r.osoby || []).map(function (o) { return o.osoba || "" }).join(" ")].join(" ").toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+}
+function kNazwa(r) { return (r.firma ? r.firma + " – " : "") + (r.temat || r.zakres || "awizacja") }
+function kTip(r) { var z = kZak(r); return kNazwa(r) + "\n" + pl(z[0]) + (z[1] !== z[0] ? " – " + pl(z[1]) : "") + "\n" + ["niewysłana", "wysłana, bez pozwolenia na prace", "wysłana z pozwoleniem na prace"][kSt(r)] }
+function kEv(r, cls, inner) { return '<button type="button" class="ke c' + kSt(r) + (cls || "") + '" data-kid="' + r.id + '" title="' + esc(kTip(r)) + '">' + inner + "</button>" }
+function kRender() {
+  document.querySelectorAll("[data-kv]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.kv === K.v) });
+  var L = kLista(), d = K.d, h = "", t = dzis(), od, doo;
+  if (K.v === "t") { od = kPon(d); doo = kAdd(od, 6) }
+  else { od = d.slice(0, 8) + "01"; var x = kD(od); x.setMonth(x.getMonth() + 1); x.setDate(0); doo = iso(x) }
+  if (K.v === "m") {
+    var g0 = kPon(od), g1 = kAdd(kPon(doo), 6);
+    $("k_tyt").textContent = MS[+d.slice(5, 7) - 1].replace(/^./, function (c) { return c.toUpperCase() }) + " " + d.slice(0, 4);
+    h = '<div class="kh">' + DN.map(function (n) { return "<div>" + n + "</div>" }).join("") + "</div>";
+    for (var w = g0; w <= g1; w = kAdd(w, 7)) {
+      var we = kAdd(w, 6), ev = L.filter(function (r) { var z = kZak(r); return z[0] <= we && z[1] >= w }).map(function (r) {
+        var z = kZak(r), a = z[0] < w ? w : z[0], b = z[1] > we ? we : z[1]; return { r: r, a: kDow(a), b: kDow(b), cl: z[0] < w, cr: z[1] > we, len: kDow(b) - kDow(a) };
+      }).sort(function (p, q2) { return p.a - q2.a || q2.len - p.len || String(kNazwa(p.r)).localeCompare(kNazwa(q2.r), "pl") });
+      var lanes = [];
+      ev.forEach(function (e) { for (var i = 0; ; i++) { lanes[i] = lanes[i] || []; if (lanes[i].every(function (o) { return e.a > o.b || e.b < o.a })) { lanes[i].push(e); e.l = i; break } } });
+      var nr = lanes.length + 2;
+      h += '<div class="kw" style="grid-template-rows:auto' + (lanes.length ? " repeat(" + lanes.length + ",auto)" : "") + ' minmax(6px,1fr)">';
+      for (var j = 0; j < 7; j++) {
+        var ds = kAdd(w, j), ho = kHol(ds), c = (j >= 5 ? " we" : "") + (ho ? " ho" : "") + (ds.slice(0, 7) !== d.slice(0, 7) ? " out" : "") + (ds === t ? " td" : "");
+        h += '<div class="kd' + c + '" style="grid-column:' + (j + 1) + ';grid-row:1 / ' + (nr + 1) + '"></div>';
+        h += '<div class="kn' + (ho ? " ho" : "") + (j === 6 ? " su" : "") + (ds === t ? " td" : "") + '" style="grid-column:' + (j + 1) + '"><b>' + (+ds.slice(8)) + "</b>" + (ho ? '<span class="hn" title="' + esc(ho) + '">' + esc(ho) + "</span>" : "") + '<button type="button" class="kp" data-knew="' + ds + '" title="Nowa awizacja na ' + pl(ds) + '">+</button></div>';
+      }
+      ev.forEach(function (e) { h += '<div style="grid-column:' + (e.a + 1) + " / " + (e.b + 2) + ";grid-row:" + (e.l + 2) + ';display:flex;min-width:0">' + kEv(e.r, (e.cl ? " cl" : "") + (e.cr ? " cr" : ""), (e.cl ? "◂ " : "") + esc(kNazwa(e.r))).replace('class="ke', 'style="flex:1" class="ke') + "</div>" });
+      h += "</div>";
+    }
+  } else if (K.v === "t") {
+    $("k_tyt").textContent = pl(od).slice(0, 5) + " – " + pl(doo);
+    h = '<div class="kh">' + DN.map(function (n, j) { var ds = kAdd(od, j); return "<div>" + n + " " + (+ds.slice(8)) + "." + ds.slice(5, 7) + "</div>" }).join("") + '</div><div class="kwk">';
+    for (var j2 = 0; j2 < 7; j2++) {
+      var ds2 = kAdd(od, j2), ho2 = kHol(ds2), dz = L.filter(function (r) { var z = kZak(r); return z[0] <= ds2 && z[1] >= ds2 });
+      h += '<div class="kd' + (j2 >= 5 ? " we" : "") + (ho2 ? " ho" : "") + (ds2 === t ? " td" : "") + '" style="grid-row:auto">' + '<div class="kn' + (ho2 ? " ho" : "") + '"><span class="hn">' + esc(ho2) + '</span><button type="button" class="kp" data-knew="' + ds2 + '" title="Nowa awizacja na ' + pl(ds2) + '">+</button></div>' + dz.map(function (r) { return kEv(r, "", "<b>" + esc(r.firma || "—") + "</b><small>" + esc(r.temat || r.zakres || "") + "</small>" + ((r.osoby || []).length ? "<small>" + esc(r.osoby.map(function (o) { return o.osoba }).filter(Boolean).join(", ")) + "</small>" : "")) }).join("") + "</div>";
+    }
+    h += "</div>";
+  } else {
+    $("k_tyt").textContent = MS[+d.slice(5, 7) - 1].replace(/^./, function (c) { return c.toUpperCase() }) + " " + d.slice(0, 4);
+    h = '<div class="kls">'; var any = false;
+    for (var ds3 = od; ds3 <= doo; ds3 = kAdd(ds3, 1)) {
+      var dz3 = L.filter(function (r) { var z = kZak(r); return z[0] <= ds3 && z[1] >= ds3 }), ho3 = kHol(ds3);
+      if (!dz3.length && ds3 !== t) continue; any = true;
+      h += '<div class="dz"' + (ds3 === t ? ' style="background:var(--hd)"' : "") + '><div class="dh' + (ho3 || kDow(ds3) === 6 ? " ho" : "") + '"><b>' + (+ds3.slice(8)) + " " + MSD[+ds3.slice(5, 7) - 1] + "</b>" + DNP[kDow(ds3)] + (ho3 ? "<br>" + esc(ho3) : "") + (ds3 === t ? "<br>dziś" : "") + '</div><div class="dl">' + (dz3.length ? dz3.map(function (r) { var z = kZak(r); return kEv(r, "", "<b>" + esc(kNazwa(r)) + "</b>" + (z[0] !== z[1] ? "<small>" + pl(z[0]) + " – " + pl(z[1]) + "</small>" : "")) }).join("") : '<span class="note" style="margin:0">brak zaplanowanych prac</span>') + "</div></div>";
+    }
+    if (!any) h += '<div class="empty">Brak zaplanowanych prac w tym miesiącu.</div>';
+    h += "</div>";
+  }
+  $("k_kal").innerHTML = h;
+  var w2 = L.filter(function (r) { var z = kZak(r); return z[0] <= doo && z[1] >= od }).length, bez = S.rows.filter(function (r) { return !r.od }).length;
+  $("k_info").textContent = "W tym okresie: " + w2 + (bez ? " · bez daty prac: " + bez : "");
+}
+function kSzczeg(r) {
+  var z = kZak(r), os = (r.osoby || []).filter(function (o) { return o.osoba || o.tel }).map(function (o) { return esc(o.osoba || "") + (o.tel ? " – " + esc(fmtTel(o.tel)) : "") }).join("<br>");
+  var w = function (a, b) { return b ? "<tr><td>" + a + "</td><td>" + b + "</td></tr>" : "" };
+  ask(r.temat || "Awizacja", '<div class="kdet"><table>' + w("Prace", pl(z[0]) + (z[1] !== z[0] ? " – " + pl(z[1]) : "")) + w("Firma", esc(r.firma)) + w("Zakres prac", esc(r.zakres).replace(/\n/g, "<br>")) + w("Osoby", os) + w("Zgłoszono", esc(pl(r.wys_d))) + w("Wysłane do", esc(r.komu)) + w("Status", ["niewysłana", "wysłana" + (wysData(r) ? " " + wysData(r) : "") + ", bez pozwolenia na prace", "wysłana" + (wysData(r) ? " " + wysData(r) : "") + ", pozwolenie na prace"][kSt(r)]) + "</table></div>",
+    [["Edytuj", function () { edytuj(r) }], ["Mail", function () { wyslij(r) }, 1], ["Zamknij", null, 1]]);
+}
+$("k_kal").addEventListener("click", function (e) {
+  var n = e.target.closest("[data-knew]"); if (n) { var ds = n.dataset.knew; tab("tfo"); wyczysc(); $("f_od").value = ds; $("f_do").value = ds; $("fmsg").textContent = "Nowa awizacja na " + pl(ds) + "."; $("f_temat").focus(); return }
+  var b = e.target.closest("[data-kid]"); if (!b) return; var id = +b.dataset.kid, r = S.rows.filter(function (x) { return x.id === id })[0]; if (r) kSzczeg(r);
+});
+function kPrz(k) { if (K.v === "t") K.d = kAdd(K.d, 7 * k); else { var x = kD(K.d.slice(0, 8) + "01"); x.setMonth(x.getMonth() + k); K.d = iso(x) } kRender() }
+$("k_prev").onclick = function () { kPrz(-1) }; $("k_next").onclick = function () { kPrz(1) }; $("k_dzis").onclick = function () { K.d = dzis(); kRender() };
+document.querySelectorAll("[data-kv]").forEach(function (b) { b.onclick = function () { K.v = b.dataset.kv; try { localStorage.setItem("awizacje-kal-widok", K.v) } catch (e) { } kRender() } });
+["k_q", "k_fs"].forEach(function (i) { $(i).addEventListener("input", kRender) });
+/* ===== Pozwolenia na prace i prace pożarowe ===== */
+function nuid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7) }
+var DOC = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2.5V7h5M9 12h7M9 15.5h7M9 19h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+var PT = {
+  poz: { tab: "tpz", btn: "Pozwolenie", nazwa: "pozwolenie na prace", tyt: "POZWOLENIE NA WYKONANIE PRAC", plik: "Pozwolenie na prace", pola: [
+    { k: "data", h: "Data wystawienia", t: "date" }, { k: "od", h: "Ważne od", t: "date" }, { k: "do", h: "Ważne do", t: "date" },
+    { k: "godz", h: "Godziny pracy", t: "text", ph: "np. 7:00-15:00" },
+    { k: "miejsce", h: "Miejsce wykonywania prac", t: "text", ph: "np. hala DC2, pompownia, dach", w: 1 },
+    { k: "firma", h: "Firma wykonująca", t: "text", w: 1, list: "firml" },
+    { k: "zakres", h: "Zakres / opis prac", t: "area", w: 1 },
+    { k: "rodzaj", h: "Rodzaj prac", t: "chips", w: 1, o: ["prace na wysokości", "prace pożarowo niebezpieczne", "prace elektryczne", "prace w przestrzeni zamkniętej", "prace ziemne", "praca podnośnikiem / dźwigiem", "prace przy instalacjach ciśnieniowych", "inne"] },
+    { k: "zagr", h: "Zagrożenia", t: "area", w: 1 },
+    { k: "zabezp", h: "Wymagane zabezpieczenia i środki ochrony", t: "area", w: 1 },
+    { k: "osoby", h: "Osoby wykonujące (imię i nazwisko, telefon)", t: "area", w: 1 },
+    { k: "kier", h: "Kierownik prac (wykonawca)", t: "text" }, { k: "kier_tel", h: "Telefon kierownika prac", t: "tel" },
+    { k: "wyst", h: "Wystawiający", t: "text", pam: 1 }, { k: "wyst_st", h: "Stanowisko wystawiającego", t: "text", pam: 1 },
+    { k: "uwagi", h: "Uwagi", t: "area", w: 1 }] },
+  ppoz: { tab: "tpp", btn: "Pożarowe", nazwa: "zezwolenie na prace pożarowe", tyt: "ZEZWOLENIE NA PRACE POŻAROWO NIEBEZPIECZNE", plik: "Prace pozarowe", pola: [
+    { k: "data", h: "Data wystawienia", t: "date" }, { k: "od", h: "Ważne od", t: "date" }, { k: "do", h: "Ważne do", t: "date" },
+    { k: "godz", h: "Godziny pracy", t: "text", ph: "np. 7:00-15:00" },
+    { k: "miejsce", h: "Miejsce wykonywania prac", t: "text", ph: "np. hala DC2, pompownia, dach", w: 1 },
+    { k: "firma", h: "Firma wykonująca", t: "text", w: 1, list: "firml" },
+    { k: "rodzaj", h: "Rodzaj prac pożarowych", t: "chips", w: 1, o: ["spawanie", "cięcie palnikiem", "szlifowanie / cięcie szlifierką", "lutowanie", "zgrzewanie", "praca z otwartym ogniem", "zgrzewanie papy / podgrzewanie bitumów", "inne"] },
+    { k: "zakres", h: "Zakres / opis prac", t: "area", w: 1 },
+    { k: "zagr", h: "Zagrożenia pożarowe w miejscu prac", t: "area", w: 1 },
+    { k: "zab", h: "Zabezpieczenia", t: "chips", w: 1, o: ["usunięto materiały palne w promieniu min. 10 m", "materiały palne, których nie można usunąć, osłonięto osłonami niepalnymi", "zabezpieczono otwory, szczeliny i przepusty", "odizolowano czujki SAP w strefie prac", "gaśnica i koc gaśniczy przy miejscu prac", "wyznaczono osobę asekurującą", "zapewniono wentylację", "powiadomiono ochronę obiektu"] },
+    { k: "zab_inne", h: "Inne zabezpieczenia", t: "area", w: 1 },
+    { k: "sprzet", h: "Sprzęt gaśniczy na miejscu prac", t: "text", w: 1, ph: "np. gaśnica GP-6x ABC, koc gaśniczy" },
+    { k: "osoby", h: "Osoby wykonujące (imię i nazwisko, telefon)", t: "area", w: 1 },
+    { k: "kier", h: "Kierownik prac (wykonawca)", t: "text" }, { k: "kier_tel", h: "Telefon kierownika prac", t: "tel" },
+    { k: "asek", h: "Osoba asekurująca / nadzorująca", t: "text", w: 1 },
+    { k: "kontrola", h: "Kontrola miejsca po zakończeniu prac", t: "text", w: 1, ph: "np. przez 2 h po zakończeniu prac, do godz. 17:00" },
+    { k: "wyst", h: "Wystawiający", t: "text", pam: 1 }, { k: "wyst_st", h: "Stanowisko wystawiającego", t: "text", pam: 1 },
+    { k: "uwagi", h: "Uwagi", t: "area", w: 1 }] }
+};
+var PE = { poz: null, ppoz: null }, PA = { poz: "", ppoz: "" };
+function rowByUid(u) { if (!u) return null; for (var i = 0; i < S.rows.length; i++) if (S.rows[i].uid === u) return S.rows[i]; return null }
+function pzOf(r, t) { if (!r || !r.uid) return null; for (var i = 0; i < S.pz.length; i++) if (S.pz[i].typ === t && S.pz[i].aw === r.uid) return S.pz[i]; return null }
+function hasPoz(r) { return !!(pzOf(r, "poz") || r.poz) }
+function pzKlucz(r, t) { var p = pzOf(r, t); return p ? p.ym + "-" + ("000" + p.n).slice(-4) : (t === "poz" && r.poz ? "0" : "") }
+function pzNast(t, data) { var ym = (data || dzis()).slice(0, 7), n = 0; S.pz.forEach(function (p) { if (p.typ === t && p.ym === ym && p.n > n) n = p.n }); n++; return { n: n, ym: ym, nr: (n < 10 ? "0" + n : "" + n) + "/" + ym.slice(5, 7) + "/" + ym.slice(0, 4) } }
+function pzKom(r, t) {
+  var p = pzOf(r, t), T = PT[t];
+  return '<td class="pzc"><div class="pzb"><button type="button" class="o' + (p ? " on" : "") + '" data-pz="' + t + '" title="' + (p ? "Otwórz " + T.nazwa + " " + esc(p.nr) : "Wystaw " + T.nazwa) + '">' + T.btn + "</button>" + (p && p.pdf ? '<button type="button" class="doc" data-pzpdf="' + t + '" title="PDF wygenerowany ' + pl(p.pdf) + ' – kliknij, aby pobrać ponownie">' + DOC + "</button>" : "") + "</div>" + (p ? '<span class="pzn">' + esc(p.nr) + "</span>" : t === "poz" && r.poz ? '<span class="pzn mu" title="Zaznaczone wcześniej, bez formularza pozwolenia">✓ wydane</span>' : "") + "</td>";
+}
+function pzId(t, k) { return "pz_" + t + "_" + k }
+function pzBuduj(t) {
+  var T = PT[t], h = '<label class="fl wide">Awizacja<select id="' + pzId(t, "aw") + '"></select></label>';
+  T.pola.forEach(function (c) {
+    var id = pzId(t, c.k), cl = "fl" + (c.w ? " wide" : "");
+    if (c.t === "area") h += '<label class="' + cl + '">' + esc(c.h) + '<textarea id="' + id + '" style="min-height:70px"></textarea></label>';
+    else if (c.t === "chips") h += '<div class="' + cl + '">' + esc(c.h) + '<div class="chips" id="' + id + '">' + c.o.map(function (o) { return '<label class="chip"><input type="checkbox" value="' + esc(o) + '">' + esc(o) + "</label>" }).join("") + "</div></div>";
+    else h += '<label class="' + cl + '">' + esc(c.h) + '<input id="' + id + '" type="' + (c.t === "date" ? "date" : "text") + '"' + (c.t === "tel" ? ' inputmode="tel" placeholder="000-000-000"' : "") + (c.ph ? ' placeholder="' + esc(c.ph) + '"' : "") + (c.list ? ' list="' + c.list + '"' : "") + "></label>";
+  });
+  $("pzf_" + t).innerHTML = h;
+  $(pzId(t, "aw")).onchange = function () { var r = rowByUid(this.value); PA[t] = this.value; if (!PE[t] && r) pzWypelnij(t, r, true); pzNagl(t) };
+  $(pzId(t, "data")).addEventListener("input", function () { pzNagl(t) });
+  $(pzId(t, "od")).addEventListener("change", function () { var d = $(pzId(t, "do")); if (this.value && (!d.value || d.value < this.value)) d.value = this.value });
+  $(pzId(t, "kier_tel")).addEventListener("input", function () { var nv = fmtTel(this.value); if (/^[\d-]*$/.test(this.value.replace(/\s|\+/g, "")) && nv !== this.value) this.value = nv });
+  $("pzs_" + t).onclick = function () { pzZapisz(t) };
+  $("pzp_" + t).onclick = function () { var p = pzZapisz(t); if (p) pzPdf(p) };
+  $("pzn_" + t).onclick = function () { pzNowe(t, null); $("pzm_" + t).textContent = "" };
+  $("pzq_" + t).addEventListener("input", function () { pzLista(t) });
+  $("pzl_" + t).addEventListener("click", function (e) {
+    var tr = e.target.closest("tr[data-u]"); if (!tr) return; var p = S.pz.filter(function (x) { return x.uid === tr.dataset.u })[0]; if (!p) return;
+    if (e.target.closest("[data-e]")) { pzEdytuj(p); scrollTo(0, 0); return }
+    if (e.target.closest("[data-p]")) { pzPdf(p); return }
+    if (e.target.closest("[data-a]")) { var r = rowByUid(p.aw); if (r) edytuj(r); return }
+    var b = e.target.closest("[data-d]"); if (!b) return;
+    if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.textContent = "✕" } }, 3000); return }
+    S.pz = S.pz.filter(function (x) { return x !== p }); if (PE[t] === p) pzNowe(t, null); save(); pzLista(t);
+  });
+}
+function pzAwOpcje(t) {
+  var sel = $(pzId(t, "aw")), cur = PA[t];
+  sel.innerHTML = '<option value="">— bez awizacji —</option>' + S.rows.map(function (r, i) { var z = pzOf(r, t); return '<option value="' + esc(r.uid) + '">Lp. ' + (i + 1) + " – " + esc([pl(r.od), r.firma, r.temat || r.zakres].filter(Boolean).join(" · ").slice(0, 110)) + (z && z !== PE[t] ? " (ma już " + esc(z.nr) + ")" : "") + "</option>" }).join("");
+  sel.value = cur || "";
+}
+function pzWypelnij(t, r, tylkoPuste) {
+  var set = function (k, v) { var e = $(pzId(t, k)); if (e && v && (!tylkoPuste || !e.value)) e.value = v };
+  set("od", r.od); set("do", r.do || r.od); set("firma", r.firma);
+  set("zakres", [r.temat, r.zakres].filter(Boolean).filter(function (v, i, a) { return a.indexOf(v) === i }).join("\n"));
+  var L = (r.osoby || []).filter(function (o) { return o.osoba || o.tel });
+  set("osoby", L.map(function (o) { return (o.osoba || "") + (o.tel ? ", tel. " + fmtTel(o.tel) : "") }).join("\n"));
+  if (L[0]) { set("kier", L[0].osoba); set("kier_tel", fmtTel(L[0].tel)) }
+}
+function pzGet(t) {
+  var o = {}; PT[t].pola.forEach(function (c) { var e = $(pzId(t, c.k));
+    if (c.t === "chips") { var a = [].filter.call(e.querySelectorAll("input"), function (x) { return x.checked }).map(function (x) { return x.value }); if (a.length) o[c.k] = a }
+    else if (e.value.trim()) o[c.k] = e.value });
+  return o;
+}
+function pzSet(t, o) {
+  PT[t].pola.forEach(function (c) { var e = $(pzId(t, c.k));
+    if (c.t === "chips") [].forEach.call(e.querySelectorAll("input"), function (x) { x.checked = (o[c.k] || []).indexOf(x.value) >= 0 });
+    else e.value = o[c.k] || "" });
+}
+function pzPam() { try { return JSON.parse(localStorage.getItem("awizacje-wystawiajacy") || "{}") || {} } catch (e) { return {} } }
+function pzNagl(t) {
+  var T = PT[t], p = PE[t], r = rowByUid(PA[t]), nz = T.nazwa.replace(/^./, function (c) { return c.toUpperCase() });
+  $("pzh_" + t).textContent = p ? nz + " nr " + p.nr : "Nowe " + T.nazwa + " – otrzyma nr " + pzNast(t, $(pzId(t, "data")).value).nr;
+  $("pzi_" + t).textContent = r ? "Dotyczy awizacji Lp. " + (S.rows.indexOf(r) + 1) + ": " + [r.firma, r.temat || r.zakres].filter(Boolean).join(" – ") : "Pozwolenie niepowiązane z awizacją – możesz wybrać ją z listy poniżej.";
+}
+function pzNowe(t, r) {
+  PE[t] = null; PA[t] = r ? r.uid : ""; var m = pzPam(); pzSet(t, { data: dzis(), wyst: m.wyst, wyst_st: m.wyst_st }); if (r) pzWypelnij(t, r, false);
+  pzAwOpcje(t); pzNagl(t);
+}
+function pzEdytuj(p) { var t = p.typ; PE[t] = p; PA[t] = p.aw || ""; pzSet(t, p); pzAwOpcje(t); pzNagl(t); $("pzm_" + t).textContent = "" }
+function pzOtworz(t, r) { tab(PT[t].tab); var p = pzOf(r, t); if (p) pzEdytuj(p); else { pzNowe(t, r); $("pzm_" + t).textContent = "Uzupełnij formularz i kliknij „Zapisz” – wtedy nadany zostanie numer." } scrollTo(0, 0) }
+var pzGot = {};
+function pzWejdz(t) { if (!pzGot[t]) { pzBuduj(t); pzGot[t] = 1; pzNowe(t, null) } else { pzAwOpcje(t); pzNagl(t) } komuL(); pzLista(t) }
+function pzZapisz(t) {
+  var o = pzGet(t), m = $("pzm_" + t), aw = $(pzId(t, "aw")).value;
+  if (!o.data) { m.textContent = "Wpisz datę wystawienia."; return null }
+  if (o.od && o.do && o.do < o.od) { m.textContent = "„Ważne do” jest wcześniejsze niż „Ważne od”."; return null }
+  if (!o.firma && !o.zakres) { m.textContent = "Wpisz co najmniej firmę albo zakres prac."; return null }
+  var inny = aw ? S.pz.filter(function (x) { return x.typ === t && x.aw === aw && x !== PE[t] })[0] : null;
+  if (inny) { m.textContent = "Ta awizacja ma już " + PT[t].nazwa + " nr " + inny.nr + "."; return null }
+  var p = PE[t], nowe = !p;
+  if (nowe) { var nn = pzNast(t, o.data); p = { uid: nuid(), typ: t, n: nn.n, ym: nn.ym, nr: nn.nr }; S.pz.push(p) }
+  else PT[t].pola.forEach(function (c) { delete p[c.k] });
+  for (var k in o) p[k] = o[k]; p.aw = aw || ""; if (!p.aw) delete p.aw;
+  try { localStorage.setItem("awizacje-wystawiajacy", JSON.stringify({ wyst: o.wyst || "", wyst_st: o.wyst_st || "" })) } catch (e) { }
+  PE[t] = p; PA[t] = p.aw || ""; save(); pzAwOpcje(t); pzNagl(t); pzLista(t);
+  m.textContent = nowe ? "Zapisano – nadano nr " + p.nr + "." : "Zapisano zmiany w nr " + p.nr + ".";
+  return p;
+}
+function pzLista(t) {
+  var q = $("pzq_" + t).value.trim().toLowerCase(), L = S.pz.filter(function (p) { return p.typ === t }).filter(function (p) { return !q || [p.nr, p.firma, p.miejsce, p.zakres, p.kier, pl(p.od), pl(p.data)].join(" ").toLowerCase().indexOf(q) >= 0 })
+    .sort(function (a, b) { return (b.ym + ("000" + b.n).slice(-4)).localeCompare(a.ym + ("000" + a.n).slice(-4)) });
+  var tx = function (v, c) { return '<td class="tx' + (c ? " " + c : "") + '">' + esc(v || "").replace(/\n/g, "<br>") + "</td>" };
+  var h = '<table class="z"><thead><tr><th>Nr</th><th>Data wystawienia</th><th>Ważne</th><th>Firma</th><th>Miejsce</th><th>Zakres prac</th><th>Awizacja</th><th class="ck">PDF</th><th></th><th></th></tr></thead><tbody>' + L.map(function (p) {
+    var r = rowByUid(p.aw);
+    return '<tr data-u="' + esc(p.uid) + '">' + tx(p.nr, "nr") + tx(pl(p.data)) + tx(zakresDat(p.od, p.do) + (p.godz ? "\n" + p.godz : "")) + tx(p.firma) + tx(p.miejsce) + tx((p.zakres || "").slice(0, 160)) +
+      '<td class="tx">' + (r ? '<button type="button" class="o" data-a style="height:25px;padding:0 8px;font-size:12.5px" title="Otwórz awizację">Lp. ' + (S.rows.indexOf(r) + 1) + "</button>" : '<span class="note" style="margin:0">—</span>') + "</td>" +
+      '<td class="pzc">' + (p.pdf ? '<div class="pzb"><button type="button" class="doc" data-p title="Pobierz PDF ponownie">' + DOC + '</button></div><span class="pzn mu">' + pl(p.pdf) + "</span>" : '<div class="pzb"><button type="button" class="o" data-p>PDF</button></div>') + "</td>" +
+      '<td class="ed"><button class="o" type="button" data-e>Edytuj</button></td><td class="del"><button class="s" type="button" data-d title="Usuń">✕</button></td></tr>';
+  }).join("") + "</tbody></table>";
+  if (!L.length) h += '<div class="empty">' + (q ? "Nic nie pasuje do wyszukiwania." : "Brak wystawionych dokumentów.") + "</div>";
+  $("pzl_" + t).innerHTML = h;
+}
+/* --- PDF --- */
+var pdfP = null;
+function ladujPdf() {
+  var js = function (src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s) }) };
+  return pdfP || (pdfP = Promise.all([window.jspdf ? 0 : js("../../lib/jspdf.umd.min.js"), window.FONTY_OFERTA ? 0 : js("../../lib/fonty-oferta.js")]).catch(function (e) { pdfP = null; throw e }));
+}
+function pzTxt(v) { return String(v || "").replace(/[–—]/g, "-").replace(/[„”“]/g, '"').replace(/…/g, "...") }
+function pzRysuj(p) {
+  var F = window.FONTY_OFERTA, d = new window.jspdf.jsPDF({ unit: "mm", format: "a4" }), T = PT[p.typ];
+  [["r", "A", "normal"], ["b", "A", "bold"]].forEach(function (f) { d.addFileToVFS(f[0] + ".ttf", F[f[0]]); d.addFont(f[0] + ".ttf", f[1], f[2]) });
+  var L = 18, P = 192, LW = 52, y = 22;
+  var f = function (st, pt) { d.setFont("A", st); d.setFontSize(pt) };
+  var need = function (h) { if (y + h > 280) { d.addPage(); y = 20 } };
+  var wiersz = function (lab, val) {
+    if (val == null || val === "") return; f("normal", 10); var lines = d.splitTextToSize(pzTxt(val), P - L - LW); f("bold", 9.5); var ll = d.splitTextToSize(pzTxt(lab), LW - 3);
+    var h = Math.max(lines.length, ll.length) * 4.6 + 3; need(h);
+    f("bold", 9.5); d.text(ll, L, y); f("normal", 10); d.text(lines, L + LW, y); y += h - 1.2; d.setDrawColor(210); d.line(L, y - 2.6, P, y - 2.6); y += 1.2;
+  };
+  f("bold", 14); d.text(d.splitTextToSize(pzTxt(T.tyt), P - L), 105, y, { align: "center" }); y += T.tyt.length > 40 ? 13 : 8;
+  f("bold", 13); d.text("nr " + p.nr, 105, y, { align: "center" }); y += 6; f("normal", 10); d.text("z dnia " + pl(p.data), 105, y, { align: "center" }); y += 10;
+  var r = rowByUid(p.aw); if (r) wiersz("Dotyczy awizacji", [r.temat, r.wys_d ? "zgłoszonej " + pl(r.wys_d) : ""].filter(Boolean).join(", "));
+  wiersz("Okres ważności", (p.od ? "od " + pl(p.od) : "") + (p.do ? " do " + pl(p.do) : "") + (p.godz ? ", godz. " + p.godz : ""));
+  T.pola.forEach(function (c) {
+    if (["data", "od", "do", "godz", "wyst", "wyst_st", "kier", "kier_tel"].indexOf(c.k) >= 0) return;
+    if (c.t === "chips") { var sel = p[c.k] || []; if (!sel.length) return; wiersz(c.h, c.o.map(function (o) { return (sel.indexOf(o) >= 0 ? "[X] " : "[   ] ") + o }).join("\n")); return }
+    wiersz(c.h, p[c.k]);
+    if (c.k === "osoby") wiersz("Kierownik prac", [p.kier, p.kier_tel ? "tel. " + p.kier_tel : ""].filter(Boolean).join(", "));
+  });
+  need(62); y += 10; f("normal", 9);
+  var kol = [[L, "Wystawiający", [p.wyst, p.wyst_st].filter(Boolean).join(", ")], [L + 60, "Przyjmujący - kierownik prac", p.kier || ""], [L + 120, "Data i godzina przekazania", ""]];
+  kol.forEach(function (k) { d.setDrawColor(120); d.line(k[0], y + 12, k[0] + 54, y + 12); f("bold", 8.5); d.text(k[1], k[0], y + 16); f("normal", 8.5); if (k[2]) d.text(d.splitTextToSize(pzTxt(k[2]), 54), k[0], y + 20) });
+  y += 32; f("bold", 10.5); d.text(p.typ === "ppoz" ? "Zakończenie prac i kontrola miejsca" : "Zamknięcie pozwolenia", L, y); y += 5; f("normal", 9.5);
+  d.text(d.splitTextToSize(p.typ === "ppoz" ? "Prace zakończono, miejsce prac i otoczenie sprawdzono - nie stwierdzono zarzewia ognia. Czujki SAP przywrócono do pracy." : "Prace zakończono, miejsce pracy sprawdzone i uporządkowane, zabezpieczenia usunięte.", P - L), L, y); y += 12;
+  [[L, "Data i godzina"], [L + 60, "Podpis wykonawcy"], [L + 120, "Podpis wystawiającego"]].forEach(function (k) { d.line(k[0], y + 8, k[0] + 54, y + 8); f("bold", 8.5); d.text(k[1], k[0], y + 12) });
+  var n = d.getNumberOfPages(); for (var i = 1; i <= n; i++) { d.setPage(i); f("normal", 8); d.setTextColor(120); d.text(pzTxt(T.plik) + " nr " + p.nr + (n > 1 ? " - strona " + i + "/" + n : ""), 105, 290, { align: "center" }); d.setTextColor(0) }
+  return d;
+}
+function pzPdf(p) {
+  var t = p.typ, m = $("pzm_" + t); if (m) m.textContent = "Tworzę PDF…";
+  ladujPdf().then(function () {
+    var d = pzRysuj(p), fn = PT[t].plik + " " + p.nr.replace(/\//g, "-") + ".pdf"; d.save(fn); p.pdf = dzis(); save();
+    if (pzGot[t]) { pzLista(t); if (m) m.textContent = "Pobrano " + fn + "." } if (!$("tze").hidden) render(); else $("sv").textContent = "Pobrano " + fn + ".";
+  }).catch(function () { if (m) m.textContent = "Nie udało się utworzyć PDF – przy pierwszym użyciu potrzebny jest internet." });
+}
+/* --- Excel: arkusze pozwoleń --- */
+var PXS = { poz: "Pozwolenia na prace", ppoz: "Prace pożarowe" };
+function pzXlsxEksport(X, wb) {
+  ["poz", "ppoz"].forEach(function (t) {
+    var T = PT[t], L = S.pz.filter(function (p) { return p.typ === t }); if (!L.length) return;
+    var aoa = [["Nr"].concat(T.pola.map(function (c) { return c.h }), ["Awizacja Lp.", "PDF wygenerowano", "ID awizacji", "ID"])].concat(L.map(function (p) {
+      var r = rowByUid(p.aw); return [p.nr].concat(T.pola.map(function (c) { var v = p[c.k]; return c.t === "date" ? toDate(v) : c.t === "chips" ? (v || []).join("; ") || null : v || null }), [r ? S.rows.indexOf(r) + 1 : null, toDate(p.pdf), p.aw || null, p.uid]) }));
+    var ws = X.utils.aoa_to_sheet(aoa, { cellDates: true }); ws["!cols"] = aoa[0].map(function (h, i) { return { wch: i === 0 ? 12 : /zakres|zagro|zabezp|osoby|uwagi/i.test(h) ? 40 : 18 } });
+    X.utils.book_append_sheet(wb, ws, PXS[t]);
+  });
+}
+function pzXlsxImport(X, wb) {
+  var out = [];
+  ["poz", "ppoz"].forEach(function (t) {
+    var T = PT[t], sn = wb.SheetNames.filter(function (n) { return norm(n) === norm(PXS[t]) })[0]; if (!sn) return;
+    var aoa = X.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: null, raw: true }), hd = (aoa[0] || []).map(norm);
+    var ix = function (h) { return hd.indexOf(norm(h)) };
+    aoa.slice(1).forEach(function (a) {
+      if (!a) return; var nr = String(a[ix("Nr")] || "").trim(), m = /^(\d+)\/(\d{2})\/(\d{4})$/.exec(nr); if (!m) return;
+      var p = { typ: t, nr: nr, n: +m[1], ym: m[3] + "-" + m[2], uid: String(a[ix("ID")] || nuid()), aw: String(a[ix("ID awizacji")] || "") };
+      if (!p.aw) delete p.aw; var pd = a[ix("PDF wygenerowano")]; if (pd) p.pdf = dIso(pd);
+      T.pola.forEach(function (c) { var j = ix(c.h); if (j < 0) return; var v = a[j]; if (v == null || v === "") return; if (c.t === "date") { v = dIso(v); if (v) p[c.k] = v } else if (c.t === "chips") p[c.k] = String(v).split(/;\s*/).filter(Boolean); else p[c.k] = String(v) });
+      out.push(p);
+    });
+  });
+  return out;
+}
 
 load(); wyczysc(); komuL(); render();
 }
