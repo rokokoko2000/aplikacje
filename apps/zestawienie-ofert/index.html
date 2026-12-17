@@ -189,7 +189,7 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 12:50</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 13:40</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="tr2">Lista dostawców ramowych</button><button type="button" data-t="tar">Archiwum</button><button type="button" data-t="td">Dane i ustawienia</button></nav>
 
 <div id="tz">
@@ -352,14 +352,14 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 </section>
 <section><h2>Do zestawienia ofert</h2><div class="g">
   <label>Zakres prac (krótko)<input id="o_zak"></label>
-  <label>Premia pracownicza (zł)<input id="o_prem" inputmode="decimal"></label>
-  <label title="Ceny dostawcy × ilość + premia pracownicza">Koszty z premią (zł)<input id="o_koszt" inputmode="decimal"></label>
+  <div><label for="o_prem">Premia pracownicza (zł)</label><div style="display:flex;gap:10px;align-items:center;margin-top:3px"><input id="o_prem" inputmode="decimal" style="flex:1;min-width:0;font-size:12px"><label style="flex-direction:row;align-items:center;gap:6px;color:var(--tx);font-size:13px;white-space:nowrap;cursor:pointer" title="Zaznaczone – premia dolicza się do kosztów. Przy wykonawcy Vinci domyślnie odznaczone."><input type="checkbox" id="o_premw" checked style="width:17px;height:17px;margin:0;padding:0;accent-color:var(--ac)">wlicz do kosztów</label></div></div>
+  <label title="Ceny dostawcy × ilość + premia pracownicza (gdy zaznaczone „wlicz do kosztów”)"><span id="o_kosztl">Koszty z premią (zł)</span><input id="o_koszt" inputmode="decimal"></label>
   <label>Marża<input id="o_marza" readonly tabindex="-1" style="font-weight:600"></label>
   <label>Klient<select id="o_kli"></select></label>
   <label>Wykonawca<select id="o_wyk"></select></label>
   <label>Zgłoszenie Singu<input id="o_singu"></label>
   <label>IDO/ODO<input id="o_ido"></label>
-</div><p class="note">Koszty = ceny dostawcy × ilość + premia pracownicza. Premia po zapisaniu trafia do zestawienia „Premia dla pracownika” (pod tym samym IDO/ODO). Wartość w zestawieniu = „Razem netto” z zakresu oferty. Gdy „Zakres prac” jest pusty, trafia tam pierwsza pozycja oferty.</p></section>
+</div><p class="note">Koszty = ceny dostawcy × ilość + premia pracownicza. Premię można wyłączyć z kosztów polem „wlicz do kosztów” – przy wykonawcy Vinci odznacza się samo. Premia po zapisaniu trafia do zestawienia „Premia dla pracownika” (pod tym samym IDO/ODO). Wartość w zestawieniu = „Razem netto” z zakresu oferty. Gdy „Zakres prac” jest pusty, trafia tam pierwsza pozycja oferty.</p></section>
 </div></div>
 <div class="fbar" id="fbar" hidden>
   <button type="button" id="o_pdf">Generuj PDF</button>
@@ -1465,8 +1465,13 @@ function pokazMarze(s) {
   el.style.color = m == null ? "" : m < 0.1 ? "var(--no)" : m >= 0.2 ? "var(--ok)" : "";
 }
 var premPrev = 0;
-function premia() { return num($("o_prem").value) || 0 }
-function kosztAuto() { if (kosztRecznie) return; var k = kosztDost(), p = premia(); if (k != null || p) $("o_koszt").value = f2(Math.round(((k || 0) + p) * 100) / 100); pokazMarze() }
+function vinci() { return norm($("o_wyk").value).indexOf("vinci") >= 0 }
+/* premia wliczana do kosztów – pole „wlicz do kosztów”; zmiana wykonawcy na Vinci odznacza je, na innego zaznacza */
+var vinciPrev = false;
+function premWyk() { var v = vinci(); if (v !== vinciPrev) $("o_premw").checked = !v; vinciPrev = v }
+function premia() { return !$("o_premw").checked ? 0 : num($("o_prem").value) || 0 }
+function kosztOpis() { $("o_kosztl").textContent = !$("o_premw").checked ? "Koszty bez premii (zł)" : "Koszty z premią (zł)" }
+function kosztAuto() { if (kosztRecznie) return; var k = kosztDost(), p = premia(); if (k != null || p || premPrev) $("o_koszt").value = k == null && !p ? "" : f2(Math.round(((k || 0) + p) * 100) / 100); pokazMarze() }
 function premZmiana() { /* premia zmienia koszty o różnicę, także gdy koszty wpisano ręcznie */
   var p = premia(); if (p === premPrev) return;
   if (kosztRecznie) { var k = num($("o_koszt").value) || 0; $("o_koszt").value = f2(Math.round((k - premPrev + p) * 100) / 100) } else kosztAuto();
@@ -1477,13 +1482,13 @@ function sumuj() {
   Array.prototype.forEach.call($("o_poz").rows, function (tr, i) { var p = getPoz()[i], w = (p.q || 0) * (p.c || 0); s += w; tr.querySelector(".v").textContent = fmt(w) });
   $("o_suma").textContent = fmt(s) + " zł"; s = Math.round(s * 100) / 100; pokazMarze(s); return s;
 }
-function getForm() { var o = {}; POLA.forEach(function (k) { o[k] = $("o_" + k).value }); o.poz = getPoz(); o.nrRecznie = nrRecznie; o.kosztRecznie = kosztRecznie; return o }
+function getForm() { var o = {}; POLA.forEach(function (k) { o[k] = $("o_" + k).value }); o.poz = getPoz(); o.nrRecznie = nrRecznie; o.kosztRecznie = kosztRecznie; o.premK = premPrev; o.premW = $("o_premw").checked; return o }
 function putForm(o) {
   POLA.forEach(function (k) { if (k !== "kli" && k !== "wyk") $("o_" + k).value = o[k] == null ? "" : o[k] });
   var sel = function (id, l, v) { var a = S[l].slice(); if (v && a.indexOf(v) < 0) a.push(v); $(id).innerHTML = '<option value=""></option>' + a.map(function (x) { return "<option" + (x === v ? " selected" : "") + ">" + esc(x) + "</option>" }).join("") };
   sel("o_kli", "klienci", o.kli); sel("o_wyk", "wykonawcy", o.wyk);
   var p = o.poz && o.poz.length ? o.poz : [null];
-  $("o_poz").innerHTML = ""; p.forEach(function (x) { $("o_poz").insertAdjacentHTML("beforeend", pozRow(x)) }); nrRecznie = !!o.nrRecznie; kosztRecznie = o.kosztRecznie != null ? !!o.kosztRecznie : !!(o.koszt && kosztDost() == null); premPrev = num(o.prem) || 0; sumuj();
+  $("o_poz").innerHTML = ""; p.forEach(function (x) { $("o_poz").insertAdjacentHTML("beforeend", pozRow(x)) }); nrRecznie = !!o.nrRecznie; kosztRecznie = o.kosztRecznie != null ? !!o.kosztRecznie : !!(o.koszt && kosztDost() == null); premPrev = o.premK != null ? o.premK : num(o.prem) || 0; vinciPrev = vinci(); $("o_premw").checked = o.premW != null ? !!o.premW : !vinciPrev; kosztOpis(); sumuj();
 }
 function odbiorcy() {
   var seen = {}, l = [];
@@ -1508,6 +1513,11 @@ function openForm(r) {
   odbiorcy();
   $("fot").textContent = r ? "Oferta " + (r.nr || "") : "Nowa oferta";
   $("fmsg").textContent = d ? "Przywrócono niedokończoną ofertę." : "";
+  /* oferta Vinci zapisana wcześniej z premią w kosztach */
+  if (vinci() && premPrev && !$("o_premw").checked) {
+    if (kosztRecznie) { premPrev = 0; $("fmsg").textContent = "Wykonawcą jest Vinci, a koszty wpisano ręcznie – sprawdź, czy nie zawierają premii." }
+    else { premZmiana(); $("fmsg").textContent = "Wykonawcą jest Vinci – odjęto premię od kosztów. Zapisz ofertę, aby poprawić zestawienie." }
+  }
   $("fo").hidden = false; $("fbar").hidden = false; $("fo").scrollTop = 0; document.body.style.overflow = "hidden";
 }
 function closeForm() { $("fo").hidden = true; $("fbar").hidden = true; document.body.style.overflow = ""; fRow = null }
@@ -1518,6 +1528,8 @@ $("fo").addEventListener("input", function (e) {
   if (t.id === "o_nr") nrRecznie = !!t.value.trim();
   if (t.id === "o_data" && !nrRecznie) $("o_nr").value = nextNr(t.value, fRow);
   if (t.id === "o_koszt") { kosztRecznie = !!t.value.trim(); if (!kosztRecznie) kosztAuto(); pokazMarze() }
+  if (t.id === "o_wyk") premWyk();
+  if (t.id === "o_wyk" || t.id === "o_premw") { kosztOpis(); premZmiana() }
   if (t.id === "o_prem") premZmiana();
   if (t.dataset.p === "d" || t.dataset.p === "n") przelicz(t.closest("tr"));
   if (t.dataset.p) { sumuj(); kosztAuto() }
