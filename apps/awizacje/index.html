@@ -29,8 +29,10 @@ button.s{background:transparent;color:var(--no);border:1px solid var(--bd);paddi
 .flt button[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}
 #sv{font-size:13px;color:var(--mu)}
 .note{font-size:12px;color:var(--mu);margin:8px 0 0}
-.tw{overflow:auto;max-height:calc(100vh - 230px);min-height:200px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
-table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100%}
+.tw{width:fit-content;max-width:100%;overflow:auto;max-height:calc(100vh - 230px);min-height:200px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+table.z{border-collapse:separate;border-spacing:0;font-size:13.5px}
+/* kolumny dopasowane do treści */#pzl_poz,#pzl_ppoz,#aw{min-height:0}
+.z td input:not([type=checkbox]):not([type=date]){field-sizing:content}.z td textarea{max-width:460px}.tw .empty{min-width:min(600px,90vw)}
 .z th,.z td{border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:0;vertical-align:middle;background:var(--card)}
 .z thead th{position:sticky;top:0;z-index:2;background:var(--hd);font-weight:600;font-size:12px;line-height:1.25;padding:6px 5px;text-align:left;white-space:normal;vertical-align:bottom;cursor:pointer;user-select:none}
 .z thead th.ck{text-align:center}.z thead th .ar{color:var(--ac);font-size:10px;margin-left:3px}
@@ -64,7 +66,7 @@ section{background:var(--card);border:1px solid var(--bd);border-radius:10px;pad
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.chips[hidden]{display:none}
 .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--bd);border-radius:14px;padding:2px 10px 2px 6px;font-size:13px;color:var(--tx);cursor:pointer;background:var(--card);white-space:nowrap}.chip input{width:15px;height:15px;margin:0;accent-color:var(--ac)}
 .chip:has(input:checked){background:var(--hd);border-color:var(--ac)}
-table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.at td.hl{padding:4px 6px;min-width:300px}.at td.hl .chip{margin:2px 2px;padding:1px 8px 1px 5px;font-size:12px}.at th{cursor:default}
+table.at{width:auto}.at td{vertical-align:middle}.at td input{min-width:140px}.at td.hl{padding:4px 6px;min-width:300px}.at td.hl .chip{margin:2px 2px;padding:1px 8px 1px 5px;font-size:12px}.at th{cursor:default}
 .at input.badm{color:var(--no)}
 .z.at td.hl .chip input{width:14px;min-width:0;height:14px;padding:0;margin:0;flex:none}
 .pola{display:flex;flex-wrap:wrap;gap:6px}.pola button{height:25px;padding:0 8px;font-size:12.5px}
@@ -855,9 +857,10 @@ function pzOf(r, t) { if (!r || !r.uid) return null; for (var i = 0; i < S.pz.le
 function hasPoz(r) { return !!(pzOf(r, "poz") || r.poz) }
 function pzKlucz(r, t) { var p = pzOf(r, t); return p ? p.ym + "-" + ("000" + p.n).slice(-4) : (t === "poz" && r.poz ? "0" : "") }
 function pzNast(t, data) { var ym = (data || dzis()).slice(0, 7), n = 0; S.pz.forEach(function (p) { if (p.typ === t && p.ym === ym && p.n > n) n = p.n }); n++; return { n: n, ym: ym, nr: (n < 10 ? "0" + n : "" + n) + "/" + ym.slice(5, 7) + "/" + ym.slice(0, 4) } }
+function pzKat(p) { return window.FolderPDF ? FolderPDF.ikona([[p.typ === "poz" ? "Pozwolenia na prace" : "Prace pożarowe"].concat(FolderPDF.miesiac(p.data))]) : "" }
 function pzKom(r, t) {
   var p = pzOf(r, t), T = PT[t], wym = t === "ppoz" && !p && pzPozarowe(pzOf(r, "poz"));
-  return '<td class="pzc"><div class="pzb"><button type="button" class="o' + (p ? " on" : "") + '" data-pz="' + t + '" title="' + (p ? "Otwórz " + T.nazwa + " " + esc(p.nr) : "Wystaw " + T.nazwa) + '">' + T.btn + "</button>" + (p && p.pdf ? '<button type="button" class="doc" data-pzpdf="' + t + '" title="PDF wygenerowany ' + pl(p.pdf) + ' – kliknij, aby pobrać ponownie">' + DOC + "</button>" : "") + "</div>" + (p ? '<span class="pzn">' + esc(p.nr) + "</span>" : t === "poz" && r.poz ? '<span class="pzn mu" title="Zaznaczone wcześniej, bez formularza pozwolenia">✓ wydane</span>' : wym ? '<span class="pzn" style="color:var(--no)" title="Pozwolenie obejmuje prace pożarowo niebezpieczne">wymagany</span>' : "") + "</td>";
+  return '<td class="pzc"><div class="pzb"><button type="button" class="o' + (p ? " on" : "") + '" data-pz="' + t + '" title="' + (p ? "Otwórz " + T.nazwa + " " + esc(p.nr) : "Wystaw " + T.nazwa) + '">' + T.btn + "</button>" + (p && p.pdf ? '<button type="button" class="doc" data-pzpdf="' + t + '" title="PDF wygenerowany ' + pl(p.pdf) + ' – kliknij, aby pobrać ponownie">' + DOC + "</button>" + pzKat(p) : "") + "</div>" + (p ? '<span class="pzn">' + esc(p.nr) + "</span>" : t === "poz" && r.poz ? '<span class="pzn mu" title="Zaznaczone wcześniej, bez formularza pozwolenia">✓ wydane</span>' : wym ? '<span class="pzn" style="color:var(--no)" title="Pozwolenie obejmuje prace pożarowo niebezpieczne">wymagany</span>' : "") + "</td>";
 }
 function pzId(t, k) { return "pz_" + t + "_" + k }
 /* prace pożarowe w pozwoleniu wymagają protokołu zabezpieczenia ppoż. (2.1f) */
@@ -983,7 +986,7 @@ function pzLista(t) {
     var r = rowByUid(p.aw);
     return '<tr data-u="' + esc(p.uid) + '">' + tx(p.nr, "nr") + tx(pl(p.data)) + tx(zakresDat(p.od, p.do) + (p.godz ? "\n" + p.godz : "")) + tx(p.firma) + tx(t === "poz" ? [p.bud, p.miejsce].filter(Boolean).join(", ") : p.miejsce) + tx((p.zakres || "").slice(0, 160)) +
       '<td class="tx">' + (r ? '<button type="button" class="o" data-a style="height:25px;padding:0 8px;font-size:12.5px" title="Otwórz awizację">Lp. ' + (S.rows.indexOf(r) + 1) + "</button>" : '<span class="note" style="margin:0">—</span>') + "</td>" +
-      '<td class="pzc">' + (p.pdf ? '<div class="pzb"><button type="button" class="doc" data-p title="Pobierz PDF ponownie">' + DOC + '</button></div><span class="pzn mu">' + pl(p.pdf) + "</span>" : '<div class="pzb"><button type="button" class="o" data-p>PDF</button></div>') + "</td>" +
+      '<td class="pzc">' + (p.pdf ? '<div class="pzb"><button type="button" class="doc" data-p title="Pobierz PDF ponownie">' + DOC + '</button>' + pzKat(p) + '</div><span class="pzn mu">' + pl(p.pdf) + "</span>" : '<div class="pzb"><button type="button" class="o" data-p>PDF</button></div>') + "</td>" +
       '<td class="ed"><button class="o" type="button" data-e>Edytuj</button></td><td class="del"><button class="s" type="button" data-d title="Usuń">✕</button></td></tr>';
   }).join("") + "</tbody></table>";
   if (!L.length) h += '<div class="empty">' + (q ? "Nic nie pasuje do wyszukiwania." : "Brak wystawionych dokumentów.") + "</div>";

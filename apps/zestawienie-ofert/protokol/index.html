@@ -40,7 +40,7 @@ button:disabled{opacity:.6;cursor:default}
 #ordinfo .ok{color:var(--ok)}#ordinfo .no{color:var(--no)}
 details{margin-top:8px;font-size:12px}details pre{white-space:pre-wrap;max-height:220px;overflow:auto;background:var(--bg);padding:8px;border-radius:6px}
 #sv{font-size:13px;color:var(--mu)}
-.hist{width:100%;border-collapse:collapse;font-size:13px}.hist td,.hist th{padding:5px 4px;border-bottom:1px solid var(--bd);text-align:left}.hist th{color:var(--mu);font-weight:600}
+.hist{width:auto;max-width:100%;border-collapse:collapse;font-size:13px}.hist td,.hist th{padding:5px 10px 5px 4px;border-bottom:1px solid var(--bd);text-align:left}.hist th{color:var(--mu);font-weight:600}
 .hist td{vertical-align:middle}.hist td:last-child{white-space:nowrap;text-align:right;width:1%}.hist td:last-child button{display:inline-flex;align-items:center;justify-content:center;height:26px;min-width:78px;padding:0 10px;margin:0 0 0 6px;font-size:13px;line-height:1;vertical-align:middle;box-sizing:border-box}@media(max-width:760px){.hist td:last-child button{display:flex;margin:3px 0 3px auto}}
 .hist tr.hl td{background:var(--hl)}.hist tr[data-hi]{cursor:pointer}.hist tr.sel td{background:#ffe6c4}.hist tr.sel td:first-child{box-shadow:inset 3px 0 0 #f08a24}@media(prefers-color-scheme:dark){.hist tr.sel td{background:#55391a}}
 .pvw{position:sticky;top:10px}
@@ -441,12 +441,14 @@ $("file").onchange = function () { loadOrder(this.files[0]); this.value = "" };
 drop.addEventListener("drop", function (e) { loadOrder(e.dataTransfer.files[0]) });
 
 /* ===== Lista zapisanych ===== */
+/* nr zlecenia z listy zamówień, gdy w protokole jest tylko nr zamówienia */
+function zdZam(z) { try { return (z && parent !== window && parent.zdDlaZam) ? parent.zdDlaZam(z) : "" } catch (e) { return "" } }
 function renderHist() {
   var L = list(), q = ($("q").value || "").toLowerCase().trim();
   if (!L.length) { $("hist").innerHTML = '<p class="note">Brak zapisanych protokołów. Protokół trafia tutaj po kliknięciu „Pobierz PDF” albo „Zapisz na liście”.</p>'; return }
   var rows = L.map(function (p, i) { return { p: p, i: i } }).filter(function (r) { var p = r.p; return !q || [p.wn, p.wsn, p.wsnip, p.zam, p.zd, p.nr, p.obiekt].join(" ").toLowerCase().indexOf(q) >= 0 });
   $("hist").innerHTML = '<table class="hist"><tr><th>Wykonawca</th><th>Nr zamówienia</th><th>Nr zlecenia dodatkowego</th><th>Nr protokołu</th><th>Data</th><th>Obiekt</th><th></th></tr>' +
-    rows.map(function (r) { var p = r.p, sl = false; try { sl = parent !== window && parent.oSelProt && parent.oSelProt(p) } catch (e) { } return '<tr data-hi="' + r.i + '" class="' + (HL && p.zam && p.zam.replace(/\s+/g, "").toUpperCase() === HL ? "hl" : "") + (sl ? " sel" : "") + '">' + "<td>" + (p.wsn ? esc(p.wsn) + (p.wn ? '<br><span class="note">' + esc(p.wn) + "</span>" : "") : esc(p.wn)) + "</td><td>" + esc(p.zam) + "</td><td>" + esc(p.zd) + "</td><td>" + esc(p.nr) + "</td><td>" + esc(fd(p.data)) + "</td><td>" + esc(p.obiekt) + '</td><td><button class="o" data-o="' + r.i + '">Otwórz</button> <button class="s" data-d="' + r.i + '">Usuń</button></td></tr>' }).join("") + "</table>" +
+    rows.map(function (r) { var p = r.p, sl = false; try { sl = parent !== window && parent.oSelProt && parent.oSelProt(p) } catch (e) { } return '<tr data-hi="' + r.i + '" class="' + (HL && p.zam && p.zam.replace(/\s+/g, "").toUpperCase() === HL ? "hl" : "") + (sl ? " sel" : "") + '">' + "<td>" + (p.wsn ? esc(p.wsn) + (p.wn ? '<br><span class="note">' + esc(p.wn) + "</span>" : "") : esc(p.wn)) + "</td><td>" + esc(p.zam) + "</td><td>" + esc(p.zd) + "</td><td>" + esc(p.nr) + "</td><td>" + esc(fd(p.data)) + "</td><td>" + esc(p.obiekt) + '</td><td>' + (window.FolderPDF ? FolderPDF.ikona([FolderPDF.idoKat(p.zd || zdZam(p.zam)), p.zd || zdZam(p.zam) ? null : ["Protokoły bez IDO-ODO"].concat(FolderPDF.miesiac(p.data))]) : "") + '<button class="o" data-o="' + r.i + '">Otwórz</button> <button class="s" data-d="' + r.i + '">Usuń</button></td></tr>' }).join("") + "</table>" +
     (rows.length ? "" : '<p class="note">Nic nie pasuje do wyszukiwania.</p>');
 }
 $("q").addEventListener("input", renderHist);

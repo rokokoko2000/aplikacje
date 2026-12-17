@@ -39,8 +39,10 @@ button.s{background:transparent;color:var(--no);border:1px solid var(--bd);paddi
 #fbez[aria-pressed="true"],#fbof[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}
 .z td.wcd{font-style:italic}
 .sg{display:flex;align-items:center}.sg input{min-width:0}.sg .lk{flex:none;color:var(--ac);text-decoration:none;font-weight:700;padding:4px 8px;border-radius:6px}.sg .lk:hover{background:var(--hd)}
-.tw{overflow:auto;max-height:calc(100vh - 300px);min-height:180px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
-table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100%}
+.tw{width:fit-content;max-width:100%;overflow:auto;max-height:calc(100vh - 300px);min-height:180px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+table.z{border-collapse:separate;border-spacing:0;font-size:13.5px}
+/* kolumny dopasowane do treści */
+.z td input:not([type=checkbox]),.z td select{field-sizing:content}.z td select{height:31px}.z td textarea{max-width:460px}.tw .empty{min-width:min(600px,90vw)}
 .z th,.z td{border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:0;vertical-align:middle;background:var(--card)}
 .z thead th{position:sticky;top:0;z-index:2;background:var(--hd);font-weight:600;font-size:12.5px;padding:7px 6px;text-align:left;white-space:nowrap;cursor:pointer;user-select:none}
 .z thead th.ck{text-align:center;white-space:normal;line-height:1.15;min-width:64px}
@@ -48,7 +50,7 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100
 .z tfoot td{position:sticky;bottom:0;z-index:2;background:var(--ft);font-weight:700;padding:7px 6px;white-space:nowrap}
 /* zablokowane kolumny: LP, nr oferty, Data oferty, Zakres prac */
 .z .c0,.z .c1,.z .c2,.z .c3{position:sticky;z-index:1}.z .c0{left:0;width:44px;min-width:44px}.z .c1{left:var(--l1,44px)}.z .c2{left:var(--l2,194px)}.z .c3{left:var(--l3,290px);box-shadow:2px 0 0 var(--bd)}
-.z td.c3,.z th.c3{width:300px;min-width:300px;max-width:300px}
+.z td.c3,.z th.c3{min-width:240px}
 .z thead .c0,.z thead .c1,.z thead .c2,.z thead .c3,.z tfoot .c0,.z tfoot .c1,.z tfoot .c2,.z tfoot .c3{z-index:3}
 .z td input,.z td select,.z td textarea{border:0;border-radius:0;background:transparent;width:100%;padding:6px;font-size:13.5px}
 .z td input:focus,.z td select:focus,.z td textarea:focus{outline:2px solid var(--ac);outline-offset:-2px;background:var(--bg)}
@@ -76,12 +78,12 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100
 @media(prefers-color-scheme:dark){.z td.pf.fv,.z tbody tr:hover td.pf.fv{background:#1e4a2a}.z td.pf.pwf,.z tbody tr:hover td.pf.pwf{background:#5a3f12}}
 .z tbody tr:hover td{background:var(--bg)}
 .z td.del{padding:0 6px}
-.z .w-nr{min-width:150px}.z .w-zak{min-width:300px}.z .w-num{min-width:118px}.z .w-txt{min-width:110px}.z .w-ido{min-width:200px}.z .w-sel{min-width:130px}
+.z .w-nr{min-width:136px}.z .w-num{min-width:84px}.z .w-txt{min-width:88px}.z .w-ido{min-width:120px}.z .w-sel{min-width:90px}
 /* ekrany do ok. 2400 px (np. Full HD): węższe kolumny, żeby całe zestawienie zmieściło się bez przewijania w bok */
 @media(min-width:1100px) and (max-width:2399px){
+  table.zt td.zop{min-width:200px}.zt td.kon{white-space:normal!important;min-width:150px!important}table.zt td.zpr .o{padding:4px 8px;font-size:12.5px}
   #tw .c0{width:34px;min-width:34px}#tw td.c0{padding:6px 4px}
-  #tw .w-nr{min-width:136px}#tw .w-num{min-width:92px}#tw .w-txt{min-width:88px}#tw .w-ido{min-width:170px}#tw .w-sel{min-width:112px}
-  #tw td.c3,#tw th.c3{width:240px;min-width:240px;max-width:240px}
+  #tw td.c3,#tw th.c3{min-width:210px}
   #tw td input:not([type=checkbox]),#tw td select,#tw td textarea{padding:6px 4px;font-size:13px}#tw td.ro{padding:6px 4px;font-size:13px}
   #tw .sg .lk{padding:4px 5px}
   #tw thead th{padding:6px 4px;font-size:12px;white-space:normal;line-height:1.2}#tw thead th.ck{min-width:56px;font-size:11.5px;padding:6px 2px}
@@ -106,7 +108,7 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100
 @media(max-width:900px){.rlay{grid-template-columns:minmax(0,1fr)}}
 .rpan{position:sticky;top:10px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;max-height:calc(100vh - 20px);overflow:auto}
 .rpan h2{margin:0 0 4px}.rpan dl{margin:0}.rpan dt{font-size:12px;color:var(--mu);margin-top:10px}.rpan dd{margin:2px 0 0;white-space:pre-line;overflow-wrap:anywhere;font-size:14px}.rpan a{color:var(--ac)}
-table.rl{width:100%}.rl th{cursor:default}.rl td{padding:7px 8px;vertical-align:top}.rl td.tx{color:var(--tx)}.rl tr{cursor:pointer}
+table.rl{width:auto}.rl th{cursor:default}.rl td{padding:7px 8px;vertical-align:top}.rl td.tx{color:var(--tx)}.rl tr{cursor:pointer}
 .rl tbody tr:hover td,.rl tbody tr.pin td{background:#d9e8ff}
 @media(prefers-color-scheme:dark){.rl tbody tr:hover td,.rl tbody tr.pin td{background:#1f3557}}
 .rl tbody tr.pin td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
@@ -130,7 +132,7 @@ table.rl{width:100%}.rl th{cursor:default}.rl td{padding:7px 8px;vertical-align:
 .hb{display:grid;grid-template-columns:120px 1fr 34px 90px;gap:8px;align-items:center;font-size:13px;padding:4px 0}
 .hb div{background:var(--bg);border-radius:4px;height:14px}.hb i{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
 .hb b{text-align:right}.hb small{color:var(--mu);text-align:right}
-table.st{width:100%}.st th{position:static;cursor:default}.st td{padding:6px;white-space:nowrap}.st td.n{text-align:right}.st td.lo{color:var(--no)}.st td.hi{color:var(--ok)}
+table.st{width:auto}.st th{position:static;cursor:default}.st td{padding:6px;white-space:nowrap}.st td.n{text-align:right}.st td.lo{color:var(--no)}.st td.hi{color:var(--ok)}
 .st tfoot td{position:static}
 #ts section{overflow-x:auto}
 /* ===== Dane ===== */
@@ -139,7 +141,7 @@ table.st{width:100%}.st th{position:static;cursor:default}.st td{padding:6px;whi
 .kl{list-style:none;margin:0 0 12px;padding:0}.kw .df{flex-direction:column}.kw section:last-child .df{flex-direction:row}
 .kl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd)}
 .df{display:flex;gap:8px;max-width:640px}.df input{flex:1}.mt{margin-top:10px}
-table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:600;white-space:nowrap}
+table.wt{width:auto}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:600;white-space:nowrap}
 .wt td input{min-width:80px}.wt td.f-pelna input,.wt td.f-adres input{min-width:120px}.wt td.f-mail input{min-width:200px}.wt input:not(:focus)::placeholder{color:transparent}.wt th.kh{display:grid;grid-template-columns:minmax(110px,1fr) 104px minmax(140px,1.3fr) 28px;gap:4px}
 .wt td.kt{padding:2px 4px;min-width:400px;width:36%}.wt .kr{display:grid;grid-template-columns:minmax(110px,1fr) 104px minmax(140px,1.3fr) 28px;gap:4px;align-items:center;border-bottom:1px dashed var(--bd)}
 .wt .kr input{min-width:0}.wt .kr .s{padding:2px 6px}.wt .kadd{font-size:12px;padding:3px 8px;margin:4px 0}
@@ -174,12 +176,13 @@ table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 @media(prefers-color-scheme:dark){.z tbody tr.sel>td:not(.diff):not(.wc):not(.pwfc),.z tbody tr.sel:hover>td:not(.diff):not(.wc):not(.pwfc){background:#55391a!important}}
 </style>
 <script src="../../lib/folder-pdf.js"></script>
+<script src="../../lib/podpis-pdf.js"></script>
 </head>
 <body>
 <main>
 <a class="back" href="../../">← Moje aplikacje</a><span data-folder-pdf></span>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 10:00</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 10:30</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="td">Klienci i wykonawcy</button><button type="button" data-t="tr2">Lista dostawców ramowych</button></nav>
 
 <div id="tz">
@@ -386,20 +389,25 @@ function load() {
   var o = null; try { o = JSON.parse(localStorage.getItem(KEY) || "null") } catch (e) { }
   if (!o && SEED) o = { rows: SEED.rows, premia: SEED.premia, klienci: SEED.klienci, wykonawcy: SEED.wykonawcy };
   if (o && !o.premia && SEED && !o.premiaOk) o.premia = SEED.premia;
-  if (o) { S.rows = o.rows || []; S.premia = o.premia || []; S.klienci = o.klienci || []; S.wykonawcy = o.wykonawcy || []; S.wykDane = o.wykDane || {}; migrujKontakty(); S.webcon = o.webcon || null; S.zam = o.zam || null; S.ramowe = o.ramowe || null }
+  if (o) { S.rows = o.rows || []; S.premia = o.premia || []; S.klienci = o.klienci || []; S.wykonawcy = o.wykonawcy || []; S.wykDane = o.wykDane || {}; migrujKontakty(); S.webcon = o.webcon || null; S.zam = o.zam || null; S.pw = o.pw || []; S.ramowe = o.ramowe || null }
   if (S.webcon) { S.webcon.map = {}; S.webcon.rows.forEach(function (w) { S.webcon.map[idoKey(w.s)] = w }) }
   S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++ }); S.premia.forEach(function (r) { r.id = S.seq++ });
 }
 var svT = null;
 function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id") c[k] = r[k]; return c }), premia: S.premia.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), premiaOk: 1, webcon: S.webcon ? { t: S.webcon.t, rows: S.webcon.rows.map(function (w) { var c = {}; for (var k in w) if (k !== "_i" && k !== "zak") c[k] = w[k]; return c }) } : null, zam: S.zam, ramowe: S.ramowe, klienci: S.klienci, wykonawcy: S.wykonawcy, wykDane: S.wykDane }));
+    localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id") c[k] = r[k]; return c }), premia: S.premia.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), premiaOk: 1, webcon: S.webcon ? { t: S.webcon.t, rows: S.webcon.rows.map(function (w) { var c = {}; for (var k in w) if (k !== "_i" && k !== "zak") c[k] = w[k]; return c }) } : null, zam: S.zam, pw: S.pw || [], ramowe: S.ramowe, klienci: S.klienci, wykonawcy: S.wykonawcy, wykDane: S.wykDane }));
     $("sv").textContent = "Zapisano ✓";
   } catch (e) { $("sv").textContent = "Nie udało się zapisać w przeglądarce – zrób eksport do Excela." }
   clearTimeout(svT); svT = setTimeout(function () { $("sv").textContent = "" }, 2500);
 }
 
 /* ===== Pomocnicze ===== */
+/* ikonka katalogu z dokumentami PDF (lib/folder-pdf.js) – pokazuje się, gdy katalog istnieje */
+function kIkona() { return window.FolderPDF ? FolderPDF.ikona([].slice.call(arguments)) : "" }
+function kIdo(ido) { return window.FolderPDF && ido ? FolderPDF.idoKat(ido) : null }
+function kOferty(r) { return kIkona(kIdo(r.ido), !r.ido && r.of && window.FolderPDF ? ["Oferty bez IDO-ODO"].concat(FolderPDF.miesiac(r.of.data)) : null) }
+function kZam(r) { return kIdo(r["Zlecenie - prace dodatkowe"]) || (window.FolderPDF ? ["Zamówienia bez IDO-ODO", { nr: FolderPDF.nazwa(zKey(r.Sygnatura)), opis: "" }] : null) }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
 function fmt(n) {
   if (n == null || n === "" || isNaN(n)) return "";
@@ -497,7 +505,7 @@ function render() {
     return '<th data-s="' + c.k + '"' + (cls ? ' class="' + cls + '"' : "") + ">" + esc(c.h) + (sortK === c.k ? '<span class="ar">' + (sortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>";
   }).join("") + "<th></th></tr></thead><tbody>";
   h += rows.map(function (r) {
-    return '<tr data-id="' + r.id + '"' + (r.id === newId || wcRej(r) ? ' class="' + (r.id === newId ? "new " : "") + (wcRej(r) ? "rej" : "") + '"' : "") + (wcRej(r) ? ' title="Odrzucone przez klienta (WEBCON)"' : "") + ">" + COLS.map(function (c) { return cell(r, c) }).join("") + '<td class="del" style="white-space:nowrap"><button class="o" type="button" data-of style="padding:3px 8px;font-size:13px">Oferta</button> <button class="s" type="button" data-del title="Usuń ofertę">✕</button></td></tr>';
+    return '<tr data-id="' + r.id + '"' + (r.id === newId || wcRej(r) ? ' class="' + (r.id === newId ? "new " : "") + (wcRej(r) ? "rej" : "") + '"' : "") + (wcRej(r) ? ' title="Odrzucone przez klienta (WEBCON)"' : "") + ">" + COLS.map(function (c) { return cell(r, c) }).join("") + '<td class="del" style="white-space:nowrap">' + kOferty(r) + '<button class="o" type="button" data-of style="padding:3px 8px;font-size:13px">Oferta</button> <button class="s" type="button" data-del title="Usuń ofertę">✕</button></td></tr>';
   }).join("");
   h += "</tbody><tfoot><tr></tr></tfoot></table>";
   if (!rows.length) h += '<div class="empty">' + (S.rows.length ? "Żadna oferta nie pasuje do filtrów." : "Brak ofert – kliknij „+ Nowa oferta” albo zaimportuj plik Excela.") + "</div>";
@@ -519,7 +527,7 @@ function totals(rows) {
     if (c.k === "marza") return '<td style="text-align:right" title="Marża z ofert, które mają wpisane koszty">' + pct(m) + "</td>";
     if (c.t === "ck") return '<td style="text-align:center" title="zaznaczone / wszystkie">' + rows.filter(function (r) { return r[c.k] }).length + "/" + rows.length + "</td>";
     return "<td" + cl + "></td>";
-  }).join("") + "<td></td>";
+  }).join("") + "<td></td>"; stick();
 }
 /* nr zgłoszenia Singu → link do zgłoszenia */
 var SINGU_URL = "https://eu.singufm.prologis.com/tickets/";
@@ -995,7 +1003,7 @@ function iRender() {
     sw += w.w || 0; sz += w.z || 0; var p = pfInfo(w.pf); if (p && p.k === "fv") nf++; if (p && p.k === "pwf") np++;
     var rej = norm(w.k) === "odrzuconeprzezklienta";
     return '<tr data-i="' + w._i + '"' + (rej ? ' class="rej"' : "") + ">" +
-      '<td class="ro tx" style="white-space:nowrap">' + esc(w.s) + "</td>" +
+      '<td class="ro tx" style="white-space:nowrap">' + esc(w.s) + " " + kIkona(kIdo(w.s)) + "</td>" +
       '<td class="ro tx" style="white-space:normal;min-width:240px">' + esc(w.zak) + "</td>" +
       '<td class="ro n tx">' + fmt(w.w) + "</td>" +
       '<td class="ro tx' + (uzup(w.k) ? " uzup" : "") + '">' + esc(w.k) + "</td>" +
@@ -1195,10 +1203,11 @@ function zRender() {
         var v = r[k], nk = norm(k);
         if (nk === "wartosc") return '<td class="ro n tx" style="white-space:nowrap">' + (v === "" || v == null ? "" : fmt(+v)) + "</td>";
         if (nk.indexOf("opis") === 0) return '<td class="ro tx zop">' + esc(String(v || "").trim()) + "</td>";
-        return '<td class="ro tx"' + (nk === "kontrahent" ? ' style="min-width:180px"' : ' style="white-space:nowrap"') + ">" + esc(v) + "</td>";
+        return '<td class="ro tx' + (nk === "kontrahent" ? ' kon" style="min-width:180px"' : '" style="white-space:nowrap"') + ">" + esc(v) + "</td>";
       }).join("") +
       '<td class="zpr"><button type="button" class="o" data-zp="' + esc(r.Sygnatura) + '"' + (typ === "no" ? " disabled" : "") + ">Protokół</button>" +
-      (pr.length ? '<button type="button" class="zdoc" data-zd="' + esc(r.Sygnatura) + '" title="Protokół ' + esc(pr.map(function (p) { return p.nr }).join(", ")) + ' – pokaż na liście protokołów">' + IKO.doc + "</button>" : "") + "</td></tr>";
+      (pr.length ? '<button type="button" class="zdoc" data-zd="' + esc(r.Sygnatura) + '" title="Protokół ' + esc(pr.map(function (p) { return p.nr }).join(", ")) + ' – pokaż na liście protokołów">' + IKO.doc + "</button>" : "") +
+      ' <button type="button" class="o" data-pw="' + esc(r.Sygnatura) + '"' + (typ === "no" ? " disabled" : "") + ' title="Wgraj, podpisz i zapisz protokół otrzymany od wykonawcy">Protokół wykonawcy' + (pwDo(r.Sygnatura).length ? " (" + pwDo(r.Sygnatura).length + ")" : "") + "</button> " + kIkona(kZam(r)) + "</td></tr>";
   }).join("");
   h += '</tbody><tfoot><tr><td colspan="2">Razem: ' + rows.length + "</td>" + C.map(function (k) { return norm(k) === "wartosc" ? '<td style="text-align:right;white-space:nowrap" title="bez anulowanych">' + fmt(sw) + " zł</td>" : "<td></td>" }).join("") + "<td>bez protokołu: " + nb + "</td></tr></tfoot></table>";
   if (!rows.length) h += '<div class="empty">Żadne zamówienie nie pasuje do filtrów.</div>';
@@ -1214,6 +1223,21 @@ $("zw").addEventListener("click", function (e) {
 });
 ["zq", "zk", "zr", "zp"].forEach(function (i) { $(i).addEventListener("input", zRender) });
 $("zwcb").onclick = function () { $("wcb").click() };
+/* ===== Protokoły otrzymane od wykonawców (wgrane i podpisane) ===== */
+window.zdDlaZam = function (z) { var r = (S.zam ? S.zam.rows : []).filter(function (x) { return zKey(x.Sygnatura) === zKey(z) })[0]; return (r && r["Zlecenie - prace dodatkowe"]) || "" };
+function pwDo(syg) { var k = zKey(syg); return (S.pw || []).filter(function (p) { return zKey(p.zam) === k }) }
+$("zw").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-pw]"); if (!b || b.disabled) return;
+  if (!window.PodpisPDF) { ask("Brak pliku biblioteki", "<p>Wgraj na stronę pliki z katalogu <b>lib</b>: folder-pdf.js, podpis-pdf.js i pdf-lib.min.js.</p>", [["OK"]]); return }
+  var r = S.zam.rows.filter(function (x) { return x.Sygnatura === b.dataset.pw })[0], ido = r["Zlecenie - prace dodatkowe"] || "", op = String(r["Opis szczegółowy [wiersze]"] || r.Kontrahent || "").trim();
+  var zl = ido ? FolderPDF.zlecenie(ido, "", zakresIdo(ido) || op) : { nr: FolderPDF.nazwa(zKey(r.Sygnatura)), opis: FolderPDF.nazwa(op).slice(0, 60).trim() };
+  PodpisPDF.otworz({
+    tytul: "Protokół wykonawcy – " + r.Sygnatura, opis: [r.Kontrahent, ido].filter(Boolean).join(" · "), katalogi: [ido ? "Zlecenia IDO-ODO" : "Zamówienia bez IDO-ODO", zl],
+    lista: function () { return pwDo(r.Sygnatura) },
+    dodaj: function (p) { p.zam = r.Sygnatura; S.pw = (S.pw || []).concat(p); save(); zRender() },
+    usun: function (p) { S.pw = S.pw.filter(function (x) { return x !== p }); save(); zRender() }
+  });
+});
 /* przejście do zakładki protokołu i wywołanie funkcji w jej oknie */
 function doProtokolu(cb) {
   var f = $("pfr"); document.querySelector('.tabs button[data-t="tf"]').click();
