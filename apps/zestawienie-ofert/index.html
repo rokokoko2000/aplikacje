@@ -83,12 +83,12 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px}
 @media(min-width:1100px) and (max-width:2399px){
   table.zt td.zop{min-width:200px}.zt td.kon{white-space:normal!important;min-width:150px!important}table.zt td.zpr .o{padding:4px 8px;font-size:12.5px}
   #tw .c0{width:34px;min-width:34px}#tw td.c0{padding:6px 4px}
-  #tw td.c3,#tw th.c3{min-width:160px}
+  #tw td.c3,#tw th.c3{min-width:156px}
   #tw td input:not([type=checkbox]),#tw td select,#tw td textarea{padding:6px 4px;font-size:13px}#tw td.ro{padding:6px 4px;font-size:13px}
   #tw .sg .lk{padding:4px 5px}
-  #tw thead th{padding:6px 4px;font-size:12px;white-space:normal;line-height:1.2}#tw thead th.ck{min-width:56px;font-size:11.5px;padding:6px 2px}
+  #tw thead th{padding:6px 4px;font-size:12px;white-space:normal;line-height:1.2}#tw thead th.ck{min-width:44px;font-size:11px;padding:6px 2px}
   #tw tfoot td{padding:7px 4px;font-size:12.5px}
-  #tw td.kr{white-space:normal;font-size:12px;min-width:106px;max-width:120px;line-height:1.25}#tw td.del{padding:0 4px}#tw td.del button{padding:3px 6px!important;font-size:12.5px}
+  #tw td.kr{white-space:normal;font-size:12px;min-width:106px;max-width:120px;line-height:1.25}#tw td.del{padding:0 4px}#tw td.del button{padding:3px 5px!important;font-size:12px!important}#tw td.del{word-spacing:-1px}main{padding-left:8px;padding-right:8px}
   #arw .z.zar td{padding:6px 4px;font-size:13px}#arw .z.zar td.zk{min-width:160px}#arw .z.zar td.del button{padding:3px 6px!important;font-size:12.5px}#arw thead th{white-space:normal;padding:6px 4px;font-size:12px;line-height:1.2}#arw thead th.ck{font-size:11.5px;padding:6px 2px;min-width:52px}#arw tfoot td{font-size:12.5px;white-space:nowrap}
 }
 #tw.nofr .c1,#tw.nofr .c2,#tw.nofr .c3{position:static;box-shadow:none}
@@ -172,6 +172,8 @@ table.wt{width:auto}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 .box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;max-width:460px;width:100%}
 .box h2{margin:0 0 8px}.box .bar{margin:14px 0 0;justify-content:flex-end}
 /* archiwum */
+.pfl{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu)}.pfl input,.pfl textarea{width:100%;font-size:14px;color:var(--tx)}.pfl input:invalid,.pfl input.zly{border-color:var(--no)}
+.z button.pfi,#tw td.del button.pfi,#arw .z.zar td.del button.pfi{background:transparent;border:0;padding:0 2px!important;height:auto;line-height:0;vertical-align:middle;cursor:pointer}
 button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px solid var(--bd);padding:3px 8px;font-size:13px}@media(prefers-color-scheme:dark){button.ark,.z td.del button.ark{color:#ffa14a}}
 .z.zar td{padding:6px}.z.zar td.zk{min-width:240px;white-space:pre-line}.z.zar td.del{white-space:nowrap;padding:4px 6px}
 /* zgłoszenie jest w pliku z Singu, a Akcep. SINGU nie jest zaznaczona */
@@ -189,7 +191,7 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 14:00</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 14:45</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="tr2">Lista dostawców ramowych</button><button type="button" data-t="tar">Archiwum</button><button type="button" data-t="td">Dane i ustawienia</button></nav>
 
 <div id="tz">
@@ -284,6 +286,14 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 
 <div id="td" hidden>
   <section><h2>Folder na PDF i podpis</h2><span data-folder-pdf></span><p class="note">PDF-y zapisują się w katalogach wybranego folderu, a podpis jest używany przy podpisywaniu dokumentów. Oba ustawienia są wspólne dla wszystkich aplikacji i zostają w tej przeglądarce.</p></section>
+  <section><h2>Prośba o wystawienie PF (mail)</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;max-width:980px">
+      <label class="pfl">Adresat<input id="pf_to" inputmode="email" placeholder="np. faktury@firma.pl"></label>
+      <label class="pfl">DW (opcjonalnie)<input id="pf_dw" inputmode="email" placeholder="kilka adresów oddziel średnikiem"></label>
+      <label class="pfl">Treść<textarea id="pf_tr" rows="2"></textarea></label>
+    </div>
+    <p class="note" id="pf_info">Używane przez przycisk „Wyślij PF” w „Zestawieniu ofert”. Temat: nr zgłoszenia Singu - IDO/ODO. Po otwarciu wiadomości przy ofercie i zleceniu IDO/ODO pojawia się koperta „PF”. Ustawienia zapisują się same w tej przeglądarce.</p>
+  </section>
   <div class="kw">
   <section><h2>Klienci</h2><ul id="lk" class="kl"></ul><form data-l="klienci" class="df"><input placeholder="Nowy klient" required><button>Dodaj</button></form></section>
   <section><h2>Wykonawcy</h2>
@@ -533,7 +543,7 @@ function render() {
     return '<th data-s="' + c.k + '"' + (cls ? ' class="' + cls + '"' : "") + ">" + esc(c.h) + (sortK === c.k ? '<span class="ar">' + (sortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>";
   }).join("") + "<th></th></tr></thead><tbody>";
   h += rows.map(function (r) {
-    return '<tr data-id="' + r.id + '"' + (r.id === newId || wcRej(r) ? ' class="' + (r.id === newId ? "new " : "") + (wcRej(r) ? "rej" : "") + '"' : "") + (wcRej(r) ? ' title="Odrzucone przez klienta (WEBCON)"' : "") + ">" + COLS.map(function (c) { return cell(r, c) }).join("") + '<td class="del" style="white-space:nowrap">' + kOferty(r) + '<button class="o" type="button" data-of style="padding:3px 8px;font-size:13px">Oferta</button> <button class="s" type="button" data-del title="Usuń ofertę">✕</button> <button class="ark" type="button" data-ar title="Przenieś ofertę do zakładki „Archiwum”">Archiwum</button></td></tr>';
+    return '<tr data-id="' + r.id + '"' + (r.id === newId || wcRej(r) ? ' class="' + (r.id === newId ? "new " : "") + (wcRej(r) ? "rej" : "") + '"' : "") + (wcRej(r) ? ' title="Odrzucone przez klienta (WEBCON)"' : "") + ">" + COLS.map(function (c) { return cell(r, c) }).join("") + '<td class="del" style="white-space:nowrap">' + kOferty(r) + '<button class="o" type="button" data-of style="padding:3px 8px;font-size:13px">Oferta</button> ' + pfBtn(r) + ' <button class="s" type="button" data-del title="Usuń ofertę">✕</button> <button class="ark" type="button" data-ar title="Przenieś ofertę do zakładki „Archiwum”">Archiwum</button></td></tr>';
   }).join("");
   h += "</tbody><tfoot><tr></tr></tfoot></table>";
   if (!rows.length) h += '<div class="empty">' + (naLiscie() ? "Żadna oferta nie pasuje do filtrów." : "Brak ofert – kliknij „+ Nowa oferta” albo zaimportuj plik Excela.") + "</div>";
@@ -600,6 +610,7 @@ tw.addEventListener("click", function (e) {
   var th = e.target.closest("th[data-s]");
   if (th) { var k = th.dataset.s; if (sortK !== k) { sortK = k; sortD = 1 } else if (sortD > 0) sortD = -1; else sortK = null; render(); return }
   var of = e.target.closest("[data-of]"); if (of) { openForm(rowOf(of)); return }
+  var pf = e.target.closest("[data-pf]"); if (pf) { pfWyslij(rowOf(pf)); return }
   var ar = e.target.closest("[data-ar]");
   if (ar) {
     if (ar.dataset.ok !== "1") { ar.dataset.ok = "1"; ar.textContent = "Przenieść?"; setTimeout(function () { if (ar.isConnected) { ar.dataset.ok = ""; ar.textContent = "Archiwum" } }, 3000); return }
@@ -650,6 +661,46 @@ function pdfDoIdo(pytaj, pokaz) {
   });
 }
 
+/* ===== Wyślij PF – otwiera w programie pocztowym gotową wiadomość z prośbą o PF ===== */
+var PFK = "oferty-pf-mail", PFT = "Proszę o wystawienie PF";
+function pfUst() { var u = {}; try { u = JSON.parse(localStorage.getItem(PFK) || "{}") || {} } catch (e) { } return { to: u.to || "", dw: u.dw || "", tr: u.tr || PFT } }
+function pfAdr(v) { return String(v || "").split(/[;,\s]+/).filter(Boolean) }
+function pfZle(v) { return pfAdr(v).filter(function (x) { return !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x) }) }
+function pfPl(d) { return d.slice(8) + "." + d.slice(5, 7) + "." + d.slice(0, 4) }
+function pfBtn(r) { return r.pfm ? pfIk(r) : '<button class="o pf" type="button" data-pf style="padding:3px 8px;font-size:13px" title="Otwórz wiadomość z prośbą o wystawienie PF">Wyślij PF</button>' }
+/* koperta „PF” – wiadomość została przygotowana do wysłania */
+function pfIk(r) {
+  return '<button class="pfi" type="button" data-pfi="' + r.id + '" title="Prośba o PF: ' + pfPl(r.pfm) + (r.nr ? ", oferta " + esc(r.nr) : "") + '" aria-label="Prośba o PF z ' + pfPl(r.pfm) + '"><svg width="32" height="22" viewBox="0 0 32 22" aria-hidden="true"><rect x="1" y="1" width="30" height="20" rx="2.5" fill="#e3f3e7" stroke="#17703a" stroke-width="1.5"/><path d="M1.8 2.4L16 10.2 30.2 2.4" fill="none" stroke="#17703a" stroke-width="1.4" stroke-linejoin="round"/><text x="16" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" fill="#0f5429">PF</text></svg></button>';
+}
+/* ta sama koperta przy zleceniu IDO/ODO – także dla ofert z archiwum */
+function pfIdo(ido) { var k = idoKey(ido); return S.rows.filter(function (r) { return r.pfm && k && idoKey(r.ido) === k }).sort(function (a, b) { return b.pfm.localeCompare(a.pfm) }).slice(0, 1).map(pfIk).join("") }
+function pfOdswiez() { render(); iRender(); arRender() }
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("[data-pfi]"); if (!b) return; var r = S.rows.filter(function (x) { return x.id === +b.dataset.pfi })[0]; if (!r) return;
+  ask("Prośba o PF", "<p>Wiadomość dla <b>" + esc([r.singu, r.ido].filter(Boolean).join(" - ")) + "</b> otwarto " + pfPl(r.pfm) + ".</p>", [["Usuń oznaczenie", function () { delete r.pfm; save(); pfOdswiez() }, 1], ["Otwórz ponownie", function () { pfWyslij(r) }, 1], ["OK"]]);
+});
+function pfLink(r) {
+  var u = pfUst(), enc = encodeURIComponent, adr = function (v) { return pfAdr(v).map(function (x) { return enc(x).replace(/%40/g, "@") }).join(",") }, t = [String(r.singu || "").trim(), String(r.ido || "").trim()].filter(Boolean).join(" - ");
+  return "mailto:" + adr(u.to) + "?" + (u.dw ? "cc=" + adr(u.dw) + "&" : "") + "subject=" + enc(t) + "&body=" + enc(u.tr.replace(/\r?\n/g, "\r\n"));
+}
+function pfOtworz(h) { location.href = h }
+function pfWyslij(r) {
+  var u = pfUst(), ust = [["Przejdź do ustawień", function () { document.querySelector('.tabs button[data-t="td"]').click(); $("pf_to").focus() }], ["Anuluj", null, 1]];
+  if (!pfAdr(u.to).length) { ask("Brak adresata", "<p>Wpisz adres, na który mają trafiać prośby o PF, w zakładce „Dane i ustawienia”.</p>", ust); return }
+  var z = pfZle(u.to).concat(pfZle(u.dw)); if (z.length) { ask("Sprawdź adres", "<p>Ten adres wygląda na niepełny: <b>" + esc(z.join(", ")) + "</b></p>", ust); return }
+  var brak = [!String(r.singu || "").trim() && "numeru zgłoszenia Singu", !String(r.ido || "").trim() && "IDO/ODO"].filter(Boolean);
+  if (brak.length === 2) { ask("Brak numerów", "<p>Oferta nie ma numeru zgłoszenia Singu ani IDO/ODO, więc temat wiadomości byłby pusty.</p>", [["OK"]]); return }
+  var go = function () { pfOtworz(pfLink(r)); r.pfm = rDzis(); save(); pfOdswiez(); $("sv").textContent = "Otwarto wiadomość w programie pocztowym – wyślij ją stamtąd." };
+  if (brak.length) ask("Niepełny temat", "<p>W ofercie brakuje " + brak[0] + ". Temat będzie zawierał tylko: <b>" + esc(r.singu || r.ido) + "</b>.</p>", [["Otwórz mimo to", go, 1], ["Anuluj"]]); else go();
+}
+(function () {
+  var u = pfUst(); $("pf_to").value = u.to; $("pf_dw").value = u.dw; $("pf_tr").value = u.tr;
+  ["pf_to", "pf_dw", "pf_tr"].forEach(function (i) {
+    $(i).addEventListener("input", function () { try { localStorage.setItem(PFK, JSON.stringify({ to: $("pf_to").value.trim(), dw: $("pf_dw").value.trim(), tr: $("pf_tr").value.trim() })) } catch (e) { } $(i).classList.remove("zly") });
+    $(i).addEventListener("change", function () { if (i !== "pf_tr") $(i).classList.toggle("zly", pfZle($(i).value).length > 0); else if (!$(i).value.trim()) $(i).value = PFT });
+  });
+})();
+
 /* ===== Archiwum – oferty ukryte w zestawieniu (r.arch = data przeniesienia) ===== */
 function rDzis() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) }
 var arK = null, arD = 1;
@@ -674,7 +725,7 @@ function arRender() {
       if (c.t === "ck") return '<td class="ck" data-fv="' + (v ? "Tak" : "Nie") + '">' + (v ? '<span style="color:var(--ok);font-weight:700" aria-label="Tak">✓</span>' : "") + "</td>";
       if (c.k === "singu" && v) return '<td><a target="_blank" rel="noopener" style="color:var(--ac)"' + singuHref(v) + ">" + esc(v) + "</a></td>";
       return '<td style="white-space:nowrap">' + esc(v) + "</td>";
-    }).join("") + '<td class="del">' + kOferty(r) + '<button class="o" type="button" data-of style="padding:3px 8px;font-size:13px">Oferta</button> <button class="ark" type="button" data-prz title="Przenieś z powrotem do Zestawienia ofert">Przywróć</button></td></tr>';
+    }).join("") + '<td class="del">' + kOferty(r) + (r.pfm ? pfIk(r) + " " : "") + '<button class="o" type="button" data-of style="padding:3px 8px;font-size:13px">Oferta</button> <button class="ark" type="button" data-prz title="Przenieś z powrotem do Zestawienia ofert">Przywróć</button></td></tr>';
   }).join("");
   h += "</tbody><tfoot><tr>" + C.map(function (c) {
     if (c.k === "nr") return "<td>Razem: " + rows.length + "</td>"; if (c.k === "kwota") return '<td class="n">' + fmt(k) + " zł</td>"; if (c.k === "koszty") return '<td class="n">' + fmt(ko) + " zł</td>"; if (c.k === "marza") return '<td class="n">' + pct(kk ? (kk - ko) / kk : null) + "</td>";
@@ -1129,7 +1180,7 @@ function iRender() {
     sw += w.w || 0; sz += w.z || 0; var p = pfInfo(w.pf); if (p && p.k === "fv") nf++; if (p && p.k === "pwf") np++;
     var rej = norm(w.k) === "odrzuconeprzezklienta";
     return '<tr data-i="' + w._i + '"' + (rej ? ' class="rej"' : "") + ">" +
-      '<td class="ro tx" style="white-space:nowrap">' + esc(w.s) + " " + kIkona(kIdo(w.s)) + "</td>" +
+      '<td class="ro tx" style="white-space:nowrap">' + esc(w.s) + " " + kIkona(kIdo(w.s)) + pfIdo(w.s) + "</td>" +
       '<td class="ro tx" style="white-space:normal;min-width:240px">' + esc(w.zak) + "</td>" +
       '<td class="ro n tx">' + fmt(w.w) + "</td>" +
       '<td class="ro tx' + (uzup(w.k) ? " uzup" : "") + '">' + esc(w.k) + "</td>" +
