@@ -84,6 +84,7 @@ html.emb .back,html.emb h1,html.emb .sub{display:none}html.emb main{padding:0 4p
 #nrinfo{font-size:12px;color:var(--mu)}
 </style>
 <script src="../../../lib/folder-pdf.js"></script>
+<script src="../../../lib/podpis-pdf.js"></script>
 <script>if (window.self !== window.top) document.documentElement.classList.add("emb")</script>
 </head>
 <body>
@@ -173,6 +174,7 @@ html.emb .back,html.emb h1,html.emb .sub{display:none}html.emb main{padding:0 4p
 <section>
   <div class="bar">
     <button id="pdf" type="button">Pobierz PDF</button>
+    <button id="podp" type="button">Podpisz</button>
     <button class="o" id="save" type="button">Zapisz na liście</button>
     <button class="o" id="new" type="button">Nowy protokół</button>
     <span id="sv"></span>
@@ -448,7 +450,7 @@ function renderHist() {
   if (!L.length) { $("hist").innerHTML = '<p class="note">Brak zapisanych protokołów. Protokół trafia tutaj po kliknięciu „Pobierz PDF” albo „Zapisz na liście”.</p>'; return }
   var rows = L.map(function (p, i) { return { p: p, i: i } }).filter(function (r) { var p = r.p; return !q || [p.wn, p.wsn, p.wsnip, p.zam, p.zd, p.nr, p.obiekt].join(" ").toLowerCase().indexOf(q) >= 0 });
   $("hist").innerHTML = '<table class="hist"><tr><th>Wykonawca</th><th>Nr zamówienia</th><th>Nr zlecenia dodatkowego</th><th>Nr protokołu</th><th>Data</th><th>Obiekt</th><th></th></tr>' +
-    rows.map(function (r) { var p = r.p, sl = false; try { sl = parent !== window && parent.oSelProt && parent.oSelProt(p) } catch (e) { } return '<tr data-hi="' + r.i + '" class="' + (HL && p.zam && p.zam.replace(/\s+/g, "").toUpperCase() === HL ? "hl" : "") + (sl ? " sel" : "") + '">' + "<td>" + (p.wsn ? esc(p.wsn) + (p.wn ? '<br><span class="note">' + esc(p.wn) + "</span>" : "") : esc(p.wn)) + "</td><td>" + esc(p.zam) + "</td><td>" + esc(p.zd) + "</td><td>" + esc(p.nr) + "</td><td>" + esc(fd(p.data)) + "</td><td>" + esc(p.obiekt) + '</td><td>' + (window.FolderPDF ? FolderPDF.ikona([FolderPDF.idoKat(p.zd || zdZam(p.zam)), p.zd || zdZam(p.zam) ? null : ["Protokoły bez IDO-ODO"].concat(FolderPDF.miesiac(p.data))]) : "") + '<button class="o" data-o="' + r.i + '">Otwórz</button> <button class="s" data-d="' + r.i + '">Usuń</button></td></tr>' }).join("") + "</table>" +
+    rows.map(function (r) { var p = r.p, sl = false; try { sl = parent !== window && parent.oSelProt && parent.oSelProt(p) } catch (e) { } return '<tr data-hi="' + r.i + '" class="' + (HL && p.zam && p.zam.replace(/\s+/g, "").toUpperCase() === HL ? "hl" : "") + (sl ? " sel" : "") + '">' + "<td>" + (p.wsn ? esc(p.wsn) + (p.wn ? '<br><span class="note">' + esc(p.wn) + "</span>" : "") : esc(p.wn)) + "</td><td>" + esc(p.zam) + "</td><td>" + esc(p.zd) + "</td><td>" + esc(p.nr) + ((p.podp || []).some(function (x) { return x.podpis }) ? '<br><span class="ok" style="font-size:12px;white-space:nowrap">✓ podpisany ' + esc(p.podp.filter(function (x) { return x.podpis }).pop().data) + "</span>" : "") + "</td><td>" + esc(fd(p.data)) + "</td><td>" + esc(p.obiekt) + '</td><td>' + (window.FolderPDF ? FolderPDF.ikona([FolderPDF.idoKat(p.zd || zdZam(p.zam)), p.zd || zdZam(p.zam) ? null : ["Protokoły bez IDO-ODO"].concat(FolderPDF.miesiac(p.data))]) : "") + '<button class="o" data-o="' + r.i + '">Otwórz</button> <button class="o" data-po="' + r.i + '">Podpisz</button> <button class="s" data-d="' + r.i + '">Usuń</button></td></tr>' }).join("") + "</table>" +
     (rows.length ? "" : '<p class="note">Nic nie pasuje do wyszukiwania.</p>');
 }
 $("q").addEventListener("input", renderHist);
@@ -456,13 +458,14 @@ $("hist").onclick = function (e) {
   var tr0 = e.target.closest("tr[data-hi]"); if (tr0) { try { if (parent !== window && parent.oWybierzProt) parent.oWybierzProt(list()[+tr0.dataset.hi]) } catch (er) { } }
   var b = e.target.closest("button"); if (!b) return; var L = list();
   if (b.dataset.o !== undefined) { put(L[+b.dataset.o]); nrAuto = false; upd(); tab("tp"); $("sv").textContent = "Otwarto protokół " + L[+b.dataset.o].nr + "."; scrollTo(0, 0) }
+  if (b.dataset.po !== undefined) { put(L[+b.dataset.po]); nrAuto = false; upd(); podpisz(); return }
   if (b.dataset.d !== undefined) { if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Na pewno?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.textContent = "Usuń" } }, 3000); return } L.splice(+b.dataset.d, 1); localStorage.setItem(LKEY, JSON.stringify(L)); renderHist() }
 };
 function saveList() {
   var o = get(); if (!o.nr) { $("sv").textContent = "Wpisz nr protokołu."; return false }
   var L = list(), i = L.map(function (p) { return p.nr }).indexOf(o.nr);
   if (i >= 0 && nrAuto) { o.nr = nextNr(); $("nr").value = o.nr; i = -1 }
-  o.saved = Date.now(); if (i >= 0) L[i] = o; else L.unshift(o);
+  o.saved = Date.now(); if (i >= 0) { if (L[i].podp) o.podp = L[i].podp; L[i] = o } else L.unshift(o);
   try { localStorage.setItem(LKEY, JSON.stringify(L)) } catch (e) {}
   nrAuto = false; renderHist(); return true;
 }
@@ -481,24 +484,54 @@ function fileOut(fn, data, okMsg) {
   });
 }
 function imgsReady(el) { return Promise.all([].map.call(el.querySelectorAll("img"), function (im) { return im.complete ? 1 : new Promise(function (ok) { im.onload = im.onerror = ok }) })) }
-$("pdf").onclick = function () {
-  var btn = this, sv = $("sv"), rep = $("rep"); btn.disabled = true; sv.textContent = "Przygotowuję PDF…"; if (window.FolderPDF) FolderPDF.start();
-  saveList();
-  libs().then(function () {
-    rep.innerHTML = page(); return imgsReady(rep);
-  }).then(function () {
+function nazwaPdf() {
+  var ob = $("obiekt").value.split(/\s+ul\.|,/)[0].trim();
+  return ("Protokol finansowy " + $("nr").value.replace(/\//g, "-") + (ob ? " " + ob : "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l").replace(/Ł/g, "L").replace(/[^\w\- ]+/g, "_");
+}
+/* PDF z formularza + położenie linii „Zamawiający – Podpis” w punktach PDF */
+function zrobPdf() {
+  var rep = $("rep"), zn = null;
+  return libs().then(function () { rep.innerHTML = page(); return imgsReady(rep) }).then(function () {
+    var p = rep.firstChild.getBoundingClientRect(), w = rep.querySelectorAll(".sig .row"), l = w[w.length - 1].firstElementChild.querySelector(".dt").getBoundingClientRect(), k = 595.28 / p.width;
+    zn = { s: 0, x: (l.left - p.left) * k, y: (l.bottom - p.top) * k, w: l.width * k, h: 30 };
     return window.html2canvas(rep.firstChild, { scale: 2.5, backgroundColor: "#ffffff", logging: false, width: 794, height: 1123 });
   }).then(function (c) {
     var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
     doc.addImage(c.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 210, 297);
-    rep.innerHTML = "";
-    var ob = $("obiekt").value.split(/\s+ul\.|,/)[0].trim();
-    var fn = ("Protokol finansowy " + $("nr").value.replace(/\//g, "-") + (ob ? " " + ob : "")).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/Ł/g, "L").replace(/[^\w\- ]+/g, "_") + ".pdf";
-    if (!window.FolderPDF) return fileOut(fn, doc.output("blob"), "Zapisano PDF.");
-    var zl = FolderPDF.zlecenie($("zd").value, $("zam").value, "");
-    return FolderPDF.wydaj(zl ? ["Zlecenia IDO-ODO", zl] : ["Protokoły bez IDO-ODO"].concat(FolderPDF.miesiac($("data").value)), fn, doc.output("blob")).then(function (t) { sv.textContent = t + "." });
+    rep.innerHTML = ""; return { blob: doc.output("blob"), znak: zn };
+  });
+}
+/* katalog zlecenia IDO/ODO, a bez numeru – katalog miesiąca */
+function katPdf() { var zl = FolderPDF.zlecenie($("zd").value, $("zam").value, ""); return zl ? ["Zlecenia IDO-ODO", zl] : ["Protokoły bez IDO-ODO"].concat(FolderPDF.miesiac($("data").value)) }
+$("pdf").onclick = function () {
+  var btn = this, sv = $("sv"); btn.disabled = true; sv.textContent = "Przygotowuję PDF…"; if (window.FolderPDF) FolderPDF.start();
+  saveList();
+  zrobPdf().then(function (r) {
+    var fn = nazwaPdf() + ".pdf";
+    if (!window.FolderPDF) return fileOut(fn, r.blob, "Zapisano PDF.");
+    return FolderPDF.wydaj(katPdf(), fn, r.blob).then(function (t) { sv.textContent = t + "." });
   }).catch(function (e) { sv.textContent = "Błąd: " + (e && e.message || e) }).then(function () { btn.disabled = false });
 };
+/* ===== Podpisywanie (lib/podpis-pdf.js) – podpis wspólny dla wszystkich aplikacji ===== */
+function podpisz() {
+  var btn = $("podp"), sv = $("sv");
+  if (!window.PodpisPDF) { sv.textContent = "Brak plików lib/podpis-pdf.js i lib/pdf-lib.min.js na stronie."; return }
+  if (!saveList()) return; var nr = $("nr").value; btn.disabled = true; sv.textContent = "Przygotowuję protokół do podpisu…";
+  var wpis = function () { return list().filter(function (p) { return p.nr === nr })[0] || {} };
+  var zmien = function (f) { var L = list(); L.forEach(function (p) { if (p.nr === nr) p.podp = f(p.podp || []) }); try { localStorage.setItem(LKEY, JSON.stringify(L)) } catch (e) { } renderHist() };
+  zrobPdf().then(function (r) {
+    var baza = nazwaPdf(); sv.textContent = "";
+    PodpisPDF.otworz({
+      tytul: "Protokół finansowy nr " + nr, opis: [$("wsn").value, $("zam").value, $("zd").value].filter(Boolean).join(" · "), katalogi: katPdf(),
+      etykieta: "Wgraj inny plik, np. skan podpisany przez wykonawcę", plik: new File([r.blob], baza + ".pdf", { type: "application/pdf" }), znak: r.znak,
+      nazwaPliku: function (n, p) { return (n.indexOf("Protokol finansowy") === 0 ? n : baza + " - " + n) + (p ? " - podpisany" : "") + ".pdf" },
+      lista: function () { return wpis().podp || [] },
+      dodaj: function (x) { zmien(function (a) { return a.concat(x) }) },
+      usun: function (x) { var k = JSON.stringify(x); zmien(function (a) { var i = a.map(function (y) { return JSON.stringify(y) }).indexOf(k); return a.filter(function (y, j) { return j !== i }) }) }
+    });
+  }).catch(function (e) { sv.textContent = "Błąd: " + (e && e.message || e) }).then(function () { btn.disabled = false });
+}
+$("podp").onclick = podpisz;
 
 /* ===== Zakładki ===== */
 function tab(t) { ["tp", "tz"].forEach(function (x) { $(x).hidden = x !== t }); document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t) }); if (t === "tz") renderHist(); else preview() }
