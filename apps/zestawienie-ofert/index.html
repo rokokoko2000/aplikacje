@@ -170,10 +170,12 @@ table.wt{width:auto}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.ov[hidden]{display:none}
 .box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;max-width:460px;width:100%}
 .box h2{margin:0 0 8px}.box .bar{margin:14px 0 0;justify-content:flex-end}
+/* zgłoszenie jest w pliku z Singu, a Akcep. SINGU nie jest zaznaczona */
+.z td.sgc,.z tbody tr:hover td.sgc{background:#a9e2b3}@media(prefers-color-scheme:dark){.z td.sgc,.z tbody tr:hover td.sgc{background:#1f6336}}
 /* zaznaczona linijka i linijki z nią powiązane (we wszystkich zakładkach) */
-.z tbody tr.sel>td:not(.diff):not(.wc):not(.pwfc),.z tbody tr.sel:hover>td:not(.diff):not(.wc):not(.pwfc){background:#ffe6c4!important}
+.z tbody tr.sel>td:not(.diff):not(.wc):not(.pwfc):not(.sgc),.z tbody tr.sel:hover>td:not(.diff):not(.wc):not(.pwfc):not(.sgc){background:#ffe6c4!important}
 .z tbody tr.sel>td:first-child{box-shadow:inset 3px 0 0 #f08a24}
-@media(prefers-color-scheme:dark){.z tbody tr.sel>td:not(.diff):not(.wc):not(.pwfc),.z tbody tr.sel:hover>td:not(.diff):not(.wc):not(.pwfc){background:#55391a!important}}
+@media(prefers-color-scheme:dark){.z tbody tr.sel>td:not(.diff):not(.wc):not(.pwfc):not(.sgc),.z tbody tr.sel:hover>td:not(.diff):not(.wc):not(.pwfc):not(.sgc){background:#55391a!important}}
 </style>
 <script src="../../lib/folder-pdf.js"></script>
 <script src="../../lib/filtry.js"></script>
@@ -183,7 +185,7 @@ table.wt{width:auto}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 11:20</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 11:45</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="tr2">Lista dostawców ramowych</button><button type="button" data-t="td">Dane i ustawienia</button></nav>
 
 <div id="tz">
@@ -194,6 +196,8 @@ table.wt{width:auto}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
     <input type="file" id="impf" accept=".xlsx,.xlsm,.xls" hidden>
     <button type="button" class="o" id="wcb">Import z WEBCON</button>
     <input type="file" id="wcf" accept=".xlsx,.xls" hidden>
+    <button type="button" class="o" id="sgb" title="Porównuje nr zgłoszeń z pliku z Singu i podświetla na zielono niezaznaczone Akcep. SINGU">Import z Singu</button>
+    <input type="file" id="sgf" accept=".xlsx,.xls" hidden>
     <span class="sp"></span><span id="sv"></span>
   </div>
   <div class="flt">
@@ -391,14 +395,14 @@ function load() {
   var o = null; try { o = JSON.parse(localStorage.getItem(KEY) || "null") } catch (e) { }
   if (!o && SEED) o = { rows: SEED.rows, premia: SEED.premia, klienci: SEED.klienci, wykonawcy: SEED.wykonawcy };
   if (o && !o.premia && SEED && !o.premiaOk) o.premia = SEED.premia;
-  if (o) { S.rows = o.rows || []; S.premia = o.premia || []; S.klienci = o.klienci || []; S.wykonawcy = o.wykonawcy || []; S.wykDane = o.wykDane || {}; migrujKontakty(); S.webcon = o.webcon || null; S.zam = o.zam || null; S.pw = o.pw || []; S.ramowe = o.ramowe || null }
+  if (o) { S.rows = o.rows || []; S.premia = o.premia || []; S.klienci = o.klienci || []; S.wykonawcy = o.wykonawcy || []; S.wykDane = o.wykDane || {}; migrujKontakty(); S.webcon = o.webcon || null; S.zam = o.zam || null; S.pw = o.pw || []; S.sg = o.sg || null; S.ramowe = o.ramowe || null }
   if (S.webcon) { S.webcon.map = {}; S.webcon.rows.forEach(function (w) { S.webcon.map[idoKey(w.s)] = w }) }
   S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++ }); S.premia.forEach(function (r) { r.id = S.seq++ });
 }
 var svT = null;
 function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id") c[k] = r[k]; return c }), premia: S.premia.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), premiaOk: 1, webcon: S.webcon ? { t: S.webcon.t, rows: S.webcon.rows.map(function (w) { var c = {}; for (var k in w) if (k !== "_i" && k !== "zak") c[k] = w[k]; return c }) } : null, zam: S.zam, pw: S.pw || [], ramowe: S.ramowe, klienci: S.klienci, wykonawcy: S.wykonawcy, wykDane: S.wykDane }));
+    localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id") c[k] = r[k]; return c }), premia: S.premia.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), premiaOk: 1, webcon: S.webcon ? { t: S.webcon.t, rows: S.webcon.rows.map(function (w) { var c = {}; for (var k in w) if (k !== "_i" && k !== "zak") c[k] = w[k]; return c }) } : null, zam: S.zam, pw: S.pw || [], sg: S.sg || null, ramowe: S.ramowe, klienci: S.klienci, wykonawcy: S.wykonawcy, wykDane: S.wykDane }));
     $("sv").textContent = "Zapisano ✓";
   } catch (e) { $("sv").textContent = "Nie udało się zapisać w przeglądarce – zrób eksport do Excela." }
   clearTimeout(svT); svT = setTimeout(function () { $("sv").textContent = "" }, 2500);
@@ -455,7 +459,7 @@ function fillFilters() {
   var u = function (l, k) { var a = l.slice(); S.rows.forEach(function (r) { if (r[k] && a.indexOf(r[k]) < 0) a.push(r[k]) }); return a.map(function (x) { return { v: x, t: x } }) };
   opts($("fk"), "Klient: wszyscy", u(S.klienci, "kli"), true);
   opts($("fw"), "Wykonawca: wszyscy", u(S.wykonawcy, "wyk"), true);
-  opts($("fe"), "Etap: wszystkie", CK.map(function (c) { return { v: "-" + c.k, t: "Bez: " + c.h } }).concat(CK.map(function (c) { return { v: "+" + c.k, t: "Z: " + c.h } })).concat([{ v: "wcdiff", t: "WEBCON: różna wartość" }, { v: "wcrej", t: "WEBCON: odrzucone przez klienta" }, { v: "wcbrak", t: "WEBCON: brak w imporcie" }]), true);
+  opts($("fe"), "Etap: wszystkie", CK.map(function (c) { return { v: "-" + c.k, t: "Bez: " + c.h } }).concat(CK.map(function (c) { return { v: "+" + c.k, t: "Z: " + c.h } })).concat([{ v: "wcdiff", t: "WEBCON: różna wartość" }, { v: "wcrej", t: "WEBCON: odrzucone przez klienta" }, { v: "wcbrak", t: "WEBCON: brak w imporcie" }, { v: "sgzaz", t: "Singu: Akcep. SINGU do zaznaczenia" }]), true);
 }
 
 /* ===== Tabela ===== */
@@ -470,7 +474,7 @@ function visible() {
     var di = rowIso(r); if (!di) { if (bez) return false } else { if (od && di < od) return false; if (dd && di > dd) return false }
     if (fk && r.kli !== fk) return false;
     if (fw && r.wyk !== fw) return false;
-    if (fe === "wcdiff") { if (!wcDiff(r)) return false } else if (fe === "wcrej") { if (!wcRej(r)) return false } else if (fe === "wcbrak") { if (r.wc) return false } else if (fe) { var on = !!r[fe.slice(1)]; if (fe[0] === "-" ? on : !on) return false }
+    if (fe === "wcdiff") { if (!wcDiff(r)) return false } else if (fe === "wcrej") { if (!wcRej(r)) return false } else if (fe === "wcbrak") { if (r.wc) return false } else if (fe === "sgzaz") { if (r.aS || !sgJest(r)) return false } else if (fe) { var on = !!r[fe.slice(1)]; if (fe[0] === "-" ? on : !on) return false }
     if (q) { var t = [r.nr, r.zakres, r.singu, r.ido, r.wyk, r.kli, dataOf(r.nr)].join(" ").toLowerCase(); if (t.indexOf(q) < 0) return false }
     return true;
   });
@@ -483,6 +487,9 @@ function visible() {
   }
   return a;
 }
+/* zgłoszenia z ostatniego importu z Singu; w polu oferty może być kilka numerów */
+function sgNr(v) { return String(v == null ? "" : v).match(/\d{4,}/g) || [] }
+function sgJest(r) { return !!(S.sg && sgNr(r.singu).some(function (n) { return S.sg.nr[n] })) }
 function cell(r, c) {
   var cl = c.c ? ' class="' + c.c + (c.t === "auto" ? " ro" : "") + (c.t === "ck" ? " ck" : "") + '"' : (c.t === "auto" ? ' class="ro"' : c.t === "ck" ? ' class="ck"' : "");
   var a = ' data-k="' + c.k + '" aria-label="' + esc(c.h) + '"';
@@ -490,6 +497,7 @@ function cell(r, c) {
   if (c.k === "data") { if (dataOf(r.nr)) return '<td class="c2 ro" data-o="data">' + dataOf(r.nr) + "</td>"; var wi = rowIso(r); return '<td class="c2 ro' + (wi ? ' wcd" title="Data utworzenia zlecenia w WEBCON' : "") + '" data-o="data">' + (wi ? wi.slice(8) + "." + wi.slice(5, 7) + "." + wi.slice(0, 4) : "") + "</td>" }
   if (c.k === "krok") return '<td class="ro kr' + (r.wc && uzup(r.wc.krok) ? " uzup" : "") + '"' + (r.wc ? ' title="Import z WEBCON: ' + esc(r.wc.t) + '"' : "") + ">" + esc(r.wc ? r.wc.krok : "") + "</td>";
   if (c.k === "kwota") return '<td class="' + c.c + (wcDiff(r) ? " diff" : "") + '" title="' + esc(wcKwTitle(r)) + '"><input inputmode="decimal"' + a + ' value="' + fmt(r[c.k]) + '"></td>';
+  if (c.k === "aS" && sgJest(r)) return '<td class="ck' + (r.aS ? "" : " sgc") + '" data-hl="sgc" title="Zgłoszenie jest w pliku z Singu (import ' + esc(S.sg.t) + ")" + (r.aS ? "" : " – jeszcze nie zaznaczone") + '"><input type="checkbox"' + a + (r.aS ? " checked" : "") + "></td>";
   if (c.t === "ck" && r.wc && ((c.k === "aS" && norm(r.wc.krok) === "zlecenieotwarte") || (c.k === "aW" && norm(r.wc.krok) === "decyzjaklienta"))) return '<td class="ck' + (r[c.k] ? "" : " wc") + '" data-hl="wc" title="WEBCON: ' + esc(r.wc.krok) + (r[c.k] ? "" : " – jeszcze nie zaznaczone") + '"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
   if (c.k === "marza") { var m = marza(r); return '<td class="' + c.c + ' ro' + (m == null ? "" : m < 0.1 ? " lo" : m >= 0.2 ? " hi" : "") + '" data-o="marza">' + pct(m) + "</td>" }
   if (c.k === "singu") return "<td" + cl + '><div class="sg"><input' + a + ' value="' + esc(r[c.k]) + '"><a class="lk" target="_blank" rel="noopener" title="Otwórz zgłoszenie w Singu"' + singuHref(r.singu) + '>↗</a></div></td>';
@@ -886,6 +894,30 @@ function wcMark(tr, r) {
   var kw = tr.querySelector('[data-k="kwota"]'); if (kw) { var td = kw.closest("td"); td.classList.toggle("diff", wcDiff(r)); td.title = wcKwTitle(r) }
 }
 function wcRej(r) { return !!(r.wc && norm(r.wc.krok) === "odrzuconeprzezklienta") }
+/* ===== Import z Singu („Zgłoszenia – lista”) – tylko podświetla Akcep. SINGU, niczego nie zaznacza ===== */
+$("sgb").onclick = function () { xlsx().catch(function () { }); $("sgf").click() };
+$("sgf").onchange = function () {
+  var f = this.files[0]; this.value = ""; if (!f) return;
+  Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
+    var X = p[0], wb = X.read(p[1], { type: "array" }), aoa = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: null, raw: true }), hi = -1, m = {};
+    for (var i = 0; i < Math.min(aoa.length, 10) && hi < 0; i++) { var h = (aoa[i] || []).map(norm); if (h.indexOf("nr") >= 0 && (h.indexOf("tytul") >= 0 || h.indexOf("status") >= 0)) { hi = i; h.forEach(function (x, j) { if (x && !(x in m)) m[x] = j }) } }
+    if (hi < 0) { ask("To nie wygląda na plik z Singu", "<p>W pierwszym arkuszu nie ma kolumn „Nr” i „Tytuł”.</p>", [["OK"]]); return }
+    var M = {}, L = [];
+    aoa.slice(hi + 1).forEach(function (a) { var n = sgNr(a && a[m.nr])[0]; if (!n || M[n]) return; M[n] = 1; L.push({ n: n, t: String(a[m.tytul] || "").trim(), w: "oferta" in m ? num(a[m.oferta]) : null }) });
+    if (!L.length) { ask("Import z Singu", "<p>W pliku nie ma żadnych zgłoszeń. Poprzednie podświetlenia zostały bez zmian.</p>", [["OK"]]); return }
+    S.sg = { t: today(), nr: M }; save(); render();
+    var lp = function (r) { return S.rows.indexOf(r) + 1 }, dop = S.rows.filter(sgJest), ziel = dop.filter(function (r) { return !r.aS });
+    var brak = L.filter(function (x) { return !S.rows.some(function (r) { return sgNr(r.singu).indexOf(x.n) >= 0 }) });
+    var li = function (l, g) { return '<ul style="margin:4px 0 8px;padding-left:18px;font-size:13px;max-height:160px;overflow:auto">' + l.map(function (x) { return "<li>" + g(x) + "</li>" }).join("") + "</ul>" };
+    var h2 = "<p>Wczytano <b>" + L.length + "</b> zgłoszeń. Oferty z tymi numerami: <b>" + dop.length + "</b>, w tym już zaznaczone: " + (dop.length - ziel.length) + ".</p><p>Podświetlone na zielono, do zaznaczenia <b>Akcep. SINGU</b>: <b>" + ziel.length + "</b></p>";
+    if (ziel.length) h2 += li(ziel, function (r) {
+      var inne = S.rows.filter(function (q) { return q !== r && q.aS && sgNr(q.singu).some(function (n) { return sgNr(r.singu).indexOf(n) >= 0 }) }), z = L.filter(function (x) { return sgNr(r.singu).indexOf(x.n) >= 0 })[0];
+      return "LP " + lp(r) + " · " + esc(r.singu) + (r.zakres ? " – " + esc(r.zakres) : "") + (z && z.w != null && r.kwota != null && Math.abs(z.w - r.kwota) >= 0.01 ? "<br><b>Inna wartość:</b> zestawienie " + fmt(r.kwota) + " zł, Singu " + fmt(z.w) + " zł" : "") + (inne.length ? "<br><b>Ten sam numer ma już zaznaczona oferta</b> LP " + inne.map(lp).join(", ") : "");
+    });
+    if (brak.length) h2 = '<div role="alert" style="border:1px solid var(--no);border-left-width:5px;border-radius:8px;padding:8px 12px;margin-bottom:12px"><b style="color:var(--no)">Brakuje w Zestawieniu ofert: ' + brak.length + (brak.length === 1 ? " zgłoszenie" : brak.length % 10 >= 2 && brak.length % 10 <= 4 && (brak.length % 100 < 12 || brak.length % 100 > 14) ? " zgłoszenia" : " zgłoszeń") + "</b>" + li(brak, function (x) { return '<a target="_blank" rel="noopener" style="color:var(--ac)" href="' + esc(SINGU_URL + x.n) + '">' + esc(x.n) + "</a> – " + esc(x.t) + (x.w != null ? ", " + fmt(x.w) + " zł" : "") }) + "</div>" + h2;
+    ask("Import z Singu", h2, ziel.length ? [["Pokaż podświetlone", function () { $("fe").value = "sgzaz"; render() }, 1], ["OK"]] : [["OK"]]);
+  }).catch(function (e) { console.error(e); ask("Nie udało się otworzyć pliku", "<p>Sprawdź, czy to plik Excela (.xlsx) i czy masz internet przy pierwszym imporcie.</p>", [["OK"]]) });
+};
 $("wcb").onclick = function () { xlsx().catch(function () { }); $("wcf").click() };
 $("wcf").onchange = function () {
   var f = this.files[0]; this.value = ""; if (!f) return;
