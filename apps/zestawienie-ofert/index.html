@@ -13,7 +13,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#171716;--card:#222221;--tx:#ececE8;--mu:#a0a09a;--bd:#3a3a37;--ac:#6ea0f0;--ok:#5fcf8a;--no:#ff8a80;--hd:#26303f;--ft:#2a2a28}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
-main{max-width:1800px;margin:0 auto;padding:16px}
+main{margin:0 auto;padding:16px}
 .back{display:inline-block;color:var(--ac);text-decoration:none;margin-bottom:6px}
 h1{font-size:22px;margin:2px 0}h2{font-size:16px;margin:0 0 10px}
 .sub{color:var(--mu);margin:0 0 14px}
@@ -77,6 +77,17 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100
 .z tbody tr:hover td{background:var(--bg)}
 .z td.del{padding:0 6px}
 .z .w-nr{min-width:150px}.z .w-zak{min-width:300px}.z .w-num{min-width:118px}.z .w-txt{min-width:110px}.z .w-ido{min-width:200px}.z .w-sel{min-width:130px}
+/* ekrany do ok. 2400 px (np. Full HD): węższe kolumny, żeby całe zestawienie zmieściło się bez przewijania w bok */
+@media(min-width:1100px) and (max-width:2399px){
+  #tw .c0{width:34px;min-width:34px}#tw td.c0{padding:6px 4px}
+  #tw .w-nr{min-width:136px}#tw .w-num{min-width:92px}#tw .w-txt{min-width:88px}#tw .w-ido{min-width:170px}#tw .w-sel{min-width:112px}
+  #tw td.c3,#tw th.c3{width:240px;min-width:240px;max-width:240px}
+  #tw td input:not([type=checkbox]),#tw td select,#tw td textarea{padding:6px 4px;font-size:13px}#tw td.ro{padding:6px 4px;font-size:13px}
+  #tw .sg .lk{padding:4px 5px}
+  #tw thead th{padding:6px 4px;font-size:12px;white-space:normal;line-height:1.2}#tw thead th.ck{min-width:56px;font-size:11.5px;padding:6px 2px}
+  #tw tfoot td{padding:7px 4px;font-size:12.5px}
+  #tw td.kr{white-space:normal;font-size:12px;min-width:106px;max-width:120px;line-height:1.25}#tw td.del{padding:0 4px}
+}
 #tw.nofr .c1,#tw.nofr .c2,#tw.nofr .c3{position:static;box-shadow:none}
 #ffr[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}
 @media(max-width:700px){main{padding:10px}
@@ -167,8 +178,8 @@ table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 15.12.2026 23:40</span></p>
-<nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zestawienie IDO/ODO</button><button type="button" data-t="tz2">Zestawienie zamówień</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="td">Klienci i wykonawcy</button><button type="button" data-t="tr2">Lista dostawców ramowych</button></nav>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 09:45</span></p>
+<nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="td">Klienci i wykonawcy</button><button type="button" data-t="tr2">Lista dostawców ramowych</button></nav>
 
 <div id="tz">
   <div class="bar">
@@ -212,12 +223,12 @@ table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
     <span class="sp"></span><span id="iinfo" class="note" style="margin:0"></span>
   </div>
   <div class="flt">
-    <input type="search" id="iq" placeholder="Szukaj: IDO/ODO, krok, zakres, nr PF…">
+    <input type="search" id="iq" placeholder="Szukaj: IDO/ODO, zamówienie, krok, zakres, nr PF…">
     <select id="ik"></select>
     <select id="if"></select>
   </div>
   <div class="tw" id="iw"></div>
-  <p class="note">Zestawienie z ostatnio wczytanego pliku z WEBCON. Kolumny „Przypisane do”, „Dni”, „Kontrahent”, „Autor” i „Pozostało do zafakturowania” są pominięte. Zakres prac pochodzi z zestawienia ofert albo z zakładki premii o tym samym IDO/ODO.</p>
+  <p class="note">Zestawienie z ostatnio wczytanego pliku z WEBCON. Kolumny „Przypisane do”, „Dni”, „Kontrahent”, „Autor” i „Pozostało do zafakturowania” są pominięte. Zakres prac pochodzi z zestawienia ofert albo z zakładki premii o tym samym IDO/ODO, a numery zamówień z zakładki „Zamówienia” (przekreślone = anulowane).</p>
 </div>
 
 <div id="ts" hidden>
@@ -868,7 +879,7 @@ $("wcf").onchange = function () {
     var aoa = X.utils.sheet_to_json(ws, { header: 1, defval: null, raw: true }), hi = -1, m = {};
     /* plik „Zamówienia” – osobne zestawienie */
     var zr = zamImport(aoa);
-    if (zr) { ask("Import zamówień z WEBCON", "<p>Dopisano <b>" + zr.nowe + "</b> brakujących zamówień" + (zr.zm ? ", zaktualizowano " + zr.zm : "") + ". W zestawieniu jest teraz <b>" + zr.n + "</b> zamówień.</p>", [["Pokaż zestawienie zamówień", function () { document.querySelector('.tabs button[data-t="tz2"]').click() }, 1], ["OK"]]); return }
+    if (zr) { ask("Import zamówień z WEBCON", "<p>Dopisano <b>" + zr.nowe + "</b> brakujących zamówień" + (zr.zm ? ", zaktualizowano " + zr.zm : "") + ". W zestawieniu jest teraz <b>" + zr.n + "</b> zamówień.</p>", [["Pokaż zamówienia", function () { document.querySelector('.tabs button[data-t="tz2"]').click() }, 1], ["OK"]]); return }
     var KOL = { sygnatura: "s", idoodo: "s", nridoodo: "s", wartosc: "w", krok: "k", datautworzenia: "d", kontrahent: "kh", zafakturowano: "z", poleceniefakturowania: "pf", nrsap: "sap" };
     for (var i = 0; i < Math.min(aoa.length, 10) && hi < 0; i++) {
       var t = {}; (aoa[i] || []).forEach(function (h, j) { var k = KOL[norm(h)]; if (k && !(k in t)) t[k] = j });
@@ -922,7 +933,7 @@ $("wcf").onchange = function () {
     save(); fillFilters(); render(); pFilters(); pRender(); iFilters(); iRender();
     var li = function (l, f) { return "<ul style=\"margin:4px 0 8px;padding-left:18px;font-size:13px;max-height:160px;overflow:auto\">" + l.map(f).join("") + "</ul>" };
     var nf = lista.filter(function (w) { var p = pfInfo(w.pf); return p && p.k === "fv" }).length, np = lista.filter(function (w) { var p = pfInfo(w.pf); return p && p.k === "pwf" }).length;
-    var h = (dodano ? "<p><b>Pierwsze wczytanie – dodano na początku zestawienia ofert " + dodano + " brakujących zleceń</b> (bez numeru oferty; IDO/ODO, wartość, krok i klient z WEBCON).</p>" : "") + "<p>Wczytano <b>" + lista.length + "</b> zleceń (faktura: " + nf + ", PWF: " + np + ") – są w zakładce „Zestawienie IDO/ODO”.</p>" +
+    var h = (dodano ? "<p><b>Pierwsze wczytanie – dodano na początku zestawienia ofert " + dodano + " brakujących zleceń</b> (bez numeru oferty; IDO/ODO, wartość, krok i klient z WEBCON).</p>" : "") + "<p>Wczytano <b>" + lista.length + "</b> zleceń (faktura: " + nf + ", PWF: " + np + ") – są w zakładce „Zlecenia IDO/ODO”.</p>" +
       "<p>Dopasowano po IDO/ODO <b>" + dop + "</b> z " + S.rows.length + " ofert.<br>Podświetlone, jeszcze niezaznaczone <b>Akcep. SINGU</b> (Zlecenie otwarte): " + nS + "<br>Podświetlone, jeszcze niezaznaczone <b>Akcep. WEBCON</b> (Decyzja klienta): " + nW + "<br>Odrzucone przez klienta (wiersz na czerwono): <b>" + rej.length + "</b></p>" +
       "<p>Premia dla pracownika – podświetlone, jeszcze niezaznaczone <b>Zafakturowano</b>: " + nZ + "<br>Zestawienie ofert – zmieniono <b>Wn. premiowy</b> według premii: " + nWn + "</p>";
     if (roz.length) h += "<p><b>Różna wartość niż w WEBCON: " + roz.length + "</b></p>" + li(roz, function (r) { return "<li>" + esc(r.ido) + ": zestawienie " + fmt(r.kwota) + " zł, WEBCON " + fmt(r.wc.wart) + " zł</li>" });
@@ -936,7 +947,7 @@ $("wcf").onchange = function () {
   }).catch(function (e) { console.error(e); ask("Nie udało się otworzyć pliku", "<p>Sprawdź, czy to plik Excela (.xlsx) i czy masz internet przy pierwszym imporcie.</p>", [["OK"]]) });
 };
 
-/* ===== Zestawienie IDO/ODO (dane z ostatniego importu WEBCON) ===== */
+/* ===== Zlecenia IDO/ODO (dane z ostatniego importu WEBCON) ===== */
 function pfInfo(v) {
   var s = String(v || ""), m = /"([^"]*)"/.exec(s), t = m ? m[1] : s.trim(), st = /\[([^\]]+)\]/.exec(t);
   var n = norm(st ? st[1] : t), nr = t.replace(/\s*\[[^\]]*\]\s*/, "").trim();
@@ -950,7 +961,7 @@ function wcPwf(ido) { var w = S.webcon && S.webcon.map && S.webcon.map[idoKey(id
 function wcFind(ido) { return S.webcon && S.webcon.map ? S.webcon.map[idoKey(ido)] : null }
 var ICOLS = [
   { k: "s", h: "Sygnatura (IDO/ODO)" }, { k: "zak", h: "Zakres prac (z zestawienia)" }, { k: "w", h: "Wartość", n: 1 }, { k: "k", h: "Krok" },
-  { k: "d", h: "Data utworzenia" }, { k: "z", h: "Zafakturowano", n: 1 }, { k: "pf", h: "Polecenie Fakturowania" }, { k: "sap", h: "Nr SAP" }
+  { k: "d", h: "Data utworzenia" }, { k: "zn", h: "Zamówienie" }, { k: "z", h: "Zafakturowano", n: 1 }, { k: "pf", h: "Polecenie Fakturowania" }, { k: "sap", h: "Nr SAP" }
 ];
 var iSortK = null, iSortD = 1;
 function zakresIdo(ido) { var k = idoKey(ido), r = S.rows.filter(function (x) { return idoKey(x.ido) === k && x.zakres })[0]; if (r) return r.zakres; var p = S.premia.filter(function (x) { return idoKey(x.ido) === k && x.zakres })[0]; return p ? p.zakres : "" }
@@ -959,15 +970,21 @@ function iFilters() {
   opts($("ik"), "Krok: wszystkie", ks.sort().map(function (x) { return { v: x, t: x } }), true);
   opts($("if"), "Fakturowanie: wszystkie", [{ v: "fv", t: "Wystawiono fakturę" }, { v: "pwf", t: "Wystawiono PWF" }, { v: "brak", t: "Bez polecenia fakturowania" }], true);
 }
+/* zamówienia z zakładki „Zamówienia” przypisane do IDO/ODO – anulowane na końcu */
+function zamDlaIdo(ido) {
+  var k = idoKey(ido); if (!k) return [];
+  return (S.zam ? S.zam.rows : []).filter(function (r) { return idoKey(r[ZDK]) === k }).map(function (r) { return { nr: r.Sygnatura, krok: r.Krok || "", an: krokTyp(r.Krok) === "no" } })
+    .sort(function (a, b) { return a.an - b.an || a.nr.localeCompare(b.nr, "pl", { numeric: true }) });
+}
 function iRender() {
   var W = S.webcon;
   $("iinfo").textContent = W ? "Import z WEBCON: " + W.t + " · " + W.rows.length + " zleceń" : "";
   if (!W || !W.rows.length) { $("iw").innerHTML = '<div class="empty">Brak danych – kliknij „Import z WEBCON” i wybierz plik wyeksportowany z WEBCON („Zlecenia dodatkowe (IDOODO)”).</div>'; return }
   var q = $("iq").value.trim().toLowerCase(), fk = $("ik").value, ff = $("if").value;
-  var rows = W.rows.map(function (w, i) { w._i = i; w.zak = zakresIdo(w.s); return w }).filter(function (w) {
+  var rows = W.rows.map(function (w, i) { w._i = i; w.zak = zakresIdo(w.s); w.zn = zamDlaIdo(w.s).map(function (z) { return z.nr }).join(", "); return w }).filter(function (w) {
     if (fk && w.k !== fk) return false;
     var p = pfInfo(w.pf); if (ff === "brak" ? p : ff && (!p || p.k !== ff)) return false;
-    if (q && [w.s, w.k, w.zak, w.pf, w.sap].join(" ").toLowerCase().indexOf(q) < 0) return false;
+    if (q && [w.s, w.k, w.zak, w.zn, w.pf, w.sap].join(" ").toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
   if (iSortK) rows.sort(function (a, b) { var x = a[iSortK], y = b[iSortK]; x = x == null ? "" : x; y = y == null ? "" : y; return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "pl", { numeric: true })) * iSortD });
@@ -982,11 +999,12 @@ function iRender() {
       '<td class="ro n tx">' + fmt(w.w) + "</td>" +
       '<td class="ro tx' + (uzup(w.k) ? " uzup" : "") + '">' + esc(w.k) + "</td>" +
       '<td class="ro tx">' + esc(w.d || "") + "</td>" +
+      '<td class="ro tx" style="white-space:nowrap">' + zamDlaIdo(w.s).map(function (z) { return '<div title="' + esc(z.krok) + '"' + (z.an ? ' style="text-decoration:line-through;color:var(--mu)"' : "") + ">" + esc(z.nr) + "</div>" }).join("") + "</td>" +
       '<td class="ro n tx">' + (w.z != null ? fmt(w.z) : "") + "</td>" +
       (p ? '<td class="ro pf ' + p.k + '" title="' + esc(p.raw) + '">' + esc(p.txt) + (p.nr ? '<small>' + esc(p.nr) + "</small>" : "") + "</td>" : '<td class="ro"></td>') +
       '<td class="ro tx">' + esc(w.sap || "") + "</td></tr>";
   }).join("");
-  h += '</tbody><tfoot><tr><td>Razem: ' + rows.length + '</td><td></td><td style="text-align:right">' + fmt(sw) + ' zł</td><td></td><td></td><td style="text-align:right">' + fmt(sz) + ' zł</td><td>Faktura: ' + nf + " · PWF: " + np + "</td><td></td></tr></tfoot></table>";
+  h += '</tbody><tfoot><tr><td>Razem: ' + rows.length + '</td><td></td><td style="text-align:right">' + fmt(sw) + ' zł</td><td></td><td></td><td title="zlecenia z zamówieniem">z zamówieniem: ' + rows.filter(function (w) { return zamDlaIdo(w.s).some(function (z) { return !z.an }) }).length + '</td><td style="text-align:right">' + fmt(sz) + ' zł</td><td>Faktura: ' + nf + " · PWF: " + np + "</td><td></td></tr></tfoot></table>";
   if (!rows.length) h += '<div class="empty">Żadne zlecenie nie pasuje do filtrów.</div>';
   $("iw").innerHTML = h; fit();
 }
@@ -1111,7 +1129,7 @@ function sRender() {
 }
 ["sy", "sk"].forEach(function (i) { $(i).addEventListener("input", sRender) });
 
-/* ===== Zestawienie zamówień (plik „Zamówienia” z WEBCON) ===== */
+/* ===== Zamówienia (plik „Zamówienia” z WEBCON) ===== */
 var ZPOMIN = ["przypisanedo", "projekt", "nazwaprojektu"];
 var IKO = {
   ok: '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="none" stroke="#17803d" stroke-width="2"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#17803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -1139,7 +1157,7 @@ function zamImport(aoa) {
     if (r) { var ch = false; for (var k in o) if (String(r[k]) !== String(o[k])) { r[k] = o[k]; ch = true } if (ch) zm++ } else { Z.rows.push(o); idx[zKey(s)] = o; nowe++ }
   });
   Z.rows.sort(function (a, b) { return zKey(b.Sygnatura).localeCompare(zKey(a.Sygnatura), "pl", { numeric: true }) });
-  Z.t = today(); S.zam = Z; save(); zFilters(); zRender();
+  Z.t = today(); S.zam = Z; save(); zFilters(); zRender(); iRender();
   return { nowe: nowe, zm: zm, n: Z.rows.length };
 }
 function zCols() { return (S.zam ? S.zam.cols : []).filter(function (h) { return ZPOMIN.indexOf(norm(h)) < 0 && norm(h) !== "sygnatura" && norm(h) !== "krok" }) }
