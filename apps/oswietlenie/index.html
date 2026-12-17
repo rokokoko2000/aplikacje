@@ -70,7 +70,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </head>
 <body>
 <main>
-<a href="../../" style="display:inline-block;margin:0 0 10px;color:var(--ac);text-decoration:none;font-size:14px">← Wszystkie aplikacje</a><span data-folder-pdf></span>
+<a href="../../" style="display:inline-block;margin:0 0 10px;color:var(--ac);text-decoration:none;font-size:14px">← Wszystkie aplikacje</a>
 <div id="lgTop"></div>
 <h1>Pomiar oświetlenia awaryjnego</h1>
 <p class="sub">Wpisz dane. Średnia, wartości skrajne, równomierność i wynik liczą się same.</p>
@@ -159,7 +159,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <p class="note" id="spm" aria-live="polite"></p>
 <div class="w"><table class="lst"><thead><tr><th>Nr protokołu</th><th>Data pomiarów</th><th>Zleceniodawca</th><th>Badany obiekt</th><th>Najemca</th><th>Punkty</th><th>Wynik</th><th>Następne pomiary</th><th></th></tr></thead><tbody id="spb"></tbody></table></div>
 <p class="note">Każdy protokół zapisuje się w spisie automatycznie podczas wpisywania danych – otwarty protokół jest oznaczony „otwarty”, a zmiany aktualizują jego wpis. Przycisk „Nowy protokół” zaczyna kolejny, pusty protokół; poprzedni zostaje w spisie. „Otwórz” wczytuje protokół do edycji. „Nowy na podstawie” zakłada kolejny protokół dla tego samego obiektu: przenosi dane firm, plany i punkty, czyści zmierzone wartości i numer, a datę tych pomiarów wpisuje jako datę poprzednich. Spis jest przechowywany w tej przeglądarce na tym komputerze – aby przenieść go na inny komputer, pobierz pliki („Plik”) i dodaj je tam przyciskiem „Dodaj pliki z pomiarami do spisu”.</p></section></div>
-<div class="pn" id="pn7"><section><h2>Norma, według której przygotowany jest protokół</h2>
+<div class="pn" id="pn7"><section><h2>Folder na PDF i podpis</h2><span data-folder-pdf></span><p class="note">PDF-y zapisują się w katalogach wybranego folderu, a podpis jest używany przy podpisywaniu dokumentów. Oba ustawienia są wspólne dla wszystkich aplikacji i zostają w tej przeglądarce.</p></section><section><h2>Norma, według której przygotowany jest protokół</h2>
 <input type="hidden" id="nrm">
 <div class="nl" id="nrl"></div>
 <label class="rb" style="margin-top:12px"><input type="checkbox" id="nrp" onchange="setNrm()"> Dołącz do protokołu PDF opis sposobu wykonania pomiarów</label>

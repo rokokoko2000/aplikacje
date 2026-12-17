@@ -135,7 +135,7 @@ table.at{width:auto}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 </head>
 <body>
 <main>
-<a class="back" href="../../">← Moje aplikacje</a><span data-folder-pdf></span>
+<a class="back" href="../../">← Moje aplikacje</a>
 <h1>Awizacje</h1>
 <p class="sub">Zestawienie wysłanych awizacji prac i pozwoleń na prace.</p>
 <nav class="tabs"><button type="button" class="on" data-t="tfo">Nowa awizacja</button><button type="button" data-t="tze">Zestawienie awizacji</button><button type="button" data-t="tk">Kalendarz</button><button type="button" data-t="tpz">Pozwolenia na prace</button><button type="button" data-t="tpp">Prace pożarowe</button><button type="button" data-t="ta">Adresaci</button><button type="button" data-t="tu">Ustawienia</button></nav>
@@ -175,6 +175,11 @@ table.at{width:auto}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 </div>
 
 <div id="tu" hidden>
+<section style="margin-bottom:14px">
+  <h2 style="margin:0 0 12px;font-size:17px">Folder na PDF i podpis</h2>
+  <span data-folder-pdf></span>
+  <p class="note">PDF-y zapisują się w katalogach wybranego folderu, a podpis jest używany przy podpisywaniu dokumentów. Oba ustawienia są wspólne dla wszystkich aplikacji i zostają w tej przeglądarce.</p>
+</section>
 <section>
   <h2 style="margin:0 0 12px;font-size:17px">Ustawienia wysyłania maila</h2>
   <div class="g"><label class="fl">Adres do:<input id="u_to" inputmode="email" placeholder="np. ochrona@obiekt.pl"></label><label class="fl">Adres DW:<input id="u_dw" inputmode="email" placeholder="kilka adresów oddziel średnikiem"></label></div>
