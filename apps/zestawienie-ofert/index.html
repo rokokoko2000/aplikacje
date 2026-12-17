@@ -189,7 +189,7 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 13:40</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 14:00</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="tr2">Lista dostawców ramowych</button><button type="button" data-t="tar">Archiwum</button><button type="button" data-t="td">Dane i ustawienia</button></nav>
 
 <div id="tz">
@@ -586,6 +586,7 @@ tw.addEventListener("change", function (e) {
   upd(t);
   if (t.inputMode === "decimal") { var r = rowOf(t); t.value = fmt(r[t.dataset.k]) }
   if (t.tagName === "SELECT") fillFilters();
+  if (t.dataset.k === "ido" || t.dataset.k === "nr") { var fi = t.closest("tr").querySelector("td.del [data-fi]"), rf = rowOf(t); if (fi && rf) fi.outerHTML = kOferty(rf); pdfDoIdo(true) }
 });
 tw.addEventListener("focusin", function (e) { var t = e.target; if (t.inputMode === "decimal" && t.value) t.value = t.value.replace(/ /g, "") });
 tw.addEventListener("focusout", function (e) { var t = e.target; if (t.inputMode === "decimal") { var r = rowOf(t); if (r) t.value = fmt(r[t.dataset.k]) } });
@@ -634,6 +635,20 @@ function stick() {
 window.addEventListener("resize", stick);
 
 $("add").onclick = function () { openForm(null) };
+
+/* ===== PDF oferty bez IDO/ODO → katalog zlecenia, gdy oferta dostanie numer ===== */
+var OBI = "Oferty bez IDO-ODO";
+function pdfDoIdo(pytaj, pokaz) {
+  if (!window.FolderPDF || !FolderPDF.przenies || pytaj && !FolderPDF.saKatalogi(OBI)) return;
+  var L = S.rows.filter(function (r) { return String(r.nr || "").trim() && /\/\d+\/\d{4}$/.test(idoKey(r.ido)) }).map(function (r) {
+    return { nr: String(r.nr).trim().replace(/[\\\/:*?"<>|]/g, "_"), kat: function () { var z = FolderPDF.zlecenie(r.ido, "", r.zakres); return z && ["Zlecenia IDO-ODO", z] } };
+  });
+  if (L.length) FolderPDF.przenies(OBI, L, pytaj).then(function (w) {
+    if (!w.ile && !w.bledy.length) return;
+    var t = (w.ile ? "Przeniesiono do katalogu IDO/ODO: " + w.pliki.join(", ") + "." : "") + (w.bledy.length ? " Nie udało się przenieść: " + w.bledy.join(", ") + " – zamknij plik, jeśli jest otwarty, i odśwież stronę." : "");
+    clearTimeout(svT); $("sv").textContent = t; svT = setTimeout(function () { $("sv").textContent = "" }, 12000); if (pokaz) pokaz(t);
+  });
+}
 
 /* ===== Archiwum – oferty ukryte w zestawieniu (r.arch = data przeniesienia) ===== */
 function rDzis() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) }
@@ -820,6 +835,7 @@ $("impf").onchange = function () {
           if (!nowe[x]) { nowe[x] = 1; d.kontakty = [] }
           if (jest) d.kontakty.push(kk) }) }
       save(); fillFilters(); render(); renderLists(); pFilters(); pRender();
+      setTimeout(function () { pdfDoIdo(false) }, 2600);
       $("sv").textContent = "Zaimportowano " + rows.length + " ofert" + (pr.length ? " i " + pr.length + " pozycji premii." : ".") + (pom ? " Pominięto " + pom + ", bo są już w archiwum." : "");
     }
     /* tylko zaznaczenia: checkboxy jak w pliku, reszta danych bez zmian */
@@ -1565,6 +1581,7 @@ $("o_zap").onclick = function () {
   $("fot").textContent = "Oferta " + r.nr;
   fillFilters(); render(); arRender();
   $("fmsg").textContent = (nowa ? "Dodano do zestawienia jako LP " : "Zaktualizowano w zestawieniu, LP ") + lpR(r) + ".";
+  pdfDoIdo(true, function (t) { $("fmsg").textContent += " " + t });
 };
 
 /* ===== PDF oferty (układ jak w szablonie z Excela) ===== */
@@ -1724,6 +1741,7 @@ function oKlik(e) {
 addEventListener("keydown", function (e) { if (e.key === "Escape" && SEL && (!$("ov") || $("ov").hidden)) { SEL = null; oHl() } });
 [["render"], ["arRender"], ["pRender"], ["iRender"], ["zRender"]].forEach(function (n) { var f = window[n[0]]; window[n[0]] = function () { var x = f.apply(this, arguments); oHl(); return x } });
 document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { if (!SEL) return; setTimeout(function () { var c = $(b.dataset.t); var tr = c && c.querySelector("tbody tr.sel"); if (tr) tr.scrollIntoView({ block: "nearest" }) }, 30) }) });
+pdfDoIdo(false);
 /* ===== Filtry w nagłówkach kolumn ===== */
 if (window.Filtry) {
   [["tw", "id", "render"], ["pw", "pid", "pRender"], ["iw", "i", "iRender"], ["zw", "zs", "zRender"], ["arw", "id", "arRender"]].forEach(function (t) { Filtry.tabela({ id: t[0], el: $(t[0]), klucz: t[1], rysuj: t[2] }) });
