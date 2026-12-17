@@ -193,7 +193,7 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 17:00</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 17:10</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="tr2">Lista dostawców ramowych</button><button type="button" data-t="tar">Archiwum</button><button type="button" data-t="td">Dane i ustawienia</button></nav>
 
 <div id="tz">
@@ -529,7 +529,7 @@ function cell(r, c) {
   if (c.k === "aS" && sgJest(r)) return '<td class="ck' + (r.aS ? "" : " sgc") + '" data-hl="sgc" title="Zgłoszenie jest w pliku z Singu (import ' + esc(S.sg.t) + ")" + (r.aS ? "" : " – jeszcze nie zaznaczone") + '"><input type="checkbox"' + a + (r.aS ? " checked" : "") + "></td>";
   if (c.t === "ck" && r.wc && ((c.k === "aS" && norm(r.wc.krok) === "zlecenieotwarte") || (c.k === "aW" && norm(r.wc.krok) === "decyzjaklienta"))) return '<td class="ck' + (r[c.k] ? "" : " wc") + '" data-hl="wc" title="WEBCON: ' + esc(r.wc.krok) + (r[c.k] ? "" : " – jeszcze nie zaznaczone") + '"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
   if (c.k === "marza") { var m = marza(r); return '<td class="' + c.c + ' ro' + (m == null ? "" : m < 0.1 ? " lo" : m >= 0.2 ? " hi" : "") + '" data-o="marza">' + pct(m) + "</td>" }
-  if (c.k === "singu") return "<td" + cl + '><div class="sg"><input' + a + ' value="' + esc(r[c.k]) + '"><a class="lk" target="_blank" rel="noopener" title="Otwórz zgłoszenie w Singu"' + singuHref(r.singu) + '>' + ik("link", 14, "↗") + '</a></div></td>';
+  if (c.k === "singu") return "<td" + cl + '><div class="sg"><input' + a + ' value="' + esc(r[c.k]) + '"><a class="lk" target="_blank" rel="noopener" title="Otwórz zgłoszenie w Singu"' + singuHref(r.singu) + '>' + ik("link", 16, "↗") + '</a></div></td>';
   if (c.t === "text") return "<td" + cl + '><input' + a + ' value="' + esc(r[c.k]) + '"></td>';
   if (c.t === "area") return "<td" + cl + '><textarea rows="1"' + a + ">" + esc(r[c.k]) + "</textarea></td>";
   if (c.t === "num") return "<td" + cl + '><input inputmode="decimal"' + a + ' value="' + fmt(r[c.k]) + '"></td>';
@@ -547,7 +547,7 @@ function render() {
     return '<th data-s="' + c.k + '"' + (cls ? ' class="' + cls + '"' : "") + ">" + esc(c.h) + (sortK === c.k ? '<span class="ar">' + (sortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>";
   }).join("") + "<th></th></tr></thead><tbody>";
   h += rows.map(function (r) {
-    return '<tr data-id="' + r.id + '"' + (r.id === newId || wcRej(r) ? ' class="' + (r.id === newId ? "new " : "") + (wcRej(r) ? "rej" : "") + '"' : "") + (wcRej(r) ? ' title="Odrzucone przez klienta (WEBCON)"' : "") + ">" + COLS.map(function (c) { return cell(r, c) }).join("") + '<td class="del" style="white-space:nowrap">' + kOferty(r) + '<button class="o" type="button" data-of style="padding:3px 8px;font-size:13px">Oferta</button> ' + pfBtn(r) + ' <button class="s" type="button" data-del title="Usuń ofertę">' + ik("kosz", 14, "✕") + '</button> <button class="ark" type="button" data-ar title="Przenieś ofertę do zakładki „Archiwum”">Archiwum</button></td></tr>';
+    return '<tr data-id="' + r.id + '"' + (r.id === newId || wcRej(r) ? ' class="' + (r.id === newId ? "new " : "") + (wcRej(r) ? "rej" : "") + '"' : "") + (wcRej(r) ? ' title="Odrzucone przez klienta (WEBCON)"' : "") + ">" + COLS.map(function (c) { return cell(r, c) }).join("") + '<td class="del" style="white-space:nowrap">' + kOferty(r) + '<button class="o" type="button" data-of style="padding:3px 8px;font-size:13px">Oferta</button> ' + pfBtn(r) + ' <button class="s" type="button" data-del title="Usuń ofertę">' + ik("kosz", 18, "✕") + '</button> <button class="ark" type="button" data-ar title="Przenieś ofertę do zakładki „Archiwum”">Archiwum</button></td></tr>';
   }).join("");
   h += "</tbody><tfoot><tr></tr></tfoot></table>";
   if (!rows.length) h += '<div class="empty">' + (naLiscie() ? "Żadna oferta nie pasuje do filtrów." : "Brak ofert – kliknij „+ Nowa oferta” albo zaimportuj plik Excela.") + "</div>";
@@ -622,7 +622,7 @@ tw.addEventListener("click", function (e) {
     var ra = rowOf(ar); ra.arch = rDzis(); save(); render(); $("sv").textContent = "Przeniesiono do archiwum: " + (ra.nr || ra.ido || ra.zakres || "oferta") + "."; return
   }
   var b = e.target.closest("[data-del]"); if (!b) return;
-  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.innerHTML = ik("kosz", 14, "✕") } }, 3000); return }
+  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.innerHTML = ik("kosz", 18, "✕") } }, 3000); return }
   var r = rowOf(b); S.rows = S.rows.filter(function (x) { return x !== r }); save(); render();
 });
 ["q", "fk", "fw", "fe", "fod", "fdo"].forEach(function (i) { $(i).addEventListener("input", function () { $("fdx").hidden = !($("fod").value || $("fdo").value); render() }) });
@@ -677,7 +677,7 @@ function pfKli(r) { return norm(r.kli).indexOf("prologis") >= 0 }
 function pfBtn(r) { return r.pfm ? pfIk(r) : '<button class="o pf" type="button" data-pf style="padding:3px 8px;font-size:13px"' + (pfKli(r) ? "" : " disabled") + ' title="' + (pfKli(r) ? "Otwórz wiadomość z prośbą o wystawienie PF" : "Dostępne tylko, gdy klientem jest Prologis") + '">Wyślij PF</button>' }
 /* koperta „PF” – wiadomość została przygotowana do wysłania */
 function pfIk(r) {
-  return '<button class="pfi" type="button" data-pfi="' + r.id + '" title="Prośba o PF: ' + pfPl(r.pfm) + (r.nr ? ", oferta " + esc(r.nr) : "") + '" aria-label="Prośba o PF z ' + pfPl(r.pfm) + '">' + ik("pf", 21, "PF") + '</button>';
+  return '<button class="pfi" type="button" data-pfi="' + r.id + '" title="Prośba o PF: ' + pfPl(r.pfm) + (r.nr ? ", oferta " + esc(r.nr) : "") + '" aria-label="Prośba o PF z ' + pfPl(r.pfm) + '">' + ik("pf", 18, "PF") + '</button>';
 }
 /* ta sama koperta przy zleceniu IDO/ODO – także dla ofert z archiwum */
 function pfIdo(ido) { var k = idoKey(ido); return S.rows.filter(function (r) { return r.pfm && k && idoKey(r.ido) === k }).sort(function (a, b) { return b.pfm.localeCompare(a.pfm) }).slice(0, 1).map(pfIk).join("") }
@@ -772,7 +772,7 @@ function renderLists() {
     var d = S.wykDane[x] || {}, kt = d.kontakty && d.kontakty.length ? d.kontakty : [{}];
     var pole = function (f, v, extra) { return '<input data-w="' + esc(x) + '" data-f="' + f[0] + '"' + extra + ' aria-label="' + esc(f[1] + " – " + x) + '"' + (f[0] === "tel" ? ' inputmode="tel" placeholder="000-000-000"' : f[0] === "mail" ? ' inputmode="email"' : f[0] === "kod" ? ' inputmode="numeric" placeholder="00-000" maxlength="6"' : "") + ' value="' + esc(f[0] === "kod" || f[0] === "tel" ? fmtPole(f[0], v) : v || "") + '">' };
     return '<tr><td class="nm">' + esc(x) + "</td>" + WF.map(function (f) { return '<td class="f-' + f[0] + '">' + pole(f, d[f[0]], "") + "</td>" }).join("") +
-      '<td class="kt">' + kt.map(function (k, j) { return '<div class="kr">' + KF.map(function (f) { return pole(f, k[f[0]], ' data-k="' + j + '"') }).join("") + (kt.length > 1 ? '<button class="s" type="button" data-kdel="' + esc(x) + '" data-k="' + j + '" title="Usuń osobę">' + ik("kosz", 14, "✕") + '</button>' : "<span></span>") + "</div>" }).join("") +
+      '<td class="kt">' + kt.map(function (k, j) { return '<div class="kr">' + KF.map(function (f) { return pole(f, k[f[0]], ' data-k="' + j + '"') }).join("") + (kt.length > 1 ? '<button class="s" type="button" data-kdel="' + esc(x) + '" data-k="' + j + '" title="Usuń osobę">' + ik("kosz", 18, "✕") + '</button>' : "<span></span>") + "</div>" }).join("") +
       '<button type="button" class="o kadd" data-kadd="' + esc(x) + '">+ osoba kontaktowa</button></td>' +
       '<td class="del"><button class="s" type="button" data-l="wykonawcy" data-i="' + i + '">Usuń</button></td></tr>';
   }).join("") || '<tr><td colspan="10" class="empty">Lista jest pusta.</td></tr>';
@@ -787,7 +787,7 @@ $("lw").addEventListener("click", function (e) {
   var a = e.target.closest("[data-kadd]"), x;
   if (a) { x = a.dataset.kadd; var d = S.wykDane[x] = S.wykDane[x] || {}; d.kontakty = d.kontakty || []; var ost = d.kontakty[d.kontakty.length - 1]; if (!ost || ost.osoba || ost.tel || ost.mail) { if (!d.kontakty.length) d.kontakty.push({}); if (ost && (ost.osoba || ost.tel || ost.mail)) d.kontakty.push({}) } save(); renderLists(); var ins = Array.prototype.filter.call($("lw").querySelectorAll('[data-f="osoba"]'), function (n) { return n.dataset.w === x }); if (ins.length) ins[ins.length - 1].focus(); return }
   var b = e.target.closest("[data-kdel]"); if (!b) return;
-  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.innerHTML = ik("kosz", 14, "✕") } }, 3000); return }
+  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.innerHTML = ik("kosz", 18, "✕") } }, 3000); return }
   x = b.dataset.kdel; S.wykDane[x].kontakty.splice(+b.dataset.k, 1); save(); renderLists();
 });
 document.querySelectorAll("#td form").forEach(function (f) {
@@ -975,7 +975,7 @@ function pRender() {
       if (c.k === "zaf" && r.ido && wcPwf(r.ido)) return '<td class="ck' + (r.zaf ? "" : " pwfc") + '" data-hl="pwfc" title="WEBCON: Wystawiono PWF – jeszcze bez faktury"><input type="checkbox"' + a + (r.zaf ? " checked" : "") + "></td>";
       if (c.k === "zaf" && r.ido && wcZaf(r.ido)) return '<td class="ck' + (r.zaf ? "" : " wc") + '" data-hl="wc" title="WEBCON: Wystawiono fakturę' + (r.zaf ? "" : " – jeszcze nie zaznaczone") + '"><input type="checkbox"' + a + (r.zaf ? " checked" : "") + "></td>";
       return '<td class="ck"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
-    }).join("") + '<td class="del"><button class="s" type="button" data-pdel title="Usuń pozycję">' + ik("kosz", 14, "✕") + '</button></td></tr>';
+    }).join("") + '<td class="del"><button class="s" type="button" data-pdel title="Usuń pozycję">' + ik("kosz", 18, "✕") + '</button></td></tr>';
   }).join("");
   h += '</tbody><tfoot><tr id="pft"></tr></tfoot></table>';
   if (!rows.length) h += '<div class="empty">' + (S.premia.length ? "Żadna pozycja nie pasuje do filtrów." : "Brak pozycji – kliknij „+ Nowa pozycja”.") + "</div>";
@@ -1014,7 +1014,7 @@ pw.addEventListener("click", function (e) {
   var th = e.target.closest("th[data-s]");
   if (th) { var k = th.dataset.s; if (pSortK !== k) { pSortK = k; pSortD = 1 } else if (pSortD > 0) pSortD = -1; else pSortK = null; pRender(); return }
   var b = e.target.closest("[data-pdel]"); if (!b) return;
-  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.innerHTML = ik("kosz", 14, "✕") } }, 3000); return }
+  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.innerHTML = ik("kosz", 18, "✕") } }, 3000); return }
   var r = pRowOf(b); S.premia = S.premia.filter(function (x) { return x !== r }); save(); pRender();
 });
 ["pq", "pp", "pe"].forEach(function (i) { $(i).addEventListener("input", function () { pRender() }) });
@@ -1325,7 +1325,7 @@ function sRender() {
 
 /* ===== Zamówienia (plik „Zamówienia” z WEBCON) ===== */
 var ZPOMIN = ["przypisanedo", "projekt", "nazwaprojektu"];
-var IKO = { ok: ik("ok", 20, "✓"), no: ik("nie", 20, "✕"), in: ik("czeka", 20, "●"), doc: ik("plik", 20, "PDF") };
+var IKO = { ok: ik("ok", 18, "✓"), no: ik("nie", 18, "✕"), in: ik("czeka", 18, "●"), doc: ik("plik", 18, "PDF") };
 function krokTyp(k) { k = norm(k); return k.indexOf("anulowan") >= 0 ? "no" : k.indexOf("utworzon") >= 0 ? "ok" : "in" }
 function zKey(s) { return String(s || "").replace(/\s+/g, "").toUpperCase() }
 function protLista() { try { return JSON.parse(localStorage.getItem("protokol_fin_lista") || "[]") } catch (e) { return [] } }
@@ -1513,7 +1513,7 @@ function f2(n) { return (Math.round((n || 0) * 100) / 100).toFixed(2).replace(".
 function pozRow(p) {
   if (!p) { var l = getPozSafe(); p = { s: "", q: 1, u: "szt.", c: null, d: null, n: l.length ? l[l.length - 1].n : null } }
   return '<tr><td><textarea data-p="s" rows="1" placeholder="Specyfikacja prac">' + esc(p.s) + '</textarea></td><td class="q"><input data-p="q" inputmode="decimal" placeholder="Ilość" value="' + esc(p.q == null ? "" : String(p.q).replace(".", ",")) + '"></td>' +
-    '<td class="u"><input data-p="u" list="o_jm" placeholder="J.M." value="' + esc(p.u) + '"></td><td class="d"><input data-p="d" inputmode="decimal" placeholder="Cena dostawcy" value="' + (p.d == null ? "" : f2(p.d)) + '"></td><td class="n"><input data-p="n" inputmode="decimal" placeholder="Narzut %" value="' + (p.n == null ? "" : String(p.n).replace(".", ",")) + '"></td><td class="c"><input data-p="c" inputmode="decimal" placeholder="Cena netto" value="' + (p.c == null ? "" : f2(p.c)) + '"></td><td class="v"></td><td><button class="s" type="button" data-px title="Usuń pozycję">' + ik("kosz", 14, "✕") + '</button></td></tr>';
+    '<td class="u"><input data-p="u" list="o_jm" placeholder="J.M." value="' + esc(p.u) + '"></td><td class="d"><input data-p="d" inputmode="decimal" placeholder="Cena dostawcy" value="' + (p.d == null ? "" : f2(p.d)) + '"></td><td class="n"><input data-p="n" inputmode="decimal" placeholder="Narzut %" value="' + (p.n == null ? "" : String(p.n).replace(".", ",")) + '"></td><td class="c"><input data-p="c" inputmode="decimal" placeholder="Cena netto" value="' + (p.c == null ? "" : f2(p.c)) + '"></td><td class="v"></td><td><button class="s" type="button" data-px title="Usuń pozycję">' + ik("kosz", 18, "✕") + '</button></td></tr>';
 }
 function getPoz() {
   return Array.prototype.map.call($("o_poz").rows, function (tr) {
