@@ -176,13 +176,14 @@ table.wt{width:auto}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 @media(prefers-color-scheme:dark){.z tbody tr.sel>td:not(.diff):not(.wc):not(.pwfc),.z tbody tr.sel:hover>td:not(.diff):not(.wc):not(.pwfc){background:#55391a!important}}
 </style>
 <script src="../../lib/folder-pdf.js"></script>
+<script src="../../lib/filtry.js"></script>
 <script src="../../lib/podpis-pdf.js"></script>
 </head>
 <body>
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 10:50</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 11:20</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="tr2">Lista dostawców ramowych</button><button type="button" data-t="td">Dane i ustawienia</button></nav>
 
 <div id="tz">
@@ -459,9 +460,12 @@ function fillFilters() {
 
 /* ===== Tabela ===== */
 var sortK = null, sortD = 1, newId = null;
+/* filtry w nagłówkach kolumn (lib/filtry.js) */
+function fWid(t, k) { return !window.Filtry || Filtry.widac(t, k) }
 function visible() {
   var q = $("q").value.trim().toLowerCase(), fk = $("fk").value, fw = $("fw").value, fe = $("fe").value, od = $("fod").value, dd = $("fdo").value, bez = $("fbez").getAttribute("aria-pressed") === "true", bof = $("fbof").getAttribute("aria-pressed") === "true";
   var a = S.rows.map(function (r, i) { r._lp = i + 1; return r }).filter(function (r) {
+    if (!fWid("tw", r.id)) return false;
     if (bof && !String(r.nr || "").trim()) return false;
     var di = rowIso(r); if (!di) { if (bez) return false } else { if (od && di < od) return false; if (dd && di > dd) return false }
     if (fk && r.kli !== fk) return false;
@@ -792,6 +796,7 @@ function pFilters() {
 function pVisible() {
   var q = $("pq").value.trim().toLowerCase(), pp = $("pp").value, pe = $("pe").value;
   var a = S.premia.map(function (r, i) { r._lp = i + 1; return r }).filter(function (r) {
+    if (!fWid("pw", r.id)) return false;
     if (pp && String(r.uw || "").split(/[,;\/]+/).map(function (x) { return x.trim() }).indexOf(pp) < 0) return false;
     if (pe === "zafbezwn") { if (!r.zaf || r.wn) return false } else if (pe) { var on = !!r[pe.slice(1)]; if (pe[0] === "-" ? on : !on) return false }
     if (q && [r.ido, r.zakres, r.uw].join(" ").toLowerCase().indexOf(q) < 0) return false;
@@ -992,6 +997,7 @@ function iRender() {
   if (!W || !W.rows.length) { $("iw").innerHTML = '<div class="empty">Brak danych – kliknij „Import z WEBCON” i wybierz plik wyeksportowany z WEBCON („Zlecenia dodatkowe (IDOODO)”).</div>'; return }
   var q = $("iq").value.trim().toLowerCase(), fk = $("ik").value, ff = $("if").value;
   var rows = W.rows.map(function (w, i) { w._i = i; w.zak = zakresIdo(w.s); w.zn = zamDlaIdo(w.s).map(function (z) { return z.nr }).join(", "); return w }).filter(function (w) {
+    if (!fWid("iw", w._i)) return false;
     if (fk && w.k !== fk) return false;
     var p = pfInfo(w.pf); if (ff === "brak" ? p : ff && (!p || p.k !== ff)) return false;
     if (q && [w.s, w.k, w.zak, w.zn, w.pf, w.sap].join(" ").toLowerCase().indexOf(q) < 0) return false;
@@ -1011,7 +1017,7 @@ function iRender() {
       '<td class="ro tx">' + esc(w.d || "") + "</td>" +
       '<td class="ro tx" style="white-space:nowrap">' + zamDlaIdo(w.s).map(function (z) { return '<div title="' + esc(z.krok) + '"' + (z.an ? ' style="text-decoration:line-through;color:var(--mu)"' : "") + ">" + esc(z.nr) + "</div>" }).join("") + "</td>" +
       '<td class="ro n tx">' + (w.z != null ? fmt(w.z) : "") + "</td>" +
-      (p ? '<td class="ro pf ' + p.k + '" title="' + esc(p.raw) + '">' + esc(p.txt) + (p.nr ? '<small>' + esc(p.nr) + "</small>" : "") + "</td>" : '<td class="ro"></td>') +
+      (p ? '<td class="ro pf ' + p.k + '" data-fv="' + esc(p.txt) + '" title="' + esc(p.raw) + '">' + esc(p.txt) + (p.nr ? '<small>' + esc(p.nr) + "</small>" : "") + "</td>" : '<td class="ro"></td>') +
       '<td class="ro tx">' + esc(w.sap || "") + "</td></tr>";
   }).join("");
   h += '</tbody><tfoot><tr><td>Razem: ' + rows.length + '</td><td></td><td style="text-align:right">' + fmt(sw) + ' zł</td><td></td><td></td><td title="zlecenia z zamówieniem">z zamówieniem: ' + rows.filter(function (w) { return zamDlaIdo(w.s).some(function (z) { return !z.an }) }).length + '</td><td style="text-align:right">' + fmt(sz) + ' zł</td><td>Faktura: ' + nf + " · PWF: " + np + "</td><td></td></tr></tfoot></table>";
@@ -1184,6 +1190,7 @@ function zRender() {
   if (!Z || !Z.rows.length) { el.innerHTML = '<div class="empty">Brak danych – kliknij „Import z WEBCON” i wybierz plik zamówień wyeksportowany z WEBCON („Zamówienia”).</div>'; return }
   var q = $("zq").value.trim().toLowerCase(), fk = $("zk").value, fr = $("zr").value, fp = $("zp").value, C = zCols();
   var rows = Z.rows.filter(function (r) {
+    if (!fWid("zw", r.Sygnatura)) return false;
     if (fk && krokTyp(r.Krok) !== fk) return false;
     if (fr && r["Rodzaj rozliczenia"] !== fr) return false;
     if (fp) { var j = protDo(r.Sygnatura).length > 0; if (fp === "jest" ? !j : j) return false }
@@ -1206,7 +1213,7 @@ function zRender() {
         if (nk.indexOf("opis") === 0) return '<td class="ro tx zop">' + esc(String(v || "").trim()) + "</td>";
         return '<td class="ro tx' + (nk === "kontrahent" ? ' kon" style="min-width:180px"' : '" style="white-space:nowrap"') + ">" + esc(v) + "</td>";
       }).join("") +
-      '<td class="zpr"><button type="button" class="o" data-zp="' + esc(r.Sygnatura) + '"' + (typ === "no" ? " disabled" : "") + ">Protokół</button>" +
+      '<td class="zpr" data-fv="' + (pr.length ? "z protokołem" : "bez protokołu") + '"><button type="button" class="o" data-zp="' + esc(r.Sygnatura) + '"' + (typ === "no" ? " disabled" : "") + ">Protokół</button>" +
       (pr.length ? '<button type="button" class="zdoc" data-zd="' + esc(r.Sygnatura) + '" title="Protokół ' + esc(pr.map(function (p) { return p.nr }).join(", ")) + ' – pokaż na liście protokołów">' + IKO.doc + "</button>" : "") +
       ' <button type="button" class="o" data-pw="' + esc(r.Sygnatura) + '"' + (typ === "no" ? " disabled" : "") + ' title="Wgraj, podpisz i zapisz protokół otrzymany od wykonawcy">Protokół wykonawcy' + (pwDo(r.Sygnatura).length ? " (" + pwDo(r.Sygnatura).length + ")" : "") + "</button> " + kIkona(kZam(r)) + "</td></tr>";
   }).join("");
@@ -1276,6 +1283,7 @@ function rRender() {
   if (!D) { el.innerHTML = '<div class="empty">' + (R ? "W pliku nie było arkusza „" + (rRodz === "mat" ? "materiały" : "usługi") + "”." : "Brak danych – kliknij „Wczytaj plik xlsx” i wybierz listę dostawców ramowych (arkusze „materiały” i „usługi”).") + "</div>"; $("rpan").innerHTML = ""; return }
   var q = $("rq").value.trim().toLowerCase(), fa = $("ra").value;
   var rows = D.rows.map(function (r, i) { return { r: r, i: i } }).filter(function (x) {
+    if (!fWid("rw", x.i)) return false;
     if (fa && norm(x.r[2]) !== fa) return false;
     if (q && x.r.join(" ").toLowerCase().indexOf(q) < 0) return false; return true;
   });
@@ -1600,6 +1608,12 @@ function oKlik(e) {
 addEventListener("keydown", function (e) { if (e.key === "Escape" && SEL && (!$("ov") || $("ov").hidden)) { SEL = null; oHl() } });
 [["render"], ["pRender"], ["iRender"], ["zRender"]].forEach(function (n) { var f = window[n[0]]; window[n[0]] = function () { var x = f.apply(this, arguments); oHl(); return x } });
 document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { if (!SEL) return; setTimeout(function () { var c = $(b.dataset.t); var tr = c && c.querySelector("tbody tr.sel"); if (tr) tr.scrollIntoView({ block: "nearest" }) }, 30) }) });
+/* ===== Filtry w nagłówkach kolumn ===== */
+if (window.Filtry) {
+  [["tw", "id", "render"], ["pw", "pid", "pRender"], ["iw", "i", "iRender"], ["zw", "zs", "zRender"]].forEach(function (t) { Filtry.tabela({ id: t[0], el: $(t[0]), klucz: t[1], rysuj: t[2] }) });
+  Filtry.tabela({ id: "rw", el: $("rw"), klucz: "ri", rysuj: "rRender", pasek: document.querySelector("#tr2 .rlay") });
+  Filtry.tabela({ id: "lw", el: $("lw") });
+}
 </script>
 </body>
 </html>

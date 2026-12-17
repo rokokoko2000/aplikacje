@@ -84,6 +84,7 @@ html.emb .back,html.emb h1,html.emb .sub{display:none}html.emb main{padding:0 4p
 #nrinfo{font-size:12px;color:var(--mu)}
 </style>
 <script src="../../../lib/folder-pdf.js"></script>
+<script src="../../../lib/filtry.js"></script>
 <script src="../../../lib/podpis-pdf.js"></script>
 <script>if (window.self !== window.top) document.documentElement.classList.add("emb")</script>
 </head>
@@ -590,6 +591,8 @@ IDS.forEach(function (i) { $(i).addEventListener("input", function () { if (i ==
 document.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(function (r) { r.addEventListener("change", upd) });
 addEventListener("resize", preview);
 (function () { var o = null; try { o = JSON.parse(localStorage.getItem(KEY) || "null") } catch (e) {} if (o) put(o); else blank(); if (nrAuto) $("nr").value = nextNr(); fillWyk(); renderHist(); preview() })();
+
+if (window.Filtry) Filtry.tabela({ id: "hist", el: $("hist") });
 </script>
 </body>
 </html>

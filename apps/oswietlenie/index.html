@@ -67,6 +67,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .pzw{position:relative;display:block;width:100%;touch-action:auto}.pzw img{display:block}.pzw.on{cursor:crosshair;touch-action:none;outline:3px solid var(--ac)}.pzr{position:absolute;border:2px dashed var(--no);background:rgba(179,38,30,.25);pointer-events:none}
 </style>
 <script src="../../lib/folder-pdf.js"></script>
+<script src="../../lib/filtry.js"></script>
 </head>
 <body>
 <main>
@@ -519,9 +520,9 @@ function drawSpis(){var q=$("sq").value.trim().toLowerCase(),t=today(),lt={};spi
 var a=spisList();
 $("spm").textContent=spisC.length?("W spisie: "+spisC.length+" "+(spisC.length===1?"protokół":(spisC.length%10>=2&&spisC.length%10<=4&&(spisC.length%100<12||spisC.length%100>14))?"protokoły":"protokołów")+(q?", pasuje: "+a.length:"")+"."):"Spis jest pusty. Wypełnij protokół i kliknij „Zapisz w spisie pomiarów”.";
 $("spb").innerHTML=a.map(function(r){var m=r.meta,late=m.d2&&(isM(m.d2)?m.d2+"-31":m.d2)<t&&lt[(m.ob+"|"+m.obm).toLowerCase()]===r;
-return '<tr class="'+(r.id===recId?"cur":"")+'"><td><b>'+esc(m.nr||"—")+'</b>'+(r.id===recId?'<div class="mu">otwarty</div>':'')+'</td><td>'+esc(fd(m.d1)||"—")+'</td><td>'+esc(m.zl||"—")+(m.zlm?'<div class="mu">'+esc(m.zlm)+'</div>':'')+'</td><td>'+esc(m.ob||"—")+(m.obm?'<div class="mu">'+esc(m.obm)+'</div>':'')+'</td><td>'+esc(m.naj||"—")+'</td><td>'+m.pts+(m.all>m.pts?'<span class="mu"> / '+m.all+'</span>':'')+'</td><td>'+(m.w==="POZYTYWNY"?'<span class="ok">POZYTYWNY</span>':m.w==="NEGATYWNY"?'<span class="no">NEGATYWNY</span>':'—')+'</td><td'+(late?' class="late" title="Termin minął"':'')+'>'+esc(fd(m.d2)||"—")+(late?'<div>po terminie</div>':'')+'</td><td><div class="ac">'+(window.FolderPDF?FolderPDF.ikona([["Oświetlenie awaryjne",FolderPDF.miesiac(m.d1)[0]]]):"")+'<button onclick="opSpis(\''+r.id+'\',0)">Otwórz</button><button class="g2" onclick="opSpis(\''+r.id+'\',1)">Nowy na podstawie</button><button class="g2" onclick="dlSpis(\''+r.id+'\')">Plik</button><button class="s" onclick="rmSpis(\''+r.id+'\')">Usuń</button></div></td></tr>'}).join("")}
+return '<tr data-fid="'+esc(r.id)+'" class="'+(r.id===recId?"cur":"")+'"><td><b>'+esc(m.nr||"—")+'</b>'+(r.id===recId?'<div class="mu">otwarty</div>':'')+'</td><td>'+esc(fd(m.d1)||"—")+'</td><td>'+esc(m.zl||"—")+(m.zlm?'<div class="mu">'+esc(m.zlm)+'</div>':'')+'</td><td>'+esc(m.ob||"—")+(m.obm?'<div class="mu">'+esc(m.obm)+'</div>':'')+'</td><td>'+esc(m.naj||"—")+'</td><td>'+m.pts+(m.all>m.pts?'<span class="mu"> / '+m.all+'</span>':'')+'</td><td>'+(m.w==="POZYTYWNY"?'<span class="ok">POZYTYWNY</span>':m.w==="NEGATYWNY"?'<span class="no">NEGATYWNY</span>':'—')+'</td><td'+(late?' class="late" title="Termin minął"':'')+'>'+esc(fd(m.d2)||"—")+(late?'<div>po terminie</div>':'')+'</td><td><div class="ac">'+(window.FolderPDF?FolderPDF.ikona([["Oświetlenie awaryjne",FolderPDF.miesiac(m.d1)[0]]]):"")+'<button onclick="opSpis(\''+r.id+'\',0)">Otwórz</button><button class="g2" onclick="opSpis(\''+r.id+'\',1)">Nowy na podstawie</button><button class="g2" onclick="dlSpis(\''+r.id+'\')">Plik</button><button class="s" onclick="rmSpis(\''+r.id+'\')">Usuń</button></div></td></tr>'}).join("")}
 function cmpNr(x,y){var a=(x.meta.nr||"").trim(),b=(y.meta.nr||"").trim();if(!a!==!b)return a?-1:1;return a.localeCompare(b,"pl",{numeric:true,sensitivity:"base"})||(x.meta.d1||"").localeCompare(y.meta.d1||"")||x.meta.saved-y.meta.saved}
-function spisList(){var q=$("sq").value.trim().toLowerCase();return spisC.slice().sort(cmpNr).filter(function(r){var m=r.meta,f=(r.data&&r.data.f)||{};return !q||[m.nr,m.zl,m.zlm,m.ob,m.obm,m.naj,f.naj_o].join(" ").toLowerCase().indexOf(q)>=0})}
+function spisList(){var q=$("sq").value.trim().toLowerCase();return spisC.slice().sort(cmpNr).filter(function(r){if(window.Filtry&&!Filtry.widac("spb",r.id))return false;var m=r.meta,f=(r.data&&r.data.f)||{};return !q||[m.nr,m.zl,m.zlm,m.ob,m.obm,m.naj,f.naj_o].join(" ").toLowerCase().indexOf(q)>=0})}
 function gS(id){for(var i=0;i<spisC.length;i++)if(spisC[i].id===id)return spisC[i];return null}
 function hasData(){return [].some.call($("tb").children,function(x){return x.querySelector(".e").value||x.querySelector(".l").value})||maps.length||ids.some(function(i){return i!=="tw"&&i!=="nrm"&&$(i).value})}
 function opSpis(id,asNew){var r=gS(id);if(!r)return;var o=JSON.parse(JSON.stringify(r.data)),m=r.meta;
@@ -609,6 +610,7 @@ function impSpis(el){var fs=[].slice.call(el.files);el.value="";if(!fs.length)re
 Promise.all(fs.map(function(f){return new Promise(function(res){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||o.app!=="protokol-oswietlenie-awaryjne")throw 0;if(o.f)mig(o.f);if(!o.rid)o.rid=nid();
 st("readwrite",function(s){return s.put({id:o.rid,meta:metaOf(o),data:o})}).then(function(){ok++;res()},function(){bad.push(f.name);res()})}catch(e){bad.push(f.name);res()}};r.onerror=function(){bad.push(f.name);res()};r.readAsText(f)})})).then(function(){rSpis();setTimeout(function(){$("spm").textContent+=" Dodano do spisu: "+ok+"."+(bad.length?" Pominięto (nie są plikami z tej aplikacji): "+bad.join(", ")+".":"")},50)})}
 </script>
+<script>if(window.Filtry)Filtry.tabela({id:"spb",el:$("spb"),klucz:"fid",rysuj:"drawSpis"});</script>
 <script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("../../sw.js",{scope:"../../"}).catch(function(){});</script>
 </body>
 </html>

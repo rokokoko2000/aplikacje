@@ -132,6 +132,7 @@ table.at{width:auto}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 .z td.tx{padding:6px;font-size:13px;vertical-align:top}.z td.tx.nr{font-weight:600;white-space:nowrap}
 </style>
 <script src="../../lib/folder-pdf.js"></script>
+<script src="../../lib/filtry.js"></script>
 </head>
 <body>
 <main>
@@ -318,9 +319,12 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), adr: S.adr, pz: S.pz })); $("sv").textContent = "Zapisano ✓" } catch (e) { $("sv").textContent = "Nie udało się zapisać – zrób eksport do Excela." }
   clearTimeout(svT); svT = setTimeout(function () { $("sv").textContent = "" }, 2500);
 }
+/* filtry w nagłówkach kolumn (lib/filtry.js) */
+function fWid(t, k) { return !window.Filtry || Filtry.widac(t, k) }
 function visible() {
   var q = $("q").value.trim().toLowerCase(), fs = $("fs").value, od = $("fod").value, dd = $("fdo").value, t = dzis();
   var a = S.rows.map(function (r, i) { r._lp = i + 1; return r }).filter(function (r) {
+    if (!fWid("tw", r.id)) return false;
     if (fs === "wysbezpoz") { if (!r.wys || hasPoz(r)) return false }
     else if (fs === "tr") { if (!r.od || r.od > t || (r.do || r.od) < t) return false }
     else if (fs === "nad") { if (!r.od || r.od <= t) return false }
@@ -447,6 +451,7 @@ $("exp").onclick = function () {
     var wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Awizacje");
     var aa = [["Imię i nazwisko", "Najemca", "Hala", "Adres e-mail", "Nr telefonu"]].concat(S.adr.map(function (a) { return [a.imie || null, a.naj || null, (a.hale || []).join(", ") || null, a.mail || null, fmtTel(a.tel) || null] }));
     var wa = X.utils.aoa_to_sheet(aa); wa["!cols"] = [24, 26, 24, 30, 14].map(function (w) { return { wch: w } }); X.utils.book_append_sheet(wb, wa, "Adresaci"); pzXlsxEksport(X, wb); X.writeFile(wb, "Awizacje " + pl(dzis()) + ".xlsx");
+    if (rows.length < S.rows.length) $("sv").textContent = "Pobrano plik Excela (tylko awizacje widoczne po filtrach).";
   }).catch(function () { $("sv").textContent = "Nie udało się wczytać modułu Excela – sprawdź internet." });
 };
 $("imp").onclick = function () { xlsx().catch(function () { }); $("impf").click() };
@@ -488,7 +493,7 @@ function ust() { var u = {}; try { u = JSON.parse(localStorage.getItem(UKEY) || 
 function najemcy() { var l = []; S.adr.forEach(function (a) { var n = (a.naj || "").trim(); if (n && l.indexOf(n) < 0) l.push(n) }); return l.sort(function (a, b) { return a.localeCompare(b, "pl") }) }
 function aRender() {
   var q = $("aq").value.trim().toLowerCase(), fh = $("ah").value;
-  var L = S.adr.map(function (a, i) { return { a: a, i: i } }).filter(function (x) { var a = x.a; if (fh && (a.hale || []).indexOf(fh) < 0) return false; if (q && [a.imie, a.naj, a.mail, a.tel, (a.hale || []).join(" ")].join(" ").toLowerCase().indexOf(q) < 0) return false; return true });
+  var L = S.adr.map(function (a, i) { return { a: a, i: i } }).filter(function (x) { var a = x.a; if (!fWid("aw", x.i)) return false; if (fh && (a.hale || []).indexOf(fh) < 0) return false; if (q && [a.imie, a.naj, a.mail, a.tel, (a.hale || []).join(" ")].join(" ").toLowerCase().indexOf(q) < 0) return false; return true });
   $("aw").innerHTML = '<table class="z at"><thead><tr><th>Imię i nazwisko</th><th>Najemca</th><th>Hala</th><th>Adres e-mail</th><th>Nr telefonu</th><th></th></tr></thead><tbody>' +
     L.map(function (x) { var a = x.a; return '<tr data-ai="' + x.i + '"><td><input data-a="imie" value="' + esc(a.imie) + '" aria-label="Imię i nazwisko"></td><td><input data-a="naj" list="najl" value="' + esc(a.naj) + '" aria-label="Najemca"></td><td class="hl">' +
       HALE.map(function (h) { return '<label class="chip"><input type="checkbox" data-h="' + h + '"' + ((a.hale || []).indexOf(h) >= 0 ? " checked" : "") + ">" + h + "</label>" }).join("") +
@@ -865,7 +870,7 @@ function pzNast(t, data) { var ym = (data || dzis()).slice(0, 7), n = 0; S.pz.fo
 function pzKat(p) { return window.FolderPDF ? FolderPDF.ikona([[p.typ === "poz" ? "Pozwolenia na prace" : "Prace pożarowe"].concat(FolderPDF.miesiac(p.data))]) : "" }
 function pzKom(r, t) {
   var p = pzOf(r, t), T = PT[t], wym = t === "ppoz" && !p && pzPozarowe(pzOf(r, "poz"));
-  return '<td class="pzc"><div class="pzb"><button type="button" class="o' + (p ? " on" : "") + '" data-pz="' + t + '" title="' + (p ? "Otwórz " + T.nazwa + " " + esc(p.nr) : "Wystaw " + T.nazwa) + '">' + T.btn + "</button>" + (p && p.pdf ? '<button type="button" class="doc" data-pzpdf="' + t + '" title="PDF wygenerowany ' + pl(p.pdf) + ' – kliknij, aby pobrać ponownie">' + DOC + "</button>" + pzKat(p) : "") + "</div>" + (p ? '<span class="pzn">' + esc(p.nr) + "</span>" : t === "poz" && r.poz ? '<span class="pzn mu" title="Zaznaczone wcześniej, bez formularza pozwolenia">✓ wydane</span>' : wym ? '<span class="pzn" style="color:var(--no)" title="Pozwolenie obejmuje prace pożarowo niebezpieczne">wymagany</span>' : "") + "</td>";
+  return '<td class="pzc" data-fv="' + (p || (t === "poz" && r.poz) ? "wystawione" : "brak") + '"><div class="pzb"><button type="button" class="o' + (p ? " on" : "") + '" data-pz="' + t + '" title="' + (p ? "Otwórz " + T.nazwa + " " + esc(p.nr) : "Wystaw " + T.nazwa) + '">' + T.btn + "</button>" + (p && p.pdf ? '<button type="button" class="doc" data-pzpdf="' + t + '" title="PDF wygenerowany ' + pl(p.pdf) + ' – kliknij, aby pobrać ponownie">' + DOC + "</button>" + pzKat(p) : "") + "</div>" + (p ? '<span class="pzn">' + esc(p.nr) + "</span>" : t === "poz" && r.poz ? '<span class="pzn mu" title="Zaznaczone wcześniej, bez formularza pozwolenia">✓ wydane</span>' : wym ? '<span class="pzn" style="color:var(--no)" title="Pozwolenie obejmuje prace pożarowo niebezpieczne">wymagany</span>' : "") + "</td>";
 }
 function pzId(t, k) { return "pz_" + t + "_" + k }
 /* prace pożarowe w pozwoleniu wymagają protokołu zabezpieczenia ppoż. (2.1f) */
@@ -991,7 +996,7 @@ function pzLista(t) {
     var r = rowByUid(p.aw);
     return '<tr data-u="' + esc(p.uid) + '">' + tx(p.nr, "nr") + tx(pl(p.data)) + tx(zakresDat(p.od, p.do) + (p.godz ? "\n" + p.godz : "")) + tx(p.firma) + tx(t === "poz" ? [p.bud, p.miejsce].filter(Boolean).join(", ") : p.miejsce) + tx((p.zakres || "").slice(0, 160)) +
       '<td class="tx">' + (r ? '<button type="button" class="o" data-a style="height:25px;padding:0 8px;font-size:12.5px" title="Otwórz awizację">Lp. ' + (S.rows.indexOf(r) + 1) + "</button>" : '<span class="note" style="margin:0">—</span>') + "</td>" +
-      '<td class="pzc">' + (p.pdf ? '<div class="pzb"><button type="button" class="doc" data-p title="Pobierz PDF ponownie">' + DOC + '</button>' + pzKat(p) + '</div><span class="pzn mu">' + pl(p.pdf) + "</span>" : '<div class="pzb"><button type="button" class="o" data-p>PDF</button></div>') + "</td>" +
+      '<td class="pzc" data-fv="' + (p.pdf ? pl(p.pdf) : "") + '">' + (p.pdf ? '<div class="pzb"><button type="button" class="doc" data-p title="Pobierz PDF ponownie">' + DOC + '</button>' + pzKat(p) + '</div><span class="pzn mu">' + pl(p.pdf) + "</span>" : '<div class="pzb"><button type="button" class="o" data-p>PDF</button></div>') + "</td>" +
       '<td class="ed"><button class="o" type="button" data-e>Edytuj</button></td><td class="del"><button class="s" type="button" data-d title="Usuń">✕</button></td></tr>';
   }).join("") + "</tbody></table>";
   if (!L.length) h += '<div class="empty">' + (q ? "Nic nie pasuje do wyszukiwania." : "Brak wystawionych dokumentów.") + "</div>";
@@ -1348,6 +1353,11 @@ function instrPdf() {
 $("instr_pdf").onclick = instrPdf;
 
 load(); wyczysc(); komuL(); render();
+/* filtry w nagłówkach kolumn */
+if (window.Filtry) {
+  Filtry.tabela({ id: "tw", el: $("tw"), klucz: "id", rysuj: "render" }); Filtry.tabela({ id: "aw", el: $("aw"), klucz: "ai", rysuj: "aRender" });
+  Filtry.tabela({ id: "pzl_poz", el: $("pzl_poz") }); Filtry.tabela({ id: "pzl_ppoz", el: $("pzl_ppoz") });
+}
 }
 </script>
 </body>
