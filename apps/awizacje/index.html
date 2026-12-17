@@ -78,7 +78,7 @@ table.at{width:auto}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 .logo-row input[type=number]{width:80px}
 #u_pvs{margin-top:8px;background:#fff;color:#000;border:1px solid var(--bd);border-radius:8px;padding:12px;max-width:820px}
 .pv{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;white-space:pre-wrap;font:13px/1.5 system-ui,sans-serif;max-width:820px;margin:0}
-.z td.ed .o + .o{margin-left:4px}
+.z td.ed .o + .o{margin-left:4px}.z td.ed .o{vertical-align:middle}
 .empty{padding:30px;text-align:center;color:var(--mu)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.ov[hidden]{display:none}
 .box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;max-width:460px;width:100%}.box h2{margin:0 0 8px;font-size:17px}.box .bar{margin:14px 0 0;justify-content:flex-end}
@@ -279,6 +279,7 @@ table.at{width:auto}.at td{vertical-align:middle}.at td input{min-width:140px}.a
   <span class="seg" role="group" aria-label="Widok"><button type="button" class="o" data-kv="m">Miesiąc</button><button type="button" class="o" data-kv="t">Tydzień</button><button type="button" class="o" data-kv="l">Lista</button></span>
   <select id="k_fs" aria-label="Status"><option value="">Wszystkie</option><option value="nw">Niewysłane</option><option value="bp">Bez pozwolenia</option><option value="ok">Wysłane z pozwoleniem</option></select>
   <input type="search" id="k_q" placeholder="Szukaj: firma, temat…">
+  <button type="button" class="o" id="k_ics" title="Zapisz prace do pliku .ics, który otworzysz w Outlooku">Do Outlooka</button>
 </div>
 <div class="kal" id="k_kal"></div>
 <div class="kleg"><span><i style="background:#dbe7fb;border-color:#b6cdf3"></i>niewysłana</span><span><i style="background:#fdf0cc;border-color:#efd68c"></i>wysłana, bez pozwolenia</span><span><i style="background:#d7f0df;border-color:#a9dcba"></i>wysłana z pozwoleniem</span><span><i style="background:#fdeeee;border-color:#f3c9c9"></i>święto</span><span id="k_info"></span></div>
@@ -337,6 +338,7 @@ function visible() {
   return a;
 }
 function rowCls(r) { return (r.wys && hasPoz(r) ? "ok" : "") + (r.id === newId ? " new" : "") }
+var IKAL = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M3.5 5.5h17v15h-17zM3.5 10h17M8 2.5v5M16 2.5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function render() {
   var rows = visible();
   var h = '<table class="z"><thead><tr>' + COLS.map(function (c) { return '<th data-s="' + c.k + '"' + (c.t === "ck" ? ' class="ck"' : "") + ">" + esc(c.h) + (sortK === c.k ? '<span class="ar">' + (sortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>" }).join("") + "<th></th><th></th></tr></thead><tbody>";
@@ -351,7 +353,7 @@ function render() {
       if (c.t === "te") return '<td class="te">' + L.map(function (o, j) { return '<div class="pr"><input data-o="tel" data-j="' + j + '" inputmode="tel" aria-label="Telefon" value="' + esc(fmtTel(o.tel)) + '">' + (L.length > 1 ? '<button type="button" class="s" data-pdel="' + j + '" title="Usuń osobę">✕</button>' : "") + "</div>" }).join("") + "</td>";
       if (c.t === "pz") return pzKom(r, c.k);
       return '<td class="ck"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + ">" + (c.k === "wys" ? '<span class="wd">' + wysData(r) + "</span>" : "") + "</td>";
-    }).join("") + '<td class="ed"><button class="o" type="button" data-ed>Edytuj</button><button class="o" type="button" data-mail title="Otwórz maila z awizacją w programie pocztowym">Mail</button></td><td class="del"><button class="s" type="button" data-del title="Usuń awizację">✕</button></td></tr>';
+    }).join("") + '<td class="ed"><button class="o" type="button" data-ed>Edytuj</button><button class="o" type="button" data-mail title="Otwórz maila z awizacją w programie pocztowym">Mail</button><button class="o" type="button" data-ics title="Zapisz tę pracę do pliku kalendarza dla Outlooka" aria-label="Do kalendarza Outlook">' + IKAL + '</button></td><td class="del"><button class="s" type="button" data-del title="Usuń awizację">✕</button></td></tr>';
   }).join("");
   h += '</tbody><tfoot><tr><td></td><td colspan="' + (COLS.length - 4) + '" id="ft"></td><td style="text-align:center" id="f1"></td><td style="text-align:center" id="f2"></td><td style="text-align:center" id="f3"></td><td></td><td></td></tr></tfoot></table>';
   if (!rows.length) h += '<div class="empty">' + (S.rows.length ? "Żadna awizacja nie pasuje do filtrów." : "Brak awizacji – kliknij „+ Nowa awizacja”.") + "</div>";
@@ -390,6 +392,7 @@ tw.addEventListener("click", function (e) {
   var pzb = e.target.closest("[data-pz]"); if (pzb) { pzOtworz(pzb.dataset.pz, rowOf(pzb)); return }
   var pzd = e.target.closest("[data-pzpdf]"); if (pzd) { var pp0 = pzOf(rowOf(pzd), pzd.dataset.pzpdf); if (pp0) pzPdf(pp0); return }
   var ed = e.target.closest("[data-ed]"); if (ed) { edytuj(rowOf(ed)); return }
+  var ic = e.target.closest("[data-ics]"); if (ic) { icsJedna(rowOf(ic)); return }
   var ml = e.target.closest("[data-mail]"); if (ml) { wyslij(rowOf(ml)); return }
   var pa = e.target.closest("[data-padd]"); if (pa) { var r = rowOf(pa); r.osoby = r.osoby || []; if (!r.osoby.length) r.osoby.push({}); r.osoby.push({}); save(); render(); var tr = tw.querySelector('tr[data-id="' + r.id + '"]'), ins = tr.querySelectorAll('[data-o="osoba"]'); ins[ins.length - 1].focus(); return }
   var pd = e.target.closest("[data-pdel]"); if (pd) { var r2 = rowOf(pd); r2.osoby.splice(+pd.dataset.pdel, 1); save(); render(); return }
@@ -798,8 +801,41 @@ function kSzczeg(r) {
   var z = kZak(r), os = (r.osoby || []).filter(function (o) { return o.osoba || o.tel }).map(function (o) { return esc(o.osoba || "") + (o.tel ? " – " + esc(fmtTel(o.tel)) : "") }).join("<br>");
   var w = function (a, b) { return b ? "<tr><td>" + a + "</td><td>" + b + "</td></tr>" : "" };
   ask(r.temat || "Awizacja", '<div class="kdet"><table>' + w("Prace", pl(z[0]) + (z[1] !== z[0] ? " – " + pl(z[1]) : "")) + w("Firma", esc(r.firma)) + w("Zakres prac", esc(r.zakres).replace(/\n/g, "<br>")) + w("Osoby", os) + w("Zgłoszono", esc(pl(r.wys_d))) + w("Wysłane do", esc(r.komu)) + w("Status", ["niewysłana", "wysłana" + (wysData(r) ? " " + wysData(r) : "") + ", bez pozwolenia na prace", "wysłana" + (wysData(r) ? " " + wysData(r) : "") + ", pozwolenie na prace"][kSt(r)]) + "</table></div>",
-    [["Edytuj", function () { edytuj(r) }], ["Mail", function () { wyslij(r) }, 1], ["Zamknij", null, 1]]);
+    [["Edytuj", function () { edytuj(r) }], ["Mail", function () { wyslij(r) }, 1], ["Do Outlooka", function () { icsJedna(r) }, 1], ["Zamknij", null, 1]]);
 }
+/* ===== Eksport do Outlooka (.ics) – wydarzenia całodniowe ===== */
+function icsT(v) { return String(v == null ? "" : v).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r\n|\r|\n/g, "\\n") }
+/* wiersz pliku .ics może mieć najwyżej 75 bajtów */
+function icsL(l) { var te = new TextEncoder(), w = "", n = 0; Array.from(l).forEach(function (c) { var b = te.encode(c).length; if (n + b > 73) { w += "\r\n "; n = 1 } w += c; n += b }); return w }
+function icsPlik(L) {
+  var D = new Date(), st = D.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""), seq = Math.floor(D / 60000), o = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Moje aplikacje//Awizacje//PL", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Awizacje"];
+  L.forEach(function (r) {
+    var z = kZak(r), os = (r.osoby || []).filter(function (x) { return x.osoba || x.tel }).map(function (x) { return [x.osoba, x.tel ? "tel. " + fmtTel(x.tel) : ""].filter(Boolean).join(", ") });
+    var op = [r.temat && "Temat: " + r.temat, r.firma && "Firma: " + r.firma, r.zakres && "Zakres prac: " + r.zakres, os.length && "Osoby:\n" + os.join("\n"), "Status: " + ["niewysłana", "wysłana, bez pozwolenia na prace", "wysłana, z pozwoleniem na prace"][kSt(r)]].filter(Boolean).join("\n\n");
+    o.push("BEGIN:VEVENT", "UID:" + r.uid + "@awizacje", "DTSTAMP:" + st, "LAST-MODIFIED:" + st, "SEQUENCE:" + seq, "DTSTART;VALUE=DATE:" + z[0].replace(/-/g, ""), "DTEND;VALUE=DATE:" + kAdd(z[1], 1).replace(/-/g, ""),
+      "SUMMARY:" + icsT(kNazwa(r).replace(/\s+/g, " ")), "DESCRIPTION:" + icsT(op), "CATEGORIES:Awizacje", "TRANSP:TRANSPARENT", "X-MICROSOFT-CDO-BUSYSTATUS:FREE", "X-MICROSOFT-CDO-ALLDAYEVENT:TRUE", "END:VEVENT");
+  });
+  return o.concat("END:VCALENDAR").map(icsL).join("\r\n") + "\r\n";
+}
+function icsZapisz(L, fn) {
+  save(); /* utrwala identyfikatory wydarzeń */
+  fn = fn.replace(/[\\\/:*?"<>|\u0000-\u001f]+/g, "-").replace(/\s+/g, " ").trim() + ".ics";
+  var u = URL.createObjectURL(new Blob([icsPlik(L)], { type: "text/calendar;charset=utf-8" })), a = document.createElement("a"); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u) }, 60000);
+  $("sv").textContent = "Pobrano " + fn + ".";
+}
+function icsJedna(r) {
+  if (!r) return; if (!r.od) { ask("Brak daty prac", "<p>Uzupełnij „Data od” w tej awizacji, żeby dodać ją do kalendarza.</p>", [["OK"]]); return }
+  icsZapisz([r], "Awizacja " + r.od.split("-").reverse().join("-") + " " + (r.firma || r.temat || "").slice(0, 40));
+}
+$("k_ics").onclick = function () {
+  var L = kLista(), t = dzis(), od, doo, all = S.rows.filter(function (r) { return r.od }).length;
+  if (K.v === "t") { od = kPon(K.d); doo = kAdd(od, 6) } else { od = K.d.slice(0, 8) + "01"; var x = kD(od); x.setMonth(x.getMonth() + 1); x.setDate(0); doo = iso(x) }
+  var A = L.filter(function (r) { return kZak(r)[1] >= t }), B = L.filter(function (r) { var z = kZak(r); return z[0] <= doo && z[1] >= od }), dt = function (d) { return d.split("-").reverse().join("-") }, b = [];
+  if (A.length) b.push(["Od dziś (" + A.length + ")", function () { icsZapisz(A, "Awizacje od " + dt(t)) }]);
+  if (B.length) b.push([$("k_tyt").textContent + " (" + B.length + ")", function () { icsZapisz(B, "Awizacje " + (K.v === "t" ? dt(od) + " - " + dt(doo) : $("k_tyt").textContent)) }, 1]);
+  if (L.length) b.push(["Wszystkie (" + L.length + ")", function () { icsZapisz(L, "Awizacje wszystkie " + dt(t)) }, 1]);
+  ask("Kalendarz do Outlooka", L.length ? "<p>Które prace zapisać do pliku .ics?</p>" + (L.length < all ? "<p>Plik obejmie tylko prace pasujące do filtra i wyszukiwania w kalendarzu.</p>" : "") + '<p class="note">Najlepiej wczytać plik do osobnego kalendarza, np. „Awizacje”. Przy ponownym wczytaniu usuń najpierw stare wpisy, żeby się nie powtórzyły.</p>' : "<p>Nie ma prac z datą, które pasują do filtra.</p>", b.concat([["Anuluj", null, 1]]));
+};
 $("k_kal").addEventListener("click", function (e) {
   var n = e.target.closest("[data-knew]"); if (n) { var ds = n.dataset.knew; tab("tfo"); wyczysc(); $("f_od").value = ds; $("f_do").value = ds; $("fmsg").textContent = "Nowa awizacja na " + pl(ds) + "."; $("f_temat").focus(); return }
   var b = e.target.closest("[data-kid]"); if (!b) return; var id = +b.dataset.kid, r = S.rows.filter(function (x) { return x.id === id })[0]; if (r) kSzczeg(r);
