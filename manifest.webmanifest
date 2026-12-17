@@ -2,7 +2,7 @@
   "id": "/aplikacje/",
   "name": "Moje aplikacje",
   "short_name": "Aplikacje",
-  "description": "Zestaw aplikacji: Pomiar oświetlenia awaryjnego, Protokół finansowy odbioru usług",
+  "description": "Zestaw aplikacji: Pomiar oświetlenia awaryjnego, Oferty, Awizacje",
   "lang": "pl",
   "start_url": "./",
   "scope": "./",
@@ -42,11 +42,22 @@
       ]
     },
     {
-      "name": "Protokół finansowy odbioru usług",
-      "url": "apps/protokol-finansowy/",
+      "name": "Oferty",
+      "url": "apps/zestawienie-ofert/",
       "icons": [
         {
-          "src": "apps/protokol-finansowy/icon.png",
+          "src": "apps/zestawienie-ofert/icon.png",
+          "sizes": "256x256",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Awizacje",
+      "url": "apps/awizacje/",
+      "icons": [
+        {
+          "src": "apps/awizacje/icon.png",
           "sizes": "256x256",
           "type": "image/png"
         }

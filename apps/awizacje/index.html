@@ -131,6 +131,7 @@ table.at{width:auto}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 .pzbrak{outline:2px solid var(--no);outline-offset:1px}.pzsek{grid-column:1/-1;font-weight:600;font-size:14.5px;margin-top:10px;padding-bottom:4px;border-bottom:1px solid var(--bd);color:var(--ac)}
 .z td.tx{padding:6px;font-size:13px;vertical-align:top}.z td.tx.nr{font-weight:600;white-space:nowrap}
 </style>
+<script src="../../lib/ikony.js"></script>
 <script src="../../lib/folder-pdf.js"></script>
 <script src="../../lib/filtry.js"></script>
 </head>
@@ -320,6 +321,8 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), adr: S.adr, pz: S.pz })); $("sv").textContent = "Zapisano ✓" } catch (e) { $("sv").textContent = "Nie udało się zapisać – zrób eksport do Excela." }
   clearTimeout(svT); svT = setTimeout(function () { $("sv").textContent = "" }, 2500);
 }
+/* ikony ze wspólnego zestawu lib/ikony.js; z – tekst, gdyby pliku brakowało */
+function ik(n, r, z) { return (window.Ikona && Ikona(n, r)) || z || "" }
 /* filtry w nagłówkach kolumn (lib/filtry.js) */
 function fWid(t, k) { return !window.Filtry || Filtry.widac(t, k) }
 function visible() {
@@ -338,7 +341,7 @@ function visible() {
   return a;
 }
 function rowCls(r) { return (r.wys && hasPoz(r) ? "ok" : "") + (r.id === newId ? " new" : "") }
-var IKAL = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M3.5 5.5h17v15h-17zM3.5 10h17M8 2.5v5M16 2.5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var IKAL = ik("kalendarz", 16, "Kal.");
 function render() {
   var rows = visible();
   var h = '<table class="z"><thead><tr>' + COLS.map(function (c) { return '<th data-s="' + c.k + '"' + (c.t === "ck" ? ' class="ck"' : "") + ">" + esc(c.h) + (sortK === c.k ? '<span class="ar">' + (sortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>" }).join("") + "<th></th><th></th></tr></thead><tbody>";
@@ -350,10 +353,10 @@ function render() {
       if (c.t === "area") return '<td class="' + c.c + '"><textarea rows="1"' + a + ">" + esc(r[c.k]) + "</textarea></td>";
       var L = r.osoby && r.osoby.length ? r.osoby : [{}];
       if (c.t === "os") return '<td class="os">' + L.map(function (o, j) { return '<div class="pr"><input data-o="osoba" data-j="' + j + '" aria-label="Osoba wykonująca" value="' + esc(o.osoba) + '"></div>' }).join("") + '<button type="button" class="padd" data-padd>+ osoba</button></td>';
-      if (c.t === "te") return '<td class="te">' + L.map(function (o, j) { return '<div class="pr"><input data-o="tel" data-j="' + j + '" inputmode="tel" aria-label="Telefon" value="' + esc(fmtTel(o.tel)) + '">' + (L.length > 1 ? '<button type="button" class="s" data-pdel="' + j + '" title="Usuń osobę">✕</button>' : "") + "</div>" }).join("") + "</td>";
+      if (c.t === "te") return '<td class="te">' + L.map(function (o, j) { return '<div class="pr"><input data-o="tel" data-j="' + j + '" inputmode="tel" aria-label="Telefon" value="' + esc(fmtTel(o.tel)) + '">' + (L.length > 1 ? '<button type="button" class="s" data-pdel="' + j + '" title="Usuń osobę">' + ik("kosz", 14, "✕") + '</button>' : "") + "</div>" }).join("") + "</td>";
       if (c.t === "pz") return pzKom(r, c.k);
       return '<td class="ck"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + ">" + (c.k === "wys" ? '<span class="wd">' + wysData(r) + "</span>" : "") + "</td>";
-    }).join("") + '<td class="ed"><button class="o" type="button" data-ed>Edytuj</button><button class="o" type="button" data-mail title="Otwórz maila z awizacją w programie pocztowym">Mail</button><button class="o" type="button" data-ics title="Zapisz tę pracę do pliku kalendarza dla Outlooka" aria-label="Do kalendarza Outlook">' + IKAL + '</button></td><td class="del"><button class="s" type="button" data-del title="Usuń awizację">✕</button></td></tr>';
+    }).join("") + '<td class="ed"><button class="o" type="button" data-ed>Edytuj</button><button class="o" type="button" data-mail title="Otwórz maila z awizacją w programie pocztowym">Mail</button><button class="o" type="button" data-ics title="Zapisz tę pracę do pliku kalendarza dla Outlooka" aria-label="Do kalendarza Outlook">' + IKAL + '</button></td><td class="del"><button class="s" type="button" data-del title="Usuń awizację">' + ik("kosz", 14, "✕") + '</button></td></tr>';
   }).join("");
   h += '</tbody><tfoot><tr><td></td><td colspan="' + (COLS.length - 4) + '" id="ft"></td><td style="text-align:center" id="f1"></td><td style="text-align:center" id="f2"></td><td style="text-align:center" id="f3"></td><td></td><td></td></tr></tfoot></table>';
   if (!rows.length) h += '<div class="empty">' + (S.rows.length ? "Żadna awizacja nie pasuje do filtrów." : "Brak awizacji – kliknij „+ Nowa awizacja”.") + "</div>";
@@ -397,7 +400,7 @@ tw.addEventListener("click", function (e) {
   var pa = e.target.closest("[data-padd]"); if (pa) { var r = rowOf(pa); r.osoby = r.osoby || []; if (!r.osoby.length) r.osoby.push({}); r.osoby.push({}); save(); render(); var tr = tw.querySelector('tr[data-id="' + r.id + '"]'), ins = tr.querySelectorAll('[data-o="osoba"]'); ins[ins.length - 1].focus(); return }
   var pd = e.target.closest("[data-pdel]"); if (pd) { var r2 = rowOf(pd); r2.osoby.splice(+pd.dataset.pdel, 1); save(); render(); return }
   var b = e.target.closest("[data-del]"); if (!b) return;
-  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.textContent = "✕" } }, 3000); return }
+  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.innerHTML = ik("kosz", 14, "✕") } }, 3000); return }
   var r = rowOf(b); S.rows = S.rows.filter(function (x) { return x !== r }); save(); render();
 });
 ["q", "fs", "fod", "fdo"].forEach(function (i) { $(i).addEventListener("input", render) });
@@ -405,7 +408,7 @@ tw.addEventListener("click", function (e) {
 function tab(t) { document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); if (t === "tze") render(); else if (t === "tk") kRender(); else if (t === "tpz") pzWejdz("poz"); else if (t === "tpp") pzWejdz("ppoz"); else if (t === "ta") aRender(); else if (t === "tu") uLoad(); else { komuL(); setWyb(getWyb()) } }
 document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { tab(b.dataset.t) } });
 var FP = ["wys_d", "od", "do", "temat", "zakres", "firma", "komu"], edRow = null;
-function osRow(o) { return '<div class="fos"><input data-fo="osoba" list="osl" placeholder="imię i nazwisko" value="' + esc(o.osoba) + '"><input data-fo="tel" inputmode="tel" placeholder="000-000-000" value="' + esc(fmtTel(o.tel)) + '"><button type="button" class="s" data-fdel title="Usuń osobę">✕</button></div>' }
+function osRow(o) { return '<div class="fos"><input data-fo="osoba" list="osl" placeholder="imię i nazwisko" value="' + esc(o.osoba) + '"><input data-fo="tel" inputmode="tel" placeholder="000-000-000" value="' + esc(fmtTel(o.tel)) + '"><button type="button" class="s" data-fdel title="Usuń osobę">' + ik("kosz", 14, "✕") + '</button></div>' }
 function setOs(L) { $("f_os").innerHTML = (L && L.length ? L : [{}]).map(osRow).join("") }
 function getOs() { return Array.prototype.map.call($("f_os").querySelectorAll(".fos"), function (d) { return { osoba: d.querySelector('[data-fo="osoba"]').value.trim(), tel: d.querySelector('[data-fo="tel"]').value.trim() } }).filter(function (o) { return o.osoba || o.tel }) }
 $("f_padd").onclick = function () { $("f_os").insertAdjacentHTML("beforeend", osRow({})); var l = $("f_os").querySelectorAll('[data-fo="osoba"]'); l[l.length - 1].focus() };
@@ -500,7 +503,7 @@ function aRender() {
   $("aw").innerHTML = '<table class="z at"><thead><tr><th>Imię i nazwisko</th><th>Najemca</th><th>Hala</th><th>Adres e-mail</th><th>Nr telefonu</th><th></th></tr></thead><tbody>' +
     L.map(function (x) { var a = x.a; return '<tr data-ai="' + x.i + '"><td><input data-a="imie" value="' + esc(a.imie) + '" aria-label="Imię i nazwisko"></td><td><input data-a="naj" list="najl" value="' + esc(a.naj) + '" aria-label="Najemca"></td><td class="hl">' +
       HALE.map(function (h) { return '<label class="chip"><input type="checkbox" data-h="' + h + '"' + ((a.hale || []).indexOf(h) >= 0 ? " checked" : "") + ">" + h + "</label>" }).join("") +
-      '</td><td><input data-a="mail" inputmode="email" value="' + esc(a.mail) + '" aria-label="Adres e-mail"' + (a.mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.mail) ? ' class="badm"' : "") + '></td><td><input data-a="tel" inputmode="tel" placeholder="000-000-000" value="' + esc(fmtTel(a.tel)) + '" aria-label="Nr telefonu"></td><td class="del"><button class="s" type="button" data-adel>✕</button></td></tr>' }).join("") +
+      '</td><td><input data-a="mail" inputmode="email" value="' + esc(a.mail) + '" aria-label="Adres e-mail"' + (a.mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.mail) ? ' class="badm"' : "") + '></td><td><input data-a="tel" inputmode="tel" placeholder="000-000-000" value="' + esc(fmtTel(a.tel)) + '" aria-label="Nr telefonu"></td><td class="del"><button class="s" type="button" data-adel>' + ik("kosz", 14, "✕") + '</button></td></tr>' }).join("") +
     "</tbody></table>" + (L.length ? "" : '<div class="empty">' + (S.adr.length ? "Nikt nie pasuje do filtrów." : "Brak adresatów – kliknij „+ Nowy adresat”.") + "</div>");
   $("najl").innerHTML = najemcy().map(function (x) { return "<option>" + esc(x) + "</option>" }).join("");
   $("ainfo").textContent = S.adr.length + " adresatów · najemców: " + najemcy().length;
@@ -514,7 +517,7 @@ $("aw").addEventListener("input", function (e) {
 $("aw").addEventListener("change", function (e) { if (e.target.dataset.a === "naj") $("najl").innerHTML = najemcy().map(function (x) { return "<option>" + esc(x) + "</option>" }).join("") });
 $("aw").addEventListener("click", function (e) {
   var b = e.target.closest("[data-adel]"); if (!b) return;
-  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.textContent = "✕" } }, 3000); return }
+  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.innerHTML = ik("kosz", 14, "✕") } }, 3000); return }
   S.adr.splice(+b.closest("tr").dataset.ai, 1); save(); aRender();
 });
 $("aadd").onclick = function () { S.adr.push({ imie: "", naj: "", hale: [], mail: "", tel: "" }); $("aq").value = ""; $("ah").value = ""; save(); aRender(); var ins = $("aw").querySelectorAll('[data-a="imie"]'); ins[ins.length - 1].focus() };
@@ -846,7 +849,7 @@ document.querySelectorAll("[data-kv]").forEach(function (b) { b.onclick = functi
 ["k_q", "k_fs"].forEach(function (i) { $(i).addEventListener("input", kRender) });
 /* ===== Pozwolenia na prace i prace pożarowe ===== */
 function nuid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7) }
-var DOC = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2.5V7h5M9 12h7M9 15.5h7M9 19h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+var DOC = ik("plik", 18, "PDF");
 var PT = {
   poz: { tab: "tpz", btn: "Pozwolenie", nazwa: "pozwolenie na prace", plik: "2.1e Pozwolenie na prace", pola: [
     { t: "h", h: "Pozwolenie" },
@@ -949,7 +952,7 @@ function pzBuduj(t) {
     if (e.target.closest("[data-p]")) { pzPdf(p); return }
     if (e.target.closest("[data-a]")) { var r = rowByUid(p.aw); if (r) edytuj(r); return }
     var b = e.target.closest("[data-d]"); if (!b) return;
-    if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.textContent = "✕" } }, 3000); return }
+    if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.innerHTML = ik("kosz", 14, "✕") } }, 3000); return }
     S.pz = S.pz.filter(function (x) { return x !== p }); if (PE[t] === p) pzNowe(t, null); save(); pzLista(t);
   });
 }
@@ -1033,7 +1036,7 @@ function pzLista(t) {
     return '<tr data-u="' + esc(p.uid) + '">' + tx(p.nr, "nr") + tx(pl(p.data)) + tx(zakresDat(p.od, p.do) + (p.godz ? "\n" + p.godz : "")) + tx(p.firma) + tx(t === "poz" ? [p.bud, p.miejsce].filter(Boolean).join(", ") : p.miejsce) + tx((p.zakres || "").slice(0, 160)) +
       '<td class="tx">' + (r ? '<button type="button" class="o" data-a style="height:25px;padding:0 8px;font-size:12.5px" title="Otwórz awizację">Lp. ' + (S.rows.indexOf(r) + 1) + "</button>" : '<span class="note" style="margin:0">—</span>') + "</td>" +
       '<td class="pzc" data-fv="' + (p.pdf ? pl(p.pdf) : "") + '">' + (p.pdf ? '<div class="pzb"><button type="button" class="doc" data-p title="Pobierz PDF ponownie">' + DOC + '</button>' + pzKat(p) + '</div><span class="pzn mu">' + pl(p.pdf) + "</span>" : '<div class="pzb"><button type="button" class="o" data-p>PDF</button></div>') + "</td>" +
-      '<td class="ed"><button class="o" type="button" data-e>Edytuj</button></td><td class="del"><button class="s" type="button" data-d title="Usuń">✕</button></td></tr>';
+      '<td class="ed"><button class="o" type="button" data-e>Edytuj</button></td><td class="del"><button class="s" type="button" data-d title="Usuń">' + ik("kosz", 14, "✕") + '</button></td></tr>';
   }).join("") + "</tbody></table>";
   if (!L.length) h += '<div class="empty">' + (q ? "Nic nie pasuje do wyszukiwania." : "Brak wystawionych dokumentów.") + "</div>";
   $("pzl_" + t).innerHTML = h;
