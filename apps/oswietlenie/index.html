@@ -66,10 +66,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .pvt{min-width:520px}.pvt td,.pvt th{font-size:13px}
 .pzw{position:relative;display:block;width:100%;touch-action:auto}.pzw img{display:block}.pzw.on{cursor:crosshair;touch-action:none;outline:3px solid var(--ac)}.pzr{position:absolute;border:2px dashed var(--no);background:rgba(179,38,30,.25);pointer-events:none}
 </style>
+<script src="../../lib/folder-pdf.js"></script>
 </head>
 <body>
 <main>
-<a href="../../" style="display:inline-block;margin:0 0 10px;color:var(--ac);text-decoration:none;font-size:14px">← Wszystkie aplikacje</a>
+<a href="../../" style="display:inline-block;margin:0 0 10px;color:var(--ac);text-decoration:none;font-size:14px">← Wszystkie aplikacje</a><span data-folder-pdf></span>
 <div id="lgTop"></div>
 <h1>Pomiar oświetlenia awaryjnego</h1>
 <p class="sub">Wpisz dane. Średnia, wartości skrajne, równomierność i wynik liczą się same.</p>
@@ -346,7 +347,7 @@ for(var j=0,nd=Math.ceil(uz.length/2);j<uz.length;j+=2)B.push({np:1,h:'<h2>Upraw
 kal.forEach(function(u,i){B.push({np:1,h:'<h2>Świadectwo kalibracji miernika'+(kal.length>1?' ('+(i+1)+'/'+kal.length+')':'')+'</h2><div class="up"><img src="'+u+'"></div>'})});
 return B}
 function ftx(doc,t,x,y){try{var px=40,c=document.createElement("canvas"),g=c.getContext("2d"),fn=px+"px Helvetica, Arial, sans-serif";g.font=fn;var w=Math.ceil(g.measureText(t).width)+4;c.width=w;c.height=Math.round(px*1.3);g.font=fn;g.fillStyle="#6e6e6e";g.textBaseline="alphabetic";g.fillText(t,2,Math.round(px*1.0));var k=2.82/px;doc.addImage(c.toDataURL("image/png"),"PNG",x-2*k,y-px*k,w*k,c.height*k)}catch(e){doc.text(t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/Ł/g,"L"),x,y)}}
-function mkPdf(){var b=$("pdfb"),sv=$("sv");if(b.disabled)return;b.disabled=true;sv.textContent="Przygotowuję PDF…";
+function mkPdf(){var b=$("pdfb"),sv=$("sv");if(b.disabled)return;b.disabled=true;sv.textContent="Przygotowuję PDF…";if(window.FolderPDF)FolderPDF.start();
 var dl=null;Promise.resolve(dlP).then(function(d){dl=d;return libs()}).then(function(){
 var rep=$("rep"),B=blocks(),doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),W=186,M=12,LH=lg.l?Math.min(14,70*lg.lh/lg.lw):0,LW=lg.l?LH*lg.lw/lg.lh:0,FH=lg.f?Math.min(18,W*lg.fh/lg.fw):0,FW=lg.f?FH*lg.fw/lg.fh:0,T0=M+(LH?LH+5:0),PB=297-M-6-(FH?FH+3:0),PH=PB-T0,y=T0,k=0;
 function tblPart(it){var head='<h2>Tabela wartości zmierzonych'+(it.first?'':' (cd.)')+'</h2>',html=function(rs){return '<div class="rb2">'+head+'<table>'+it.th+rs.join("")+'</table></div>'};
@@ -363,6 +364,7 @@ if((it.np&&y>T0)||y+h2>PB){doc.addPage();y=T0}
 doc.addImage(c.toDataURL("image/jpeg",0.88),"JPEG",M+(W-w)/2,y,w,h2);y+=h2+3;return next()})}
 return next().then(function(){var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);if(LH){doc.addImage(lg.l,"PNG",M,M-3,LW,LH,"logo");doc.setDrawColor(190);doc.setLineWidth(0.3);doc.line(M,T0-2,210-M,T0-2)}if(FH)doc.addImage(lg.f,"PNG",M+(W-FW)/2,PB+2,FW,FH,"stopka");doc.setFontSize(8);doc.setTextColor(110);doc.text("Strona "+i+" z "+n,210-M,297-6,{align:"right"});var nr=$("nr").value;if(nr)ftx(doc,"Protokół nr "+nr,M,297-6)}
 rep.innerHTML="";var blob=doc.output("blob"),fn="Protokol oswietlenie awaryjne"+($("nr").value?" "+$("nr").value.replace(/[^\w\- ]+/g,"_"):"")+".pdf";
+if(!dl&&window.FolderPDF)return FolderPDF.wydaj(["Oświetlenie awaryjne",FolderPDF.miesiac($("d1").value)[0]],fn,blob).then(function(t){sv.textContent=t+"."});
 if(!dl){var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);sv.textContent="Zapisano PDF.";return}
 sv.textContent="Zapisz plik w oknie potwierdzenia…";return dl.save({filename:fn,data:blob}).then(function(){sv.textContent="Zapisano PDF."},function(e){var c=e&&e.code;sv.textContent=c==="declined"?"Anulowano zapis PDF.":c==="rate_limited"?"Okno zapisu jest już otwarte – spróbuj za chwilę.":c==="host_unavailable"?"Ta aplikacja nie zapisuje plików – otwórz stronę w przeglądarce lub na komputerze.":"Nie udało się zapisać PDF ("+(e&&e.message||c||"błąd")+")."})})
 }).catch(function(e){$("rep").innerHTML="";sv.textContent="Błąd tworzenia PDF: "+(e&&e.message||e)}).then(function(){b.disabled=false})}
@@ -380,7 +382,7 @@ rep.innerHTML='<div class="rb2">'+it+'</div>';return shot(rep.firstChild).then(f
 if(y+h2>PB){doc.addPage();y=T0}doc.addImage(c.toDataURL("image/jpeg",0.9),"JPEG",M+(W-w)/2,y,w,h2);y+=h2+3;return next()})}
 return next().then(function(){var n=doc.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);if(LH){doc.addImage(lg.l,"PNG",M,M-3,LW,LH,"logo");doc.setDrawColor(190);doc.setLineWidth(0.3);doc.line(M,T0-2,210-M,T0-2)}if(FH)doc.addImage(lg.f,"PNG",M+(W-FW)/2,PB+2,FW,FH,"stopka");doc.setFontSize(8);doc.setTextColor(110);doc.text("Strona "+i+" z "+n,210-M,297-6,{align:"right"});ftx(doc,"Raport z pomiarów oświetlenia awaryjnego",M,297-6)}rep.innerHTML="";return doc})}
 function adrF(f,p){var v=function(k){return String(f[p+"_"+k]||"").trim()},km=[v("k"),v("m")].filter(Boolean).join(" ");return [v("n")||String(f[p]||"").trim(),v("a"),km].filter(Boolean).join("\n")}
-function mkRep(){var b=$("repb"),sm=$("spm");if(b.disabled)return;
+function mkRep(){var b=$("repb"),sm=$("spm");if(b.disabled)return;if(window.FolderPDF)FolderPDF.start();
 flushAuto().then(function(){return new Promise(function(ok){st("readonly",function(s){return s.getAll()}).then(function(a){spisC=a||[];drawSpis();ok()},function(){ok()})})}).then(function(){
 var L=spisList();if(!L.length){sm.textContent="Na liście nie ma protokołów – nie ma z czego zrobić raportu.";return}
 b.disabled=true;sm.textContent="Przygotowuję raport PDF…";
@@ -399,6 +401,7 @@ return pdfDoc(B,function(k,n){sm.textContent="Przygotowuję raport PDF… "+k+"/
 var ob=L[0].meta.ob||"",all1=L.every(function(r){return (r.meta.ob||"")===ob});
 var fn=("Raport pomiarow oswietlenie awaryjne"+(all1&&ob?" "+ob:"")+" "+today()+".pdf").replace(/[\\\/:*?"<>|]+/g,"_");
 sm.textContent="Raport gotowy ("+L.length+" "+(L.length===1?"protokół":(L.length%10>=2&&L.length%10<=4&&(L.length%100<12||L.length%100>14))?"protokoły":"protokołów")+").";
+if(window.FolderPDF&&!(window.claude&&window.claude.use))return FolderPDF.wydaj(["Oświetlenie awaryjne",FolderPDF.miesiac(today())[0]],fn,doc.output("blob")).then(function(t){sm.textContent+=" "+t+"."});
 return fileOut(fn,doc.output("blob"),"Zapisano raport PDF.")})}).catch(function(e){$("rep").innerHTML="";sm.textContent="Błąd tworzenia raportu: "+(e&&e.message||e)}).then(function(){b.disabled=false})}
 function collect(){var o={app:"protokol-oswietlenie-awaryjne",v:3,rid:recId,saved:new Date().toLocaleString("pl-PL"),f:{}};ids.forEach(function(i){o.f[i]=$(i).value});
 o.rows=[].map.call($("tb").children,function(r){var q=function(c){return r.querySelector(c).value};return{l:q(".l"),t:q(".t"),e:q(".e"),q:q(".q"),pv:r.dataset.pv||"",mp:r.dataset.mp||"",k:r.dataset.k||"",px:r.dataset.px,py:r.dataset.py}});

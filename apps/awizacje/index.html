@@ -129,10 +129,11 @@ table.at{width:100%}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 .pzbrak{outline:2px solid var(--no);outline-offset:1px}.pzsek{grid-column:1/-1;font-weight:600;font-size:14.5px;margin-top:10px;padding-bottom:4px;border-bottom:1px solid var(--bd);color:var(--ac)}
 .z td.tx{padding:6px;font-size:13px;vertical-align:top}.z td.tx.nr{font-weight:600;white-space:nowrap}
 </style>
+<script src="../../lib/folder-pdf.js"></script>
 </head>
 <body>
 <main>
-<a class="back" href="../../">← Moje aplikacje</a>
+<a class="back" href="../../">← Moje aplikacje</a><span data-folder-pdf></span>
 <h1>Awizacje</h1>
 <p class="sub">Zestawienie wysłanych awizacji prac i pozwoleń na prace.</p>
 <nav class="tabs"><button type="button" class="on" data-t="tfo">Nowa awizacja</button><button type="button" data-t="tze">Zestawienie awizacji</button><button type="button" data-t="tk">Kalendarz</button><button type="button" data-t="tpz">Pozwolenia na prace</button><button type="button" data-t="tpp">Prace pożarowe</button><button type="button" data-t="ta">Adresaci</button><button type="button" data-t="tu">Ustawienia</button></nav>
@@ -1235,10 +1236,14 @@ function pzRysujEVec(p) {
 function pzRysuj(p) { return p.typ === "ppoz" ? pzRysujF(p) : pzRysujE(p) }
 function pzPdf(p) {
   if (p.typ === "poz" && pzPozarowe(p) && !pzProtDla(p)) { pzWymus(p, true); return }
-  var t = p.typ, m = $("pzm_" + t); if (m) m.textContent = "Tworzę PDF…";
+  var t = p.typ, m = $("pzm_" + t); if (m) m.textContent = "Tworzę PDF…"; if (window.FolderPDF) FolderPDF.start();
   Promise.all([ladujPdf(), p.typ === "poz" ? pzCarlito() : null]).then(function (wz) {
-    var d = p.typ === "poz" ? (window.FONTY_CARLITO ? pzRysujEVec(p) : pzRysujE(p)) : pzRysuj(p), fn = PT[t].plik + " " + p.nr.replace(/\//g, "-") + ".pdf"; d.save(fn); p.pdf = dzis(); save();
-    if (pzGot[t]) { pzLista(t); if (m) m.textContent = "Pobrano " + fn + "." } if (!$("tze").hidden) render(); else $("sv").textContent = "Pobrano " + fn + ".";
+    var d = p.typ === "poz" ? (window.FONTY_CARLITO ? pzRysujEVec(p) : pzRysujE(p)) : pzRysuj(p), fn = PT[t].plik + " " + p.nr.replace(/\//g, "-") + ".pdf";
+    var wyn = window.FolderPDF ? FolderPDF.wydaj([t === "poz" ? "Pozwolenia na prace" : "Prace pożarowe"].concat(FolderPDF.miesiac(p.data)), fn, d.output("blob")) : (d.save(fn), "Pobrano " + fn);
+    return Promise.resolve(wyn).then(function (kom) {
+      p.pdf = dzis(); save();
+      if (pzGot[t]) { pzLista(t); if (m) m.textContent = kom + "." } if (!$("tze").hidden) render(); $("sv").textContent = kom + ".";
+    });
   }).catch(function () { if (m) m.textContent = "Nie udało się utworzyć PDF – przy pierwszym użyciu potrzebny jest internet." });
 }
 /* --- Excel: arkusze pozwoleń --- */

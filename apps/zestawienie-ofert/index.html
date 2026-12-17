@@ -173,12 +173,13 @@ table.wt{width:100%}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 .z tbody tr.sel>td:first-child{box-shadow:inset 3px 0 0 #f08a24}
 @media(prefers-color-scheme:dark){.z tbody tr.sel>td:not(.diff):not(.wc):not(.pwfc),.z tbody tr.sel:hover>td:not(.diff):not(.wc):not(.pwfc){background:#55391a!important}}
 </style>
+<script src="../../lib/folder-pdf.js"></script>
 </head>
 <body>
 <main>
-<a class="back" href="../../">← Moje aplikacje</a>
+<a class="back" href="../../">← Moje aplikacje</a><span data-folder-pdf></span>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 09:45</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 10:00</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="td">Klienci i wykonawcy</button><button type="button" data-t="tr2">Lista dostawców ramowych</button></nav>
 
 <div id="tz">
@@ -1526,11 +1527,13 @@ function rysujPdf(o) {
 }
 $("o_pdf").onclick = function () {
   var o = getForm(); if (!o.nr.trim()) { $("fmsg").textContent = "Wpisz numer oferty."; return }
-  o.nr = o.nr.trim(); $("fmsg").textContent = "Tworzę PDF…";
+  o.nr = o.nr.trim(); $("fmsg").textContent = "Tworzę PDF…"; if (window.FolderPDF) FolderPDF.start();
   ladujPdf().then(function () {
     var d = rysujPdf(o), fn = o.nr.replace(/[\\\/:*?"<>|]/g, "_") + ".pdf";
-    zapamietaj(o); d.save(fn);
-    $("fmsg").textContent = "Pobrano " + fn + (fRow ? "." : ". Pamiętaj o „Zapisz w zestawieniu”.");
+    zapamietaj(o); var kon = fRow ? "." : ". Pamiętaj o „Zapisz w zestawieniu”.";
+    if (!window.FolderPDF) { d.save(fn); $("fmsg").textContent = "Pobrano " + fn + kon; return }
+    var zl = FolderPDF.zlecenie(o.ido, "", o.zak.trim() || (o.poz[0] && o.poz[0].s) || "");
+    return FolderPDF.wydaj(zl ? ["Zlecenia IDO-ODO", zl] : ["Oferty bez IDO-ODO"].concat(FolderPDF.miesiac(o.data)), zl ? "Oferta " + fn : fn, d.output("blob")).then(function (t) { $("fmsg").textContent = t + kon });
   }).catch(function () { $("fmsg").textContent = "Nie udało się utworzyć PDF – przy pierwszym użyciu potrzebny jest internet." });
 };
 
