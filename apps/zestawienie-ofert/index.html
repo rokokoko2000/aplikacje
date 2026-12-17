@@ -172,6 +172,7 @@ table.wt{width:auto}.wt th{cursor:default}.wt td.nm{padding:6px 8px;font-weight:
 .box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;max-width:460px;width:100%}
 .box h2{margin:0 0 8px}.box .bar{margin:14px 0 0;justify-content:flex-end}
 /* archiwum */
+.z td.del button.pf:disabled{color:var(--mu);opacity:.5;cursor:not-allowed}
 .pfl{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu)}.pfl input,.pfl textarea{width:100%;font-size:14px;color:var(--tx)}.pfl input:invalid,.pfl input.zly{border-color:var(--no)}
 .z button.pfi,#tw td.del button.pfi,#arw .z.zar td.del button.pfi{background:transparent;border:0;padding:0 2px!important;height:auto;line-height:0;vertical-align:middle;cursor:pointer}
 button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px solid var(--bd);padding:3px 8px;font-size:13px}@media(prefers-color-scheme:dark){button.ark,.z td.del button.ark{color:#ffa14a}}
@@ -191,7 +192,7 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 14:45</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 16:20</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="tr2">Lista dostawców ramowych</button><button type="button" data-t="tar">Archiwum</button><button type="button" data-t="td">Dane i ustawienia</button></nav>
 
 <div id="tz">
@@ -596,6 +597,7 @@ tw.addEventListener("change", function (e) {
   upd(t);
   if (t.inputMode === "decimal") { var r = rowOf(t); t.value = fmt(r[t.dataset.k]) }
   if (t.tagName === "SELECT") fillFilters();
+  if (t.dataset.k === "kli") { var pb = t.closest("tr").querySelector("[data-pf]"), rk = rowOf(t); if (pb && rk) pb.outerHTML = pfBtn(rk) }
   if (t.dataset.k === "ido" || t.dataset.k === "nr") { var fi = t.closest("tr").querySelector("td.del [data-fi]"), rf = rowOf(t); if (fi && rf) fi.outerHTML = kOferty(rf); pdfDoIdo(true) }
 });
 tw.addEventListener("focusin", function (e) { var t = e.target; if (t.inputMode === "decimal" && t.value) t.value = t.value.replace(/ /g, "") });
@@ -667,7 +669,9 @@ function pfUst() { var u = {}; try { u = JSON.parse(localStorage.getItem(PFK) ||
 function pfAdr(v) { return String(v || "").split(/[;,\s]+/).filter(Boolean) }
 function pfZle(v) { return pfAdr(v).filter(function (x) { return !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x) }) }
 function pfPl(d) { return d.slice(8) + "." + d.slice(5, 7) + "." + d.slice(0, 4) }
-function pfBtn(r) { return r.pfm ? pfIk(r) : '<button class="o pf" type="button" data-pf style="padding:3px 8px;font-size:13px" title="Otwórz wiadomość z prośbą o wystawienie PF">Wyślij PF</button>' }
+/* prośba o PF dotyczy tylko klienta Prologis */
+function pfKli(r) { return norm(r.kli).indexOf("prologis") >= 0 }
+function pfBtn(r) { return r.pfm ? pfIk(r) : '<button class="o pf" type="button" data-pf style="padding:3px 8px;font-size:13px"' + (pfKli(r) ? "" : " disabled") + ' title="' + (pfKli(r) ? "Otwórz wiadomość z prośbą o wystawienie PF" : "Dostępne tylko, gdy klientem jest Prologis") + '">Wyślij PF</button>' }
 /* koperta „PF” – wiadomość została przygotowana do wysłania */
 function pfIk(r) {
   return '<button class="pfi" type="button" data-pfi="' + r.id + '" title="Prośba o PF: ' + pfPl(r.pfm) + (r.nr ? ", oferta " + esc(r.nr) : "") + '" aria-label="Prośba o PF z ' + pfPl(r.pfm) + '"><svg width="32" height="22" viewBox="0 0 32 22" aria-hidden="true"><rect x="1" y="1" width="30" height="20" rx="2.5" fill="#e3f3e7" stroke="#17703a" stroke-width="1.5"/><path d="M1.8 2.4L16 10.2 30.2 2.4" fill="none" stroke="#17703a" stroke-width="1.4" stroke-linejoin="round"/><text x="16" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" fill="#0f5429">PF</text></svg></button>';
@@ -685,6 +689,7 @@ function pfLink(r) {
 }
 function pfOtworz(h) { location.href = h }
 function pfWyslij(r) {
+  if (!pfKli(r)) { ask("Wyślij PF", "<p>Prośbę o PF można wysłać tylko, gdy klientem jest Prologis.</p>", [["OK"]]); return }
   var u = pfUst(), ust = [["Przejdź do ustawień", function () { document.querySelector('.tabs button[data-t="td"]').click(); $("pf_to").focus() }], ["Anuluj", null, 1]];
   if (!pfAdr(u.to).length) { ask("Brak adresata", "<p>Wpisz adres, na który mają trafiać prośby o PF, w zakładce „Dane i ustawienia”.</p>", ust); return }
   var z = pfZle(u.to).concat(pfZle(u.dw)); if (z.length) { ask("Sprawdź adres", "<p>Ten adres wygląda na niepełny: <b>" + esc(z.join(", ")) + "</b></p>", ust); return }
