@@ -187,14 +187,15 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 <script src="../../lib/ikony.js"></script>
 <script src="../../lib/folder-pdf.js"></script>
 <script src="../../lib/filtry.js"></script>
+<script src="../../lib/adresaci.js"></script>
 <script src="../../lib/podpis-pdf.js"></script>
 </head>
 <body>
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 17.12.2026 17:10</span></p>
-<nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="tr2">Lista dostawców ramowych</button><button type="button" data-t="tar">Archiwum</button><button type="button" data-t="td">Dane i ustawienia</button></nav>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 18.12.2026 11:30</span></p>
+<nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="tr2">Lista dostawców ramowych</button><button type="button" data-t="tar">Archiwum</button><button type="button" data-t="tad">Adresaci</button><button type="button" data-t="td">Dane i ustawienia</button></nav>
 
 <div id="tz">
   <div class="bar">
@@ -286,6 +287,8 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
   <p class="note">Lista z pliku xlsx (arkusze „materiały” i „usługi”). Na liście są pierwsze cztery kolumny, pozostałe informacje pokazują się w okienku obok po najechaniu na firmę; kliknięcie przypina firmę. Ponowne wczytanie pliku zastępuje całą listę. Dane zostają tylko w tej przeglądarce.</p>
 </div>
 
+<div id="tad" hidden></div>
+
 <div id="td" hidden>
   <section><h2>Folder na PDF i podpis</h2><span data-folder-pdf></span><p class="note">PDF-y zapisują się w katalogach wybranego folderu, a podpis jest używany przy podpisywaniu dokumentów. Oba ustawienia są wspólne dla wszystkich aplikacji i zostają w tej przeglądarce.</p></section>
   <section><h2>Prośba o wystawienie PF (mail)</h2>
@@ -331,7 +334,9 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 </div></section>
 <section><h2>Treść</h2>
   <label>Zwrot<input id="o_zwrot"></label>
-  <label class="mt">Wstęp<textarea id="o_wstep" placeholder="Poniżej przedstawiamy ofertę na …"></textarea></label>
+  <label class="mt">Stały tekst<input id="o_wst"></label>
+  <label class="mt">Wstęp – dalszy ciąg stałego tekstu<textarea id="o_wstep" placeholder="np. naprawę pompy pożarowej nr 2"></textarea></label>
+  <p class="note">Na wydruku oba teksty są jednym zdaniem. Zmiana stałego tekstu dotyczy tylko tej oferty – w następnej znów podpowie się „Poniżej przedstawiamy ofertę na”.</p>
 </section>
 <section><h2>Zakres oferty</h2>
   <table class="poz"><thead><tr><th>Specyfikacja prac</th><th>Ilość</th><th>J.M.</th><th>Cena dostawcy</th><th>Narzut %</th><th>Cena jedn. netto</th><th style="text-align:right">Wartość netto</th><th></th></tr></thead><tbody id="o_poz"></tbody>
@@ -749,9 +754,12 @@ $("arw").addEventListener("click", function (e) {
   var b = e.target.closest("[data-prz]"); if (!b) return; var r = rowOf(b); delete r.arch; save(); arRender(); render(); $("sv").textContent = "Przywrócono ofertę do zestawienia.";
 });
 
+/* ===== Adresaci – wspólni z Awizacjami (lib/adresaci.js) ===== */
+Adresaci.montuj($("tad"));
+
 /* ===== Zakładki ===== */
 document.querySelectorAll(".tabs button").forEach(function (b) {
-  b.onclick = function () { document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x === b); $(x.dataset.t).hidden = x !== b }); if (b.dataset.t === "tz") { fillFilters(); render() } if (b.dataset.t === "tp") { pFilters(); pRender() } if (b.dataset.t === "ti") { iFilters(); iRender() } if (b.dataset.t === "ts") { sFilters(); sRender() } if (b.dataset.t === "tz2") { zFilters(); zRender() } if (b.dataset.t === "tr2") rRender(); if (b.dataset.t === "tar") arRender(); if (b.dataset.t === "tf") { if (!$("pfr").src) $("pfr").src = "protokol/"; fitPf() } fit() };
+  b.onclick = function () { document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x === b); $(x.dataset.t).hidden = x !== b }); if (b.dataset.t === "tz") { fillFilters(); render() } if (b.dataset.t === "tp") { pFilters(); pRender() } if (b.dataset.t === "ti") { iFilters(); iRender() } if (b.dataset.t === "ts") { sFilters(); sRender() } if (b.dataset.t === "tz2") { zFilters(); zRender() } if (b.dataset.t === "tr2") rRender(); if (b.dataset.t === "tar") arRender(); if (b.dataset.t === "tad") Adresaci.rysuj(); if (b.dataset.t === "tf") { if (!$("pfr").src) $("pfr").src = "protokol/"; fitPf() } fit() };
 });
 
 /* ===== Klienci i wykonawcy ===== */
@@ -1503,9 +1511,18 @@ var DOM = {
   stan: "Kierownik techniczny obiektu", fpod: "VINCI Facilities Polska Sp. z o.o.",
   nagl: "VINCI Facilities Polska Sp. z o.o.\nul. Domaniewska 32\n02-672 Warszawa\nNIP 701-024-95-78\nFax +48 22 567 64 01"
 };
-var POLA = ["data", "nr", "osoba", "frm", "firma", "adr1", "adr2", "plat", "term", "miej", "zwrot", "wstep", "opis", "uwagi", "czas", "wazn", "gmat", "grob", "kon", "od", "tel", "mail", "stan", "fpod", "nagl", "zak", "prem", "koszt", "singu", "ido", "kli", "wyk"];
+var POLA = ["data", "nr", "osoba", "frm", "firma", "adr1", "adr2", "plat", "term", "miej", "zwrot", "wst", "wstep", "opis", "uwagi", "czas", "wazn", "gmat", "grob", "kon", "od", "tel", "mail", "stan", "fpod", "nagl", "zak", "prem", "koszt", "singu", "ido", "kli", "wyk"];
 var STALE = ["plat", "term", "zwrot", "uwagi", "wazn", "gmat", "grob", "kon", "od", "tel", "mail", "stan", "fpod", "nagl"];
 var JM = ["szt.", "m.", "m²", "kpl", "kg", "godz.", "usł."];
+/* stały początek wstępu: podpowiadany w każdej nowej ofercie, zmiana dotyczy tylko bieżącej */
+var WST = "Poniżej przedstawiamy ofertę na";
+/* oferty zapisane przed dodaniem pola mają cały wstęp w jednym tekście */
+function wstRozdziel(o) {
+  if (o.wst != null) return; var w = String(o.wstep || "").trim();
+  if (w.toLowerCase().indexOf(WST.toLowerCase()) === 0) { o.wst = w.slice(0, WST.length); o.wstep = w.slice(WST.length).trim() } else o.wst = w ? "" : WST;
+}
+/* stały i zmienny tekst ciągiem; sam niezmieniony początek bez dalszego ciągu nie jest drukowany */
+function wstepCaly(o) { var a = String(o.wst || "").trim(), b = String(o.wstep || "").trim(); return !b && a === WST ? "" : [a, b].filter(Boolean).join(" ") }
 var fRow = null, nrRecznie = false, kosztRecznie = false;
 function isoDzis() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) }
 function ust() { var u = {}; try { u = JSON.parse(localStorage.getItem(UKEY) || "{}") } catch (e) { } var o = {}; STALE.forEach(function (k) { o[k] = u[k] != null ? u[k] : DOM[k] }); return o }
@@ -1554,6 +1571,7 @@ function sumuj() {
 }
 function getForm() { var o = {}; POLA.forEach(function (k) { o[k] = $("o_" + k).value }); o.poz = getPoz(); o.nrRecznie = nrRecznie; o.kosztRecznie = kosztRecznie; o.premK = premPrev; o.premW = $("o_premw").checked; return o }
 function putForm(o) {
+  wstRozdziel(o);
   POLA.forEach(function (k) { if (k !== "kli" && k !== "wyk") $("o_" + k).value = o[k] == null ? "" : o[k] });
   var sel = function (id, l, v) { var a = S[l].slice(); if (v && a.indexOf(v) < 0) a.push(v); $(id).innerHTML = '<option value=""></option>' + a.map(function (x) { return "<option" + (x === v ? " selected" : "") + ">" + esc(x) + "</option>" }).join("") };
   sel("o_kli", "klienci", o.kli); sel("o_wyk", "wykonawcy", o.wyk);
@@ -1571,7 +1589,7 @@ function openForm(r) {
   if (r && r.of) o = JSON.parse(JSON.stringify(r.of));
   else if (r) {
     var p = parseNr(r.nr);
-    o = ust(); o.nr = r.nr || ""; o.data = p ? p.rr + "-" + p.mm + "-" + p.dd : isoDzis(); o.zak = r.zakres || ""; o.wstep = r.zakres ? "Poniżej przedstawiamy ofertę na " + r.zakres : "";
+    o = ust(); o.nr = r.nr || ""; o.data = p ? p.rr + "-" + p.mm + "-" + p.dd : isoDzis(); o.zak = r.zakres || ""; o.wst = WST; o.wstep = r.zakres || "";
     o.poz = r.kwota != null ? [{ s: r.zakres || "", q: 1, u: "szt.", c: r.kwota }] : []; o.koszt = r.koszty != null ? f2(r.koszty) : "";
     o.kli = r.kli; o.wyk = r.wyk; o.singu = r.singu || ""; o.ido = r.ido || ""; o.nrRecznie = !!r.nr;
   } else {
@@ -1683,7 +1701,7 @@ function rysujPdf(o) {
   var y = 144.4;
   font("A", "bolditalic", 11); if (o.zwrot) { d.text(o.zwrot, L, y); d.setLineWidth(0.2); d.line(L, y + 0.7, L + d.getTextWidth(o.zwrot), y + 0.7) }
   font("A", "normal", 11); y = 156.4;
-  d.splitTextToSize(o.wstep || "", TR - L).forEach(function (t, i) { d.text(t, L, y); y += 5 }); y += 4.5;
+  d.splitTextToSize(wstepCaly(o), TR - L).forEach(function (t, i) { d.text(t, L, y); y += 5 }); y += 4.5;
   /* szczegółowy opis zakresu prac – tylko gdy wypełniony */
   var opis = (o.opis || "").replace(/\s+$/, "");
   if (opis.trim()) {

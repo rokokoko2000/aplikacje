@@ -134,6 +134,7 @@ table.at{width:auto}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 <script src="../../lib/ikony.js"></script>
 <script src="../../lib/folder-pdf.js"></script>
 <script src="../../lib/filtry.js"></script>
+<script src="../../lib/adresaci.js"></script>
 </head>
 <body>
 <main>
@@ -170,12 +171,7 @@ table.at{width:auto}.at td{vertical-align:middle}.at td input{min-width:140px}.a
 <p class="note">„Firma”, osoby i „Wysłane do” podpowiadają się z wcześniejszych awizacji; po wpisaniu znanej osoby jej telefon uzupełnia się sam (format 000-000-000). Po dodaniu formularz jest gotowy na kolejną awizację; poprawki zrobisz w zestawieniu (przycisk „Edytuj” albo bezpośrednio w komórkach).</p>
 </div>
 
-<div id="ta" hidden>
-  <div class="bar"><button type="button" id="aadd">+ Nowy adresat</button><span class="sp"></span><span id="ainfo" class="note" style="margin:0"></span></div>
-  <div class="flt"><input type="search" id="aq" placeholder="Szukaj: osoba, najemca, e-mail…"><select id="ah"></select></div>
-  <div class="tw" id="aw" style="max-height:none"></div><datalist id="najl"></datalist>
-  <p class="note">Jeden najemca może mieć kilka hal – zaznacz wszystkie, w których jest. Przy awizacji wybierasz adresatów: wszystkich, wybranych najemców albo wybrane hale. Adresy trafiają do pola UDW maila.</p>
-</div>
+<div id="ta" hidden></div>
 
 <div id="tu" hidden>
 <section style="margin-bottom:14px">
@@ -310,6 +306,8 @@ var COLS = [
   { k: "ppoz", h: "Prace pożarowe", t: "pz" }
 ];
 var S = { rows: [], adr: [], pz: [], seq: 1 }, sortK = null, sortD = 1, newId = null;
+/* adresaci są wspólni z aplikacją Oferty (lib/adresaci.js) */
+Object.defineProperty(S, "adr", { get: Adresaci.lista, set: Adresaci.ustaw });
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
 function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/[^a-z]/g, "") }
 function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) }
@@ -317,7 +315,7 @@ function dzis() { return iso(new Date()) }
 function pl(s) { return s ? s.slice(8) + "." + s.slice(5, 7) + "." + s.slice(0, 4) : "" }
 function fmtTel(v) { var d = String(v || "").replace(/\D/g, ""); if (!d) return String(v || ""); if (d.length > 9 && d.indexOf("48") === 0) d = d.slice(2); d = d.slice(0, 9); return d.replace(/(\d{3})(?=\d)/g, "$1-") }
 function telOsoby() { var m = {}; S.rows.forEach(function (r) { (r.osoby || []).forEach(function (o) { if (o.osoba && o.tel) m[o.osoba.trim().toLowerCase()] = o.tel }) }); return m }
-function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o) { S.rows = o.rows || []; S.adr = o.adr || []; S.pz = o.pz || [] } } catch (e) { } S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++; if (!r.uid) r.uid = nuid() }) }
+function load() { try { var o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o) { S.rows = o.rows || []; S.pz = o.pz || [] } } catch (e) { } S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++; if (!r.uid) r.uid = nuid() }) }
 var svT;
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), adr: S.adr, pz: S.pz })); $("sv").textContent = "Zapisano ✓" } catch (e) { $("sv").textContent = "Nie udało się zapisać – zrób eksport do Excela." }
@@ -408,7 +406,7 @@ tw.addEventListener("click", function (e) {
 });
 ["q", "fs", "fod", "fdo"].forEach(function (i) { $(i).addEventListener("input", render) });
 /* ===== Zakładki i formularz ===== */
-function tab(t) { document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); if (t === "tze") { idoL(); render() } else if (t === "tk") kRender(); else if (t === "tpz") pzWejdz("poz"); else if (t === "tpp") pzWejdz("ppoz"); else if (t === "ta") aRender(); else if (t === "tu") uLoad(); else { komuL(); setWyb(getWyb()) } }
+function tab(t) { document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); if (t === "tze") { idoL(); render() } else if (t === "tk") kRender(); else if (t === "tpz") pzWejdz("poz"); else if (t === "tpp") pzWejdz("ppoz"); else if (t === "ta") Adresaci.rysuj(); else if (t === "tu") uLoad(); else { komuL(); setWyb(getWyb()) } }
 document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { tab(b.dataset.t) } });
 var FP = ["wys_d", "od", "do", "ido", "temat", "zakres", "firma", "komu"], edRow = null;
 function osRow(o) { return '<div class="fos"><input data-fo="osoba" list="osl" placeholder="imię i nazwisko" value="' + esc(o.osoba) + '"><input data-fo="tel" inputmode="tel" placeholder="000-000-000" value="' + esc(fmtTel(o.tel)) + '"><button type="button" class="s" data-fdel title="Usuń osobę">' + ik("kosz", 18, "✕") + '</button></div>' }
@@ -494,13 +492,13 @@ $("impf").onchange = function () {
     }).filter(Boolean);
     var asn = wb.SheetNames.filter(function (n) { return norm(n) === "adresaci" })[0], adr = [];
     if (asn) X.utils.sheet_to_json(wb.Sheets[asn], { header: 1, defval: null }).slice(1).forEach(function (a) { if (!a || !(a[0] || a[3])) return; adr.push({ imie: String(a[0] || "").trim(), naj: String(a[1] || "").trim(), hale: String(a[2] || "").split(/[,;\s]+/).map(function (h) { return h.toUpperCase() }).filter(function (h) { return HALE.indexOf(h) >= 0 }), mail: String(a[3] || "").trim(), tel: String(a[4] || "").trim() }) });
-    var pzi = pzXlsxImport(X, wb); var apply = function (zast) { if (zast) S.pz = []; pzi.forEach(function (p) { if (!S.pz.some(function (q) { return q.uid === p.uid })) S.pz.push(p) }); if (adr.length) { if (zast) S.adr = []; adr.forEach(function (a) { if (!S.adr.some(function (b) { return b.mail && b.mail === a.mail && b.imie === a.imie })) S.adr.push(a) }) } if (zast) S.rows = []; rows.forEach(function (r) { r.id = S.seq++; S.rows.push(r) }); S.pz.forEach(pzIdoNorm); save(); render(); $("sv").textContent = "Zaimportowano " + rows.length + " awizacji." };
+    var pzi = pzXlsxImport(X, wb); var apply = function (zast) { if (zast) S.pz = []; pzi.forEach(function (p) { if (!S.pz.some(function (q) { return q.uid === p.uid })) S.pz.push(p) }); if (adr.length) { if (zast) S.adr = []; adr.forEach(function (a) { if (!S.adr.some(function (b) { return b.mail && b.mail === a.mail && b.imie === a.imie })) S.adr.push(a) }) } if (zast) S.rows = []; rows.forEach(function (r) { r.id = S.seq++; S.rows.push(r) }); S.pz.forEach(pzIdoNorm); if (adr.length) { Adresaci.zapisz(); Adresaci.rysuj() } save(); render(); $("sv").textContent = "Zaimportowano " + rows.length + " awizacji." };
     if (!S.rows.length) { apply(true); return }
     ask("Import z Excela", "<p>W pliku jest <b>" + rows.length + "</b> awizacji, w aplikacji <b>" + S.rows.length + "</b>. Zastąpić czy dopisać na końcu?</p>", [["Anuluj", null, 1], ["Dopisz na końcu", function () { apply(false) }, 1], ["Zastąp", function () { apply(true) }]]);
   }).catch(function () { ask("Nie udało się otworzyć pliku", "<p>Sprawdź, czy to plik Excela (.xlsx).</p>", [["OK"]]) });
 };
 /* ===== Adresaci ===== */
-var HALE = ["DC1", "DC2", "DC3", "DC4", "DC5", "DC6A", "DC6B", "DC7"];
+var HALE = Adresaci.HALE, najemcy = Adresaci.najemcy;
 var UKEY = "awizacje-ustawienia";
 var UDOM = {
   to: "", dw: "", temat: "Awizacja prac – [Zakres dat] – [Firma]",
@@ -508,33 +506,7 @@ var UDOM = {
   tresc: "Dzień dobry,\n\nuprzejmie informujemy, że w dniach [Data od:] – [Data do:] firma [Firma] będzie wykonywała prace: [Zakres wykonywanych prac].\n\nOsoby wykonujące:\n[Osoby z telefonami]\n\nPozdrawiam"
 };
 function ust() { var u = {}; try { u = JSON.parse(localStorage.getItem(UKEY) || "{}") } catch (e) { } var o = {}; for (var k in UDOM) o[k] = u[k] != null ? u[k] : UDOM[k]; ["temat", "tresc"].forEach(function (k) { o[k] = String(o[k]).replace(/\[Data wysłania awizacji\]/g, "[Data zgłoszenia awizacji]") }); if (u.temat == null && u.prefix != null && u.prefix.trim()) o.temat = u.prefix.trim() + " [Zakres dat] – [Firma]"; return o }
-function najemcy() { var l = []; S.adr.forEach(function (a) { var n = (a.naj || "").trim(); if (n && l.indexOf(n) < 0) l.push(n) }); return l.sort(function (a, b) { return a.localeCompare(b, "pl") }) }
-function aRender() {
-  var q = $("aq").value.trim().toLowerCase(), fh = $("ah").value;
-  var L = S.adr.map(function (a, i) { return { a: a, i: i } }).filter(function (x) { var a = x.a; if (!fWid("aw", x.i)) return false; if (fh && (a.hale || []).indexOf(fh) < 0) return false; if (q && [a.imie, a.naj, a.mail, a.tel, (a.hale || []).join(" ")].join(" ").toLowerCase().indexOf(q) < 0) return false; return true });
-  $("aw").innerHTML = '<table class="z at"><thead><tr><th>Imię i nazwisko</th><th>Najemca</th><th>Hala</th><th>Adres e-mail</th><th>Nr telefonu</th><th></th></tr></thead><tbody>' +
-    L.map(function (x) { var a = x.a; return '<tr data-ai="' + x.i + '"><td><input data-a="imie" value="' + esc(a.imie) + '" aria-label="Imię i nazwisko"></td><td><input data-a="naj" list="najl" value="' + esc(a.naj) + '" aria-label="Najemca"></td><td class="hl">' +
-      HALE.map(function (h) { return '<label class="chip"><input type="checkbox" data-h="' + h + '"' + ((a.hale || []).indexOf(h) >= 0 ? " checked" : "") + ">" + h + "</label>" }).join("") +
-      '</td><td><input data-a="mail" inputmode="email" value="' + esc(a.mail) + '" aria-label="Adres e-mail"' + (a.mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.mail) ? ' class="badm"' : "") + '></td><td><input data-a="tel" inputmode="tel" placeholder="000-000-000" value="' + esc(fmtTel(a.tel)) + '" aria-label="Nr telefonu"></td><td class="del"><button class="s" type="button" data-adel>' + ik("kosz", 18, "✕") + '</button></td></tr>' }).join("") +
-    "</tbody></table>" + (L.length ? "" : '<div class="empty">' + (S.adr.length ? "Nikt nie pasuje do filtrów." : "Brak adresatów – kliknij „+ Nowy adresat”.") + "</div>");
-  $("najl").innerHTML = najemcy().map(function (x) { return "<option>" + esc(x) + "</option>" }).join("");
-  $("ainfo").textContent = S.adr.length + " adresatów · najemców: " + najemcy().length;
-}
-$("aw").addEventListener("input", function (e) {
-  var t = e.target, tr = t.closest("tr[data-ai]"); if (!tr) return; var a = S.adr[+tr.dataset.ai];
-  if (t.dataset.h) { a.hale = HALE.filter(function (h) { return tr.querySelector('[data-h="' + h + '"]').checked }) }
-  else { if (t.dataset.a === "tel") { var nv = fmtTel(t.value); if (/^[\d-]*$/.test(t.value.replace(/\s|\+/g, "")) && nv !== t.value) t.value = nv } a[t.dataset.a] = t.value.trim() ? t.value.trim() : ""; if (t.dataset.a === "mail") t.classList.toggle("badm", !!(a.mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.mail))) }
-  save(); $("ainfo").textContent = S.adr.length + " adresatów · najemców: " + najemcy().length;
-});
-$("aw").addEventListener("change", function (e) { if (e.target.dataset.a === "naj") $("najl").innerHTML = najemcy().map(function (x) { return "<option>" + esc(x) + "</option>" }).join("") });
-$("aw").addEventListener("click", function (e) {
-  var b = e.target.closest("[data-adel]"); if (!b) return;
-  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.innerHTML = ik("kosz", 18, "✕") } }, 3000); return }
-  S.adr.splice(+b.closest("tr").dataset.ai, 1); save(); aRender();
-});
-$("aadd").onclick = function () { S.adr.push({ imie: "", naj: "", hale: [], mail: "", tel: "" }); $("aq").value = ""; $("ah").value = ""; save(); aRender(); var ins = $("aw").querySelectorAll('[data-a="imie"]'); ins[ins.length - 1].focus() };
-["aq", "ah"].forEach(function (i) { $(i).addEventListener("input", aRender) });
-$("ah").innerHTML = '<option value="">Hala: wszystkie</option>' + HALE.map(function (h) { return "<option>" + h + "</option>" }).join("");
+Adresaci.montuj($("ta")); Adresaci.poZmianie(function () { if (!$("tfo").hidden) setWyb(getWyb()) });
 
 /* ===== Wybór adresatów w awizacji ===== */
 function odbiorcy(w) {
@@ -1421,7 +1393,7 @@ $("instr_pdf").onclick = instrPdf;
 load(); wyczysc(); komuL(); render();
 /* filtry w nagłówkach kolumn */
 if (window.Filtry) {
-  Filtry.tabela({ id: "tw", el: $("tw"), klucz: "id", rysuj: "render" }); Filtry.tabela({ id: "aw", el: $("aw"), klucz: "ai", rysuj: "aRender" });
+  Filtry.tabela({ id: "tw", el: $("tw"), klucz: "id", rysuj: "render" });
   Filtry.tabela({ id: "pzl_poz", el: $("pzl_poz") }); Filtry.tabela({ id: "pzl_ppoz", el: $("pzl_ppoz") });
 }
 }
