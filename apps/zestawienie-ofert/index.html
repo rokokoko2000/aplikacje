@@ -206,7 +206,7 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 18.12.2026 23:50</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 19.12.2026 00:00</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="tal">Alokacja kosztów</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="tr2">Lista dostawców ramowych</button><button type="button" data-t="tar">Archiwum</button><button type="button" data-t="tad">Adresaci</button><button type="button" data-t="td">Dane i ustawienia</button></nav>
 
 <div id="tz">
@@ -550,6 +550,8 @@ function visible() {
 /* zgłoszenia z ostatniego importu z Singu; w polu oferty może być kilka numerów */
 function sgNr(v) { return String(v == null ? "" : v).match(/\d{4,}/g) || [] }
 function sgJest(r) { return !!(S.sg && sgNr(r.singu).some(function (n) { return S.sg.nr[n] })) }
+/* ikonka kopiowania numeru do schowka (lib/ikony.js); bez argumentu kopiuje zawartość pola obok */
+function kop(v) { return !window.Kopiuj ? "" : arguments.length ? Kopiuj(v == null ? "" : v) : Kopiuj() }
 function cell(r, c) {
   var cl = c.c ? ' class="' + c.c + (c.t === "auto" ? " ro" : "") + (c.t === "ck" ? " ck" : "") + '"' : (c.t === "auto" ? ' class="ro"' : c.t === "ck" ? ' class="ck"' : "");
   var a = ' data-k="' + c.k + '" aria-label="' + esc(c.h) + '"';
@@ -560,7 +562,8 @@ function cell(r, c) {
   if (c.k === "aS" && sgJest(r)) return '<td class="ck' + (r.aS ? "" : " sgc") + '" data-hl="sgc" title="Zgłoszenie jest w pliku z Singu (import ' + esc(S.sg.t) + ")" + (r.aS ? "" : " – jeszcze nie zaznaczone") + '"><input type="checkbox"' + a + (r.aS ? " checked" : "") + "></td>";
   if (c.t === "ck" && r.wc && ((c.k === "aS" && norm(r.wc.krok) === "zlecenieotwarte") || (c.k === "aW" && norm(r.wc.krok) === "decyzjaklienta"))) return '<td class="ck' + (r[c.k] ? "" : " wc") + '" data-hl="wc" title="WEBCON: ' + esc(r.wc.krok) + (r[c.k] ? "" : " – jeszcze nie zaznaczone") + '"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
   if (c.k === "marza") { var m = marza(r); return '<td class="' + c.c + ' ro' + (m == null ? "" : m < 0.1 ? " lo" : m >= 0.2 ? " hi" : "") + '" data-o="marza">' + pct(m) + "</td>" }
-  if (c.k === "singu") return "<td" + cl + '><div class="sg"><input' + a + ' value="' + esc(r[c.k]) + '"><a class="lk" target="_blank" rel="noopener" title="Otwórz zgłoszenie w Singu"' + singuHref(r.singu) + '>' + ik("link", 16, "↗") + '</a>' + alIkSingu(r.singu) + '</div></td>';
+  if (c.k === "singu") return "<td" + cl + '><div class="sg"><input placeholder=" "' + a + ' value="' + esc(r[c.k]) + '">' + kop() + '<a class="lk" target="_blank" rel="noopener" title="Otwórz zgłoszenie w Singu"' + singuHref(r.singu) + '>' + ik("link", 16, "↗") + '</a>' + alIkSingu(r.singu) + '</div></td>';
+  if (c.k === "ido") return "<td" + cl + '><div class="kop-w"><input placeholder=" "' + a + ' value="' + esc(r[c.k]) + '">' + kop() + "</div></td>";
   if (c.t === "text") return "<td" + cl + '><input' + a + ' value="' + esc(r[c.k]) + '"></td>';
   if (c.t === "area") return "<td" + cl + '><textarea rows="1"' + a + ">" + esc(r[c.k]) + "</textarea></td>";
   if (c.t === "num") return "<td" + cl + '><input inputmode="decimal"' + a + ' value="' + fmt(r[c.k]) + '"></td>';
@@ -814,7 +817,8 @@ function arRender() {
       if (c.k === "zakres") return '<td class="zk">' + esc(v) + "</td>";
       if (c.t === "num") return '<td class="n" style="white-space:nowrap">' + fmt(v) + "</td>";
       if (c.t === "ck") return '<td class="ck" data-fv="' + (v ? "Tak" : "Nie") + '">' + (v ? '<span style="color:var(--ok);font-weight:700" aria-label="Tak">✓</span>' : "") + "</td>";
-      if (c.k === "singu" && v) return '<td><a target="_blank" rel="noopener" style="color:var(--ac)"' + singuHref(v) + ">" + esc(v) + "</a> " + alIkSingu(v) + "</td>";
+      if (c.k === "singu" && v) return '<td><a target="_blank" rel="noopener" style="color:var(--ac)"' + singuHref(v) + ">" + esc(v) + "</a>" + kop(v) + " " + alIkSingu(v) + "</td>";
+      if (c.k === "ido") return '<td style="white-space:nowrap">' + esc(v) + kop(v) + "</td>";
       return '<td style="white-space:nowrap">' + esc(v) + "</td>";
     }).join("") + '<td class="del">' + kOferty(r) + (r.pfm ? pfIk(r) + " " : "") + ofIk(r) + " " + stIk("przywroc", -1, "data-prz", "Przywróć do Zestawienia ofert") + "</td></tr>";
   }).join("");
@@ -1056,7 +1060,8 @@ function pRender() {
     return '<tr data-pid="' + r.id + '">' + PCOLS.map(function (c) {
       var a = ' data-pk="' + c.k + '" aria-label="' + esc(c.h) + '"';
       if (c.k === "lp") return '<td class="ro">' + r._lp + "</td>";
-      if (c.t === "text") return "<td><input" + a + (c.k === "ido" ? ' list="pido"' : "") + ' value="' + esc(r[c.k]) + '"></td>';
+      if (c.k === "ido") return '<td><div class="kop-w"><input placeholder=" " list="pido"' + a + ' value="' + esc(r.ido) + '">' + kop() + "</div></td>";
+      if (c.t === "text") return "<td><input" + a + ' value="' + esc(r[c.k]) + '"></td>';
       if (c.t === "area") return '<td><textarea rows="1"' + a + ">" + esc(r[c.k]) + "</textarea></td>";
       if (c.t === "num") return '<td class="n"><input inputmode="decimal"' + a + ' value="' + fmt(r[c.k]) + '"></td>';
       if (c.k === "zaf" && r.ido && wcPwf(r.ido)) return '<td class="ck' + (r.zaf ? "" : " pwfc") + '" data-hl="pwfc" title="WEBCON: Wystawiono PWF – jeszcze bez faktury"><input type="checkbox"' + a + (r.zaf ? " checked" : "") + "></td>";
@@ -1277,13 +1282,13 @@ function iRender() {
     var rej = norm(w.k) === "odrzuconeprzezklienta";
     return '<tr data-i="' + w._i + '"' + (rej ? ' class="rej"' : "") + ">" +
       '<td class="iid"><div><input data-iid inputmode="numeric" autocomplete="off" aria-label="ID" placeholder="wpisz" value="' + esc(w.id) + '"><a target="_blank" rel="noopener" title="Otwórz zlecenie w WEBCON"' + (wcHref(w.s) ? ' href="' + esc(wcHref(w.s)) + '"' : " hidden") + ">" + ik("link", 16, "↗") + "</a></div></td>" +
-      '<td class="ro tx" style="white-space:nowrap">' + esc(w.s) + "</td>" +
+      '<td class="ro tx" style="white-space:nowrap">' + esc(w.s) + kop(w.s) + "</td>" +
       '<td class="ro tx" style="white-space:nowrap" data-fv="' + (alIkIdo(w.s) ? "z raportem" : "bez raportu") + ", " + (pfIdo(w.s) ? "PF wysłane" : "PF niewysłane") + '">' + alIkSt(w.s) + " " + pfIdoSt(w.s) + " " + kIkona(kIdo(w.s)) + "</td>" +
       '<td class="ro tx" style="white-space:normal;min-width:240px">' + esc(w.zak) + "</td>" +
       '<td class="ro n tx">' + fmt(w.w) + "</td>" +
       '<td class="ro tx' + (uzup(w.k) ? " uzup" : "") + '">' + esc(w.k) + "</td>" +
       '<td class="ro tx">' + esc(w.d || "") + "</td>" +
-      '<td class="ro tx" style="white-space:nowrap">' + zamDlaIdo(w.s).map(function (z) { return '<div title="' + esc(z.krok) + '"' + (z.an ? ' style="text-decoration:line-through;color:var(--mu)"' : "") + ">" + esc(z.nr) + "</div>" }).join("") + "</td>" +
+      '<td class="ro tx" style="white-space:nowrap">' + zamDlaIdo(w.s).map(function (z) { return '<div title="' + esc(z.krok) + '"' + (z.an ? ' style="text-decoration:line-through;color:var(--mu)"' : "") + ">" + esc(z.nr) + kop(z.nr) + "</div>" }).join("") + "</td>" +
       '<td class="ro n tx">' + (w.z != null ? fmt(w.z) : "") + "</td>" +
       (p ? '<td class="ro pf ' + p.k + '" data-fv="' + esc(p.txt) + '" title="' + esc(p.raw) + '">' + esc(p.txt) + (p.nr ? '<small>' + esc(p.nr) + "</small>" : "") + "</td>" : '<td class="ro"></td>') +
       '<td class="ro tx">' + esc(w.sap || "") + "</td></tr>";
@@ -1485,9 +1490,9 @@ function alTabela(id, H) {
     H.map(function (c) { return '<th data-s="' + esc(c.k) + '" class="aldc' + (id === "akw" ? " alkc" : "") + '" title="' + esc(c.tyt) + '">' + esc(c.h) + ar(c.k) + (c.pod ? '<span class="alkh">' + esc(c.pod) + "</span>" : "") + "</th>" }).join("") + '<th data-s="raz" class="aldc">Razem' + ar("raz") + "</th><th></th></tr></thead><tbody>";
   h += L.map(function (x) {
     var a = x.a, rz = alRoznica(a), of = alOferty(a);
-    return '<tr data-al="' + esc(a.nr) + '"><td class="ro tx" style="white-space:nowrap"><a target="_blank" rel="noopener" style="color:var(--ac)" title="Otwórz zgłoszenie w Singu"' + singuHref(a.nr) + ">" + esc(a.nr) + "</a> " + alIkNr([a]) + "</td>" +
-      (x.ido.length && !(a.ido && !of.some(function (r) { return r.ido })) ? '<td class="ro tx" style="white-space:nowrap">' + x.ido.map(function (i) { return "<div>" + esc(i) + " " + kIkona(kIdo(i)) + "</div>" }).join("") + "</td>" : '<td><input data-alido list="pido" autocomplete="off" aria-label="IDO/ODO" placeholder="wpisz IDO/ODO" title="' + (of.length ? "Oferta z tym zgłoszeniem nie ma numeru IDO/ODO" : "Nie ma oferty z tym numerem zgłoszenia") + ' – numer można wpisać ręcznie" value="' + esc(a.ido) + '"></td>') +
-      '<td class="ro tx" style="white-space:nowrap">' + x.zam.map(function (z) { return '<div title="' + esc(z.krok) + '"' + (z.an ? ' style="text-decoration:line-through;color:var(--mu)"' : "") + ">" + esc(z.nr) + "</div>" }).join("") + "</td>" +
+    return '<tr data-al="' + esc(a.nr) + '"><td class="ro tx" style="white-space:nowrap"><a target="_blank" rel="noopener" style="color:var(--ac)" title="Otwórz zgłoszenie w Singu"' + singuHref(a.nr) + ">" + esc(a.nr) + "</a>" + kop(a.nr) + " " + alIkNr([a]) + "</td>" +
+      (x.ido.length && !(a.ido && !of.some(function (r) { return r.ido })) ? '<td class="ro tx" style="white-space:nowrap">' + x.ido.map(function (i) { return "<div>" + esc(i) + kop(i) + " " + kIkona(kIdo(i)) + "</div>" }).join("") + "</td>" : '<td><input data-alido list="pido" autocomplete="off" aria-label="IDO/ODO" placeholder="wpisz IDO/ODO" title="' + (of.length ? "Oferta z tym zgłoszeniem nie ma numeru IDO/ODO" : "Nie ma oferty z tym numerem zgłoszenia") + ' – numer można wpisać ręcznie" value="' + esc(a.ido) + '"></td>') +
+      '<td class="ro tx" style="white-space:nowrap">' + x.zam.map(function (z) { return '<div title="' + esc(z.krok) + '"' + (z.an ? ' style="text-decoration:line-through;color:var(--mu)"' : "") + ">" + esc(z.nr) + kop(z.nr) + "</div>" }).join("") + "</td>" +
       '<td class="ro tx alzk">' + esc(x.zak) + "</td>" +
       H.map(function (c) { var v = c.f(a); return '<td class="ro n tx' + (c.bez && v ? " diff" : "") + '">' + (v == null ? "" : fmt(v)) + "</td>" }).join("") +
       '<td class="ro n tx' + (rz ? " diff" : "") + '" style="font-weight:600"' + (rz ? ' title="W raporcie: ' + fmt(a.razem != null ? a.razem : a.koszt) + " zł (różnica " + fmt(rz) + ' zł)"' : "") + ">" + fmt(x.raz) + "</td>" +
@@ -1742,13 +1747,13 @@ function zRender() {
     var typ = krokTyp(r.Krok), pr = protDo(r.Sygnatura), pw = pwDo(r.Sygnatura);
     if (typ !== "no") { sw += +r["Wartość"] || 0; n++; if (!pr.length) nb++ }
     return '<tr data-zs="' + esc(r.Sygnatura) + '"' + (typ === "no" ? ' class="zan"' : "") + ">" +
-      '<td class="ro tx" style="white-space:nowrap;font-weight:600">' + esc(r.Sygnatura) + "</td>" +
+      '<td class="ro tx" style="white-space:nowrap;font-weight:600">' + esc(r.Sygnatura) + kop(r.Sygnatura) + "</td>" +
       '<td class="ck" title="' + esc(r.Krok) + '"><span class="ik">' + IKO[typ] + "</span></td>" +
       C.map(function (k) {
         var v = r[k], nk = norm(k);
         if (nk === "wartosc") return '<td class="ro n tx" style="white-space:nowrap">' + (v === "" || v == null ? "" : fmt(+v)) + "</td>";
         if (nk.indexOf("opis") === 0) return '<td class="ro tx zop">' + esc(String(v || "").trim()) + "</td>";
-        return '<td class="ro tx' + (nk === "kontrahent" ? ' kon" style="min-width:180px"' : '" style="white-space:nowrap"') + ">" + esc(v) + "</td>";
+        return '<td class="ro tx' + (nk === "kontrahent" ? ' kon" style="min-width:180px"' : '" style="white-space:nowrap"') + ">" + esc(v) + (k === ZDK ? kop(v) : "") + "</td>";
       }).join("") +
       '<td class="zpr" data-fv="' + (pr.length ? "z protokołem" : "bez protokołu") + '">' + stIk("protokol", pr.length ? 1 : 0, (pr.length ? "data-zd" : "data-zp") + '="' + esc(r.Sygnatura) + '"', pr.length ? "Protokół finansowy " + pr.map(function (p) { return p.nr }).join(", ") + " – pokaż na liście" : "Utwórz protokół finansowy", typ === "no" && !pr.length, pr.length) + " " +
       stIk("podpis", pw.length ? 1 : 0, 'data-pw="' + esc(r.Sygnatura) + '"', pw.length ? "Protokół wykonawcy – wgrane pliki: " + pw.length : "Wgraj protokół wykonawcy", typ === "no", pw.length) + " " + (idoKey(r[ZDK]) ? alIkSt(r[ZDK]) + " " : "") + kIkona(kZam(r)) + "</td></tr>";

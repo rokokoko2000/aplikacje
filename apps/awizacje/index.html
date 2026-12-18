@@ -353,8 +353,8 @@ function render() {
       var a = ' data-k="' + c.k + '" aria-label="' + esc(c.h) + '"';
       if (c.t === "lp") return '<td class="lp">' + r._lp + "</td>";
       if (c.t === "date") return '<td class="d' + (c.k === "do" && r.do && r.od && r.do < r.od ? " bad" : "") + '"><input type="date"' + a + ' value="' + esc(r[c.k]) + '"></td>';
-      if (c.t === "sg") return '<td class="sgk"><div><input list="sgl" inputmode="numeric" autocomplete="off"' + a + ' value="' + esc(r.singu) + '"><a target="_blank" rel="noopener" title="Otwórz zgłoszenie w Singu"' + singuHref(r.singu) + ">" + ik("link", 16, "↗") + "</a></div></td>";
-      if (c.t === "ido") return '<td class="ido"><input list="idol" autocomplete="off"' + a + ' value="' + esc(r.ido) + '"></td>';
+      if (c.t === "sg") return '<td class="sgk"><div><input placeholder=" " list="sgl" inputmode="numeric" autocomplete="off"' + a + ' value="' + esc(r.singu) + '">' + (window.Kopiuj ? Kopiuj() : "") + '<a target="_blank" rel="noopener" title="Otwórz zgłoszenie w Singu"' + singuHref(r.singu) + ">" + ik("link", 16, "↗") + "</a></div></td>";
+      if (c.t === "ido") return '<td class="ido"><div class="kop-w"><input placeholder=" " list="idol" autocomplete="off"' + a + ' value="' + esc(r.ido) + '">' + (window.Kopiuj ? Kopiuj() : "") + "</div></td>";
       if (c.t === "area") return '<td class="' + c.c + '"><textarea rows="1"' + a + ">" + esc(r[c.k]) + "</textarea></td>";
       var L = r.osoby && r.osoby.length ? r.osoby : [{}];
       if (c.t === "os") return '<td class="os">' + L.map(function (o, j) { return '<div class="pr"><input data-o="osoba" data-j="' + j + '" aria-label="Osoba wykonująca" value="' + esc(o.osoba) + '"></div>' }).join("") + '<button type="button" class="padd" data-padd>+ osoba</button></td>';
