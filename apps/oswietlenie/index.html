@@ -69,6 +69,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <script src="../../lib/ikony.js"></script>
 <script src="../../lib/folder-pdf.js"></script>
 <script src="../../lib/filtry.js"></script>
+<script src="../../lib/kopia.js"></script>
 </head>
 <body>
 <main>
@@ -511,7 +512,7 @@ function flushAuto(){if(asT){clearTimeout(asT);asT=null;return toSpis()}return P
 function toSpis(){var sv=$("sv");if(!hasData())return Promise.resolve();if(!recId)recId=nid();var id=recId,o=collect();o.rid=id;
 return st("readwrite",function(s){return s.put({id:id,meta:metaOf(o),data:o})}).then(function(){try{saveD()}catch(e){}var d=new Date();sv.textContent="Zapisano automatycznie w spisie pomiarów ("+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+")."; if($("pn4").classList.contains("on"))rSpis()},function(e){sv.textContent="Nie zapisano w spisie: "+(e&&e.message||e)})}
 function newP(){flushAuto().then(function(){clr();$("sv").textContent=hasData()?"":"Nowy, pusty protokół. Poprzedni jest w spisie pomiarów.";tab(1)})}
-window.addEventListener("pagehide",function(){if(asT){try{saveD()}catch(e){}}});
+window.addEventListener("pagehide",function(){if(asT&&!window.kopiaWgrana){try{saveD()}catch(e){}}});
 document.addEventListener("input",function(e){if(e.target.closest&&(e.target.closest("#pn4")||e.target.closest(".cf")||e.target.type==="file"))return;auto()});
 document.addEventListener("change",function(e){if(e.target.closest&&(e.target.closest("#pn4")||e.target.closest(".cf")||e.target.type==="file"))return;auto()});
 var spisC=[];
