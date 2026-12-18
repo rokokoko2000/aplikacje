@@ -46,7 +46,7 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px}
 .z .pr{display:flex;align-items:center;border-bottom:1px dashed var(--bd);height:32px}.z .pr:last-of-type{border-bottom:0}.z .pr input{height:31px}
 .z .pr .s{padding:1px 6px;margin-right:4px;flex:none}.z .padd{background:transparent;color:var(--ac);border:0;font-size:12px;padding:2px 6px;height:auto}.z td.zak{min-width:200px}.z td.do{min-width:120px}
 .z td.ck{text-align:center;width:60px}.z td.ck .wd{display:block;font-size:10.5px;line-height:1.1;color:var(--mu);margin:-3px 0 4px;white-space:nowrap}.z td.ck .wd:empty{display:none}.z td.ck input{width:18px;height:18px;margin:6px auto;display:block;accent-color:var(--ac);cursor:pointer}
-.z td.del{padding:0 6px;white-space:nowrap}.z td.ido{min-width:120px}
+.z td.del{padding:0 6px;white-space:nowrap}.z td.ido{min-width:120px}.z td.sgk{min-width:96px}.sgk div{display:flex;align-items:center}.sgk input{flex:1;min-width:0}.sgk a{flex:none;line-height:0;padding:0 5px 0 0;color:var(--ac)}.sgk a[hidden]{display:none}
 .z tbody tr:hover td{background:var(--bg)}
 .z tr.ok td{background:#e8f6ec}.z tbody tr.ok:hover td{background:#dcf1e2}
 @media(prefers-color-scheme:dark){.z tr.ok td{background:#1b3324}.z tbody tr.ok:hover td{background:#1f3a29}}
@@ -151,8 +151,9 @@ table.at{width:auto}.at td{vertical-align:middle}.at td input{min-width:140px}.a
     <label class="fl">Data zgłoszenia awizacji<input type="date" id="f_wys_d"></label>
     <label class="fl">Data od:<input type="date" id="f_od"></label>
     <label class="fl">Data do:<input type="date" id="f_do"></label>
+    <label class="fl">Nr Singu<input id="f_singu" list="sgl" inputmode="numeric" autocomplete="off" placeholder="np. 1446097"></label>
     <label class="fl">Zlecenie IDO/ODO<input id="f_ido" list="idol" autocomplete="off" placeholder="np. VFA0167/IDO/08704/2026"></label>
-  </div><datalist id="idol"></datalist>
+  </div><p class="note" id="f_sginfo" role="status" style="margin:4px 0 0" hidden></p><datalist id="idol"></datalist><datalist id="sgl"></datalist>
   <label class="fl mt">Temat<input id="f_temat" list="teml" placeholder="np. Przegląd instalacji tryskaczowej"></label><datalist id="teml"></datalist>
   <label class="fl mt">Zakres wykonywanych prac<textarea id="f_zakres" placeholder="np. naprawa rurociągu ppoż. w pompowni tryskaczowej, praca z ogniem"></textarea></label>
   <label class="fl mt">Firma<input id="f_firma" list="firml" placeholder="firma wykonująca prace"></label>
@@ -224,7 +225,7 @@ table.at{width:auto}.at td{vertical-align:middle}.at td input{min-width:140px}.a
   <span class="sp"></span><span id="sv"></span>
 </div>
 <div class="flt">
-  <input type="search" id="q" placeholder="Szukaj: IDO/ODO, temat, zakres prac, firma…">
+  <input type="search" id="q" placeholder="Szukaj: Singu, IDO/ODO, temat, zakres, firma…">
   <select id="fs"><option value="">Status: wszystkie</option><option value="-wys">Niewysłane</option><option value="+wys">Wysłane</option><option value="-poz">Bez pozwolenia na prace</option><option value="wysbezpoz">Wysłane, bez pozwolenia</option><option value="tr">Trwające dziś</option><option value="nad">Nadchodzące</option></select>
   <label>Prace od<input type="date" id="fod"></label><label>do<input type="date" id="fdo"></label>
 </div>
@@ -295,6 +296,7 @@ var COLS = [
   { k: "wys_d", h: "Data zgłoszenia awizacji", t: "date" },
   { k: "od", h: "Data od:", t: "date" },
   { k: "do", h: "Data do:", t: "date" },
+  { k: "singu", h: "Nr Singu", t: "sg" },
   { k: "ido", h: "Zlecenie IDO/ODO", t: "ido" },
   { k: "temat", h: "Temat", t: "area", c: "tm" },
   { k: "zakres", h: "Zakres wykonywanych prac", t: "area", c: "zak" },
@@ -335,7 +337,7 @@ function visible() {
     else if (fs === "nad") { if (!r.od || r.od <= t) return false }
     else if (fs) { var on = fs.slice(1) === "poz" ? hasPoz(r) : !!r[fs.slice(1)]; if (fs[0] === "-" ? on : !on) return false }
     if (od || dd) { var a1 = r.od || r.do, b1 = r.do || r.od; if (!a1) return false; if (od && b1 < od) return false; if (dd && a1 > dd) return false }
-    if (q && [r.ido, r.temat, r.zakres, r.komu, r.firma, (r.osoby || []).map(function (o) { return (o.osoba || "") + " " + (o.tel || "") }).join(" "), pl(r.wys_d), pl(r.od), pl(r.do)].join(" ").toLowerCase().indexOf(q) < 0) return false;
+    if (q && [r.singu, r.ido, r.temat, r.zakres, r.komu, r.firma, (r.osoby || []).map(function (o) { return (o.osoba || "") + " " + (o.tel || "") }).join(" "), pl(r.wys_d), pl(r.od), pl(r.do)].join(" ").toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
   if (sortK) a.sort(function (x, y) { var p = sortK === "lp" ? x._lp : PT[sortK] ? pzKlucz(x, sortK) : x[sortK], q2 = sortK === "lp" ? y._lp : PT[sortK] ? pzKlucz(y, sortK) : y[sortK]; if (typeof p === "boolean" || typeof q2 === "boolean") { p = p ? 1 : 0; q2 = q2 ? 1 : 0 } if (typeof p === "number" && typeof q2 === "number") return (p - q2) * sortD; return String(p == null ? "" : p).localeCompare(String(q2 == null ? "" : q2), "pl", { numeric: true }) * sortD });
@@ -351,6 +353,7 @@ function render() {
       var a = ' data-k="' + c.k + '" aria-label="' + esc(c.h) + '"';
       if (c.t === "lp") return '<td class="lp">' + r._lp + "</td>";
       if (c.t === "date") return '<td class="d' + (c.k === "do" && r.do && r.od && r.do < r.od ? " bad" : "") + '"><input type="date"' + a + ' value="' + esc(r[c.k]) + '"></td>';
+      if (c.t === "sg") return '<td class="sgk"><div><input list="sgl" inputmode="numeric" autocomplete="off"' + a + ' value="' + esc(r.singu) + '"><a target="_blank" rel="noopener" title="Otwórz zgłoszenie w Singu"' + singuHref(r.singu) + ">" + ik("link", 16, "↗") + "</a></div></td>";
       if (c.t === "ido") return '<td class="ido"><input list="idol" autocomplete="off"' + a + ' value="' + esc(r.ido) + '"></td>';
       if (c.t === "area") return '<td class="' + c.c + '"><textarea rows="1"' + a + ">" + esc(r[c.k]) + "</textarea></td>";
       var L = r.osoby && r.osoby.length ? r.osoby : [{}];
@@ -389,6 +392,13 @@ tw.addEventListener("input", function (e) {
 });
 tw.addEventListener("change", function (e) {
   var t = e.target; if (!t.dataset.k) return; upd(t);
+  if (t.dataset.k === "singu" || t.dataset.k === "ido") {
+    var rs = rowOf(t), tr = t.closest("tr"), k1 = t.dataset.k === "singu", L1 = k1 ? singuIdo(rs.singu) : idoSingu(rs.ido);
+    if (k1) idoZSingu(rs, true); else if (!String(rs.singu || "").trim() && L1.length === 1) rs.singu = L1[0];
+    save(); tr.querySelector('[data-k="ido"]').value = rs.ido || ""; tr.querySelector('[data-k="singu"]').value = rs.singu || "";
+    var lk = tr.querySelector(".sgk a"), n1 = sgNr(rs.singu)[0]; lk.hidden = !n1; if (n1) lk.href = "https://eu.singufm.prologis.com/tickets/" + n1; else lk.removeAttribute("href");
+    if (k1 && L1.length > 1 && !String(rs.ido || "").trim()) $("sv").textContent = "Zgłoszenie ma kilka IDO/ODO – wybierz właściwe: " + L1.join(", ");
+  }
   if (t.dataset.k === "od") { var r = rowOf(t); if (r.od && !r.do) { r.do = r.od; t.closest("tr").querySelector('[data-k="do"]').value = r.od; save() } }
 });
 tw.addEventListener("click", function (e) {
@@ -407,9 +417,9 @@ tw.addEventListener("click", function (e) {
 });
 ["q", "fs", "fod", "fdo"].forEach(function (i) { $(i).addEventListener("input", render) });
 /* ===== Zakładki i formularz ===== */
-function tab(t) { document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); if (t === "tze") { idoL(); render() } else if (t === "tk") kRender(); else if (t === "tpz") pzWejdz("poz"); else if (t === "tpp") pzWejdz("ppoz"); else if (t === "ta") Adresaci.rysuj(); else if (t === "tu") uLoad(); else { komuL(); setWyb(getWyb()) } }
+function tab(t) { document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); sgUzupelnij(); if (t === "tze") { idoL(); render() } else if (t === "tk") kRender(); else if (t === "tpz") pzWejdz("poz"); else if (t === "tpp") pzWejdz("ppoz"); else if (t === "ta") Adresaci.rysuj(); else if (t === "tu") uLoad(); else { komuL(); setWyb(getWyb()) } }
 document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { tab(b.dataset.t) } });
-var FP = ["wys_d", "od", "do", "ido", "temat", "zakres", "firma", "komu"], edRow = null;
+var FP = ["wys_d", "od", "do", "singu", "ido", "temat", "zakres", "firma", "komu"], edRow = null;
 function osRow(o) { return '<div class="fos"><input data-fo="osoba" list="osl" placeholder="imię i nazwisko" value="' + esc(o.osoba) + '"><input data-fo="tel" inputmode="tel" placeholder="000-000-000" value="' + esc(fmtTel(o.tel)) + '"><button type="button" class="s" data-fdel title="Usuń osobę">' + ik("kosz", 18, "✕") + '</button></div>' }
 function setOs(L) { $("f_os").innerHTML = (L && L.length ? L : [{}]).map(osRow).join("") }
 function getOs() { return Array.prototype.map.call($("f_os").querySelectorAll(".fos"), function (d) { return { osoba: d.querySelector('[data-fo="osoba"]').value.trim(), tel: d.querySelector('[data-fo="tel"]').value.trim() } }).filter(function (o) { return o.osoba || o.tel }) }
@@ -420,12 +430,51 @@ $("f_os").addEventListener("input", function (e) {
   if (t.dataset.fo === "tel") { var nv = fmtTel(t.value); if (/^[\d-]*$/.test(t.value.replace(/\s|\+/g, "")) && nv !== t.value) t.value = nv }
   if (t.dataset.fo === "osoba") { var tl = t.parentNode.querySelector('[data-fo="tel"]'), m = telOsoby()[t.value.trim().toLowerCase()]; if (m && !tl.value) tl.value = fmtTel(m) }
 });
+/* ===== Nr Singu ↔ IDO/ODO według aplikacji „Oferty” =====
+   r.idoS – numer wpisany automatycznie: zmienia się razem z ofertą; numeru wpisanego ręcznie nic nie nadpisuje */
+var ofSur = null, ofDane = {};
+function oferty() { var s = ""; try { s = localStorage.getItem("zestawienie-ofert-v1") || "{}"; if (s !== ofSur) { ofDane = JSON.parse(s) || {}; ofSur = s } } catch (e) { ofDane = {}; ofSur = null } return ofDane }
+function sgNr(v) { return String(v == null ? "" : v).match(/\d{4,}/g) || [] }
+function singuHref(v) { var n = sgNr(v)[0]; return n ? ' href="https://eu.singufm.prologis.com/tickets/' + n + '"' : " hidden" }
+function rozne(L, klucz) { var m = {}; return L.map(function (x) { return String(x || "").trim() }).filter(function (x) { var k = klucz(x); if (!k || m[k]) return false; m[k] = 1; return true }) }
+/* numery IDO/ODO zgłoszenia: z ofert, a gdy ich tam nie ma – z raportów alokacji kosztów */
+function singuIdo(v) {
+  var N = sgNr(v), o = oferty(); if (!N.length) return [];
+  var L = rozne((o.rows || []).filter(function (r) { return sgNr(r.singu).some(function (n) { return N.indexOf(n) >= 0 }) }).map(function (r) { return r.ido }), idoK);
+  return L.length ? L : rozne(((o.alok && o.alok.r) || []).filter(function (a) { return N.indexOf(String(a.nr)) >= 0 }).map(function (a) { return a.ido }), idoK);
+}
+function idoSingu(v) { var k = idoK(v); return k ? rozne((oferty().rows || []).filter(function (r) { return idoK(r.ido) === k }).map(function (r) { return r.singu }), function (x) { return sgNr(x).join(" ") }) : [] }
+function idoAuto(r) { return !!r.idoS && idoK(r.idoS) === idoK(r.ido) }
+/* zmiana = true, gdy właśnie zmieniono nr Singu – wtedy stary numer automatyczny nie zostaje przy nowym zgłoszeniu */
+function idoZSingu(r, zmiana) {
+  var L = singuIdo(r.singu), st = r.ido || "", a = idoAuto(r); if (st.trim() && !a) return false;
+  if (L.length === 1) { r.ido = L[0]; r.idoS = L[0] } else if (a && zmiana) { delete r.ido; delete r.idoS }
+  return (r.ido || "") !== st;
+}
+function sgUzupelnij() { var n = 0; S.rows.forEach(function (r) { if (r.singu && idoZSingu(r)) n++ }); if (n) save(); return n }
+function sgOdswiez() { if (!sgUzupelnij()) return; var a = document.activeElement; if (!$("tze").hidden && !(a && $("tw").contains(a))) render() }
+window.addEventListener("storage", function (e) { if (e.key === "zestawienie-ofert-v1") sgOdswiez() });
+window.addEventListener("pageshow", sgOdswiez); window.addEventListener("focus", sgOdswiez);
+/* formularz */
+var fIdoS = "";
+function sgInfo(t) { $("f_sginfo").textContent = t || ""; $("f_sginfo").hidden = !t }
+$("f_singu").addEventListener("change", function () {
+  var v = this.value, L = singuIdo(v), e = $("f_ido"), a = fIdoS && idoK(fIdoS) === idoK(e.value); sgInfo("");
+  if (!sgNr(v).length) { if (a && !v.trim()) { e.value = ""; fIdoS = "" } return }
+  if (L.length === 1) { if (!e.value.trim() || a) { e.value = fIdoS = L[0]; sgInfo("IDO/ODO uzupełnione z Ofert.") } else if (idoK(e.value) !== idoK(L[0])) sgInfo("W Ofertach to zgłoszenie ma inny numer: " + L[0] + ". Wpisany numer został bez zmian."); return }
+  if (a) { e.value = ""; fIdoS = "" }
+  sgInfo(L.length ? "To zgłoszenie ma w Ofertach kilka numerów – wybierz właściwy: " + L.join(", ") + "." : "W Ofertach nie ma jeszcze IDO/ODO dla tego zgłoszenia – uzupełni się samo, gdy je tam wpiszesz.");
+});
+$("f_ido").addEventListener("change", function () { var s = $("f_singu"), L = idoSingu(this.value); if (!s.value.trim() && L.length === 1) { s.value = L[0]; sgInfo("Nr Singu uzupełniony z Ofert.") } });
+
 /* podpowiedzi zleceń: z aplikacji „Oferty” (wspólna pamięć przeglądarki) i z wcześniejszych awizacji */
 function idoL() {
   var o = {}, m = {}; try { o = JSON.parse(localStorage.getItem("zestawienie-ofert-v1") || "{}") || {} } catch (e) { }
   var d = function (v, z) { v = String(v || "").trim(); var k = v.replace(/\s+/g, "").toUpperCase(); if (!k) return; if (!m[k]) m[k] = { v: v, z: "" }; if (!m[k].z && z) m[k].z = String(z).replace(/\s+/g, " ").trim().slice(0, 90) };
   (o.rows || []).concat(o.premia || []).forEach(function (r) { d(r.ido, r.zakres) }); ((o.webcon && o.webcon.rows) || []).forEach(function (w) { d(w.s, "") });
   S.rows.forEach(function (r) { d(r.ido, r.temat || r.zakres) }); S.pz.forEach(function (p) { d(p.ido, p.zakres) });
+  var sg = {}; (o.rows || []).forEach(function (r) { sgNr(r.singu).forEach(function (n) { if (!sg[n]) sg[n] = [r.ido, r.zakres].filter(Boolean).join(" – ").replace(/\s+/g, " ").slice(0, 90) }) }); ((o.alok && o.alok.r) || []).forEach(function (a) { if (!sg[a.nr]) sg[a.nr] = a.temat || "" });
+  $("sgl").innerHTML = Object.keys(sg).sort(function (a, b) { return b - a }).map(function (n) { return '<option value="' + esc(n) + '">' + esc(sg[n]) + "</option>" }).join("");
   $("idol").innerHTML = Object.keys(m).sort(function (a, b) { return b.slice(-4).localeCompare(a.slice(-4)) || b.localeCompare(a) }).map(function (k) { return '<option value="' + esc(m[k].v) + '">' + esc(m[k].z) + "</option>" }).join("");
 }
 function komuL() {
@@ -434,8 +483,8 @@ function komuL() {
   $("firml").innerHTML = f.map(function (x) { return "<option>" + esc(x) + "</option>" }).join(""); $("osl").innerHTML = o.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("");
   var tl = []; S.rows.forEach(function (r) { var v = (r.temat || "").trim(); if (v && tl.indexOf(v) < 0) tl.push(v) }); $("teml").innerHTML = tl.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("");
   var l = []; S.rows.forEach(function (r) { var v = (r.komu || "").trim(); if (v && l.indexOf(v) < 0) l.push(v) }); $("komul").innerHTML = l.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("") }
-function wyczysc() { edRow = null; FP.forEach(function (k) { $("f_" + k).value = "" }); $("f_wys_d").value = dzis(); setOs([]); setWyb({}); $("f_wys").checked = false; $("fsave").textContent = "Dodaj do zestawienia"; $("fot").textContent = "Nowa awizacja"; $("fclr").textContent = "Wyczyść" }
-function edytuj(r) { edRow = r; FP.forEach(function (k) { $("f_" + k).value = r[k] || "" }); setOs(r.osoby); setWyb(r.adr); $("f_wys").checked = !!r.wys; $("fsave").textContent = "Zapisz zmiany"; $("fclr").textContent = "Anuluj edycję"; $("fot").textContent = "Edycja awizacji (Lp. " + (S.rows.indexOf(r) + 1) + ")"; $("fmsg").textContent = ""; tab("tfo"); scrollTo(0, 0) }
+function wyczysc() { edRow = null; fIdoS = ""; sgInfo(""); FP.forEach(function (k) { $("f_" + k).value = "" }); $("f_wys_d").value = dzis(); setOs([]); setWyb({}); $("f_wys").checked = false; $("fsave").textContent = "Dodaj do zestawienia"; $("fot").textContent = "Nowa awizacja"; $("fclr").textContent = "Wyczyść" }
+function edytuj(r) { edRow = r; fIdoS = idoAuto(r) ? r.idoS : ""; sgInfo(""); FP.forEach(function (k) { $("f_" + k).value = r[k] || "" }); setOs(r.osoby); setWyb(r.adr); $("f_wys").checked = !!r.wys; $("fsave").textContent = "Zapisz zmiany"; $("fclr").textContent = "Anuluj edycję"; $("fot").textContent = "Edycja awizacji (Lp. " + (S.rows.indexOf(r) + 1) + ")"; $("fmsg").textContent = ""; tab("tfo"); scrollTo(0, 0) }
 $("f_od").addEventListener("change", function () { if (this.value && (!$("f_do").value || $("f_do").value < this.value)) $("f_do").value = this.value });
 function zapisz() {
   var o = {}; FP.forEach(function (k) { var v = $("f_" + k).value; if (v.trim()) o[k] = v });
@@ -445,6 +494,7 @@ function zapisz() {
   var r = edRow, nowa = !r;
   if (nowa) { r = { id: S.seq++, uid: nuid() }; S.rows.push(r) } else { FP.forEach(function (k) { delete r[k] }); delete r.osoby; delete r.adr }
   for (var k in o) r[k] = o[k];
+  if (fIdoS) r.idoS = fIdoS; else delete r.idoS; idoZSingu(r, true);
   if (!r.wys) delete r.mail_d; else if (!r.mail_d) r.mail_d = dzis();
   save(); var lp = S.rows.indexOf(r) + 1; wyczysc(); komuL();
   $("fmsg").textContent = nowa ? "Dodano do zestawienia jako Lp. " + lp + "." : "Zapisano zmiany w Lp. " + lp + ".";
@@ -461,10 +511,10 @@ function xlsx() { return xP || (xP = new Promise(function (ok, no) { if (window.
 function toDate(s) { return s ? new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8)) : null }
 $("exp").onclick = function () {
   xlsx().then(function (X) {
-    var rows = visible(), aoa = [COLS.map(function (c) { return c.h }).concat(["ID"])].concat(rows.map(function (r) { return [r._lp, toDate(r.wys_d), toDate(r.od), toDate(r.do), r.ido || null, r.temat || null, r.zakres || null, r.firma || null, (r.osoby || []).map(function (o) { return o.osoba || "" }).join("\n") || null, (r.osoby || []).map(function (o) { return o.tel || "" }).join("\n") || null, r.komu || null, !!r.wys, pzOf(r, "poz") ? pzOf(r, "poz").nr : !!r.poz, pzOf(r, "ppoz") ? pzOf(r, "ppoz").nr : null, r.uid] }));
+    var rows = visible(), aoa = [COLS.map(function (c) { return c.h }).concat(["ID"])].concat(rows.map(function (r) { return [r._lp, toDate(r.wys_d), toDate(r.od), toDate(r.do), r.singu || null, r.ido || null, r.temat || null, r.zakres || null, r.firma || null, (r.osoby || []).map(function (o) { return o.osoba || "" }).join("\n") || null, (r.osoby || []).map(function (o) { return o.tel || "" }).join("\n") || null, r.komu || null, !!r.wys, pzOf(r, "poz") ? pzOf(r, "poz").nr : !!r.poz, pzOf(r, "ppoz") ? pzOf(r, "ppoz").nr : null, r.uid] }));
     var ws = X.utils.aoa_to_sheet(aoa, { cellDates: true });
     for (var i = 2; i <= aoa.length; i++) ["B", "C", "D"].forEach(function (L) { var c = ws[L + i]; if (c) c.z = "dd.mm.yyyy" });
-    ws["!cols"] = [6, 14, 12, 12, 26, 30, 50, 28, 26, 16, 30, 10, 14, 14, 14].map(function (w) { return { wch: w } }); ws["!autofilter"] = { ref: "A1:O" + aoa.length };
+    ws["!cols"] = [6, 14, 12, 12, 12, 26, 30, 50, 28, 26, 16, 30, 10, 14, 14, 14].map(function (w) { return { wch: w } }); ws["!autofilter"] = { ref: "A1:P" + aoa.length };
     var wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Awizacje");
     var aa = [["Imię i nazwisko", "Najemca", "Hala", "Adres e-mail", "Nr telefonu"]].concat(S.adr.map(function (a) { return [a.imie || null, a.naj || null, (a.hale || []).join(", ") || null, a.mail || null, fmtTel(a.tel) || null] }));
     var wa = X.utils.aoa_to_sheet(aa); wa["!cols"] = [24, 26, 24, 30, 14].map(function (w) { return { wch: w } }); X.utils.book_append_sheet(wb, wa, "Adresaci"); pzXlsxEksport(X, wb); X.writeFile(wb, "Awizacje " + pl(dzis()) + ".xlsx");
@@ -478,7 +528,7 @@ function dIso(v) {
   m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(v || "")); return m ? m[0] : "";
 }
 function bool(v) { if (typeof v === "boolean") return v; if (typeof v === "number") return v !== 0; v = norm(v); return v === "true" || v === "prawda" || v === "tak" || v === "x" }
-var NAMES = { datazgloszeniaawizacji: "wys_d", datazgloszenia: "wys_d", datawyslaniaawizacji: "wys_d", datawyslania: "wys_d", dataod: "od", datado: "do", zlecenieidoodo: "ido", idoodo: "ido", temat: "temat", zakreswykonywanychprac: "zakres", zakresprac: "zakres", wyslanedo: "komu", wyslana: "wys", pozwolenienaprace: "poz", pracepozarowe: "ppoz", id: "uid", firma: "firma", osobywykonujace: "osoby", telefon: "tel" };
+var NAMES = { datazgloszeniaawizacji: "wys_d", datazgloszenia: "wys_d", datawyslaniaawizacji: "wys_d", datawyslania: "wys_d", dataod: "od", datado: "do", nrsingu: "singu", singu: "singu", zgloszeniesingu: "singu", zlecenieidoodo: "ido", idoodo: "ido", temat: "temat", zakreswykonywanychprac: "zakres", zakresprac: "zakres", wyslanedo: "komu", wyslana: "wys", pozwolenienaprace: "poz", pracepozarowe: "ppoz", id: "uid", firma: "firma", osobywykonujace: "osoby", telefon: "tel" };
 $("impf").onchange = function () {
   var f = this.files[0]; this.value = ""; if (!f) return;
   Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
@@ -493,7 +543,7 @@ $("impf").onchange = function () {
     }).filter(Boolean);
     var asn = wb.SheetNames.filter(function (n) { return norm(n) === "adresaci" })[0], adr = [];
     if (asn) X.utils.sheet_to_json(wb.Sheets[asn], { header: 1, defval: null }).slice(1).forEach(function (a) { if (!a || !(a[0] || a[3])) return; adr.push({ imie: String(a[0] || "").trim(), naj: String(a[1] || "").trim(), hale: String(a[2] || "").split(/[,;\s]+/).map(function (h) { return h.toUpperCase() }).filter(function (h) { return HALE.indexOf(h) >= 0 }), mail: String(a[3] || "").trim(), tel: String(a[4] || "").trim() }) });
-    var pzi = pzXlsxImport(X, wb); var apply = function (zast) { if (zast) S.pz = []; pzi.forEach(function (p) { if (!S.pz.some(function (q) { return q.uid === p.uid })) S.pz.push(p) }); if (adr.length) { if (zast) S.adr = []; adr.forEach(function (a) { if (!S.adr.some(function (b) { return b.mail && b.mail === a.mail && b.imie === a.imie })) S.adr.push(a) }) } if (zast) S.rows = []; rows.forEach(function (r) { r.id = S.seq++; S.rows.push(r) }); S.pz.forEach(pzIdoNorm); if (adr.length) { Adresaci.zapisz(); Adresaci.rysuj() } save(); render(); $("sv").textContent = "Zaimportowano " + rows.length + " awizacji." };
+    var pzi = pzXlsxImport(X, wb); var apply = function (zast) { if (zast) S.pz = []; pzi.forEach(function (p) { if (!S.pz.some(function (q) { return q.uid === p.uid })) S.pz.push(p) }); if (adr.length) { if (zast) S.adr = []; adr.forEach(function (a) { if (!S.adr.some(function (b) { return b.mail && b.mail === a.mail && b.imie === a.imie })) S.adr.push(a) }) } if (zast) S.rows = []; rows.forEach(function (r) { r.id = S.seq++; S.rows.push(r) }); S.rows.forEach(function (r) { idoZSingu(r) }); S.pz.forEach(pzIdoNorm); if (adr.length) { Adresaci.zapisz(); Adresaci.rysuj() } save(); render(); $("sv").textContent = "Zaimportowano " + rows.length + " awizacji." };
     if (!S.rows.length) { apply(true); return }
     ask("Import z Excela", "<p>W pliku jest <b>" + rows.length + "</b> awizacji, w aplikacji <b>" + S.rows.length + "</b>. Zastąpić czy dopisać na końcu?</p>", [["Anuluj", null, 1], ["Dopisz na końcu", function () { apply(false) }, 1], ["Zastąp", function () { apply(true) }]]);
   }).catch(function () { ask("Nie udało się otworzyć pliku", "<p>Sprawdź, czy to plik Excela (.xlsx).</p>", [["OK"]]) });
@@ -730,7 +780,7 @@ function kLista() {
   return S.rows.filter(function (r) {
     if (!r.od) return false;
     if (fs === "nw" && r.wys) return false; if (fs === "bp" && r.poz) return false; if (fs === "ok" && !(r.wys && r.poz)) return false;
-    if (q && [r.ido, r.temat, r.zakres, r.firma, r.komu, (r.osoby || []).map(function (o) { return o.osoba || "" }).join(" ")].join(" ").toLowerCase().indexOf(q) < 0) return false;
+    if (q && [r.singu, r.ido, r.temat, r.zakres, r.firma, r.komu, (r.osoby || []).map(function (o) { return o.osoba || "" }).join(" ")].join(" ").toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
 }
@@ -788,7 +838,7 @@ function kRender() {
 function kSzczeg(r) {
   var z = kZak(r), os = (r.osoby || []).filter(function (o) { return o.osoba || o.tel }).map(function (o) { return esc(o.osoba || "") + (o.tel ? " – " + esc(fmtTel(o.tel)) : "") }).join("<br>");
   var w = function (a, b) { return b ? "<tr><td>" + a + "</td><td>" + b + "</td></tr>" : "" };
-  ask(r.temat || "Awizacja", '<div class="kdet"><table>' + w("Prace", pl(z[0]) + (z[1] !== z[0] ? " – " + pl(z[1]) : "")) + w("Zlecenie IDO/ODO", esc(r.ido)) + w("Firma", esc(r.firma)) + w("Zakres prac", esc(r.zakres).replace(/\n/g, "<br>")) + w("Osoby", os) + w("Zgłoszono", esc(pl(r.wys_d))) + w("Wysłane do", esc(r.komu)) + w("Status", ["niewysłana", "wysłana" + (wysData(r) ? " " + wysData(r) : "") + ", bez pozwolenia na prace", "wysłana" + (wysData(r) ? " " + wysData(r) : "") + ", pozwolenie na prace"][kSt(r)]) + "</table></div>",
+  ask(r.temat || "Awizacja", '<div class="kdet"><table>' + w("Prace", pl(z[0]) + (z[1] !== z[0] ? " – " + pl(z[1]) : "")) + w("Nr Singu", r.singu ? '<a target="_blank" rel="noopener" style="color:var(--ac)"' + singuHref(r.singu) + ">" + esc(r.singu) + "</a>" : "") + w("Zlecenie IDO/ODO", esc(r.ido)) + w("Firma", esc(r.firma)) + w("Zakres prac", esc(r.zakres).replace(/\n/g, "<br>")) + w("Osoby", os) + w("Zgłoszono", esc(pl(r.wys_d))) + w("Wysłane do", esc(r.komu)) + w("Status", ["niewysłana", "wysłana" + (wysData(r) ? " " + wysData(r) : "") + ", bez pozwolenia na prace", "wysłana" + (wysData(r) ? " " + wysData(r) : "") + ", pozwolenie na prace"][kSt(r)]) + "</table></div>",
     [["Edytuj", function () { edytuj(r) }], ["Mail", function () { wyslij(r) }, 1], ["Do Outlooka", function () { icsJedna(r) }, 1], ["Zamknij", null, 1]]);
 }
 /* ===== Eksport do Outlooka (.ics) – wydarzenia całodniowe ===== */
@@ -1391,7 +1441,7 @@ function instrPdf() {
 }
 $("instr_pdf").onclick = instrPdf;
 
-load(); wyczysc(); komuL(); render();
+load(); sgUzupelnij(); wyczysc(); komuL(); render();
 /* filtry w nagłówkach kolumn */
 if (window.Filtry) {
   Filtry.tabela({ id: "tw", el: $("tw"), klucz: "id", rysuj: "render" });
