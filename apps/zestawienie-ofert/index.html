@@ -183,6 +183,11 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 .z tbody tr.sel>td:not(.diff):not(.wc):not(.pwfc):not(.sgc),.z tbody tr.sel:hover>td:not(.diff):not(.wc):not(.pwfc):not(.sgc){background:#ffe6c4!important}
 .z tbody tr.sel>td:first-child{box-shadow:inset 3px 0 0 #f08a24}
 @media(prefers-color-scheme:dark){.z tbody tr.sel>td:not(.diff):not(.wc):not(.pwfc):not(.sgc),.z tbody tr.sel:hover>td:not(.diff):not(.wc):not(.pwfc):not(.sgc){background:#55391a!important}}
+/* ===== Alokacja kosztów ===== */
+.alik{background:transparent;border:0;padding:2px 3px;height:auto;line-height:0;vertical-align:middle;cursor:pointer;border-radius:4px}.alik:hover{background:var(--hd)}.sg [data-alis]{flex:none;display:inline-flex}
+.z thead th.aldc{text-align:right;vertical-align:top;min-width:74px}.z .alkh{display:block;font-weight:400;font-size:11px;color:var(--mu);white-space:normal;max-width:120px;margin-left:auto;line-height:1.2}
+.z td.alzk{white-space:normal;min-width:200px;max-width:340px}
+.alkc{max-width:170px;white-space:normal!important}.adrk .chip.zaj{opacity:.5;border-style:dashed}#aklf button{height:37px}#alflt[hidden]{display:none}
 </style>
 <script src="../../lib/ikony.js"></script>
 <script src="../../lib/folder-pdf.js"></script>
@@ -194,8 +199,8 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 18.12.2026 11:30</span></p>
-<nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="tr2">Lista dostawców ramowych</button><button type="button" data-t="tar">Archiwum</button><button type="button" data-t="tad">Adresaci</button><button type="button" data-t="td">Dane i ustawienia</button></nav>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 18.12.2026 12:30</span></p>
+<nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="tal">Alokacja kosztów</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="tr2">Lista dostawców ramowych</button><button type="button" data-t="tar">Archiwum</button><button type="button" data-t="tad">Adresaci</button><button type="button" data-t="td">Dane i ustawienia</button></nav>
 
 <div id="tz">
   <div class="bar">
@@ -274,6 +279,18 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
   <p class="note">Zestawienie z plików „Zamówienia” z WEBCON – każde kolejne wczytanie dopisuje brakujące zamówienia i aktualizuje istniejące. Pominięte kolumny: „Przypisane do”, „Projekt”, „Nazwa projektu”. Krok: <i data-ik="ok" data-r="16">✓</i> zamówienie utworzone, <i data-ik="nie" data-r="16">✕</i> anulowane, <i data-ik="czeka" data-r="16">●</i> w trakcie. „Protokół” otwiera nowy protokół z danymi zamówienia; ikonka dokumentu oznacza, że protokół już jest – kliknięcie pokazuje go na liście protokołów. Przycisk „Import z WEBCON” sam rozpoznaje, czy to plik zamówień, czy zleceń IDO/ODO.</p>
 </div>
 
+<div id="tal" hidden>
+  <div class="bar"><button type="button" id="alb">Wczytaj raporty z Singu (PDF)</button><input type="file" id="alf" accept=".pdf,application/pdf" multiple hidden><span class="sp"></span><span id="alinfo" class="note" style="margin:0"></span></div>
+  <div class="rsw" role="group" aria-label="Widok" style="margin-bottom:12px"><button type="button" class="o" data-als="h" aria-pressed="true">Alokacja na hale</button><button type="button" class="o" data-als="k" aria-pressed="false">Podział na klientów</button><button type="button" class="o" data-als="l" aria-pressed="false">Klienci</button></div>
+  <div class="flt" id="alflt"><input type="search" id="alq" placeholder="Szukaj: nr Singu, IDO/ODO, zamówienie, klient…"></div>
+  <div id="al_k" hidden><p class="note" id="akinfo" style="margin:0 0 8px;font-size:13.5px">Nie ma jeszcze klientów – dodaj ich i zaznacz ich hale w podzakładce „Klienci”.</p><div class="tw" id="akw"></div>
+  <p class="note">Koszt klienta to suma kosztów wszystkich jego hal z danego raportu. Pod nazwą klienta są jego hale. Koszty hal, których nikomu nie przypisano, są w kolumnie „Bez klienta”, więc „Razem” zawsze zgadza się z raportem.</p></div>
+  <div id="al_l" class="adrk" hidden><form class="df" id="aklf" style="margin-bottom:10px"><input id="akln" list="alkl" autocomplete="off" placeholder="Nazwa nowego klienta" aria-label="Nazwa nowego klienta"><button>+ Dodaj klienta</button></form><datalist id="alkl"></datalist><div class="tw" id="akl"></div>
+  <p class="note"><span id="aklw"></span> Jeden klient może mieć kilka hal, a hala – jednego klienta, żeby koszty nie liczyły się podwójnie. Przeniesienie lub odpięcie hali i zmiana nazwy wymagają potwierdzenia.</p></div>
+  <div id="al_h"><div class="tw" id="alw"></div>
+  <p class="note">Wiersz to jeden raport zgłoszenia z Singu. IDO/ODO i zakres prac pochodzą z oferty z tym samym nr zgłoszenia, a zamówienia z zakładki „Zamówienia”. Gdy oferty nie ma, numer IDO/ODO można wpisać w tabeli. Ikonka <i data-ik="alokacja" data-r="16"></i> przy zgłoszeniu, zleceniu i zamówieniu oznacza wczytany raport – kliknij ją, aby zobaczyć szczegóły. Eksport i import Excela w „Zestawieniu ofert” obejmują też alokację i klientów; import niczego tu nie nadpisuje.</p></div>
+</div>
+
 <div id="tf" hidden><iframe id="pfr" title="Protokół finansowy odbioru usług" style="width:100%;border:0;display:block;min-height:500px"></iframe></div>
 
 <div id="tr2" hidden>
@@ -312,7 +329,7 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 
 <div class="fo" id="fo" hidden><div class="in">
 <h1 id="fot">Nowa oferta</h1>
-<p class="sub">Uzupełnij dane, wygeneruj PDF i zapisz ofertę w zestawieniu.</p>
+<p class="sub">Uzupełnij dane i wygeneruj PDF – oferta zapisze się też w zestawieniu (nowa jako kolejna pozycja, otwarta z zestawienia – w tej samej pozycji).</p>
 <section><h2>Oferta</h2><div class="g">
   <label>Data oferty<input type="date" id="o_data"></label>
   <label>Nr oferty (nadawany automatycznie)<input id="o_nr"></label>
@@ -422,14 +439,14 @@ function load() {
   var o = null; try { o = JSON.parse(localStorage.getItem(KEY) || "null") } catch (e) { }
   if (!o && SEED) o = { rows: SEED.rows, premia: SEED.premia, klienci: SEED.klienci, wykonawcy: SEED.wykonawcy };
   if (o && !o.premia && SEED && !o.premiaOk) o.premia = SEED.premia;
-  if (o) { S.rows = o.rows || []; S.premia = o.premia || []; S.klienci = o.klienci || []; S.wykonawcy = o.wykonawcy || []; S.wykDane = o.wykDane || {}; migrujKontakty(); S.webcon = o.webcon || null; S.zam = o.zam || null; S.pw = o.pw || []; S.sg = o.sg || null; S.ramowe = o.ramowe || null }
+  if (o) { S.rows = o.rows || []; S.premia = o.premia || []; S.klienci = o.klienci || []; S.wykonawcy = o.wykonawcy || []; S.wykDane = o.wykDane || {}; migrujKontakty(); S.webcon = o.webcon || null; S.zam = o.zam || null; S.pw = o.pw || []; S.sg = o.sg || null; S.ramowe = o.ramowe || null; S.alok = o.alok || null; if (S.alok) { S.alok.r = S.alok.r || []; S.alok.kont = S.alok.kont || {} } }
   if (S.webcon) { S.webcon.map = {}; S.webcon.rows.forEach(function (w) { S.webcon.map[idoKey(w.s)] = w }) }
   S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++ }); S.premia.forEach(function (r) { r.id = S.seq++ });
 }
 var svT = null;
 function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id") c[k] = r[k]; return c }), premia: S.premia.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), premiaOk: 1, webcon: S.webcon ? { t: S.webcon.t, rows: S.webcon.rows.map(function (w) { var c = {}; for (var k in w) if (k !== "_i" && k !== "zak") c[k] = w[k]; return c }) } : null, zam: S.zam, pw: S.pw || [], sg: S.sg || null, ramowe: S.ramowe, klienci: S.klienci, wykonawcy: S.wykonawcy, wykDane: S.wykDane }));
+    localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id") c[k] = r[k]; return c }), premia: S.premia.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), premiaOk: 1, webcon: S.webcon ? { t: S.webcon.t, rows: S.webcon.rows.map(function (w) { var c = {}; for (var k in w) if (k !== "_i" && k !== "zak") c[k] = w[k]; return c }) } : null, zam: S.zam, pw: S.pw || [], sg: S.sg || null, alok: S.alok || null, ramowe: S.ramowe, klienci: S.klienci, wykonawcy: S.wykonawcy, wykDane: S.wykDane }));
     $("sv").textContent = "Zapisano ✓";
   } catch (e) { $("sv").textContent = "Nie udało się zapisać w przeglądarce – zrób eksport do Excela." }
   clearTimeout(svT); svT = setTimeout(function () { $("sv").textContent = "" }, 2500);
@@ -534,7 +551,7 @@ function cell(r, c) {
   if (c.k === "aS" && sgJest(r)) return '<td class="ck' + (r.aS ? "" : " sgc") + '" data-hl="sgc" title="Zgłoszenie jest w pliku z Singu (import ' + esc(S.sg.t) + ")" + (r.aS ? "" : " – jeszcze nie zaznaczone") + '"><input type="checkbox"' + a + (r.aS ? " checked" : "") + "></td>";
   if (c.t === "ck" && r.wc && ((c.k === "aS" && norm(r.wc.krok) === "zlecenieotwarte") || (c.k === "aW" && norm(r.wc.krok) === "decyzjaklienta"))) return '<td class="ck' + (r[c.k] ? "" : " wc") + '" data-hl="wc" title="WEBCON: ' + esc(r.wc.krok) + (r[c.k] ? "" : " – jeszcze nie zaznaczone") + '"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
   if (c.k === "marza") { var m = marza(r); return '<td class="' + c.c + ' ro' + (m == null ? "" : m < 0.1 ? " lo" : m >= 0.2 ? " hi" : "") + '" data-o="marza">' + pct(m) + "</td>" }
-  if (c.k === "singu") return "<td" + cl + '><div class="sg"><input' + a + ' value="' + esc(r[c.k]) + '"><a class="lk" target="_blank" rel="noopener" title="Otwórz zgłoszenie w Singu"' + singuHref(r.singu) + '>' + ik("link", 16, "↗") + '</a></div></td>';
+  if (c.k === "singu") return "<td" + cl + '><div class="sg"><input' + a + ' value="' + esc(r[c.k]) + '"><a class="lk" target="_blank" rel="noopener" title="Otwórz zgłoszenie w Singu"' + singuHref(r.singu) + '>' + ik("link", 16, "↗") + '</a>' + alIkSingu(r.singu) + '</div></td>';
   if (c.t === "text") return "<td" + cl + '><input' + a + ' value="' + esc(r[c.k]) + '"></td>';
   if (c.t === "area") return "<td" + cl + '><textarea rows="1"' + a + ">" + esc(r[c.k]) + "</textarea></td>";
   if (c.t === "num") return "<td" + cl + '><input inputmode="decimal"' + a + ' value="' + fmt(r[c.k]) + '"></td>';
@@ -588,7 +605,7 @@ function upd(el) {
   if (r[k] === undefined || r[k] === null) delete r[k];
   var tr = el.closest("tr");
   if (k === "nr") tr.querySelector('[data-o="data"]').textContent = dataOf(r.nr);
-  if (k === "singu") { var lk = el.parentNode.querySelector(".lk"), v = String(r.singu || "").trim(); lk.hidden = !v; if (v) lk.href = SINGU_URL + encodeURIComponent(v); else lk.removeAttribute("href") }
+  if (k === "singu") { var lk = el.parentNode.querySelector(".lk"), v = String(r.singu || "").trim(); lk.hidden = !v; if (v) lk.href = SINGU_URL + encodeURIComponent(v); else lk.removeAttribute("href"); var ai = el.parentNode.querySelector("[data-alis]"); if (ai) ai.outerHTML = alIkSingu(v) }
   if (k === "kwota" || k === "koszty") { var td = tr.querySelector('[data-o="marza"]'), m = marza(r); td.textContent = pct(m); td.className = "n m ro" + (m == null ? "" : m < 0.1 ? " lo" : m >= 0.2 ? " hi" : ""); wcMark(tr, r) }
   save(); totals();
 }
@@ -638,7 +655,7 @@ $("fbez").onclick = function () { this.setAttribute("aria-pressed", this.getAttr
 $("fdx").onclick = function () { $("fod").value = ""; $("fdo").value = ""; this.hidden = true; render() };
 /* tabela mieści się w oknie, więc poziomy pasek przewijania jest zawsze widoczny */
 function fit() {
-  ["tw", "pw", "iw", "zw", "arw"].forEach(function (id) {
+  ["tw", "pw", "iw", "zw", "arw", "alw", "akw"].forEach(function (id) {
     var e = $(id); if (!e || !e.offsetParent) return;
     var top = e.getBoundingClientRect().top + (window.scrollY || 0), h = window.innerWidth < 700 ? window.innerHeight - 70 : Math.max(180, window.innerHeight - top - 16);
     e.style.maxHeight = h + "px";
@@ -660,11 +677,11 @@ $("add").onclick = function () { openForm(null) };
 /* ===== PDF oferty bez IDO/ODO → katalog zlecenia, gdy oferta dostanie numer ===== */
 var OBI = "Oferty bez IDO-ODO";
 function pdfDoIdo(pytaj, pokaz) {
-  if (!window.FolderPDF || !FolderPDF.przenies || pytaj && !FolderPDF.saKatalogi(OBI)) return;
+  if (!window.FolderPDF || !FolderPDF.przenies || pytaj && !FolderPDF.saKatalogi(OBI)) return Promise.resolve();
   var L = S.rows.filter(function (r) { return String(r.nr || "").trim() && /\/\d+\/\d{4}$/.test(idoKey(r.ido)) }).map(function (r) {
     return { nr: String(r.nr).trim().replace(/[\\\/:*?"<>|]/g, "_"), kat: function () { var z = FolderPDF.zlecenie(r.ido, "", r.zakres); return z && ["Zlecenia IDO-ODO", z] } };
   });
-  if (L.length) FolderPDF.przenies(OBI, L, pytaj).then(function (w) {
+  return !L.length ? Promise.resolve() : FolderPDF.przenies(OBI, L, pytaj).then(function (w) {
     if (!w.ile && !w.bledy.length) return;
     var t = (w.ile ? "Przeniesiono do katalogu IDO/ODO: " + w.pliki.join(", ") + "." : "") + (w.bledy.length ? " Nie udało się przenieść: " + w.bledy.join(", ") + " – zamknij plik, jeśli jest otwarty, i odśwież stronę." : "");
     clearTimeout(svT); $("sv").textContent = t; svT = setTimeout(function () { $("sv").textContent = "" }, 12000); if (pokaz) pokaz(t);
@@ -736,7 +753,7 @@ function arRender() {
       if (c.k === "zakres") return '<td class="zk">' + esc(v) + "</td>";
       if (c.t === "num") return '<td class="n" style="white-space:nowrap">' + fmt(v) + "</td>";
       if (c.t === "ck") return '<td class="ck" data-fv="' + (v ? "Tak" : "Nie") + '">' + (v ? '<span style="color:var(--ok);font-weight:700" aria-label="Tak">✓</span>' : "") + "</td>";
-      if (c.k === "singu" && v) return '<td><a target="_blank" rel="noopener" style="color:var(--ac)"' + singuHref(v) + ">" + esc(v) + "</a></td>";
+      if (c.k === "singu" && v) return '<td><a target="_blank" rel="noopener" style="color:var(--ac)"' + singuHref(v) + ">" + esc(v) + "</a> " + alIkSingu(v) + "</td>";
       return '<td style="white-space:nowrap">' + esc(v) + "</td>";
     }).join("") + '<td class="del">' + kOferty(r) + (r.pfm ? pfIk(r) + " " : "") + '<button class="o" type="button" data-of style="padding:3px 8px;font-size:13px">Oferta</button> <button class="ark" type="button" data-prz title="Przenieś z powrotem do Zestawienia ofert">Przywróć</button></td></tr>';
   }).join("");
@@ -759,7 +776,7 @@ Adresaci.montuj($("tad"));
 
 /* ===== Zakładki ===== */
 document.querySelectorAll(".tabs button").forEach(function (b) {
-  b.onclick = function () { document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x === b); $(x.dataset.t).hidden = x !== b }); if (b.dataset.t === "tz") { fillFilters(); render() } if (b.dataset.t === "tp") { pFilters(); pRender() } if (b.dataset.t === "ti") { iFilters(); iRender() } if (b.dataset.t === "ts") { sFilters(); sRender() } if (b.dataset.t === "tz2") { zFilters(); zRender() } if (b.dataset.t === "tr2") rRender(); if (b.dataset.t === "tar") arRender(); if (b.dataset.t === "tad") Adresaci.rysuj(); if (b.dataset.t === "tf") { if (!$("pfr").src) $("pfr").src = "protokol/"; fitPf() } fit() };
+  b.onclick = function () { document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x === b); $(x.dataset.t).hidden = x !== b }); if (b.dataset.t === "tz") { fillFilters(); render() } if (b.dataset.t === "tp") { pFilters(); pRender() } if (b.dataset.t === "ti") { iFilters(); iRender() } if (b.dataset.t === "ts") { sFilters(); sRender() } if (b.dataset.t === "tz2") { zFilters(); zRender() } if (b.dataset.t === "tr2") rRender(); if (b.dataset.t === "tar") arRender(); if (b.dataset.t === "tad") Adresaci.rysuj(); if (b.dataset.t === "tal") alRender(); if (b.dataset.t === "tf") { if (!$("pfr").src) $("pfr").src = "protokol/"; fitPf() } fit() };
 });
 
 /* ===== Klienci i wykonawcy ===== */
@@ -842,7 +859,7 @@ $("exp").onclick = function () {
     var arl = S.rows.filter(function (r) { return r.arch }); arl.forEach(function (r, i) { r._lp = i + 1 });
     var wr = X.utils.aoa_to_sheet([hdr.concat("Data archiwizacji")].concat(arl.map(function (r) { return wiersz(r).concat(r.arch) })));
     for (i = 2; i <= arl.length + 1; i++) { ["E", "F"].forEach(function (L) { var c = wr[L + i]; if (c) c.z = '#,##0.00 "zł"' }); if (wr["G" + i]) wr["G" + i].z = "0.00%" }
-    wr["!cols"] = ws["!cols"].concat({ wch: 16 }); X.utils.book_append_sheet(wb, wr, "Archiwum");
+    wr["!cols"] = ws["!cols"].concat({ wch: 16 }); X.utils.book_append_sheet(wb, wr, "Archiwum"); alXlsxEksport(X, wb);
     X.writeFile(wb, "Zestawienie ofert " + today() + ".xlsx");
     $("sv").textContent = "Pobrano plik Excela" + (rows.length < naLiscie() ? " (tylko oferty widoczne po filtrach)" : "") + ".";
   }).catch(function () { $("sv").textContent = "Nie udało się wczytać modułu Excela – sprawdź internet i spróbuj ponownie." });
@@ -901,6 +918,7 @@ $("impf").onchange = function () {
           var kk = {}, jest = false; for (var f in kmap) { var w = a[kmap[f]]; kk[f] = w != null ? String(w).trim() : ""; if (kk[f]) jest = true }
           if (!nowe[x]) { nowe[x] = 1; d.kontakty = [] }
           if (jest) d.kontakty.push(kk) }) }
+      alXlsxImport(X, wb);
       save(); fillFilters(); render(); renderLists(); pFilters(); pRender();
       setTimeout(function () { pdfDoIdo(false) }, 2600);
       $("sv").textContent = "Zaimportowano " + rows.length + " ofert" + (pr.length ? " i " + pr.length + " pozycji premii." : ".") + (pom ? " Pominięto " + pom + ", bo są już w archiwum." : "");
@@ -1196,7 +1214,7 @@ function iRender() {
     sw += w.w || 0; sz += w.z || 0; var p = pfInfo(w.pf); if (p && p.k === "fv") nf++; if (p && p.k === "pwf") np++;
     var rej = norm(w.k) === "odrzuconeprzezklienta";
     return '<tr data-i="' + w._i + '"' + (rej ? ' class="rej"' : "") + ">" +
-      '<td class="ro tx" style="white-space:nowrap">' + esc(w.s) + " " + kIkona(kIdo(w.s)) + pfIdo(w.s) + "</td>" +
+      '<td class="ro tx" style="white-space:nowrap">' + esc(w.s) + " " + kIkona(kIdo(w.s)) + alIkIdo(w.s) + pfIdo(w.s) + "</td>" +
       '<td class="ro tx" style="white-space:normal;min-width:240px">' + esc(w.zak) + "</td>" +
       '<td class="ro n tx">' + fmt(w.w) + "</td>" +
       '<td class="ro tx' + (uzup(w.k) ? " uzup" : "") + '">' + esc(w.k) + "</td>" +
@@ -1252,6 +1270,232 @@ $("padd").onclick = function () {
   $("isq").oninput = draw; draw(); setTimeout(function () { $("isq").focus() }, 50);
   $("isl").onclick = function (e) { var b = e.target.closest("[data-ii]"); if (!b) return; $("ov").hidden = true; nowaPremia(L[+b.dataset.ii].s) };
 };
+
+/* ===== Alokacja kosztów – raporty zgłoszeń z Singu (PDF) =====
+   S.alok.r – raporty: { nr, temat, status, data, razem, koszt, plik, ido (wpisane ręcznie, gdy nie ma oferty), poz: [{ b, kod, kwota, proc, konto, typ, naj }] }
+   S.alok.kont – klient hali: { DC1: "nazwa" }, S.alok.kl – nazwy klientów; przypisania nic nie nadpisuje bez potwierdzenia (także import z Excela) */
+var alSortK = null, alSortD = 1;
+function alok() { if (!S.alok) S.alok = { r: [], kont: {} }; return S.alok }
+function alHala(b) { var m = /\bDC\s*(\d+\s*[A-Z]?)\b/i.exec(b || ""); return m ? "DC" + m[1].replace(/\s+/g, "").toUpperCase() : String(b || "").trim() || "?" }
+function alHale() { var h = Adresaci.HALE.slice(), d = []; alok().r.forEach(function (a) { a.poz.forEach(function (p) { var x = alHala(p.b); if (h.indexOf(x) < 0 && d.indexOf(x) < 0) d.push(x) }) }); Object.keys(alok().kont).forEach(function (x) { if (h.indexOf(x) < 0 && d.indexOf(x) < 0) d.push(x) }); return h.concat(d.sort(function (a, b) { return a.localeCompare(b, "pl", { numeric: true }) })) }
+function alSuma(a, h) { var s = 0, j = false; a.poz.forEach(function (p) { if (!h || alHala(p.b) === h) { s += p.kwota; j = true } }); return j ? Math.round(s * 100) / 100 : null }
+function alRoznica(a) { var c = a.razem != null ? a.razem : a.koszt; return c == null ? 0 : Math.round((alSuma(a) - c) * 100) / 100 }
+function alZnajdz(nr) { return (S.alok ? S.alok.r : []).filter(function (a) { return a.nr === nr })[0] || null }
+function alOferty(a) { return S.rows.filter(function (r) { return sgNr(r.singu).indexOf(a.nr) >= 0 }) }
+function alIdo(a) { var l = []; alOferty(a).forEach(function (r) { if (r.ido && !l.some(function (x) { return idoKey(x) === idoKey(r.ido) })) l.push(r.ido.trim()) }); if (!l.length && a.ido) l.push(a.ido); return l }
+function alZam(a) { var l = []; alIdo(a).forEach(function (i) { zamDlaIdo(i).forEach(function (z) { if (!l.some(function (x) { return x.nr === z.nr })) l.push(z) }) }); return l }
+function alZakres(a) { var r = alOferty(a).filter(function (x) { return x.zakres })[0]; return (r && r.zakres) || alIdo(a).map(zakresIdo).filter(Boolean)[0] || a.temat || "" }
+/* ikonka „wczytano raport z alokacją” – według nr zgłoszenia Singu albo nr IDO/ODO */
+function alIkNr(L) { return L.map(function (a) { return '<button type="button" class="alik" data-alik="' + esc(a.nr) + '" title="Wczytano raport z Singu ' + esc(a.nr) + ' – pokaż alokację kosztów" aria-label="Alokacja kosztów">' + (ik("alokacja", 18) || "AK") + "</button>" }).join("") }
+function alIkSingu(v) { return '<span data-alis>' + (S.alok ? alIkNr(sgNr(v).map(alZnajdz).filter(Boolean)) : "") + "</span>" }
+function alIkIdo(ido) { var k = idoKey(ido); return k && S.alok ? alIkNr(S.alok.r.filter(function (a) { return alIdo(a).some(function (i) { return idoKey(i) === k }) })) : "" }
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-alik]"); if (!b) return; e.preventDefault(); e.stopPropagation(); alSzczeg(alZnajdz(b.dataset.alik)) }, true);
+
+/* --- odczyt PDF --- */
+var alP = null;
+function alPdf() { return alP || (alP = (window.pdfjsLib ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "../../lib/pdf.min.js"; s.onload = ok; s.onerror = function () { no(new Error("nie udało się wczytać biblioteki PDF")) }; document.head.appendChild(s) })).then(function () { pdfjsLib.GlobalWorkerOptions.workerSrc = "../../lib/pdf.worker.min.js" }).catch(function (e) { alP = null; throw e })) }
+async function alCzytaj(f) {
+  await alPdf(); var doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise, ST = [], n, txt = "";
+  for (n = 1; n <= doc.numPages; n++) {
+    var c = await (await doc.getPage(n)).getTextContent();
+    var el = c.items.filter(function (i) { return i.str && i.str.trim() }).map(function (i) { return { t: i.str, x: i.transform[4], y: i.transform[5], k: i.transform[4] + i.width } }).sort(function (a, b) { return b.y - a.y || a.x - b.x });
+    /* wiersze: elementy o tej samej wysokości */
+    var w = []; el.forEach(function (e) { var o = w[w.length - 1]; if (o && Math.abs(o.y - e.y) < 2.5) o.e.push(e); else w.push({ y: e.y, e: [e] }) });
+    w.forEach(function (o) {
+      o.e.sort(function (a, b) { return a.x - b.x });
+      /* polskie litery są w raporcie osobnymi kawałkami tekstu – stykające się kawałki to jedno słowo */
+      var sk = []; o.e.forEach(function (e) { var p = sk[sk.length - 1]; if (p && e.x - p.k < 1) { p.t += e.t; p.k = e.k } else sk.push({ t: e.t, x: e.x, k: e.k }) }); o.f = o.e; sk.forEach(function (e) { e.t = e.t.replace(/\s+/g, " ").trim() }); o.e = sk; o.t = o.e.map(function (e) { return e.t }).join(" ").replace(/\s+/g, " ");
+    });
+    ST.push({ w: w }); txt += w.map(function (o) { return o.t }).join("\n") + "\n";
+  }
+  if (!txt.trim()) throw new Error("plik nie ma tekstu (to skan)");
+  var m = /Protok[oó]ł zgłoszenia\s*#\s*(\d+)/i.exec(txt); if (!m) throw new Error("to nie jest protokół zgłoszenia z Singu");
+  var a = { nr: m[1], plik: f.name, wcz: today(), poz: [] };
+  /* pola „ETYKIETA – wartość” z pierwszej strony */
+  var pole = function (et) { for (var i = 0; i < ST[0].w.length; i++) { var o = ST[0].w[i], j = o.t.toUpperCase().indexOf(et); if (j < 0) continue; return o.t.slice(j + et.length).trim() } return "" };
+  a.temat = (ST[0].w.filter(function (o) { return /^TEMAT /.test(o.t) })[0] || { t: "" }).t.replace(/^TEMAT\s+/, "");
+  var kw = function (et) { var v = /(-?\d[\d\s\u00a0.]*,\d\d)\s*zł/.exec(pole(et)); return v ? num(v[1]) : null };
+  a.koszt = kw("KOSZT - ZGŁOSZENIE"); a.razem = kw("KOSZT ROZPISANY"); a.status = (/STATUS (.+)$/.exec((ST[0].w.filter(function (o) { return /\bSTATUS (?!GWARANCJI)/.test(o.t) })[0] || { t: "" }).t) || ["", ""])[1];
+  var dr = /(\d\d\.\d\d\.\d{4})\s+Wygenerowano/.exec(txt); a.data = dr ? dr[1] : "";
+  /* tabela podziału: kolumny według położenia nagłówków, także na kolejnych stronach */
+  var kol = null, wiersz = null, zle = 0, W = [];
+  ST.forEach(function (s) {
+    s.w.forEach(function (o) {
+      if (/BUDYNEK/.test(o.t) && /PROPERTY CODE/.test(o.t)) {
+        var x = function (re) { var e = o.e.filter(function (e) { return re.test(e.t) })[0]; return e ? e.x - 4 : null };
+        var k = [["nr", x(/^NR/)], ["b", x(/BUDYNEK/)], ["kod", x(/PROPERTY/)], ["konto", x(/KONTO/)], ["typ", x(/^TYP/)], ["naj", x(/NAJEMCA/)]].filter(function (z) { return z[1] != null });
+        if (k.length < 5) throw new Error("nie rozpoznano kolumn tabeli z alokacją"); kol = k; wiersz = null; return;
+      }
+      if (!kol) return;
+      if (/^Protok[oó]ł zgłoszenia|^Nr\. ref\. faktury|Wygenerowano przez SINGU/i.test(o.t)) return;
+      if (/^(HISTORIA|PODPISY|ZAŁĄCZNIKI|PODSTAWOWY OPIS|KOSZT)/i.test(o.t)) { kol = null; wiersz = null; return }
+      /* komórki składane z pojedynczych kawałków, osobno w każdej kolumnie – długa kwota może się stykać z następną kolumną */
+      var kom = {}, kon = {}; o.f.forEach(function (e) { var i = kol.length - 1; while (i > 0 && e.x < kol[i][1]) i--; var z = kol[i][0]; kom[z] = kom[z] == null ? e.t : kom[z] + (e.x - kon[z] < 1 ? "" : " ") + e.t; kon[z] = e.k });
+      for (var kz in kom) kom[kz] = kom[kz].replace(/\s+/g, " ").trim();
+      if (/^\d+\s*\/$/.test(kom.nr || "")) { wiersz = {}; W.push(wiersz) }
+      if (wiersz) for (var z in kom) if (z !== "nr") wiersz[z] = (wiersz[z] ? wiersz[z] + " " : "") + kom[z];
+    });
+  });
+  W.forEach(function (r) {
+    var q = /^(.*?)\s*:\s*(-?\d[\d\s\u00a0.]*(?:,\d+)?)\s*zł(?:\s*\(\s*(-?[\d.,]+)\s*%\s*\))?/.exec(r.b || ""), v = q && num(q[2]); if (!q || v == null) { zle++; return }
+    a.poz.push({ b: q[1].trim(), kod: r.kod || "", kwota: v, proc: q[3] ? parseFloat(q[3].replace(",", ".")) : null, konto: r.konto || "", typ: r.typ || "", naj: r.naj || "" });
+  });
+  if (zle) throw new Error("nie udało się odczytać " + zle + " z " + W.length + " wierszy alokacji, więc raport nie został wczytany");
+  if (!a.poz.length) throw new Error("zgłoszenie " + a.nr + " nie ma w raporcie tabeli z alokacją kosztów");
+  return a;
+}
+function alWgraj(fl) {
+  var F = [].slice.call(fl); if (!F.length) return; $("alinfo").textContent = "Odczytuję…";
+  (async function () {
+    var nowe = [], bz = [], inne = [], bl = [];
+    for (var i = 0; i < F.length; i++) {
+      try {
+        if (!/\.pdf$/i.test(F[i].name) && F[i].type !== "application/pdf") throw new Error("to nie jest plik PDF");
+        var a = await alCzytaj(F[i]), st = alZnajdz(a.nr), sk = function (x) { return JSON.stringify([x.razem, x.koszt, x.poz]) };
+        if (!st) { alok().r.push(a); nowe.push(a) } else if (sk(st) === sk(a)) { if (st.ido) a.ido = st.ido; S.alok.r[S.alok.r.indexOf(st)] = a; bz.push(a) } else { inne = inne.filter(function (x) { return x.nr !== a.nr }); inne.push(a) }
+      } catch (e) { bl.push([F[i].name, (e && e.name === "PasswordException") ? "plik jest chroniony hasłem" : (e && e.message) || "nie udało się odczytać pliku"]) }
+    }
+    if (nowe.length || bz.length) save(); alPoZmianie();
+    var li = function (l, g) { return '<ul style="margin:4px 0 8px;padding-left:18px;font-size:13px;max-height:150px;overflow:auto">' + l.map(function (x) { return "<li>" + g(x) + "</li>" }).join("") + "</ul>" }, op = function (a) { return "<b>" + esc(a.nr) + "</b> – " + esc(a.temat) + ", " + fmt(alSuma(a)) + " zł" };
+    var h = nowe.length ? "<p>Wczytano: <b>" + nowe.length + "</b></p>" + li(nowe, op) : "", wsz = nowe.concat(bz), bo = wsz.filter(function (a) { return !alOferty(a).length }), rz = wsz.concat(inne).filter(alRoznica);
+    if (bz.length) h += "<p>Już wcześniej wczytane, bez zmian: " + bz.map(function (a) { return esc(a.nr) }).join(", ") + "</p>";
+    if (bo.length) h += "<p>W „Zestawieniu ofert” nie ma zgłoszenia: <b>" + bo.map(function (a) { return esc(a.nr) }).join(", ") + "</b>. Numer IDO/ODO możesz wpisać w tabeli alokacji.</p>";
+    if (rz.length) h += '<p style="color:var(--no)"><b>Suma alokacji różni się od kosztu w raporcie:</b></p>' + li(rz, function (a) { return op(a) + ", w raporcie " + fmt(a.razem != null ? a.razem : a.koszt) + " zł" });
+    if (bl.length) h += '<p style="color:var(--no)"><b>Nie wczytano: ' + bl.length + "</b></p>" + li(bl, function (b) { return esc(b[0]) + " – " + esc(b[1]) });
+    if (inne.length) {
+      h += "<p>Te zgłoszenia są już wczytane z <b>inną alokacją</b>. Zastąpić ją danymi z nowego pliku?</p>" + li(inne, function (a) { return op(a) + ", dotychczas " + fmt(alSuma(alZnajdz(a.nr))) + " zł" });
+      ask("Raporty z Singu", h, [["Zostaw dotychczasową", null, 1], ["Zastąp", function () { inne.forEach(function (a) { var s = alZnajdz(a.nr), i = S.alok.r.indexOf(s); if (s && s.ido) a.ido = s.ido; if (i < 0) S.alok.r.push(a); else S.alok.r[i] = a }); save(); alPoZmianie() }]]);
+    } else ask("Raporty z Singu", h, [["OK"]]);
+  })().catch(function (e) { $("alinfo").textContent = "Nie udało się wczytać: " + ((e && e.message) || "błąd") });
+}
+/* ikonki w pozostałych tabelach */
+function alPoZmianie() { alRender(); render(); if (S.webcon) iRender(); if (typeof zRender === "function" && S.zam) zRender(); arRender() }
+
+/* --- tabele: alokacja na hale i podział na klientów --- */
+var alPod = "h"; /* otwarta podzakładka: h – hale, k – podział na klientów, l – klienci */
+function alSub(k) { alPod = k; $("tal").querySelectorAll("[data-als]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.als === k) }); ["h", "k", "l"].forEach(function (x) { $("al_" + x).hidden = x !== k }); $("alflt").hidden = k === "l"; alRender() }
+$("tal").querySelectorAll("[data-als]").forEach(function (b) { b.onclick = function () { alSub(b.dataset.als) } });
+/* klienci: S.alok.kl – nazwy, S.alok.kont – hala → klient; hala ma jednego klienta, więc sumy się nie dublują */
+function alKl() { var A = alok(), l = A.kl = A.kl || []; Object.keys(A.kont).forEach(function (h) { if (l.indexOf(A.kont[h]) < 0) l.push(A.kont[h]) }); return l.sort(function (a, b) { return a.localeCompare(b, "pl", { numeric: true }) }) }
+function alKlJest(n) { n = n.trim().toLowerCase(); return alKl().filter(function (x) { return x.toLowerCase() === n })[0] || "" }
+function alKlHale(n) { var K = alok().kont; return alHale().filter(function (h) { return K[h] === n }) }
+/* koszt klienta w raporcie; n = "" – hale bez klienta */
+function alSumaKl(a, n) { var s = 0, j = false, K = alok().kont; a.poz.forEach(function (p) { if ((K[alHala(p.b)] || "") === n) { s += p.kwota; j = true } }); return j ? Math.round(s * 100) / 100 : null }
+function alKolHale() { var K = alok().kont; return alHale().map(function (h) { return { k: "h:" + h, h: h, pod: K[h] || "", tyt: K[h] ? "Klient: " + K[h] : "Hala bez przypisanego klienta", f: function (a) { return alSuma(a, h) } } }) }
+function alKolKl() {
+  var l = alKl().map(function (n) { var H = alKlHale(n); return { k: "k:" + n, h: n, pod: H.join(", ") || "brak hal", tyt: n + " – hale: " + (H.join(", ") || "brak"), f: function (a) { return alSumaKl(a, n) } } });
+  if (alok().r.some(function (a) { return alSumaKl(a, "") != null })) { var B = {}; alok().r.forEach(function (a) { a.poz.forEach(function (p) { var h = alHala(p.b); if (!alok().kont[h]) B[h] = 1 }) }); l.push({ k: "bez", h: "Bez klienta", pod: alHale().filter(function (h) { return B[h] }).join(", "), tyt: "Koszty hal, które nie mają przypisanego klienta", bez: 1, f: function (a) { return alSumaKl(a, "") } }) }
+  return l;
+}
+function alRender() {
+  var A = alok(); $("alinfo").textContent = A.r.length ? "Wczytane raporty: " + A.r.length : "";
+  if (alPod === "l") alKlRys(); else if (alPod === "k") akRender(); else ahRender();
+}
+function ahRender() { alTabela("alw", alKolHale()) }
+function akRender() { var K = alKolKl(); alTabela("akw", K); $("akinfo").hidden = !!alKl().length }
+function alTabela(id, H) {
+  var A = alok(), q = $("alq").value.trim().toLowerCase();
+  var L = A.r.map(function (a) { return { a: a, ido: alIdo(a), zam: alZam(a), zak: alZakres(a), raz: alSuma(a) } }).filter(function (x) {
+    if (!fWid(id, x.a.nr)) return false;
+    return !q || [x.a.nr, x.a.temat, x.zak, x.ido.join(" "), x.zam.map(function (z) { return z.nr }).join(" ")].concat(x.a.poz.map(function (p) { return [p.b, p.kod, p.konto, p.naj, A.kont[alHala(p.b)]].join(" ") })).join(" ").toLowerCase().indexOf(q) >= 0;
+  });
+  var sk = H.filter(function (c) { return c.k === alSortK })[0], SK = sk || ["nr", "ido", "zam", "zak", "raz"].indexOf(alSortK) >= 0 ? alSortK : null;
+  var w = function (x) { return sk ? sk.f(x.a) || 0 : SK === "ido" ? x.ido.join(" ") : SK === "zam" ? x.zam.map(function (z) { return z.nr }).join(" ") : SK === "zak" ? x.zak : SK === "raz" ? x.raz : x.a.nr };
+  L.sort(function (x, y) { var p = w(x), r = w(y); return (typeof p === "number" ? p - r : String(p).localeCompare(String(r), "pl", { numeric: true })) * (SK ? alSortD : -1) });
+  var ar = function (k) { return SK === k ? '<span class="ar">' + (alSortD > 0 ? "▲" : "▼") + "</span>" : "" };
+  var h = '<table class="z"><thead><tr>' + [["nr", "Nr Singu"], ["ido", "IDO/ODO"], ["zam", "Zamówienie"], ["zak", "Zakres prac"]].map(function (c) { return '<th data-s="' + c[0] + '">' + c[1] + ar(c[0]) + "</th>" }).join("") +
+    H.map(function (c) { return '<th data-s="' + esc(c.k) + '" class="aldc' + (id === "akw" ? " alkc" : "") + '" title="' + esc(c.tyt) + '">' + esc(c.h) + ar(c.k) + (c.pod ? '<span class="alkh">' + esc(c.pod) + "</span>" : "") + "</th>" }).join("") + '<th data-s="raz" class="aldc">Razem' + ar("raz") + "</th><th></th></tr></thead><tbody>";
+  h += L.map(function (x) {
+    var a = x.a, rz = alRoznica(a), of = alOferty(a);
+    return '<tr data-al="' + esc(a.nr) + '"><td class="ro tx" style="white-space:nowrap"><a target="_blank" rel="noopener" style="color:var(--ac)" title="Otwórz zgłoszenie w Singu"' + singuHref(a.nr) + ">" + esc(a.nr) + "</a> " + alIkNr([a]) + "</td>" +
+      (x.ido.length && !(a.ido && !of.some(function (r) { return r.ido })) ? '<td class="ro tx" style="white-space:nowrap">' + x.ido.map(function (i) { return "<div>" + esc(i) + " " + kIkona(kIdo(i)) + "</div>" }).join("") + "</td>" : '<td><input data-alido list="pido" autocomplete="off" aria-label="IDO/ODO" placeholder="wpisz IDO/ODO" title="' + (of.length ? "Oferta z tym zgłoszeniem nie ma numeru IDO/ODO" : "Nie ma oferty z tym numerem zgłoszenia") + ' – numer można wpisać ręcznie" value="' + esc(a.ido) + '"></td>') +
+      '<td class="ro tx" style="white-space:nowrap">' + x.zam.map(function (z) { return '<div title="' + esc(z.krok) + '"' + (z.an ? ' style="text-decoration:line-through;color:var(--mu)"' : "") + ">" + esc(z.nr) + "</div>" }).join("") + "</td>" +
+      '<td class="ro tx alzk">' + esc(x.zak) + "</td>" +
+      H.map(function (c) { var v = c.f(a); return '<td class="ro n tx' + (c.bez && v ? " diff" : "") + '">' + (v == null ? "" : fmt(v)) + "</td>" }).join("") +
+      '<td class="ro n tx' + (rz ? " diff" : "") + '" style="font-weight:600"' + (rz ? ' title="W raporcie: ' + fmt(a.razem != null ? a.razem : a.koszt) + " zł (różnica " + fmt(rz) + ' zł)"' : "") + ">" + fmt(x.raz) + "</td>" +
+      '<td class="del"><button class="s" type="button" data-aldel title="Usuń wczytany raport">' + ik("kosz", 18, "✕") + "</button></td></tr>";
+  }).join("") + "</tbody>";
+  if (L.length) h += '<tfoot><tr><td>Razem: ' + L.length + "</td><td></td><td></td><td></td>" + H.map(function (c) { var s = 0; L.forEach(function (x) { s += c.f(x.a) || 0 }); return '<td style="text-align:right">' + (s ? fmt(s) : "") + "</td>" }).join("") + '<td style="text-align:right">' + fmt(L.reduce(function (s, x) { return s + x.raz }, 0)) + " zł</td><td></td></tr></tfoot>";
+  h += "</table>"; if (!L.length) h += '<div class="empty">' + (A.r.length ? "Żaden raport nie pasuje do filtrów." : "Brak raportów – kliknij „Wczytaj raporty z Singu (PDF)” albo przeciągnij pliki na tę stronę.") + "</div>";
+  $(id).innerHTML = h; fit(); oHl();
+}
+["alw", "akw"].forEach(function (id) {
+  $(id).addEventListener("click", function (e) {
+    var th = e.target.closest("th[data-s]"); if (th) { var k = th.dataset.s; if (alSortK !== k) { alSortK = k; alSortD = 1 } else if (alSortD > 0) alSortD = -1; else alSortK = null; alRender(); return }
+    var b = e.target.closest("[data-aldel]"); if (!b) return;
+    if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = "Usunąć?"; setTimeout(function () { if (b.isConnected) { b.dataset.ok = ""; b.innerHTML = ik("kosz", 18, "✕") } }, 3000); return }
+    var nr = b.closest("tr").dataset.al; S.alok.r = S.alok.r.filter(function (a) { return a.nr !== nr }); save(); alPoZmianie();
+  });
+  $(id).addEventListener("change", function (e) { if (e.target.dataset.alido === undefined) return; var a = alZnajdz(e.target.closest("tr").dataset.al), v = e.target.value.trim(); if (v) a.ido = v; else delete a.ido; save(); alPoZmianie() });
+});
+$("alq").addEventListener("input", alRender);
+$("alb").onclick = function () { $("alf").click() }; $("alf").onchange = function () { var a = [].slice.call(this.files); this.value = ""; alWgraj(a) };
+$("tal").addEventListener("dragover", function (e) { e.preventDefault() }); $("tal").addEventListener("drop", function (e) { e.preventDefault(); alWgraj(e.dataTransfer.files) });
+
+/* --- klienci i ich hale: zmiana nazwy i zabranie hali tylko po potwierdzeniu --- */
+function alKlRys() {
+  var K = alok().kont, l = alKl(), H = alHale(), wolne = H.filter(function (h) { return !K[h] });
+  $("akl").innerHTML = '<table class="z at"><thead><tr><th>Klient</th><th>Hale</th><th></th></tr></thead><tbody>' + l.map(function (n, i) {
+    return '<tr data-kl="' + i + '"><td class="ro tx" style="font-weight:600;min-width:200px">' + esc(n) + '</td><td class="hl">' + H.map(function (h) { var m = K[h] === n, z = K[h] && !m; return '<label class="chip' + (z ? " zaj" : "") + '"' + (z ? ' title="Przypisana do: ' + esc(K[h]) + '"' : "") + '><input type="checkbox" data-klh="' + esc(h) + '"' + (m ? " checked" : "") + ">" + esc(h) + "</label>" }).join("") +
+      '</td><td class="del" style="white-space:nowrap"><button class="o" type="button" data-kln style="padding:3px 8px;font-size:13px">Zmień nazwę</button> <button class="s" type="button" data-kld title="Usuń klienta">' + ik("kosz", 18, "✕") + "</button></td></tr>";
+  }).join("") + "</tbody></table>" + (l.length ? "" : '<div class="empty">Brak klientów – wpisz nazwę powyżej i kliknij „+ Dodaj klienta”.</div>');
+  $("aklw").textContent = l.length ? (wolne.length ? "Hale bez klienta: " + wolne.join(", ") + "." : "Wszystkie hale mają klienta.") : "";
+  var p = []; Adresaci.najemcy().concat(S.klienci).forEach(function (x) { if (x && p.indexOf(x) < 0 && !alKlJest(x)) p.push(x) }); $("alkl").innerHTML = p.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("");
+}
+$("aklf").onsubmit = function (e) {
+  e.preventDefault(); var i = $("akln"), n = i.value.replace(/\s+/g, " ").trim(); if (!n) { i.focus(); return }
+  if (alKlJest(n)) { ask("Ten klient już jest", "<p>„" + esc(alKlJest(n)) + "” jest już na liście.</p>", [["OK"]]); return }
+  alKl().push(n); i.value = ""; save(); alRender(); i.focus();
+};
+$("akl").addEventListener("change", function (e) {
+  var t = e.target, h = t.dataset.klh; if (!h) return; var n = alKl()[+t.closest("tr").dataset.kl], K = alok().kont, st = K[h];
+  var ust = function () { if (t.checked) K[h] = n; else delete K[h]; save(); alRender() };
+  if (t.checked && !st) { ust(); return }
+  var on = t.checked; t.checked = !on; var tak = function () { if (on) K[h] = n; else delete K[h]; save(); alRender() };
+  ask(on ? "Przenieść halę " + h + "?" : "Odpiąć halę " + h + "?", on ? "<p>Hala <b>" + esc(h) + "</b> jest przypisana do klienta <b>" + esc(st) + "</b>. Przenieść ją do <b>" + esc(n) + "</b>? Jej koszty przejdą w zestawieniu do nowego klienta.</p>" : "<p>Hala <b>" + esc(h) + "</b> przestanie należeć do klienta <b>" + esc(n) + "</b>, a jej koszty trafią do kolumny „Bez klienta”.</p>", [["Anuluj", null, 1], ["Potwierdzam zmianę", tak]]);
+});
+$("akl").addEventListener("click", function (e) {
+  var tr = e.target.closest("tr[data-kl]"); if (!tr) return; var n = alKl()[+tr.dataset.kl], A = S.alok;
+  if (e.target.closest("[data-kln]")) {
+    ask("Zmienić nazwę klienta?", "<p>Obecnie: <b>" + esc(n) + '</b></p><label class="pfl">Nowa nazwa<input id="alnk" autocomplete="off" value="' + esc(n) + '"></label><p class="note">Przypisane hale zostaną bez zmian.</p>', [["Anuluj", null, 1], ["Potwierdzam zmianę", function () {
+      var v = $("alnk").value.replace(/\s+/g, " ").trim(), j = v && alKlJest(v); if (!v || v === n) return;
+      if (j && j !== n) { ask("Taki klient już jest", "<p>„" + esc(j) + "” jest już na liście. Nazwa nie została zmieniona.</p>", [["OK"]]); return }
+      A.kl[A.kl.indexOf(n)] = v; Object.keys(A.kont).forEach(function (h) { if (A.kont[h] === n) A.kont[h] = v }); save(); alRender();
+    }]]); $("alnk").select(); return;
+  }
+  if (e.target.closest("[data-kld]")) { var H = alKlHale(n); ask("Usunąć klienta?", "<p><b>" + esc(n) + "</b>" + (H.length ? " ma przypisane hale: " + esc(H.join(", ")) + ". Po usunięciu ich koszty trafią do kolumny „Bez klienta”." : " nie ma przypisanych hal.") + "</p>", [["Anuluj", null, 1], ["Usuń", function () { A.kl = A.kl.filter(function (x) { return x !== n }); Object.keys(A.kont).forEach(function (h) { if (A.kont[h] === n) delete A.kont[h] }); save(); alRender() }]]) }
+});
+
+/* --- szczegóły raportu --- */
+function alSzczeg(a) {
+  if (!a) return; var K = alok().kont, w = FolderPDF.okno("Alokacja kosztów – zgłoszenie " + a.nr, 900), rz = alRoznica(a), p = function (t, v) { return v ? "<div><span style=\"color:var(--mu)\">" + t + ":</span> " + v + "</div>" : "" };
+  w.b.innerHTML = '<div style="font-size:14px;margin-bottom:10px">' + p("Temat", esc(a.temat)) + p("IDO/ODO", esc(alIdo(a).join(", "))) + p("Zamówienie", esc(alZam(a).filter(function (z) { return !z.an }).map(function (z) { return z.nr }).join(", "))) + p("Status w raporcie", esc(a.status)) + p("Plik", esc(a.plik) + (a.data ? " (raport z " + esc(a.data) + ")" : "")) + "</div>" +
+    '<div class="tw" style="max-height:none;min-height:0"><table class="z zar"><thead><tr><th>Hala</th><th>Klient</th><th>Property code</th><th>Kwota</th><th>Udział</th><th>Konto kosztowe</th><th>Typ</th><th>Najemca</th></tr></thead><tbody>' +
+    a.poz.map(function (x) { return "<tr><td title=\"" + esc(x.b) + '"><b>' + esc(alHala(x.b)) + "</b></td><td>" + esc(K[alHala(x.b)]) + "</td><td>" + esc(x.kod) + '</td><td class="n">' + fmt(x.kwota) + '</td><td class="n">' + (x.proc == null ? "" : String(x.proc).replace(".", ",") + "%") + "</td><td>" + esc(x.konto) + "</td><td>" + esc(x.typ) + "</td><td>" + esc(x.naj) + "</td></tr>" }).join("") +
+    '</tbody><tfoot><tr><td>Razem</td><td></td><td></td><td style="text-align:right">' + fmt(alSuma(a)) + " zł</td><td></td><td></td><td></td><td></td></tr></tfoot></table></div>" + (rz ? '<p style="color:var(--no)">Koszt w raporcie: ' + fmt(a.razem != null ? a.razem : a.koszt) + " zł – różnica " + fmt(rz) + " zł.</p>" : "") +
+    ($("tal").hidden ? '<div style="margin-top:12px"><button type="button" class="o" data-doal>Pokaż w zakładce „Alokacja kosztów”</button></div>' : "");
+  var d = w.b.querySelector("[data-doal]"); if (d) d.onclick = function () { w.zamknij(); $("alq").value = a.nr; alSub("h"); document.querySelector('.tabs button[data-t="tal"]').click() };
+}
+
+/* --- Excel: arkusze „Alokacja kosztów”, „Podział na klientów” i „Klienci hal” --- */
+var ALX = [["nr", "Nr Singu"], ["temat", "Temat"], ["ido", "IDO/ODO"], ["zam", "Zamówienie"], ["status", "Status"], ["data", "Data raportu"], ["b", "Budynek"], ["hala", "Hala"], ["kont", "Klient"], ["kod", "Property code"], ["kwota", "Kwota"], ["proc", "Udział %"], ["konto", "Konto kosztowe"], ["typ", "Typ"], ["naj", "Najemca"], ["razem", "Koszt rozpisany"], ["koszt", "Koszt zgłoszenia"], ["reczne", "IDO/ODO wpisane ręcznie"], ["plik", "Plik"]];
+function alXlsxEksport(X, wb) {
+  var A = S.alok; if (!A) return;
+  if (A.r.length) { var d = [ALX.map(function (c) { return c[1] })]; A.r.forEach(function (a) { var i = alIdo(a).join(", "), z = alZam(a).filter(function (q) { return !q.an }).map(function (q) { return q.nr }).join(", "); a.poz.forEach(function (p) { var o = { nr: a.nr, temat: a.temat, ido: i, zam: z, status: a.status, data: a.data, hala: alHala(p.b), kont: A.kont[alHala(p.b)], razem: a.razem, koszt: a.koszt, reczne: a.ido, plik: a.plik }; for (var k in p) o[k] = p[k]; d.push(ALX.map(function (c) { var v = o[c[0]]; return v == null || v === "" ? null : v })) }) });
+    var ws = X.utils.aoa_to_sheet(d); ws["!cols"] = [10, 40, 24, 24, 12, 12, 16, 8, 26, 14, 11, 10, 28, 10, 20, 14, 14, 22, 34].map(function (w) { return { wch: w } }); ws["!autofilter"] = { ref: "A1:" + X.utils.encode_col(ALX.length - 1) + d.length }; X.utils.book_append_sheet(wb, ws, "Alokacja kosztów") }
+  if (A.r.length && alKl().length) { var C = alKolKl(), P = [["Nr Singu", "IDO/ODO", "Zamówienie", "Zakres prac"].concat(C.map(function (c) { return c.h }), ["Razem"])]; A.r.forEach(function (a) { P.push([a.nr, alIdo(a).join(", ") || null, alZam(a).filter(function (q) { return !q.an }).map(function (q) { return q.nr }).join(", ") || null, alZakres(a) || null].concat(C.map(function (c) { return c.f(a) }), [alSuma(a)])) });
+    var wp = X.utils.aoa_to_sheet(P); wp["!cols"] = [10, 24, 24, 40].concat(C.map(function () { return 18 }), [14]).map(function (w) { return { wch: w } }); for (var pr = 1; pr < P.length; pr++) for (var pc = 4; pc < P[0].length; pc++) { var ce = wp[X.utils.encode_cell({ r: pr, c: pc })]; if (ce) ce.z = '#,##0.00 "zł"' } X.utils.book_append_sheet(wb, wp, "Podział na klientów") }
+  if (alKl().length) { var kw = []; alKl().forEach(function (n) { var H = alKlHale(n); (H.length ? H : [null]).forEach(function (h) { kw.push([h, n]) }) }); var wk = X.utils.aoa_to_sheet([["Hala", "Klient"]].concat(kw)); wk["!cols"] = [{ wch: 10 }, { wch: 40 }]; X.utils.book_append_sheet(wb, wk, "Klienci hal") }
+}
+/* import tylko uzupełnia: wczytane raporty i przypisani klienci zostają bez zmian */
+function alXlsxImport(X, wb) {
+  var ark = function (n) { var s = wb.SheetNames.filter(function (x) { return norm(x) === norm(n) })[0]; return s ? X.utils.sheet_to_json(wb.Sheets[s], { header: 1, defval: null, raw: true }) : null }, d = ark("Alokacja kosztów"), k = ark("Klienci hal") || ark("Kontahenci hal"), M = {};
+  if (d && d.length) { var hd = d[0].map(norm), ix = {}; ALX.forEach(function (c) { ix[c[0]] = hd.indexOf(norm(c[1])) }); if (ix.nr >= 0 && ix.b >= 0 && ix.kwota >= 0) d.slice(1).forEach(function (w) {
+    var g = function (c) { var v = ix[c] >= 0 ? w[ix[c]] : null; return v == null ? "" : String(v).trim() }, nr = g("nr"), v = num(g("kwota")); if (!nr || v == null) return;
+    var a = M[nr]; if (!a) { if (alZnajdz(nr)) return; a = M[nr] = { nr: nr, temat: g("temat"), status: g("status"), data: g("data"), razem: num(g("razem")), koszt: num(g("koszt")), plik: g("plik"), wcz: today(), poz: [] }; if (g("reczne")) a.ido = g("reczne") }
+    a.poz.push({ b: g("b"), kod: g("kod"), kwota: v, proc: g("proc") ? parseFloat(g("proc").replace(",", ".")) : null, konto: g("konto"), typ: g("typ"), naj: g("naj") }) }); for (var n in M) alok().r.push(M[n]) }
+  if (k) k.slice(1).forEach(function (w) { var h = w && w[0] ? String(w[0]).trim() : "", v = w && w[1] ? String(w[1]).trim() : ""; if (!v) return; v = alKlJest(v) || v; if (alKl().indexOf(v) < 0) S.alok.kl.push(v); if (h && !S.alok.kont[h]) S.alok.kont[h] = v });
+}
 
 /* ===== Statystyki ===== */
 var MIES = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"];
@@ -1396,7 +1640,7 @@ function zRender() {
       }).join("") +
       '<td class="zpr" data-fv="' + (pr.length ? "z protokołem" : "bez protokołu") + '"><button type="button" class="o" data-zp="' + esc(r.Sygnatura) + '"' + (typ === "no" ? " disabled" : "") + ">Protokół</button>" +
       (pr.length ? '<button type="button" class="zdoc" data-zd="' + esc(r.Sygnatura) + '" title="Protokół ' + esc(pr.map(function (p) { return p.nr }).join(", ")) + ' – pokaż na liście protokołów">' + IKO.doc + "</button>" : "") +
-      ' <button type="button" class="o" data-pw="' + esc(r.Sygnatura) + '"' + (typ === "no" ? " disabled" : "") + ' title="Wgraj, podpisz i zapisz protokół otrzymany od wykonawcy">Protokół wykonawcy' + (pwDo(r.Sygnatura).length ? " (" + pwDo(r.Sygnatura).length + ")" : "") + "</button> " + kIkona(kZam(r)) + "</td></tr>";
+      ' <button type="button" class="o" data-pw="' + esc(r.Sygnatura) + '"' + (typ === "no" ? " disabled" : "") + ' title="Wgraj, podpisz i zapisz protokół otrzymany od wykonawcy">Protokół wykonawcy' + (pwDo(r.Sygnatura).length ? " (" + pwDo(r.Sygnatura).length + ")" : "") + "</button> " + kIkona(kZam(r)) + alIkIdo(r[ZDK]) + "</td></tr>";
   }).join("");
   h += '</tbody><tfoot><tr><td colspan="2">Razem: ' + rows.length + "</td>" + C.map(function (k) { return norm(k) === "wartosc" ? '<td style="text-align:right;white-space:nowrap" title="bez anulowanych">' + fmt(sw) + " zł</td>" : "<td></td>" }).join("") + "<td>bez protokołu: " + nb + "</td></tr></tfoot></table>";
   if (!rows.length) h += '<div class="empty">Żadne zamówienie nie pasuje do filtrów.</div>';
@@ -1629,14 +1873,17 @@ $("o_poz").addEventListener("click", function (e) { var b = e.target.closest("[d
 $("o_zam").onclick = closeForm;
 document.body.insertAdjacentHTML("beforeend", '<datalist id="o_jm">' + JM.map(function (x) { return "<option>" + x + "</option>" }).join("") + "</datalist>");
 
-function sprawdz(o) {
-  if (!o.nr.trim()) return "Wpisz numer oferty.";
-  var dup = S.rows.filter(function (r) { return r !== fRow && r.nr === o.nr.trim() })[0];
-  if (dup) return "Oferta o numerze " + o.nr + " jest już w zestawieniu (LP " + lpR(dup) + "). Zmień numer albo otwórz tamtą ofertę.";
-  return "";
+/* sprawdza numer i wywołuje dalej(); nowa oferta z numerem, który już jest, może po potwierdzeniu nadpisać tamtą pozycję */
+function zNumerem(dalej) {
+  var nr = $("o_nr").value.trim(); if (!nr) { $("fmsg").textContent = "Wpisz numer oferty."; return }
+  var dup = S.rows.filter(function (r) { return r !== fRow && String(r.nr || "").trim() === nr })[0]; if (!dup) { dalej(); return }
+  var gdzie = dup.arch ? "w archiwum" : "w zestawieniu (LP " + lpR(dup) + ")";
+  if (fRow) { $("fmsg").textContent = "Oferta o numerze " + nr + " jest już " + gdzie + ". Zmień numer albo otwórz tamtą ofertę."; return }
+  ask("Nadpisać istniejącą ofertę?", "<p>Oferta o numerze <b>" + esc(nr) + "</b> jest już " + gdzie + (dup.zakres ? ": " + esc(dup.zakres) : "") + ". Nadpisanie zastąpi jej dane tymi z formularza.</p>", [["Anuluj", function () { $("fmsg").textContent = "Nie zapisano – zmień numer oferty." }, 1], ["Nadpisz", function () { fRow = dup; try { localStorage.removeItem(DKEY) } catch (e) { } dalej() }]]);
 }
-$("o_zap").onclick = function () {
-  var o = getForm(), err = sprawdz(o); if (err) { $("fmsg").textContent = err; return }
+/* zapis formularza w zestawieniu: nowa pozycja albo aktualizacja otwartej; zwraca zapisane dane oferty i opis */
+function zapiszOferte() {
+  var o = getForm(), nowa = !fRow;
   o.nr = o.nr.trim(); var suma = sumuj(), r = fRow;
   if (!r) { r = { id: S.seq++, aS: false, aW: false, zam: false, wyko: false, prot: false, pwf: false, wnp: false }; S.rows.push(r) }
   r.nr = o.nr; r.kwota = suma;
@@ -1648,12 +1895,14 @@ $("o_zap").onclick = function () {
   var stNr = fRow && fRow.nr, pr = num(o.prem); if (pr) r.premia = pr; else delete r.premia;
   premiaDoZestawienia(r, stNr, pr);
   r.of = o; zapamietaj(o); save();
-  var nowa = !fRow; fRow = r;
+  fRow = r;
   if (nowa) { try { localStorage.removeItem(DKEY) } catch (e) { } }
   $("fot").textContent = "Oferta " + r.nr;
   fillFilters(); render(); arRender();
-  $("fmsg").textContent = (nowa ? "Dodano do zestawienia jako LP " : "Zaktualizowano w zestawieniu, LP ") + lpR(r) + ".";
-  pdfDoIdo(true, function (t) { $("fmsg").textContent += " " + t });
+  return { o: o, tekst: r.arch ? "Zaktualizowano ofertę w archiwum." : (nowa ? "Dodano do zestawienia jako LP " : "Zaktualizowano w zestawieniu, LP ") + lpR(r) + "." };
+}
+$("o_zap").onclick = function () {
+  zNumerem(function () { $("fmsg").textContent = zapiszOferte().tekst; pdfDoIdo(true, function (t) { $("fmsg").textContent += " " + t }) });
 };
 
 /* ===== PDF oferty (układ jak w szablonie z Excela) ===== */
@@ -1764,18 +2013,21 @@ function rysujPdf(o) {
   font("A", "bold", 11); if (o.fpod) d.text(o.fpod, L, y);
   return d;
 }
-$("o_pdf").onclick = function () {
-  var o = getForm(); if (!o.nr.trim()) { $("fmsg").textContent = "Wpisz numer oferty."; return }
-  o.nr = o.nr.trim(); $("fmsg").textContent = "Tworzę PDF…"; if (window.FolderPDF) FolderPDF.start();
+$("o_pdf").onclick = function () { zNumerem(generujPdf) };
+/* zapis w zestawieniu, potem PDF: plik w katalogu i podgląd do wydruku */
+function generujPdf() {
+  var zg = window.FolderPDF ? FolderPDF.start() : null, z = zapiszOferte(), o = z.o, b = $("o_pdf"); b.disabled = true; $("fmsg").textContent = z.tekst + " Tworzę PDF…";
   ladujPdf().then(function () {
     var d = rysujPdf(o), fn = o.nr.replace(/[\\\/:*?"<>|]/g, "_") + ".pdf";
-    zapamietaj(o); var kon = fRow ? "." : ". Pamiętaj o „Zapisz w zestawieniu”.";
-    if (!window.FolderPDF) { d.save(fn); $("fmsg").textContent = "Pobrano " + fn + kon; return }
-    var zl = FolderPDF.zlecenie(o.ido, "", o.zak.trim() || (o.poz[0] && o.poz[0].s) || "");
+    if (!window.FolderPDF) { d.save(fn); $("fmsg").textContent = z.tekst + " Pobrano " + fn + "."; return }
     FolderPDF.stalyPdf(d, o.data, o.nr); var blob = d.output("blob");
-    return FolderPDF.wydajOpis(zl ? ["Zlecenia IDO-ODO", zl] : ["Oferty bez IDO-ODO"].concat(FolderPDF.miesiac(o.data)), zl ? "Oferta " + fn : fn, blob, true).then(function (w) { $("fmsg").textContent = w.tekst + kon; FolderPDF.podglad(blob, w.plik, w.tekst + kon) });
-  }).catch(function () { $("fmsg").textContent = "Nie udało się utworzyć PDF – przy pierwszym użyciu potrzebny jest internet." });
-};
+    /* najpierw wcześniejsze pliki tej oferty trafiają do katalogu zlecenia, potem zapis nowego */
+    return zg.then(function (s) { return s.h ? Promise.resolve(pdfDoIdo(true)).catch(function () { }) : null }).then(function () {
+      var zl = FolderPDF.zlecenie(o.ido, "", o.zak.trim() || (o.poz[0] && o.poz[0].s) || "");
+      return FolderPDF.wydajOpis(zl ? ["Zlecenia IDO-ODO", zl] : ["Oferty bez IDO-ODO"].concat(FolderPDF.miesiac(o.data)), zl ? "Oferta " + fn : fn, blob, true);
+    }).then(function (w) { var t = z.tekst + " " + w.tekst + "."; $("fmsg").textContent = t; FolderPDF.podglad(blob, w.plik, t); render() });
+  }).catch(function (e) { console.error(e); $("fmsg").textContent = z.tekst + " Nie udało się jednak utworzyć PDF – przy pierwszym użyciu potrzebny jest internet." }).then(function () { b.disabled = false });
+}
 
 /* ===== Start ===== */
 load(); fillFilters(); render(); renderLists(); pFilters(); pRender(); iFilters(); iRender();
@@ -1803,6 +2055,7 @@ function oHl() {
   $("pw").querySelectorAll("tbody tr[data-pid]").forEach(function (tr) { var r = pRowOf(tr); tg(tr, r && selPasuje("tp", r.id, r.ido)) });
   $("iw").querySelectorAll("tbody tr[data-i]").forEach(function (tr) { var w = S.webcon && S.webcon.rows[+tr.dataset.i]; tg(tr, w && selPasuje("ti", tr.dataset.i, w.s)) });
   $("zw").querySelectorAll("tbody tr[data-zs]").forEach(function (tr) { var r = (S.zam ? S.zam.rows : []).filter(function (x) { return x.Sygnatura === tr.dataset.zs })[0]; tg(tr, r && selPasuje("tz2", r.Sygnatura, r[ZDK], r.Sygnatura)) });
+  $("tal").querySelectorAll("tbody tr[data-al]").forEach(function (tr) { var a = alZnajdz(tr.dataset.al); tg(tr, a && (alIdo(a).some(function (i) { return selPasuje("tal", a.nr, i) }) || selPasuje("tal", a.nr))) });
   try { var fw = $("pfr").contentWindow; if (fw && fw.renderHist && fw.document.getElementById("hist")) fw.renderHist() } catch (e) { }
 }
 function oKlik(e) {
@@ -1810,16 +2063,17 @@ function oKlik(e) {
   if (tr.dataset.id) { r = rowOf(tr); if (r) selUstaw("tz", r.id, r.ido) }
   else if (tr.dataset.pid) { r = pRowOf(tr); if (r) selUstaw("tp", r.id, r.ido) }
   else if (tr.dataset.i) { r = S.webcon && S.webcon.rows[+tr.dataset.i]; if (r) selUstaw("ti", tr.dataset.i, r.s) }
+  else if (tr.dataset.al) { r = alZnajdz(tr.dataset.al); if (r) selUstaw("tal", r.nr, alIdo(r)[0]) }
   else if (tr.dataset.zs) { r = (S.zam ? S.zam.rows : []).filter(function (x) { return x.Sygnatura === tr.dataset.zs })[0]; if (r) selUstaw("tz2", r.Sygnatura, r[ZDK], [r.Sygnatura]) }
 }
-["tw", "arw", "pw", "iw", "zw"].forEach(function (i) { $(i).addEventListener("click", oKlik); $(i).addEventListener("focusin", oKlik) });
+["tw", "arw", "pw", "iw", "zw", "alw", "akw"].forEach(function (i) { $(i).addEventListener("click", oKlik); $(i).addEventListener("focusin", oKlik) });
 addEventListener("keydown", function (e) { if (e.key === "Escape" && SEL && (!$("ov") || $("ov").hidden)) { SEL = null; oHl() } });
 [["render"], ["arRender"], ["pRender"], ["iRender"], ["zRender"]].forEach(function (n) { var f = window[n[0]]; window[n[0]] = function () { var x = f.apply(this, arguments); oHl(); return x } });
 document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { if (!SEL) return; setTimeout(function () { var c = $(b.dataset.t); var tr = c && c.querySelector("tbody tr.sel"); if (tr) tr.scrollIntoView({ block: "nearest" }) }, 30) }) });
 pdfDoIdo(false);
 /* ===== Filtry w nagłówkach kolumn ===== */
 if (window.Filtry) {
-  [["tw", "id", "render"], ["pw", "pid", "pRender"], ["iw", "i", "iRender"], ["zw", "zs", "zRender"], ["arw", "id", "arRender"]].forEach(function (t) { Filtry.tabela({ id: t[0], el: $(t[0]), klucz: t[1], rysuj: t[2] }) });
+  [["tw", "id", "render"], ["pw", "pid", "pRender"], ["iw", "i", "iRender"], ["zw", "zs", "zRender"], ["arw", "id", "arRender"], ["alw", "al", "ahRender"], ["akw", "al", "akRender"]].forEach(function (t) { Filtry.tabela({ id: t[0], el: $(t[0]), klucz: t[1], rysuj: t[2] }) });
   Filtry.tabela({ id: "rw", el: $("rw"), klucz: "ri", rysuj: "rRender", pasek: document.querySelector("#tr2 .rlay") });
   Filtry.tabela({ id: "lw", el: $("lw") });
 }
