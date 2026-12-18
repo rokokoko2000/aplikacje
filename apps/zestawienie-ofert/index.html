@@ -1650,6 +1650,8 @@ function rysujPdf(o) {
   [["r", "A", "normal"], ["b", "A", "bold"], ["bi", "A", "bolditalic"], ["c", "C", "normal"]].forEach(function (f) { d.addFileToVFS(f[0] + ".ttf", F[f[0]]); d.addFont(f[0] + ".ttf", f[1], f[2]) });
   var L = 18.7, X2 = 53.8, P = 192, strona = 1, dol = 276;
   var font = function (f, st, pt) { d.setFont(f, st); d.setFontSize(pt) };
+  /* linia bazowa pierwszego z n wierszy tekstu (co 4,2 mm) wyśrodkowanego w pionie w wierszu tabeli o wysokości h */
+  var srodek = function (y, h, pt, n) { return y + h / 2 + pt * 0.3528 * 0.716 / 2 - ((n || 1) - 1) * 2.1 };
   var GORA = 44; // początek treści na kolejnych stronach – tuż pod nagłówkiem
   function naglowek() {
     font("C", "normal", 11); d.setTextColor(0);
@@ -1674,8 +1676,8 @@ function rysujPdf(o) {
   d.setLineWidth(0.25); var T = 114.8, TL = 18, TR = 173, TS = 91.9;
   [["Forma/warunki płatności", o.plat], ["Termin dostawy/ realizacji usługi:", o.term], ["Miejsce dostawy/ realizacji usługi:", o.miej]].forEach(function (a, i) {
     var y = T + i * 6.9; d.rect(TL, y, TR - TL, 6.9); d.line(TS, y, TS, y + 6.9);
-    font("A", "bold", 10); d.text(a[0], TL + 0.8, y + 4.6);
-    font("A", "bold", 8.5); var v = d.splitTextToSize(a[1] || "", TR - TS - 1.5)[0] || ""; d.text(v, TS + 0.8, y + 4.5);
+    font("A", "bold", 10); d.text(a[0], TL + 0.8, srodek(y, 6.9, 10));
+    font("A", "bold", 8.5); var v = d.splitTextToSize(a[1] || "", TR - TS - 1.5)[0] || ""; d.text(v, TS + 0.8, srodek(y, 6.9, 8.5));
   });
   // zwrot i wstęp
   var y = 144.4;
@@ -1699,7 +1701,7 @@ function rysujPdf(o) {
     var h = 23; d.setLineWidth(0.25); d.rect(C[0], y, C[5] - C[0], h); for (var i = 1; i < 5; i++) d.line(C[i], y, C[i], y + h);
     font("A", "bold", 10);
     var kol = [["Specyfikacja prac"], ["Ilość"], ["J.M."], ["Cena", "jedn.", "netto", "PLN"], ["Wartość", "Netto PLN"]];
-    kol.forEach(function (lin, i) { var cx = (C[i] + C[i + 1]) / 2, y0 = y + h / 2 - (lin.length - 1) * 2.1 + 1.3 + (i === 4 ? 2.2 : 0); lin.forEach(function (t, j) { d.text(t, cx, y0 + j * 4.2, { align: "center" }) }) });
+    kol.forEach(function (lin, i) { var cx = (C[i] + C[i + 1]) / 2, y0 = srodek(y, h, 10, lin.length); lin.forEach(function (t, j) { d.text(t, cx, y0 + j * 4.2, { align: "center" }) }) });
     y += h;
   }
   glowkaTabeli();
@@ -1709,8 +1711,8 @@ function rysujPdf(o) {
     var lin = d.splitTextToSize(p.s || "", C[1] - C[0] - 1.6), h = Math.max(7.6, lin.length * 4.2 + 2.2), w = Math.round((p.q || 0) * (p.c || 0) * 100) / 100; suma += w;
     if (y + h > dol) { nowaStrona(); y = GORA; glowkaTabeli(); font("A", "normal", 10) }
     d.setLineWidth(0.25); d.rect(C[0], y, C[5] - C[0], h); for (var i = 1; i < 5; i++) d.line(C[i], y, C[i], y + h);
-    lin.forEach(function (t, i) { d.text(t, C[0] + 0.6, y + 3.6 + i * 4.2) });
-    var cy = y + h / 2 + 1.3;
+    lin.forEach(function (t, i) { d.text(t, C[0] + 0.6, srodek(y, h, 10, lin.length) + i * 4.2) });
+    var cy = srodek(y, h, 10);
     d.text(p.q == null ? "" : String(p.q).replace(".", ","), (C[1] + C[2]) / 2, cy, { align: "center" });
     d.text(p.u || "", (C[2] + C[3]) / 2, cy, { align: "center" });
     d.text(f2(p.c), C[4] - 0.8, cy, { align: "right" });
@@ -1719,8 +1721,8 @@ function rysujPdf(o) {
   });
   if (y + 7.5 > dol) { nowaStrona(); y = GORA }
   d.rect(C[0], y, C[5] - C[0], 7.5); d.line(C[4], y, C[4], y + 7.5);
-  font("A", "bold", 10); d.text("Razem", C[4] - 0.8, y + 6, { align: "right" });
-  d.text(f2(suma), (C[4] + C[5]) / 2, y + 4, { align: "center" });
+  font("A", "bold", 10); d.text("Razem", C[4] - 0.8, srodek(y, 7.5, 10), { align: "right" });
+  d.text(f2(suma), (C[4] + C[5]) / 2, srodek(y, 7.5, 10), { align: "center" });
   y += 7.5;
   // uwagi – jak w szablonie na drugiej stronie
   var uw = (o.uwagi || "").split("\n").map(function (t) { return t.trim() }).filter(Boolean);
@@ -1752,7 +1754,8 @@ $("o_pdf").onclick = function () {
     zapamietaj(o); var kon = fRow ? "." : ". Pamiętaj o „Zapisz w zestawieniu”.";
     if (!window.FolderPDF) { d.save(fn); $("fmsg").textContent = "Pobrano " + fn + kon; return }
     var zl = FolderPDF.zlecenie(o.ido, "", o.zak.trim() || (o.poz[0] && o.poz[0].s) || "");
-    return FolderPDF.wydaj(zl ? ["Zlecenia IDO-ODO", zl] : ["Oferty bez IDO-ODO"].concat(FolderPDF.miesiac(o.data)), zl ? "Oferta " + fn : fn, d.output("blob")).then(function (t) { $("fmsg").textContent = t + kon });
+    FolderPDF.stalyPdf(d, o.data, o.nr); var blob = d.output("blob");
+    return FolderPDF.wydajOpis(zl ? ["Zlecenia IDO-ODO", zl] : ["Oferty bez IDO-ODO"].concat(FolderPDF.miesiac(o.data)), zl ? "Oferta " + fn : fn, blob, true).then(function (w) { $("fmsg").textContent = w.tekst + kon; FolderPDF.podglad(blob, w.plik, w.tekst + kon) });
   }).catch(function () { $("fmsg").textContent = "Nie udało się utworzyć PDF – przy pierwszym użyciu potrzebny jest internet." });
 };
 

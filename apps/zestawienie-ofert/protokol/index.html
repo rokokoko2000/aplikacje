@@ -500,6 +500,7 @@ function zrobPdf() {
   }).then(function (c) {
     var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
     doc.addImage(c.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 210, 297);
+    if (window.FolderPDF) FolderPDF.stalyPdf(doc, $("data").value, $("nr").value);
     rep.innerHTML = ""; return { blob: doc.output("blob"), znak: zn };
   });
 }
@@ -511,7 +512,7 @@ $("pdf").onclick = function () {
   zrobPdf().then(function (r) {
     var fn = nazwaPdf() + ".pdf";
     if (!window.FolderPDF) return fileOut(fn, r.blob, "Zapisano PDF.");
-    return FolderPDF.wydaj(katPdf(), fn, r.blob).then(function (t) { sv.textContent = t + "." });
+    return FolderPDF.wydajOpis(katPdf(), fn, r.blob, true).then(function (w) { sv.textContent = w.tekst + "."; FolderPDF.podglad(r.blob, w.plik, w.tekst + ".") });
   }).catch(function (e) { sv.textContent = "Błąd: " + (e && e.message || e) }).then(function () { btn.disabled = false });
 };
 /* ===== Podpisywanie (lib/podpis-pdf.js) – podpis wspólny dla wszystkich aplikacji ===== */
