@@ -201,13 +201,15 @@ button.ark,.z td.del button.ark{background:transparent;color:#c2570c;border:1px 
 <script src="../../lib/kopia.js"></script>
 <script src="../../lib/adresaci.js"></script>
 <script src="../../lib/podpis-pdf.js"></script>
+<script src="../../lib/raporty.js"></script>
 </head>
 <body>
 <main>
 <a class="back" href="../../">← Moje aplikacje</a>
 <h1>Oferty</h1>
-<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 19.12.2026 00:00</span></p>
+<p class="sub">Oferty, ich akceptacje i kolejne etapy realizacji. <span style="font-size:12px;opacity:.7">· wersja 19.12.2026 12:00</span></p>
 <nav class="tabs"><button type="button" class="on" data-t="tz">Zestawienie ofert</button><button type="button" data-t="tp">Premia dla pracownika</button><button type="button" data-t="ti">Zlecenia IDO/ODO</button><button type="button" data-t="tz2">Zamówienia</button><button type="button" data-t="tal">Alokacja kosztów</button><button type="button" data-t="ts">Statystyki</button><button type="button" data-t="tf">Protokół finansowy odbioru usług</button><button type="button" data-t="tr2">Lista dostawców ramowych</button><button type="button" data-t="tar">Archiwum</button><button type="button" data-t="tad">Adresaci</button><button type="button" data-t="td">Dane i ustawienia</button></nav>
+<div id="rap" style="font-size:13px;color:var(--mu);margin:0 0 12px"></div>
 
 <div id="tz">
   <div class="bar">
@@ -444,18 +446,21 @@ var CK = COLS.filter(function (c) { return c.t === "ck" });
 
 /* ===== Stan i zapis ===== */
 var S = { rows: [], premia: [], klienci: [], wykonawcy: [], wykDane: {}, webcon: null, seq: 1 };
+/* SUR – ostatnio wczytany lub zapisany tekst danych; inny w pamięci = zmiana w drugim oknie */
+var SUR = null;
 function load() {
-  var o = null; try { o = JSON.parse(localStorage.getItem(KEY) || "null") } catch (e) { }
+  var o = null; try { SUR = localStorage.getItem(KEY); o = JSON.parse(SUR || "null") } catch (e) { }
   if (!o && SEED) o = { rows: SEED.rows, premia: SEED.premia, klienci: SEED.klienci, wykonawcy: SEED.wykonawcy };
   if (o && !o.premia && SEED && !o.premiaOk) o.premia = SEED.premia;
-  if (o) { S.rows = o.rows || []; S.premia = o.premia || []; S.klienci = o.klienci || []; S.wykonawcy = o.wykonawcy || []; S.wykDane = o.wykDane || {}; migrujKontakty(); S.webcon = o.webcon || null; S.zam = o.zam || null; S.pw = o.pw || []; S.sg = o.sg || null; S.ramowe = o.ramowe || null; S.wcId = o.wcId || null; S.wcUrl = o.wcUrl || ""; S.alok = o.alok || null; if (S.alok) { S.alok.r = S.alok.r || []; S.alok.kont = S.alok.kont || {} } }
+  if (o) { S.rows = o.rows || []; S.premia = o.premia || []; S.klienci = o.klienci || []; S.wykonawcy = o.wykonawcy || []; S.wykDane = o.wykDane || {}; migrujKontakty(); S.webcon = o.webcon || null; S.zam = o.zam || null; S.pw = o.pw || []; S.sg = o.sg || null; S.ramowe = o.ramowe || null; S.wcId = o.wcId || null; S.wcUrl = o.wcUrl || ""; S.rap = o.rap || null; S.alok = o.alok || null; if (S.alok) { S.alok.r = S.alok.r || []; S.alok.kont = S.alok.kont || {} } }
   if (S.webcon) { S.webcon.map = {}; S.webcon.rows.forEach(function (w) { S.webcon.map[idoKey(w.s)] = w }) }
   S.seq = 1; S.rows.forEach(function (r) { r.id = S.seq++ }); S.premia.forEach(function (r) { r.id = S.seq++ });
 }
 var svT = null;
 function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id") c[k] = r[k]; return c }), premia: S.premia.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), premiaOk: 1, webcon: S.webcon ? { t: S.webcon.t, rows: S.webcon.rows.map(function (w) { var c = {}; for (var k in w) if (k !== "_i" && k !== "zak") c[k] = w[k]; return c }) } : null, zam: S.zam, pw: S.pw || [], sg: S.sg || null, alok: S.alok || null, wcId: S.wcId || null, wcUrl: S.wcUrl || "", ramowe: S.ramowe, klienci: S.klienci, wykonawcy: S.wykonawcy, wykDane: S.wykDane }));
+    var sur = JSON.stringify({ rows: S.rows.map(function (r) { var c = {}; for (var k in r) if (k !== "id") c[k] = r[k]; return c }), premia: S.premia.map(function (r) { var c = {}; for (var k in r) if (k !== "id" && k !== "_lp") c[k] = r[k]; return c }), premiaOk: 1, webcon: S.webcon ? { t: S.webcon.t, rows: S.webcon.rows.map(function (w) { var c = {}; for (var k in w) if (k !== "_i" && k !== "zak") c[k] = w[k]; return c }) } : null, zam: S.zam, pw: S.pw || [], sg: S.sg || null, alok: S.alok || null, wcId: S.wcId || null, wcUrl: S.wcUrl || "", ramowe: S.ramowe, klienci: S.klienci, wykonawcy: S.wykonawcy, wykDane: S.wykDane, rap: S.rap || null });
+    localStorage.setItem(KEY, sur); SUR = sur;
     $("sv").textContent = "Zapisano ✓";
   } catch (e) { $("sv").textContent = "Nie udało się zapisać w przeglądarce – zrób eksport do Excela." }
   clearTimeout(svT); svT = setTimeout(function () { $("sv").textContent = "" }, 2500);
@@ -1135,16 +1140,19 @@ function wcMark(tr, r) {
 function wcRej(r) { return !!(r.wc && norm(r.wc.krok) === "odrzuconeprzezklienta") }
 /* ===== Import z Singu („Zgłoszenia – lista”) – tylko podświetla Akcep. SINGU, niczego nie zaznacza ===== */
 $("sgb").onclick = function () { xlsx().catch(function () { }); $("sgf").click() };
-$("sgf").onchange = function () {
-  var f = this.files[0]; this.value = ""; if (!f) return;
-  Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
+$("sgf").onchange = function () { var f = this.files[0]; this.value = ""; if (f) sgWczytaj(f) };
+/* auto – z katalogu raportów: bez okna, wynik wraca do paska raportów */
+function sgWczytaj(f, auto) {
+  var wynik = {}, okno = auto ? function (t, h, b) { wynik.okno = { t: t, h: h, b: b } } : ask;
+  return Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
     var X = p[0], wb = X.read(p[1], { type: "array" }), aoa = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: null, raw: true }), hi = -1, m = {};
     for (var i = 0; i < Math.min(aoa.length, 10) && hi < 0; i++) { var h = (aoa[i] || []).map(norm); if (h.indexOf("nr") >= 0 && (h.indexOf("tytul") >= 0 || h.indexOf("status") >= 0)) { hi = i; h.forEach(function (x, j) { if (x && !(x in m)) m[x] = j }) } }
-    if (hi < 0) { ask("To nie wygląda na plik z Singu", "<p>W pierwszym arkuszu nie ma kolumn „Nr” i „Tytuł”.</p>", [["OK"]]); return }
+    if (hi < 0) { okno("To nie wygląda na plik z Singu", "<p>W pierwszym arkuszu nie ma kolumn „Nr” i „Tytuł”.</p>", [["OK"]]); wynik.blad = "brak kolumn „Nr” i „Tytuł”"; return wynik }
     var M = {}, L = [];
     aoa.slice(hi + 1).forEach(function (a) { var n = sgNr(a && a[m.nr])[0]; if (!n || M[n]) return; M[n] = 1; L.push({ n: n, t: String(a[m.tytul] || "").trim(), w: "oferta" in m ? num(a[m.oferta]) : null }) });
-    if (!L.length) { ask("Import z Singu", "<p>W pliku nie ma żadnych zgłoszeń. Poprzednie podświetlenia zostały bez zmian.</p>", [["OK"]]); return }
-    S.sg = { t: today(), nr: M }; save(); render();
+    if (!L.length) { okno("Import z Singu", "<p>W pliku nie ma żadnych zgłoszeń. Poprzednie podświetlenia zostały bez zmian.</p>", [["OK"]]); wynik.blad = "nie ma w nim żadnych zgłoszeń"; return wynik }
+    if (auto && !rapGotowe()) { wynik.czeka = true; return wynik }
+    S.sg = { t: today(), nr: M }; rapZnacz("singu", f); save(); render();
     var lp = lpR, dop = S.rows.filter(sgJest), ziel = dop.filter(function (r) { return !r.aS && !r.arch }), zar = dop.filter(function (r) { return !r.aS && r.arch });
     var brak = L.filter(function (x) { return !S.rows.some(function (r) { return sgNr(r.singu).indexOf(x.n) >= 0 }) });
     var li = function (l, g) { return '<ul style="margin:4px 0 8px;padding-left:18px;font-size:13px;max-height:160px;overflow:auto">' + l.map(function (x) { return "<li>" + g(x) + "</li>" }).join("") + "</ul>" };
@@ -1154,24 +1162,27 @@ $("sgf").onchange = function () {
       return "LP " + lp(r) + " · " + esc(r.singu) + (r.zakres ? " – " + esc(r.zakres) : "") + (z && z.w != null && r.kwota != null && Math.abs(z.w - r.kwota) >= 0.01 ? "<br><b>Inna wartość:</b> zestawienie " + fmt(r.kwota) + " zł, Singu " + fmt(z.w) + " zł" : "") + (inne.length ? "<br><b>Ten sam numer ma już zaznaczona oferta</b> LP " + inne.map(lp).join(", ") : "");
     });
     if (brak.length) h2 = '<div role="alert" style="border:1px solid var(--no);border-left-width:5px;border-radius:8px;padding:8px 12px;margin-bottom:12px"><b style="color:var(--no)">Brakuje w Zestawieniu ofert: ' + brak.length + (brak.length === 1 ? " zgłoszenie" : brak.length % 10 >= 2 && brak.length % 10 <= 4 && (brak.length % 100 < 12 || brak.length % 100 > 14) ? " zgłoszenia" : " zgłoszeń") + "</b>" + li(brak, function (x) { return '<a target="_blank" rel="noopener" style="color:var(--ac)" href="' + esc(SINGU_URL + x.n) + '">' + esc(x.n) + "</a> – " + esc(x.t) + (x.w != null ? ", " + fmt(x.w) + " zł" : "") }) + "</div>" + h2;
-    ask("Import z Singu", h2, ziel.length ? [["Pokaż podświetlone", function () { $("fe").value = "sgzaz"; render() }, 1], ["OK"]] : [["OK"]]);
-  }).catch(function (e) { console.error(e); ask("Nie udało się otworzyć pliku", "<p>Sprawdź, czy to plik Excela (.xlsx) i czy masz internet przy pierwszym imporcie.</p>", [["OK"]]) });
-};
+    okno("Import z Singu", h2, ziel.length ? [["Pokaż podświetlone", function () { document.querySelector('.tabs button[data-t="tz"]').click(); $("fe").value = "sgzaz"; render() }, 1], ["OK"]] : [["OK"]]);
+    wynik.tekst = "Zgłoszeń: " + L.length + ", do zaznaczenia Akcep. SINGU: " + ziel.length + (brak.length ? ", brakuje w zestawieniu: " + brak.length : ""); return wynik;
+  }).catch(function (e) { console.error(e); okno("Nie udało się otworzyć pliku", "<p>Sprawdź, czy to plik Excela (.xlsx) i czy masz internet przy pierwszym imporcie.</p>", [["OK"]]); wynik.blad = "nie udało się go otworzyć"; return wynik });
+}
 $("wcb").onclick = function () { xlsx().catch(function () { }); $("wcf").click() };
-$("wcf").onchange = function () {
-  var f = this.files[0]; this.value = ""; if (!f) return;
-  Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
+$("wcf").onchange = function () { var f = this.files[0]; this.value = ""; if (f) wcWczytaj(f) };
+function wcWczytaj(f, auto) {
+  var wynik = {}, okno = auto ? function (t, h, b) { wynik.okno = { t: t, h: h, b: b } } : ask;
+  return Promise.all([xlsx(), f.arrayBuffer()]).then(function (p) {
     var X = p[0], wb = X.read(p[1], { type: "array", cellDates: true }), ws = wb.Sheets[wb.SheetNames[0]];
     var aoa = X.utils.sheet_to_json(ws, { header: 1, defval: null, raw: true }), hi = -1, m = {};
     /* plik „Zamówienia” – osobne zestawienie */
-    var zr = zamImport(aoa);
-    if (zr) { ask("Import zamówień z WEBCON", "<p>Dopisano <b>" + zr.nowe + "</b> brakujących zamówień" + (zr.zm ? ", zaktualizowano " + zr.zm : "") + ". W zestawieniu jest teraz <b>" + zr.n + "</b> zamówień.</p>", [["Pokaż zamówienia", function () { document.querySelector('.tabs button[data-t="tz2"]').click() }, 1], ["OK"]]); return }
+    if (auto === "zamowienia" && !rapGotowe()) { wynik.czeka = true; return wynik }
+    var zr = auto === "zlecenia" ? null : zamImport(aoa);
+    if (zr) { rapZnacz("zamowienia", f); save(); wynik.tekst = "Nowych zamówień: " + zr.nowe + ", zaktualizowanych: " + zr.zm; okno("Import zamówień z WEBCON", "<p>Dopisano <b>" + zr.nowe + "</b> brakujących zamówień" + (zr.zm ? ", zaktualizowano " + zr.zm : "") + ". W zestawieniu jest teraz <b>" + zr.n + "</b> zamówień.</p>", [["Pokaż zamówienia", function () { document.querySelector('.tabs button[data-t="tz2"]').click() }, 1], ["OK"]]); return wynik }
     var KOL = { sygnatura: "s", idoodo: "s", nridoodo: "s", wartosc: "w", krok: "k", datautworzenia: "d", kontrahent: "kh", zafakturowano: "z", poleceniefakturowania: "pf", nrsap: "sap" };
     for (var i = 0; i < Math.min(aoa.length, 10) && hi < 0; i++) {
       var t = {}; (aoa[i] || []).forEach(function (h, j) { var k = KOL[norm(h)]; if (k && !(k in t)) t[k] = j });
       if ("s" in t && ("w" in t || "k" in t)) { hi = i; m = t }
     }
-    if (hi < 0) { ask("To nie wygląda na plik z WEBCON", "<p>Brak kolumn „Sygnatura”, „Wartość” i „Krok” w pierwszym arkuszu.</p>", [["OK"]]); return }
+    if (hi < 0) { okno("To nie wygląda na plik z WEBCON", "<p>Brak kolumn „Sygnatura”, „Wartość” i „Krok” w pierwszym arkuszu.</p>", [["OK"]]); wynik.blad = "brak kolumn „Sygnatura”, „Wartość” i „Krok”"; return wynik }
     var dt = function (v) { if (v instanceof Date) { var d = new Date(v.getTime() + 30000); return ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + d.getFullYear() + " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) } return v == null ? "" : String(v) };
     var W = {}, lista = [];
     aoa.slice(hi + 1).forEach(function (a) {
@@ -1180,7 +1191,18 @@ $("wcf").onchange = function () {
       var w = { s: String(s).trim(), w: num(g("w")), k: g("k") != null ? String(g("k")).trim() : "", d: dt(g("d")), z: num(g("z")), pf: g("pf") ? String(g("pf")).trim() : "", sap: g("sap") != null ? String(g("sap")).trim() : "", kh: g("kh") != null ? String(g("kh")).trim() : "" };
       W[idoKey(s)] = w; lista.push(w);
     });
-    var pierwszy = !S.webcon; S.webcon = { t: today(), rows: lista, map: W };
+    if (auto) {
+      if (!lista.length) { wynik.blad = "nie ma w nim żadnych zleceń"; return wynik }
+      if (!rapGotowe()) { wynik.czeka = true; return wynik }
+      /* ten raport zastępuje całą listę – wyraźnie krótszy plik (np. z włączonym filtrem) wymaga potwierdzenia */
+      var bylo = S.webcon ? S.webcon.rows.length : 0;
+      if (bylo >= 10 && lista.length < bylo / 2) {
+        wynik.wstrzymany = true; wynik.tekst = "W pliku jest tylko " + lista.length + " zleceń, a teraz jest ich " + bylo + " – może to niepełny raport";
+        okno("Wczytać krótszy raport?", "<p>Plik <b>" + esc(f.name) + "</b> ma <b>" + lista.length + "</b> zleceń, a w zakładce „Zlecenia IDO/ODO” jest ich teraz <b>" + bylo + "</b>. Wczytanie zastąpi całą listę.</p>", [["Zostaw obecne dane", null, 1], ["Wczytaj mimo to", function () { wcWczytaj(f) }]]);
+        return wynik;
+      }
+    }
+    var pierwszy = !S.webcon && !auto; S.webcon = { t: today(), rows: lista, map: W };
     var dzis = today(), dop = 0, nS = 0, nW = 0, rej = [], roz = [], brak = [], uzyte = {};
     function zastosuj(r, w) {
       r.wc = { krok: w.k, wart: w.w, t: dzis }; if (r.arch) return;
@@ -1198,6 +1220,8 @@ $("wcf").onchange = function () {
     var anul = function (w) { return norm(w.k).indexOf("anulowane") >= 0 };
     var doDodania = lista.filter(function (w) { return !uzyte[idoKey(w.s)] && !anul(w) }).reverse();
     function dodajBrakujace(naPoczatek) {
+      /* okno mogło zostać otwarte później – bez zleceń dopisanych w międzyczasie */
+      doDodania = doDodania.filter(function (w) { return !S.rows.some(function (r) { return r.ido && idoKey(r.ido) === idoKey(w.s) }) });
       var nowe = [];
       doDodania.forEach(function (w) {
         var r = { id: S.seq++, ido: w.s, aS: false, aW: false, zam: false, wyko: false, prot: false, pwf: false, wnp: false };
@@ -1216,7 +1240,7 @@ $("wcf").onchange = function () {
     S.premia.forEach(function (r) { delete r.zafWc; if (r.ido && wcZaf(r.ido) && !r.zaf) nZ++ });
     var nWn = syncWnp();
     var nowe = Object.keys(W).filter(function (k) { return !uzyte[k] }).map(function (k) { return W[k] });
-    save(); fillFilters(); render(); pFilters(); pRender(); iFilters(); iRender();
+    rapZnacz("zlecenia", f); save(); fillFilters(); render(); pFilters(); pRender(); iFilters(); iRender();
     var li = function (l, f) { return "<ul style=\"margin:4px 0 8px;padding-left:18px;font-size:13px;max-height:160px;overflow:auto\">" + l.map(f).join("") + "</ul>" };
     var nf = lista.filter(function (w) { var p = pfInfo(w.pf); return p && p.k === "fv" }).length, np = lista.filter(function (w) { var p = pfInfo(w.pf); return p && p.k === "pwf" }).length;
     var h = (dodano ? "<p><b>Pierwsze wczytanie – dodano na początku zestawienia ofert " + dodano + " brakujących zleceń</b> (bez numeru oferty; IDO/ODO, wartość, krok i klient z WEBCON).</p>" : "") + "<p>Wczytano <b>" + lista.length + "</b> zleceń (faktura: " + nf + ", PWF: " + np + ") – są w zakładce „Zlecenia IDO/ODO”.</p>" +
@@ -1228,10 +1252,11 @@ $("wcf").onchange = function () {
     if (brak.length) h += "<details><summary>Oferty z IDO/ODO, którego nie ma w pliku: " + brak.length + "</summary>" + li(brak, function (r) { return "<li>" + esc(r.ido) + "</li>" }) + "</details>";
     var b = [["OK"]];
     if (!dodano && doDodania.length) b.unshift(["Dodaj brakujące na końcu zestawienia (" + doDodania.length + ")", function () { var n = dodajBrakujace(false); save(); fillFilters(); render(); $("sv").textContent = "Dodano " + n + " zleceń z WEBCON do zestawienia." }, 1]);
-    if (roz.length) b.unshift(["Przepisz wartości z WEBCON", function () { roz.forEach(function (r) { r.kwota = r.wc.wart }); save(); render(); $("sv").textContent = "Przepisano " + roz.length + " wartości z WEBCON." }, 1]);
-    ask("Import z WEBCON", h, b);
-  }).catch(function (e) { console.error(e); ask("Nie udało się otworzyć pliku", "<p>Sprawdź, czy to plik Excela (.xlsx) i czy masz internet przy pierwszym imporcie.</p>", [["OK"]]) });
-};
+    if (roz.length) b.unshift(["Przepisz wartości z WEBCON", function () { roz = roz.filter(function (r) { return S.rows.indexOf(r) >= 0 && wcDiff(r) }); roz.forEach(function (r) { r.kwota = r.wc.wart }); save(); render(); $("sv").textContent = "Przepisano " + roz.length + " wartości z WEBCON." }, 1]);
+    okno("Import z WEBCON", h, b);
+    wynik.tekst = "Zleceń: " + lista.length + (roz.length ? ", inna wartość niż w ofertach: " + roz.length : "") + (rej.length ? ", odrzucone przez klienta: " + rej.length : "") + (!dodano && doDodania.length ? ", bez oferty w zestawieniu: " + doDodania.length : ""); return wynik;
+  }).catch(function (e) { console.error(e); okno("Nie udało się otworzyć pliku", "<p>Sprawdź, czy to plik Excela (.xlsx) i czy masz internet przy pierwszym imporcie.</p>", [["OK"]]); wynik.blad = "nie udało się go otworzyć"; return wynik });
+}
 
 /* ===== Zlecenia IDO/ODO (dane z ostatniego importu WEBCON) ===== */
 function pfInfo(v) {
@@ -1390,7 +1415,7 @@ async function alCzytaj(f) {
   }
   if (!txt.trim()) throw new Error("plik nie ma tekstu (to skan)");
   var m = /Protok[oó]ł zgłoszenia\s*#\s*(\d+)/i.exec(txt); if (!m) throw new Error("to nie jest protokół zgłoszenia z Singu");
-  var a = { nr: m[1], plik: f.name, wcz: today(), poz: [] };
+  var a = { nr: m[1], plik: f.name, wcz: today(), mt: f.lastModified || 0, poz: [] };
   /* pola „ETYKIETA – wartość” z pierwszej strony */
   var pole = function (et) { for (var i = 0; i < ST[0].w.length; i++) { var o = ST[0].w[i], j = o.t.toUpperCase().indexOf(et); if (j < 0) continue; return o.t.slice(j + et.length).trim() } return "" };
   a.temat = (ST[0].w.filter(function (o) { return /^TEMAT /.test(o.t) })[0] || { t: "" }).t.replace(/^TEMAT\s+/, "");
@@ -1447,9 +1472,62 @@ function alWgraj(fl, cel) {
     if (bl.length) h += '<p style="color:var(--no)"><b>Nie wczytano: ' + bl.length + "</b></p>" + li(bl, function (b) { return esc(b[0]) + " – " + esc(b[1]) });
     if (inne.length) {
       h += "<p>Te zgłoszenia są już wczytane z <b>inną alokacją</b>. Zastąpić ją danymi z nowego pliku?</p>" + li(inne, function (a) { return op(a) + ", dotychczas " + fmt(alSuma(alZnajdz(a.nr))) + " zł" });
-      ask("Raporty z Singu", h, [["Zostaw dotychczasową", null, 1], ["Zastąp", function () { inne.forEach(function (a) { var s = alZnajdz(a.nr), i = S.alok.r.indexOf(s); if (s && s.ido) a.ido = s.ido; if (i < 0) S.alok.r.push(a); else S.alok.r[i] = a }); save(); alPoZmianie() }]]);
+      ask("Raporty z Singu", h, [["Zostaw dotychczasową", function () { inne.forEach(function (a) { var s = alZnajdz(a.nr); if (s) s.mt = Math.max(s.mt || 0, a.mt) }); save() }, 1], ["Zastąp", function () { inne.forEach(function (a) { var s = alZnajdz(a.nr), i = S.alok.r.indexOf(s); if (s && s.ido) a.ido = s.ido; if (i < 0) S.alok.r.push(a); else S.alok.r[i] = a }); save(); alPoZmianie() }]]);
     } else ask("Raporty z Singu", h, [["OK"]]);
   })().catch(function (e) { $("alinfo").textContent = "Nie udało się wczytać: " + ((e && e.message) || "błąd") });
+}
+/* --- automatycznie: „Zgłoszenie - nr - Raport.pdf” z katalogów zleceń w folderze na PDF ---
+   a.mt – data modyfikacji wczytanego pliku, S.alok.pl – pliki już sprawdzone { ścieżka: data modyfikacji } */
+var AL_WZOR = /zg[łl]oszenie.*\d{4,}.*rap.*\.pdf$/i, alPam = {}, alProby = {}, alPyt = {};
+function alDzien(d) { var m = /^(\d\d)\.(\d\d)\.(\d{4})$/.exec(d || ""); return m ? m[3] + m[2] + m[1] : "" }
+function alIdoKat(k) {
+  var l = S.rows.map(function (r) { return r.ido }).concat(S.webcon ? S.webcon.rows.map(function (w) { return w.s }) : []).filter(function (i) { return i && FolderPDF.nazwa(idoKey(i)).toUpperCase() === k })[0];
+  return l ? l.trim() : /^[A-Z0-9]+-(IDO|ODO)-\d+-\d{4}$/.test(k) ? k.replace(/-/g, "/") : "";
+}
+async function alAuto(klik) {
+  var w = window.FolderPDF && await FolderPDF.plikiZlecen(AL_WZOR, klik); if (!w || w.zgoda !== "granted") return w;
+  var kom = [], czyt = [], bl = [], kl = function (x) { return x.sc + "|" + x.f.lastModified + "|" + x.f.size }, L = w.pliki.filter(function (x) { return (alok().pl || {})[x.sc] !== x.f.lastModified && !(alProby[kl(x)] >= 3) && !alPyt[kl(x)] }).sort(function (a, b) { return a.f.lastModified - b.f.lastModified });
+  if (!L.length) return w;
+  await alPdf();
+  for (var x of L) {
+    var k = kl(x);
+    if (!alPam[k]) try { alPam[k] = await alCzytaj(x.f) } catch (e) {
+      /* plik w trakcie zapisu – kolejne próby przy następnych sprawdzeniach */
+      alProby[k] = (alProby[k] || 0) + 1; if (alProby[k] >= 3) bl.push([x.sc, e && e.name === "PasswordException" ? "plik jest chroniony hasłem" : e && e.name === "InvalidPDFException" ? "plik jest uszkodzony" : (e && e.message) || "nie udało się odczytać pliku"]); continue;
+    }
+    czyt.push({ x: x, k: k, a: alPam[k] });
+  }
+  if (bl.length) kom.push(["zgl-blad", "Nie wczytano raportów zgłoszeń: " + bl.length + (bl.length === 1 ? " (" + bl[0][0].split("/").pop() + " – " + bl[0][1] + ")" : ""), bl.length > 1 ? { t: "Nie wczytano raportów zgłoszeń", h: "<ul>" + bl.map(function (b) { return "<li>" + esc(b[0]) + " – " + esc(b[1]) + "</li>" }).join("") + "</ul>", b: [["OK"]] } : null, true]);
+  w.kom = kom; if (!czyt.length) return w;
+  if (!rapGotowe()) { w.czeka = true; return w }
+  var A = alok(), nowe = {}, zm = {}, pyt = {}, obce = [], dane = function (a) { return JSON.stringify([a.razem, a.koszt, a.poz]) }; A.pl = A.pl || {};
+  czyt.forEach(function (c) {
+    var a = JSON.parse(JSON.stringify(c.a)), st = alZnajdz(a.nr), ik = alIdoKat(c.x.kat); delete alPam[c.k];
+    if (st && !st.mt && dane(st) !== dane(a) && (!alDzien(a.data) || !alDzien(st.data) || alDzien(a.data) === alDzien(st.data))) { pyt[a.nr] = a; alPyt[c.k] = 1; return }
+    A.pl[c.x.sc] = c.x.f.lastModified;
+    if (st && st.mt && a.mt <= st.mt) return;
+    if (st && dane(st) !== dane(a)) {
+      /* wczytany ręcznie przed wprowadzeniem tej funkcji: nie wiadomo, z jakiego pliku – rozstrzyga data w raporcie, a gdy nie rozstrzyga, pytanie */
+      if (!st.mt && alDzien(a.data) < alDzien(st.data)) return;
+      if (!nowe[a.nr]) zm[a.nr] = { a: a, st: zm[a.nr] ? zm[a.nr].st : alSuma(st) };
+    }
+    if (st && st.ido) a.ido = st.ido;
+    if (st) A.r[A.r.indexOf(st)] = a; else A.r.push(a);
+    if (!st || nowe[a.nr]) nowe[a.nr] = a;
+    if (ik && !alIdo(a).length) a.ido = ik;
+    if (ik && !alIdo(a).some(function (i) { return idoKey(i) === idoKey(ik) })) obce.push([a, c.x.sc]);
+  });
+  save(); idoUzupelnij(); alPoZmianie();
+  var N = Object.keys(nowe).map(function (n) { return nowe[n] }), Z = Object.keys(zm).map(function (n) { return zm[n] }), P = Object.keys(pyt).map(function (n) { return pyt[n] });
+  var ul = function (l, g) { return '<ul style="margin:4px 0 8px;padding-left:18px;font-size:13px;max-height:160px;overflow:auto">' + l.map(function (x) { return "<li>" + g(x) + "</li>" }).join("") + "</ul>" }, op = function (a) { return "<b>" + esc(a.nr) + "</b> – " + esc(a.temat) + ", " + fmt(alSuma(a)) + " zł" };
+  var R = N.concat(Z.map(function (z) { return z.a })), rz = R.filter(alRoznica), h = "";
+  if (N.length) h += "<p>Nowe raporty: <b>" + N.length + "</b></p>" + ul(N, op);
+  if (Z.length) h += "<p>Zaktualizowana alokacja: <b>" + Z.length + "</b></p>" + ul(Z, function (z) { return op(z.a) + ", poprzednio " + fmt(z.st) + " zł" });
+  if (rz.length) h += '<p style="color:var(--no)"><b>Suma alokacji różni się od kosztu w raporcie:</b></p>' + ul(rz, function (a) { return op(a) + ", w raporcie " + fmt(a.razem != null ? a.razem : a.koszt) + " zł" });
+  if (obce.length) h += '<p style="color:var(--no)"><b>Raport leży w katalogu innego zlecenia niż w zestawieniu:</b></p>' + ul(obce, function (o) { return "<b>" + esc(o[0].nr) + "</b>" + (alIdo(o[0]).length ? " (" + esc(alIdo(o[0]).join(", ")) + ")" : "") + " – " + esc(o[1]) });
+  if (N.length || Z.length || obce.length) kom.push(["zgl", "Raporty zgłoszeń z katalogów zleceń – nowe: " + N.length + ", zaktualizowane: " + Z.length + (R.length && R.length <= 5 ? " (" + R.map(function (a) { return a.nr }).join(", ") + ")" : "") + (rz.length ? ", z różnicą sumy: " + rz.length : "") + (obce.length ? ", w innym katalogu: " + obce.length : ""), { t: "Raporty zgłoszeń z Singu", h: h, b: [["Pokaż alokację", function () { document.querySelector('.tabs button[data-t="tal"]').click() }, 1], ["OK"]] }, false]);
+  if (P.length) kom.push(["zgl-pyt", "Raporty zgłoszeń z inną alokacją niż wczytana wcześniej ręcznie: " + P.map(function (a) { return a.nr }).join(", "), { t: "Zastąpić alokację?", h: "<p>Nie da się ustalić, która wersja jest nowsza. Zastąpić wczytaną ręcznie danymi z katalogu zlecenia?</p>" + ul(P, function (a) { return op(a) + ", dotychczas " + fmt(alSuma(alZnajdz(a.nr))) + " zł" }), b: [["Zostaw dotychczasową", function () { P.forEach(function (a) { var s = alZnajdz(a.nr); if (s) s.mt = a.mt }); save(); RAP.usun("zgl-pyt") }, 1], ["Zastąp", function () { P.forEach(function (a) { var s = alZnajdz(a.nr); if (!s) return; if (s.ido) a.ido = s.ido; S.alok.r[S.alok.r.indexOf(s)] = a }); save(); alPoZmianie(); RAP.usun("zgl-pyt") }]] }, true]);
+  return w;
 }
 /* ikonki w pozostałych tabelach */
 function alPoZmianie() { alRender(); render(); if (S.webcon) iRender(); if (typeof zRender === "function" && S.zam) zRender(); arRender() }
@@ -2194,6 +2272,44 @@ if (window.Filtry) {
   Filtry.tabela({ id: "rw", el: $("rw"), klucz: "ri", rysuj: "rRender", pasek: document.querySelector("#tr2 .rlay") });
   Filtry.tabela({ id: "lw", el: $("lw") });
 }
+/* ===== Automatyczne wczytywanie raportów z katalogu (lib/raporty.js) ===== */
+var RAP = null, rapRuch = 0;
+/* S.rap[rodzaj] = { m: data modyfikacji pliku, n: nazwa, k: kiedy wczytano }; także po ręcznym imporcie, żeby starszy plik z katalogu nie cofnął danych */
+function rapZnacz(typ, f) { S.rap = S.rap || {}; var x = S.rap[typ]; S.rap[typ] = { m: Math.max(f.lastModified || 0, x ? x.m : 0), n: f.name, k: Date.now() }; if (RAP) RAP.usun(typ) }
+function rapDane(typ) { return typ === "zlecenia" ? S.webcon : typ === "zamowienia" ? S.zam : S.sg }
+/* wczytywane są pliki nowsze niż ostatni; dane sprzed tej funkcji mają tylko dzień importu */
+function rapProg(typ) { var x = S.rap && S.rap[typ]; if (x) return x.m; var d = rapDane(typ), m = d && /^(\d\d)\.(\d\d)\.(\d{4})$/.exec(d.t || ""); return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() - 1 : 0 }
+function rapRozpoznaj(aoa) {
+  for (var i = 0; i < Math.min(aoa.length, 10); i++) {
+    var h = (aoa[i] || []).map(norm), j = function (k) { return h.indexOf(k) >= 0 };
+    if (j("nroferty")) return ""; /* własny eksport z tej aplikacji */
+    if (j("sygnatura") && (j("zamowieniedoumowy") || j("zleceniepracedodatkowe"))) return "zamowienia";
+    if ((j("sygnatura") || j("idoodo") || j("nridoodo")) && j("krok")) return "zlecenia";
+    if (j("nr") && j("tytul")) return "singu";
+  }
+  return "";
+}
+["input", "pointerdown", "keydown"].forEach(function (n) { document.addEventListener(n, function () { rapRuch = Date.now() }, true) });
+/* nie przerywa wpisywania, otwartej oferty ani okna */
+function rapWolne() {
+  if (!$("ov").hidden || !$("fo").hidden || document.querySelector("[data-fokno],[data-kopia-okno],.fl-o")) return false;
+  var a = document.activeElement; if (!a || !a.closest("main") || a.closest("#rap")) return true;
+  if (a.tagName === "SELECT") return Date.now() - rapRuch > 15000;
+  return !(a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && a.type !== "checkbox"));
+}
+/* tuż przed zapisem: czy wolno, i czy drugie okno nie zmieniło danych – wtedy najpierw są wczytywane na nowo */
+function rapGotowe() {
+  if (!rapWolne() || window.kopiaWgrana) return false;
+  var t = localStorage.getItem(KEY);
+  if (t && t !== SUR) { load(); SEL = null; if (RAP) RAP.zapomnij(); fillFilters(); render(); renderLists(); pFilters(); pRender(); iFilters(); iRender(); zFilters(); zRender(); alRender(); arRender() }
+  return true;
+}
+if (window.Raporty) RAP = Raporty.montuj({
+  el: $("rap"), xlsx: xlsx, ask: ask, rozpoznaj: rapRozpoznaj, prog: rapProg, wolne: rapWolne, dod: { sprawdz: alAuto },
+  typy: [{ k: "zlecenia", h: "Zlecenia dodatkowe IDO/ODO (WEBCON)" }, { k: "zamowienia", h: "Zamówienia (WEBCON)", scal: true }, { k: "singu", h: "Zgłoszenia (Singu)" }],
+  stan: function (k) { var d = rapDane(k); return (S.rap && S.rap[k]) || (d ? { t: d.t } : null) },
+  wczytaj: function (k, f) { return k === "singu" ? sgWczytaj(f, true) : wcWczytaj(f, k) }
+});
 </script>
 </body>
 </html>
