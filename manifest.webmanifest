@@ -2,7 +2,7 @@
   "id": "/aplikacje/",
   "name": "Moje aplikacje",
   "short_name": "Aplikacje",
-  "description": "Zestaw aplikacji: Pomiar oświetlenia awaryjnego, Oferty, Awizacje",
+  "description": "Zestaw aplikacji: Pomiar oświetlenia awaryjnego, Oferty, Awizacje, Inwentaryzacja",
   "lang": "pl",
   "start_url": "./",
   "scope": "./",
@@ -58,6 +58,17 @@
       "icons": [
         {
           "src": "apps/awizacje/icon.png",
+          "sizes": "256x256",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Inwentaryzacja",
+      "url": "apps/inwentaryzacja/",
+      "icons": [
+        {
+          "src": "apps/inwentaryzacja/icon.png",
           "sizes": "256x256",
           "type": "image/png"
         }

@@ -1,12 +1,12 @@
 // Pamięć podręczna do pracy bez internetu.
 // Przy dodaniu nowej aplikacji dopisz jej pliki do listy FILES i zmień numer wersji.
-const CACHE = "aplikacje-v75";
+const CACHE = "aplikacje-v77";
 const FILES = [
   "./", "index.html", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "lib/jspdf.umd.min.js", "lib/html2canvas.min.js", "lib/pdf.min.js", "lib/pdf.worker.min.js",
   "apps/oswietlenie/", "apps/oswietlenie/index.html", "apps/oswietlenie/icon.png",
-  "apps/zestawienie-ofert/", "apps/zestawienie-ofert/index.html", "apps/zestawienie-ofert/icon.png", "apps/zestawienie-ofert/protokol/", "apps/zestawienie-ofert/protokol/index.html", "apps/awizacje/", "apps/awizacje/index.html", "apps/awizacje/icon.png", "lib/xlsx.full.min.js", "lib/fonty-oferta.js", "lib/ikony.js", "lib/folder-pdf.js", "lib/filtry.js", "lib/adresaci.js", "lib/kopia.js", "lib/podpis-pdf.js", "lib/raporty.js", "lib/pdf-lib.min.js", "lib/jspdf.umd.min.js"
+  "apps/zestawienie-ofert/", "apps/zestawienie-ofert/index.html", "apps/zestawienie-ofert/icon.png", "apps/zestawienie-ofert/protokol/", "apps/zestawienie-ofert/protokol/index.html", "apps/awizacje/", "apps/awizacje/index.html", "apps/awizacje/icon.png", "apps/inwentaryzacja/", "apps/inwentaryzacja/index.html", "apps/inwentaryzacja/icon.png", "lib/xlsx.full.min.js", "lib/fonty-oferta.js", "lib/ikony.js", "lib/folder-pdf.js", "lib/filtry.js", "lib/adresaci.js", "lib/kopia.js", "lib/podpis-pdf.js", "lib/raporty.js", "lib/pdf-lib.min.js", "lib/jspdf.umd.min.js"
 ];
 
 self.addEventListener("install", e => {
