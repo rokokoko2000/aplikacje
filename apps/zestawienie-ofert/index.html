@@ -537,7 +537,7 @@ function fillFilters() {
   var u = function (l, k) { var a = l.slice(); S.rows.forEach(function (r) { if (r[k] && a.indexOf(r[k]) < 0) a.push(r[k]) }); return a.map(function (x) { return { v: x, t: x } }) };
   opts($("fk"), "Klient: wszyscy", u(S.klienci, "kli"), true);
   opts($("fw"), "Wykonawca: wszyscy", u(S.wykonawcy, "wyk"), true);
-  opts($("fe"), "Etap: wszystkie", CK.map(function (c) { return { v: "-" + c.k, t: "Bez: " + c.h } }).concat(CK.map(function (c) { return { v: "+" + c.k, t: "Z: " + c.h } })).concat([{ v: "wcdiff", t: "WEBCON: różna wartość" }, { v: "wcrej", t: "WEBCON: odrzucone przez klienta" }, { v: "wcbrak", t: "WEBCON: brak w imporcie" }, { v: "sgzaz", t: "Singu: Akcep. SINGU do zaznaczenia" }, { v: "auz", t: "Zaznaczone automatycznie" }]), true);
+  opts($("fe"), "Etap: wszystkie", CK.map(function (c) { return { v: "-" + c.k, t: "Bez: " + c.h } }).concat(CK.map(function (c) { return { v: "+" + c.k, t: "Z: " + c.h } })).concat([{ v: "wcdiff", t: "WEBCON: różna wartość" }, { v: "wcrej", t: "WEBCON: odrzucone przez klienta" }, { v: "wcbrak", t: "WEBCON: brak w imporcie" }, { v: "sgzaz", t: "Singu: Akcep. SINGU do zaznaczenia" }, { v: "auz", t: "Odznaczone (dawniej zaznaczone automatycznie)" }]), true);
 }
 
 /* ===== Tabela ===== */
@@ -562,7 +562,7 @@ function visible() {
     var di = rowIso(r); if (!di) { if (bez) return false } else { if (od && di < od) return false; if (dd && di > dd) return false }
     if (fk && r.kli !== fk) return false;
     if (fw && r.wyk !== fw) return false;
-    if (fe === "wcdiff") { if (!wcDiff(r)) return false } else if (fe === "wcrej") { if (!wcRej(r)) return false } else if (fe === "wcbrak") { if (r.wc) return false } else if (fe === "auz") { if (!auzLista(r).length) return false } else if (fe === "sgzaz") { if (r.aS || !sgJest(r)) return false } else if (fe) { var on = !!r[fe.slice(1)]; if (fe[0] === "-" ? on : !on) return false }
+    if (fe === "wcdiff") { if (!wcDiff(r)) return false } else if (fe === "wcrej") { if (!wcRej(r)) return false } else if (fe === "wcbrak") { if (r.wc) return false } else if (fe === "auz") { if (!auzCof(r).length) return false } else if (fe === "sgzaz") { if (r.aS || !sgJest(r)) return false } else if (fe) { var on = !!r[fe.slice(1)]; if (fe[0] === "-" ? on : !on) return false }
     if (q) { var t = [r.nr, r.zakres, r.singu, r.ido, r.wyk, r.kli, dataOf(r.nr)].join(" ").toLowerCase(); if (t.indexOf(q) < 0) return false }
     return true;
   });
@@ -577,8 +577,15 @@ function sgNr(v) { return String(v == null ? "" : v).match(/\d{4,}/g) || [] }
 function sgJest(r) { return !!(S.sg && sgNr(r.singu).some(function (n) { return S.sg.nr[n] })) }
 /* ikonka kopiowania numeru do schowka (lib/ikony.js); bez argumentu kopiuje zawartość pola obok */
 function kop(v) { return !window.Kopiuj ? "" : arguments.length ? Kopiuj(v == null ? "" : v) : Kopiuj() }
+/* etapy podświetlane na podstawie raportów (zob. „Podświetlanie etapów”) */
+var AUK = { aS: "Akcep. SINGU", aW: "Akcep. WEBCON", zam: "Zamówienie", prot: "Protokół", pwf: "PWF" }, AUM = null;
 function cell(r, c) {
-  var h = cellW(r, c), w = c.t === "ck" && r[c.k] && r.au && r.au[c.k]; if (!w) return h;
+  var h = cellW(r, c), w = c.t === "ck" && r[c.k] && r.au && r.au[c.k];
+  if (!w) {
+    /* podświetlenie: etap można zaznaczyć na podstawie raportów (bez automatycznego zaznaczania) */
+    if (c.t === "ck" && AUK[c.k] && !/ data-hl=/.test(h)) { var p = auzPowody(r)[c.k]; if (p) { var t = "Można zaznaczyć – " + esc(p) + (r[c.k] ? "" : " – jeszcze nie zaznaczone"); h = h.replace(/^<td(?: class="([^"]*)")?(?: title="[^"]*")?/, function (m, k) { return '<td class="' + ((k || "") + (r[c.k] ? "" : " wc")).trim() + '" data-hl="wc" title="' + t + '"' }) } }
+    return h;
+  }
   h = h.replace('class="ck', 'class="ck auz'); w = "Zaznaczone automatycznie – " + esc(w); return / title="/.test(h) ? h.replace(/ title="[^"]*"/, function () { return ' title="' + w + '"' }) : h.replace("<td", function () { return '<td title="' + w + '"' });
 }
 function cellW(r, c) {
@@ -604,7 +611,7 @@ function cellW(r, c) {
   }
 }
 function render() {
-  var rows = visible();
+  AUM = null; var rows = visible();
   var h = '<table class="z"><thead><tr>' + COLS.map(function (c) {
     var cls = [c.c ? c.c.split(" ")[0] : "", c.t === "ck" ? "ck" : ""].join(" ").trim();
     return '<th data-s="' + c.k + '"' + (cls ? ' class="' + cls + '"' : "") + ">" + esc(c.h) + (sortK === c.k ? '<span class="ar">' + (sortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>";
@@ -1225,7 +1232,7 @@ function wcWczytaj(f, auto) {
     /* plik „Zamówienia” – osobne zestawienie */
     if (auto === "zamowienia" && !rapGotowe()) { wynik.czeka = true; return wynik }
     var zr = auto === "zlecenia" ? null : zamImport(aoa);
-    if (zr) { rapZnacz("zamowienia", f); var nA = auzZaznacz(); save(); if (nA) render(); wynik.tekst = "Nowych zamówień: " + zr.nowe + ", zaktualizowanych: " + zr.zm + (nA ? ", zaznaczono automatycznie: " + nA : ""); okno("Import zamówień z WEBCON", "<p>Dopisano <b>" + zr.nowe + "</b> brakujących zamówień" + (zr.zm ? ", zaktualizowano " + zr.zm : "") + ". W zestawieniu jest teraz <b>" + zr.n + "</b> zamówień.</p>", [["Pokaż zamówienia", function () { document.querySelector('.tabs button[data-t="tz2"]').click() }, 1], ["OK"]]); return wynik }
+    if (zr) { rapZnacz("zamowienia", f); var nA = auzZaznacz(); save(); render(); wynik.tekst = "Nowych zamówień: " + zr.nowe + ", zaktualizowanych: " + zr.zm + (nA ? ", zaznaczono automatycznie: " + nA : ""); okno("Import zamówień z WEBCON", "<p>Dopisano <b>" + zr.nowe + "</b> brakujących zamówień" + (zr.zm ? ", zaktualizowano " + zr.zm : "") + ". W zestawieniu jest teraz <b>" + zr.n + "</b> zamówień.</p>", [["Pokaż zamówienia", function () { document.querySelector('.tabs button[data-t="tz2"]').click() }, 1], ["OK"]]); return wynik }
     var KOL = { sygnatura: "s", idoodo: "s", nridoodo: "s", wartosc: "w", krok: "k", datautworzenia: "d", kontrahent: "kh", zafakturowano: "z", poleceniefakturowania: "pf", nrsap: "sap" };
     for (var i = 0; i < Math.min(aoa.length, 10) && hi < 0; i++) {
       var t = {}; (aoa[i] || []).forEach(function (h, j) { var k = KOL[norm(h)]; if (k && !(k in t)) t[k] = j });
@@ -1432,6 +1439,10 @@ function alHale() { var h = Adresaci.HALE.slice(), d = []; alok().r.forEach(func
 function alSuma(a, h) { var s = 0, j = false; a.poz.forEach(function (p) { if (!h || alHala(p.b) === h) { s += p.kwota; j = true } }); return j ? Math.round(s * 100) / 100 : null }
 function alRoznica(a) { var c = a.razem != null ? a.razem : a.koszt; return c == null ? 0 : Math.round((alSuma(a) - c) * 100) / 100 }
 function alZnajdz(nr) { return (S.alok ? S.alok.r : []).filter(function (a) { return a.nr === nr })[0] || null }
+/* raporty bez alokacji kosztów (zgłoszenia nie dotyczą Prologis): S.alok.bez = { nr: { temat, status, data, koszt, plik, wcz } } */
+function alBez(a) { var A = alok(); A.bez = A.bez || {}; A.bez[a.nr] = { temat: a.temat || "", status: a.status || "", data: a.data || "", koszt: a.koszt != null ? a.koszt : null, plik: a.plik || "", wcz: today() } }
+function alBezJest(nr) { return !!(S.alok && S.alok.bez && S.alok.bez[nr]) }
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-albez]"); if (!b) return; e.preventDefault(); e.stopPropagation(); var x = S.alok.bez[b.dataset.albez] || {}; ask("Zgłoszenie " + b.dataset.albez, "<p>Raport z Singu <b>bez alokacji kosztów</b> – zgłoszenie nie dotyczy Prologis.</p>" + (x.temat ? "<p>Temat: " + esc(x.temat) + "</p>" : "") + (x.koszt != null ? "<p>Koszt w raporcie: " + fmt(x.koszt) + " zł</p>" : "") + (x.data ? "<p>Raport z " + esc(x.data) + (x.wcz ? ", wczytany " + esc(x.wcz) : "") + "</p>" : ""), [["Usuń z wczytanych", function () { delete S.alok.bez[b.dataset.albez]; save(); alPoZmianie() }, 1], ["OK"]]) }, true);
 function alOferty(a) { return S.rows.filter(function (r) { return sgNr(r.singu).indexOf(a.nr) >= 0 }) }
 function alIdo(a) { var l = []; alOferty(a).forEach(function (r) { if (r.ido && !l.some(function (x) { return idoKey(x) === idoKey(r.ido) })) l.push(r.ido.trim()) }); if (!l.length && a.ido) l.push(a.ido); return l }
 function alZam(a) { var l = []; alIdo(a).forEach(function (i) { zamDlaIdo(i).forEach(function (z) { if (!l.some(function (x) { return x.nr === z.nr })) l.push(z) }) }); return l }
@@ -1440,7 +1451,7 @@ function alZakres(a) { var r = alOferty(a).filter(function (x) { return x.zakres
 function alIkNr(L) { return L.map(function (a) { return stIk("alokacja", 1, 'data-alik="' + esc(a.nr) + '"', "Wczytano raport z Singu " + a.nr + " – pokaż alokację kosztów") }).join("") }
 /* brak raportu: pomarańczowa ikonka otwiera wybór pliku */
 function alIkBrak(atr, t) { return stIk("alokacja", 0, atr, "Wgraj raport z Singu (PDF) z alokacją kosztów" + t) }
-function alIkSingu(v) { return '<span data-alis>' + (alIkNr(sgNr(v).map(alZnajdz).filter(Boolean)) || (sgNr(v).length ? alIkBrak('data-alup="' + sgNr(v)[0] + '"', " – zgłoszenie " + sgNr(v)[0]) : "")) + "</span>" }
+function alIkSingu(v) { var nb = sgNr(v).filter(alBezJest)[0]; return '<span data-alis>' + (alIkNr(sgNr(v).map(alZnajdz).filter(Boolean)) || (nb ? stIk("alokacja", -1, 'data-albez="' + esc(nb) + '"', "Wczytano raport z Singu " + nb + " – bez alokacji kosztów (nie dotyczy Prologis)") : "") || (sgNr(v).length ? alIkBrak('data-alup="' + sgNr(v)[0] + '"', " – zgłoszenie " + sgNr(v)[0]) : "")) + "</span>" }
 function alIkIdo(ido) { var k = idoKey(ido); return k && S.alok ? alIkNr(S.alok.r.filter(function (a) { return alIdo(a).some(function (i) { return idoKey(i) === k }) })) : "" }
 function alIkSt(ido) { return alIkIdo(ido) || alIkBrak('data-alupi="' + esc(ido) + '"', " – " + ido) }
 var alCel = null; /* wiersz, z którego wybrano plik */
@@ -1498,26 +1509,29 @@ async function alCzytaj(f) {
     a.poz.push({ b: q[1].trim(), kod: r.kod || "", kwota: v, proc: q[3] ? parseFloat(q[3].replace(",", ".")) : null, konto: r.konto || "", typ: r.typ || "", naj: (r.naj || "").replace(/\s*-?\d[\d\s\u00a0.]*,\d\d\s*zł(?:\s*\(\s*[\d.,]+\s*%\s*\))?\s*$/, "").trim() });
   });
   if (zle) throw new Error("nie udało się odczytać " + zle + " z " + W.length + " wierszy alokacji, więc raport nie został wczytany");
-  if (!a.poz.length) throw new Error("zgłoszenie " + a.nr + " nie ma w raporcie tabeli z alokacją kosztów");
+  /* zgłoszenie spoza Prologis: raport bez tabeli alokacji – wczytywany jako „bez alokacji” (zob. alBez) */
+  if (!a.poz.length) a.bezAl = true;
   return a;
 }
 function alWgraj(fl, cel) {
   var F = [].slice.call(fl); if (!F.length) return; $("alinfo").textContent = "Odczytuję…";
   (async function () {
-    var nowe = [], bz = [], inne = [], bl = [];
+    var nowe = [], bz = [], inne = [], bl = [], bezL = [];
     for (var i = 0; i < F.length; i++) {
       try {
         if (!/\.pdf$/i.test(F[i].name) && F[i].type !== "application/pdf") throw new Error("to nie jest plik PDF");
         var a = await alCzytaj(F[i]), st = alZnajdz(a.nr), sk = function (x) { return JSON.stringify([x.razem, x.koszt, x.poz]) };
+        if (a.bezAl) { if (st) bl.push([F[i].name, "zgłoszenie " + a.nr + " ma już wczytaną alokację, a ten raport jej nie ma – zostawiono dotychczasową"]); else { alBez(a); bezL.push(a.nr) } continue }
         if (!st) { alok().r.push(a); nowe.push(a) } else if (sk(st) === sk(a)) { if (st.ido) a.ido = st.ido; S.alok.r[S.alok.r.indexOf(st)] = a; bz.push(a) } else { inne = inne.filter(function (x) { return x.nr !== a.nr }); inne.push(a) }
       } catch (e) { bl.push([F[i].name, (e && e.name === "PasswordException") ? "plik jest chroniony hasłem" : (e && e.message) || "nie udało się odczytać pliku"]) }
     }
     /* plik wybrany przy zleceniu: raport bez oferty dostaje jego IDO/ODO; gdy dotyczy czegoś innego – informacja */
     var obcy = "", je = nowe.concat(bz, inne);
     if (cel && je.length === 1) { var a1 = je[0]; if (cel.ido && !alIdo(a1).length && !alOferty(a1).length) a1.ido = cel.ido; if (cel.nr ? a1.nr !== cel.nr : !alIdo(a1).some(function (i) { return idoKey(i) === idoKey(cel.ido) })) obcy = '<p style="color:var(--no)"><b>Uwaga:</b> ten raport dotyczy zgłoszenia <b>' + esc(a1.nr) + "</b>" + (alIdo(a1).length ? " (" + esc(alIdo(a1).join(", ")) + ")" : "") + ", a nie wiersza, przy którym wybrano plik (" + esc(cel.nr || cel.ido) + ").</p>" }
-    if (nowe.length || bz.length) save(); idoUzupelnij(); alPoZmianie();
+    if (nowe.length || bz.length || bezL.length) save(); idoUzupelnij(); alPoZmianie();
     var li = function (l, g) { return '<ul style="margin:4px 0 8px;padding-left:18px;font-size:13px;max-height:150px;overflow:auto">' + l.map(function (x) { return "<li>" + g(x) + "</li>" }).join("") + "</ul>" }, op = function (a) { return "<b>" + esc(a.nr) + "</b> – " + esc(a.temat) + ", " + fmt(alSuma(a)) + " zł" };
     var h = obcy + (nowe.length ? "<p>Wczytano: <b>" + nowe.length + "</b></p>" + li(nowe, op) : ""), wsz = nowe.concat(bz), bo = wsz.filter(function (a) { return !alOferty(a).length }), rz = wsz.concat(inne).filter(alRoznica);
+    if (bezL.length) h += "<p>Bez alokacji kosztów (nie dotyczy Prologis), zapisano jako wczytane: <b>" + bezL.map(esc).join(", ") + "</b></p>";
     if (bz.length) h += "<p>Już wcześniej wczytane, bez zmian: " + bz.map(function (a) { return esc(a.nr) }).join(", ") + "</p>";
     if (bo.length) h += "<p>W „Zestawieniu ofert” nie ma zgłoszenia: <b>" + bo.map(function (a) { return esc(a.nr) }).join(", ") + "</b>. Numer IDO/ODO możesz wpisać w tabeli alokacji.</p>";
     if (rz.length) h += '<p style="color:var(--no)"><b>Suma alokacji różni się od kosztu w raporcie:</b></p>' + li(rz, function (a) { return op(a) + ", w raporcie " + fmt(a.razem != null ? a.razem : a.koszt) + " zł" });
@@ -1540,18 +1554,24 @@ async function alAuto(klik) {
   var w = window.FolderPDF && await FolderPDF.plikiZlecen(AL_WZOR, klik); if (!w || w.zgoda !== "granted") return w;
   var kom = [], czyt = [], bl = [], kl = function (x) { return x.sc + "|" + x.f.lastModified + "|" + x.f.size }, L = w.pliki.filter(function (x) { return (alok().pl || {})[x.sc] !== x.f.lastModified && !(alProby[kl(x)] >= 3) && !alPyt[kl(x)] }).sort(function (a, b) { return a.f.lastModified - b.f.lastModified });
   if (!L.length) return w;
-  await alPdf();
+  await alPdf(); var A0 = alok(), zBez = false;
   for (var x of L) {
     var k = kl(x);
     if (!alPam[k]) try { alPam[k] = await alCzytaj(x.f) } catch (e) {
       /* plik w trakcie zapisu – kolejne próby przy następnych sprawdzeniach */
       alProby[k] = (alProby[k] || 0) + 1; if (alProby[k] >= 3) bl.push([x.sc, e && e.name === "PasswordException" ? "plik jest chroniony hasłem" : e && e.name === "InvalidPDFException" ? "plik jest uszkodzony" : (e && e.message) || "nie udało się odczytać pliku"]); continue;
     }
+    if (alPam[k].bezAl) { if (!alZnajdz(alPam[k].nr)) alBez(alPam[k]); A0.pl = A0.pl || {}; A0.pl[x.sc] = x.f.lastModified; delete alPam[k]; zBez = true; continue }
     czyt.push({ x: x, k: k, a: alPam[k] });
   }
+  if (zBez) { save(); alPoZmianie() }
   if (bl.length) kom.push(["zgl-blad", "Nie wczytano raportów zgłoszeń: " + bl.length + (bl.length === 1 ? " (" + bl[0][0].split("/").pop() + " – " + bl[0][1] + ")" : ""), bl.length > 1 ? { t: "Nie wczytano raportów zgłoszeń", h: "<ul>" + bl.map(function (b) { return "<li>" + esc(b[0]) + " – " + esc(b[1]) + "</li>" }).join("") + "</ul>", b: [["OK"]] } : null, true]);
   w.kom = kom; if (!czyt.length) return w;
   if (!rapGotowe()) { w.czeka = true; return w }
+  alScal(czyt, kom, "zgl", "z katalogów zleceń"); return w;
+}
+/* scalenie odczytanych raportów zgłoszeń z alokacją; kp – klucz komunikatów, skad – opis źródła */
+function alScal(czyt, kom, kp, skad) {
   var A = alok(), nowe = {}, zm = {}, pyt = {}, obce = [], dane = function (a) { return JSON.stringify([a.razem, a.koszt, a.poz]) }; A.pl = A.pl || {};
   czyt.forEach(function (c) {
     var a = JSON.parse(JSON.stringify(c.a)), st = alZnajdz(a.nr), ik = alIdoKat(c.x.kat); delete alPam[c.k];
@@ -1577,8 +1597,52 @@ async function alAuto(klik) {
   if (Z.length) h += "<p>Zaktualizowana alokacja: <b>" + Z.length + "</b></p>" + ul(Z, function (z) { return op(z.a) + ", poprzednio " + fmt(z.st) + " zł" });
   if (rz.length) h += '<p style="color:var(--no)"><b>Suma alokacji różni się od kosztu w raporcie:</b></p>' + ul(rz, function (a) { return op(a) + ", w raporcie " + fmt(a.razem != null ? a.razem : a.koszt) + " zł" });
   if (obce.length) h += '<p style="color:var(--no)"><b>Raport leży w katalogu innego zlecenia niż w zestawieniu:</b></p>' + ul(obce, function (o) { return "<b>" + esc(o[0].nr) + "</b>" + (alIdo(o[0]).length ? " (" + esc(alIdo(o[0]).join(", ")) + ")" : "") + " – " + esc(o[1]) });
-  if (N.length || Z.length || obce.length) kom.push(["zgl", "Raporty zgłoszeń z katalogów zleceń – nowe: " + N.length + ", zaktualizowane: " + Z.length + (R.length && R.length <= 5 ? " (" + R.map(function (a) { return a.nr }).join(", ") + ")" : "") + (rz.length ? ", z różnicą sumy: " + rz.length : "") + (obce.length ? ", w innym katalogu: " + obce.length : ""), { t: "Raporty zgłoszeń z Singu", h: h, b: [["Pokaż alokację", function () { document.querySelector('.tabs button[data-t="tal"]').click() }, 1], ["OK"]] }, rz.length + obce.length > 0]);
-  if (P.length) kom.push(["zgl-pyt", "Raporty zgłoszeń z inną alokacją niż wczytana wcześniej ręcznie: " + P.map(function (a) { return a.nr }).join(", "), { t: "Zastąpić alokację?", h: "<p>Nie da się ustalić, która wersja jest nowsza. Zastąpić wczytaną ręcznie danymi z katalogu zlecenia?</p>" + ul(P, function (a) { return op(a) + ", dotychczas " + fmt(alSuma(alZnajdz(a.nr))) + " zł" }), b: [["Zostaw dotychczasową", function () { P.forEach(function (a) { var s = alZnajdz(a.nr); if (s) s.mt = a.mt }); save(); RAP.usun("zgl-pyt") }, 1], ["Zastąp", function () { P.forEach(function (a) { var s = alZnajdz(a.nr); if (!s) return; if (s.ido) a.ido = s.ido; S.alok.r[S.alok.r.indexOf(s)] = a }); save(); alPoZmianie(); RAP.usun("zgl-pyt") }]] }, true]);
+  if (N.length || Z.length || obce.length) kom.push([kp, "Raporty zgłoszeń " + skad + " – nowe: " + N.length + ", zaktualizowane: " + Z.length + (R.length && R.length <= 5 ? " (" + R.map(function (a) { return a.nr }).join(", ") + ")" : "") + (rz.length ? ", z różnicą sumy: " + rz.length : "") + (obce.length ? ", w innym katalogu: " + obce.length : ""), { t: "Raporty zgłoszeń z Singu", h: h, b: [["Pokaż alokację", function () { document.querySelector('.tabs button[data-t="tal"]').click() }, 1], ["OK"]] }, rz.length + obce.length > 0]);
+  if (P.length) kom.push([kp + "-pyt", "Raporty zgłoszeń z inną alokacją niż wczytana wcześniej ręcznie: " + P.map(function (a) { return a.nr }).join(", "), { t: "Zastąpić alokację?", h: "<p>Nie da się ustalić, która wersja jest nowsza. Zastąpić wczytaną ręcznie danymi z nowego raportu?</p>" + ul(P, function (a) { return op(a) + ", dotychczas " + fmt(alSuma(alZnajdz(a.nr))) + " zł" }), b: [["Zostaw dotychczasową", function () { P.forEach(function (a) { var s = alZnajdz(a.nr); if (s) s.mt = a.mt }); save(); RAP.usun(kp + "-pyt") }, 1], ["Zastąp", function () { P.forEach(function (a) { var s = alZnajdz(a.nr); if (!s) return; if (s.ido) a.ido = s.ido; S.alok.r[S.alok.r.indexOf(s)] = a }); save(); alPoZmianie(); RAP.usun(kp + "-pyt") }]] }, true]);
+}
+/* --- raporty zgłoszeń z katalogu raportów (np. „Zgłoszenie-1437475-Raport.pdf” pobrane z Singu do Pobranych):
+   wczytanie alokacji i kopia do katalogu zlecenia IDO/ODO w folderze na PDF (katalog tworzy się, gdy go nie ma).
+   A.pl – pliki wczytane, A.pk – pliki skopiowane { "Raporty/nazwa": data modyfikacji } */
+var alPamP = {};
+async function alPobrane(F, klik) {
+  var A = alok(), kom = [], w = { kom: kom, usun: [] }; A.pl = A.pl || {}; A.pk = A.pk || {};
+  var sc = function (f) { return "Raporty/" + f.name }, kl = function (f) { return sc(f) + "|" + f.lastModified + "|" + f.size };
+  var L = F.filter(function (f) { return AL_WZOR.test(f.name.normalize("NFC")) && (A.pl[sc(f)] !== f.lastModified || A.pk[sc(f)] !== f.lastModified) && !(alProby[kl(f)] >= 3) && !alPyt[kl(f)] }).sort(function (a, b) { return a.lastModified - b.lastModified });
+  if (!L.length) { w.usun = ["zglp-ido", "zglp-zg"]; return w }
+  await alPdf(); var czyt = [], bl = [];
+  for (var f of L) {
+    var k = kl(f);
+    if (!alPamP[k]) try { alPamP[k] = await alCzytaj(f) } catch (e) {
+      alProby[k] = (alProby[k] || 0) + 1; if (alProby[k] >= 3) bl.push([f.name, e && e.name === "PasswordException" ? "plik jest chroniony hasłem" : e && e.name === "InvalidPDFException" ? "plik jest uszkodzony" : (e && e.message) || "nie udało się odczytać pliku"]); continue;
+    }
+    czyt.push({ x: { sc: sc(f), f: f, kat: "" }, k: k, a: alPamP[k] });
+  }
+  if (bl.length) kom.push(["zglp-blad", "Nie wczytano raportów zgłoszeń z katalogu raportów: " + bl.length + (bl.length === 1 ? " (" + bl[0][0] + " – " + bl[0][1] + ")" : ""), bl.length > 1 ? { t: "Nie wczytano raportów zgłoszeń", h: "<ul>" + bl.map(function (b) { return "<li>" + esc(b[0]) + " – " + esc(b[1]) + "</li>" }).join("") + "</ul>", b: [["OK"]] } : null, true]);
+  if (!czyt.length) return w;
+  if (!rapGotowe()) { w.czeka = true; return w }
+  /* najpierw alokacja (kopia obiektu – alScal zmienia wczytany raport) */
+  var bezN = [];
+  czyt.forEach(function (c) { if (c.a.bezAl && A.pl[c.x.sc] !== c.x.f.lastModified) { if (!alZnajdz(c.a.nr)) { alBez(c.a); bezN.push(c.a.nr) } A.pl[c.x.sc] = c.x.f.lastModified } });
+  if (bezN.length) { kom.push(["zglp-bez", "Raporty zgłoszeń bez alokacji kosztów (nie dotyczy Prologis): " + bezN.join(", "), null, false]); alPoZmianie() }
+  var doW = czyt.filter(function (c) { return !c.a.bezAl && A.pl[c.x.sc] !== c.x.f.lastModified }).map(function (c) { return { x: c.x, k: c.k, a: JSON.parse(JSON.stringify(c.a)) } });
+  if (doW.length) alScal(doW, kom, "zglp", "z katalogu raportów");
+  /* potem kopia do katalogu zlecenia – gdy znany jest nr IDO/ODO (z oferty z tym nr Singu) i jest zgoda na zapis */
+  var doK = czyt.filter(function (c) { return A.pk[c.x.sc] !== c.x.f.lastModified && !alPyt[c.k] }), fo = null, kop = [], bezIdo = [], zle = [], bez = 0;
+  if (doK.length && window.FolderPDF) fo = await FolderPDF.folder(klik);
+  for (var c of doK) {
+    var st = alZnajdz(c.a.nr) || c.a, ido = alIdo(st)[0];
+    if (!ido) { if (bezIdo.indexOf(c.a.nr) < 0) bezIdo.push(c.a.nr); continue }
+    if (!fo || fo.zgoda !== "granted") { bez++; continue }
+    try {
+      var z = await FolderPDF.zapiszW(fo.h, ["Zlecenia IDO-ODO", FolderPDF.zlecenie(ido, "", zakresIdo(ido) || alZakres(st))], "Zgłoszenie-" + c.a.nr + "-Raport.pdf", c.x.f);
+      A.pk[c.x.sc] = c.x.f.lastModified; if (z.kat && z.mt) A.pl[z.kat + "/" + z.plik] = z.mt; if (!z.byl) kop.push([c.a.nr, ido, z.sciezka]);
+    } catch (e) { zle.push([c.x.f.name, (e && e.message) || "błąd zapisu"]) }
+  }
+  save();
+  if (kop.length) kom.push(["zglp-kop", "Skopiowano raporty zgłoszeń do katalogów zleceń: " + kop.length + (kop.length <= 5 ? " (" + kop.map(function (k) { return k[0] + " → " + k[1] }).join(", ") + ")" : ""), { t: "Raporty zgłoszeń skopiowane", h: "<ul>" + kop.map(function (k) { return "<li><b>" + esc(k[0]) + "</b> → " + esc(k[2]) + "</li>" }).join("") + "</ul>", b: [["OK"]] }, false]);
+  if (bezIdo.length) kom.push(["zglp-ido", "Raporty zgłoszeń bez nr IDO/ODO – nie skopiowano: " + bezIdo.join(", ") + ". Skopiują się same, gdy wpiszesz ten nr Singu przy zleceniu w „Zestawieniu ofert”.", null, true]); else w.usun.push("zglp-ido");
+  if (bez) kom.push(["zglp-zg", !fo ? "Raporty zgłoszeń nie są kopiowane – najpierw wybierz folder na PDF (w ustawieniach aplikacji)." : "Kopiowanie raportów zgłoszeń do katalogów zleceń (" + bez + ") czeka na zgodę na zapis w folderze „" + fo.h.name + "” – kliknij „Sprawdź teraz”.", null, true]); else w.usun.push("zglp-zg");
+  if (zle.length) kom.push(["zglp-zap", "Nie skopiowano raportów zgłoszeń: " + zle.map(function (z) { return z[0] + " – " + z[1] }).join("; "), null, true]);
   return w;
 }
 /* ikonki w pozostałych tabelach */
@@ -2324,50 +2388,51 @@ if (window.Filtry) {
   Filtry.tabela({ id: "rw", el: $("rw"), klucz: "ri", rysuj: "rRender", pasek: document.querySelector("#tr2 .rlay") });
   Filtry.tabela({ id: "lw", el: $("lw") });
 }
-/* ===== Automatyczne zaznaczanie etapów =====
-   r.au[pole] = powód (zaznaczone automatycznie) albo 0 (odznaczone ręcznie – nie zaznaczać ponownie); S.auz = { off }.
-   Tylko zaznacza, nigdy nie odznacza; „Cofnij” odznacza dokładnie te pola, które zaznaczyła aplikacja. */
-var AUK = { aS: "Akcep. SINGU", aW: "Akcep. WEBCON", zam: "Zamówienie", prot: "Protokół", pwf: "PWF" };
+/* ===== Podświetlanie etapów na podstawie raportów =====
+   Aplikacja sama nic nie zaznacza: pole, które według raportów można już zaznaczyć, jest tylko podświetlone (niebieskie tło,
+   powód w dymku). r.au[pole] – ślad po dawnym automatycznym zaznaczaniu (fioletowe tło), dopóki go nie cofniesz albo nie zostawisz. */
 function auzLista(r) { return r.au ? Object.keys(AUK).filter(function (k) { return r[k] && r.au[k] }) : [] }
-function auzRecznie(r, k) { if (!AUK[k]) return; if (r[k]) { if (r.au) delete r.au[k] } else { r.au = r.au || {}; r.au[k] = 0 } }
-function auzZaznacz(zm) {
-  if (S.auz && S.auz.off) return 0;
-  var n = 0, ile = {}, Z = {}, P = {}, pz = {};
+function auzRecznie(r, k) { if (!AUK[k]) return; if (r.au) { delete r.au[k]; if (!Object.keys(r.au).length) delete r.au } if (r.auc && r[k]) { r.auc = r.auc.filter(function (x) { return x !== k }); if (!r.auc.length) delete r.auc } }
+function auzMapy() {
+  if (AUM) return AUM; var ile = {}, Z = {}, P = {}, pz = {};
   S.rows.forEach(function (r) { sgNr(r.singu).forEach(function (x) { ile[x] = (ile[x] || 0) + 1 }) });
   protLista().forEach(function (p) { if (p.zd) P[idoKey(p.zd)] = p.nr || "jest"; if (p.zam) pz[zKey(p.zam)] = p.nr || "jest" });
   (S.zam ? S.zam.rows : []).forEach(function (z) { var k = idoKey(z["Zlecenie - prace dodatkowe"]); if (!k || krokTyp(z.Krok) === "no") return; Z[k] = Z[k] || z.Sygnatura; if (pz[zKey(z.Sygnatura)]) P[k] = P[k] || pz[zKey(z.Sygnatura)] });
-  S.rows.forEach(function (r) {
-    if (r.arch) return; var k = idoKey(r.ido), w = k && wcFind(r.ido), kr = w ? norm(w.k) : "", C = {}; if (kr === "odrzuconeprzezklienta" || kr.indexOf("anulowan") >= 0) return;
-    if (kr === "zlecenieotwarte") C.aS = "WEBCON: Zlecenie otwarte";
-    /* to samo zgłoszenie w kilku ofertach (np. warianty) – wybór należy do użytkownika, pole zostaje podświetlone */
-    else if (S.sg) { var x = sgNr(r.singu).filter(function (x) { return S.sg.nr[x] && ile[x] === 1 })[0]; if (x) C.aS = "zgłoszenie " + x + " jest w pliku z Singu" }
-    if (kr === "decyzjaklienta") C.aW = "WEBCON: Decyzja klienta";
-    if (k && Z[k]) C.zam = "zamówienie " + Z[k];
-    if (k && P[k]) C.prot = "protokół finansowy " + P[k];
-    if (k && wcPwf(r.ido)) C.pwf = "WEBCON: wystawiono PWF";
-    var z = false; for (var p in C) if (!r[p] && !(r.au && r.au[p] === 0)) { r[p] = true; r.au = r.au || {}; r.au[p] = C[p]; n++; z = true }
-    if (z && zm) zm.push(r);
-  });
-  return n;
+  return AUM = { ile: ile, Z: Z, P: P };
 }
-/* poza importem: podmienia same komórki, więc nie przerywa wpisywania; gdy drugie okno zmieniło dane, nic nie robi */
-function auzUruchom() {
-  var t = null; try { t = localStorage.getItem(KEY) } catch (e) { } if (t !== SUR) return 0;
-  var zm = [], n = auzZaznacz(zm); if (!n) return 0; save();
-  zm.forEach(function (r) { var tr = $("tw").querySelector('tr[data-id="' + r.id + '"]'); if (tr) COLS.forEach(function (c) { var el = AUK[c.k] && tr.querySelector('[data-k="' + c.k + '"]'); if (el && r.au[c.k] && !el.checked) el.closest("td").outerHTML = cell(r, c) }) });
-  $("sv").textContent = "Zaznaczono automatycznie: " + n; auzPrz(); return n;
+/* powody, dla których etap można już zaznaczyć (te same reguły co dawniej przy automatycznym zaznaczaniu) */
+function auzPowody(r) {
+  var C = {}; if (r.arch) return C; var M = auzMapy(), k = idoKey(r.ido), w = k && wcFind(r.ido), kr = w ? norm(w.k) : "";
+  if (kr === "odrzuconeprzezklienta" || kr.indexOf("anulowan") >= 0) return C;
+  if (kr === "zlecenieotwarte") C.aS = "WEBCON: Zlecenie otwarte";
+  else if (S.sg) { var x = sgNr(r.singu).filter(function (x) { return S.sg.nr[x] && M.ile[x] === 1 })[0]; if (x) C.aS = "zgłoszenie " + x + " jest w pliku z Singu" }
+  if (kr === "decyzjaklienta") C.aW = "WEBCON: Decyzja klienta";
+  if (k && M.Z[k]) C.zam = "zamówienie " + M.Z[k];
+  if (k && M.P[k]) C.prot = "protokół finansowy " + M.P[k];
+  if (k && wcPwf(r.ido)) C.pwf = "WEBCON: wystawiono PWF";
+  return C;
 }
-function auzPrz() { var off = !!(S.auz && S.auz.off), b = $("auzb"); b.textContent = "Automatyczne zaznaczanie: " + (off ? "wył." : "wł."); b.title = "Zaznacza etapy na podstawie raportów – kliknij, aby zobaczyć, cofnąć albo wyłączyć" }
+/* dawniej zaznaczało pola; teraz tylko odświeża podświetlenia po zmianie danych */
+function auzUruchom() { AUM = null; return 0 }
+function auzZaznacz() { AUM = null; return 0 }
+function auzPrz() { $("auzb").hidden = true }
+/* r.auc – etapy odznaczone, bo kiedyś zaznaczyła je aplikacja; służy do „Pokaż je” i znika po ręcznym zaznaczeniu */
+function auzCof(r) { return (r.auc || []).filter(function (k) { return !r[k] }) }
+function auzCofnij() {
+  var c = 0; S.rows.forEach(function (r) { var l = auzLista(r); if (l.length) { l.forEach(function (k) { r[k] = false; c++ }); r.auc = (r.auc || []).concat(l.filter(function (k) { return (r.auc || []).indexOf(k) < 0 })) } delete r.au });
+  return c;
+}
 function auzOkno(n) {
-  var off = !!(S.auz && S.auz.off), ile = 0, h = Object.keys(AUK).map(function (k) { var i = S.rows.filter(function (r) { return r[k] && r.au && r.au[k] }).length; ile += i; return "<li>" + AUK[k] + ": <b>" + i + "</b></li>" }).join("");
-  var b = [["OK"]];
-  if (off) b.unshift(["Włącz", function () { S.auz = {}; save(); auzUruchom(); auzPrz(); render() }, 1]);
-  else b.unshift(["Wyłącz", function () { S.auz = { off: 1 }; save(); auzPrz() }, 1]);
-  if (ile) { b.unshift(["Cofnij wszystkie i wyłącz", function () { var c = 0; S.rows.forEach(function (r) { auzLista(r).forEach(function (k) { r[k] = false; delete r.au[k]; c++ }) }); S.auz = { off: 1 }; save(); auzPrz(); render(); arRender(); $("sv").textContent = "Cofnięto automatyczne zaznaczenia: " + c }, 1]); b.unshift(["Pokaż", function () { document.querySelector('.tabs button[data-t="tz"]').click(); $("fe").value = "auz"; render() }, 1]) }
-  ask("Automatyczne zaznaczanie", (n ? "<p>Na podstawie wczytanych raportów zaznaczono teraz <b>" + n + "</b> pól.</p>" : "") + "<p>Zaznaczone przez aplikację (fioletowe tło):</p><ul style=\"margin:4px 0 8px;padding-left:18px\">" + h + '</ul><p class="note">Aplikacja tylko zaznacza, nigdy nie odznacza. Pola, które odznaczysz ręcznie, nie zaznaczą się ponownie. „Cofnij” nie rusza pól zaznaczonych przez Ciebie.</p>', b);
+  if (n == null) { n = 0; S.rows.forEach(function (r) { n += auzCof(r).length }) }
+  if (!n) return;
+  ask("Automatyczne zaznaczanie wyłączone", "<p>Odznaczono <b>" + n + "</b> " + (n === 1 ? "pole zaznaczone" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "pola zaznaczone" : "pól zaznaczonych") + " wcześniej automatycznie przez aplikację. Pól zaznaczonych przez Ciebie to nie dotyczy.</p><p>Aplikacja nie zaznacza już etapów sama – pola, które według raportów można zaznaczyć, są tylko <b>podświetlone na niebiesko</b> (powód w dymku po najechaniu).</p>", [
+    ["Pokaż je", function () { document.querySelector('.tabs button[data-t="tz"]').click(); fillFilters(); $("fe").value = "auz"; render() }, 1],
+    ["OK"]
+  ]);
 }
 $("auzb").onclick = function () { auzOkno() };
-auzPrz(); (function () { var pierwszy = !S.auz; if (pierwszy) S.auz = {}; var n = auzUruchom(); if (pierwszy) { save(); if (n) auzOkno(n) } })();
+S.auz = { off: 1 }; auzPrz();
+(function () { var c = auzCofnij(); if (c) { save(); render(); arRender(); setTimeout(function () { auzOkno(c) }, 300) } })();
 /* ===== Menu „Więcej” ===== */
 (function () {
   var b = $("wiecb"), m = $("wiecm"), z = function () { m.hidden = true; b.setAttribute("aria-expanded", "false") };
@@ -2503,7 +2568,7 @@ function rapGotowe() {
   return true;
 }
 if (window.Raporty) RAP = Raporty.montuj({
-  el: $("rap"), xlsx: xlsx, ask: ask, rozpoznaj: rapRozpoznaj, prog: rapProg, wolne: rapWolne, dod: { sprawdz: alAuto },
+  el: $("rap"), xlsx: xlsx, ask: ask, rozpoznaj: rapRozpoznaj, prog: rapProg, wolne: rapWolne, dod: { sprawdz: alAuto }, pdf: { wzor: AL_WZOR, h: "Raporty zgłoszeń z Singu (PDF) w tym katalogu", opis: "pliki „Zgłoszenie-…-Raport.pdf” – alokacja kosztów i kopia do katalogu zlecenia", wczytaj: alPobrane },
   typy: [{ k: "zlecenia", h: "Zlecenia dodatkowe IDO/ODO (WEBCON)" }, { k: "zamowienia", h: "Zamówienia (WEBCON)", scal: true }, { k: "singu", h: "Zgłoszenia (Singu)" }],
   stan: function (k) { var d = rapDane(k); return (S.rap && S.rap[k]) || (d ? { t: d.t } : null) },
   wczytaj: function (k, f) { return k === "singu" ? sgWczytaj(f, true) : wcWczytaj(f, k) }
