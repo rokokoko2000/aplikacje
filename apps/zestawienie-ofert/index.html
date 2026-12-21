@@ -260,6 +260,7 @@ button.krt{background:transparent;border:0;padding:0;margin:0;height:auto;font:i
 
 <div id="tp" hidden>
   <div class="bar">
+    <span class="rsw" role="group" aria-label="Widok premii"><button type="button" class="o" data-pv="0" aria-pressed="true">Bieżące</button><button type="button" class="o" data-pv="1" aria-pressed="false">Archiwum<span id="parn"></span></button></span>
     <button type="button" id="padd">+ Nowa pozycja</button>
     <span class="sp"></span><span id="pinfo" class="note" style="margin:0"></span>
   </div>
@@ -270,7 +271,7 @@ button.krt{background:transparent;border:0;padding:0;margin:0;height:auto;font:i
   </div>
   <div class="tw" id="pw"></div>
   <datalist id="pido"></datalist>
-  <p class="note">Po wpisaniu numeru IDO/ODO, który jest w zestawieniu ofert, zakres prac uzupełni się sam. Wiersz „Razem” pokazuje liczbę i sumę kosztów pozycji zafakturowanych i z wnioskiem premiowym. Eksport i import Excela obejmują też ten arkusz.</p>
+  <p class="note">Po wpisaniu numeru IDO/ODO, który jest w zestawieniu ofert, zakres prac uzupełni się sam. Wiersz „Razem” pokazuje liczbę i sumę kosztów pozycji zafakturowanych i z wnioskiem premiowym. Eksport i import Excela obejmują też ten arkusz. Pozycja z zaznaczonym „Wnioskiem premiowym” przechodzi do „Archiwum”; odznaczenie wniosku w archiwum przywraca ją do bieżących.</p>
 </div>
 
 <div id="ti" hidden>
@@ -783,11 +784,19 @@ function wcPrzyjmij(ido, v) {
 /* --- treść prośby o PF --- */
 function pfRaporty(r) { var L = sgNr(r.singu).map(alZnajdz).filter(Boolean), k = idoKey(r.ido); return L.length || !k || !S.alok ? L : S.alok.r.filter(function (a) { return alIdo(a).some(function (i) { return idoKey(i) === k }) }) }
 /* firmy z kosztami; hale bez przypisanego klienta występują pod własną nazwą */
+var pfCx = null;
+function pfMiara() { if (pfCx !== null) return pfCx; try { pfCx = document.createElement("canvas").getContext("2d"); pfCx.font = "14.667px Calibri, Carlito, Arial, sans-serif" } catch (e) { pfCx = false } return pfCx }
 function pfAlokacja(r) {
   var K = alok().kont, M = {}, kl = [], hl = [];
   pfRaporty(r).forEach(function (a) { a.poz.forEach(function (p) { var h = alHala(p.b), n = K[h] || h, L = K[h] ? kl : hl; if (!(n in M)) { M[n] = 0; L.push(n) } M[n] += p.kwota }) });
   var por = function (a, b) { return a.localeCompare(b, "pl", { numeric: true }) };
-  return { w: kl.sort(por).concat(hl.sort(por)).map(function (n) { return n + ": " + fmt(Math.round(M[n] * 100) / 100).replace(/[\u00a0\u202f]/g, " ") + " zł" }), bez: hl };
+  /* najpierw klient (spółka Prologis przypisana do hali), potem kwota. Kwoty stoją w jednej kolumnie: nazwy dopełnione spacjami
+     (i wąskimi spacjami U+200A) do szerokości najdłuższej – mierzonej czcionką Calibri 11 pt, domyślną w Outlooku –
+     i o różnicę szerokości kwot, więc kwoty są wyrównane do prawej */
+  var N = kl.sort(por).concat(hl.sort(por)), Q = N.map(function (n) { return fmt(Math.round(M[n] * 100) / 100).replace(/[\s\u00a0\u202f]/g, " ") + " zł" });
+  var cx = pfMiara(), mw = function (t) { return cx ? cx.measureText(t).width : t.length * 6.5 }, sp = mw(" ") || 3.3, hs = mw("\u200a") || 1.2, wy = N.map(function (n) { return mw(n + ":") }), W = Math.max.apply(null, wy.concat([0])), aw = Q.map(mw), A = Math.max.apply(null, aw.concat([0]));
+  var dop = function (g) { var a = Math.floor(g / sp + 0.01), b = Math.round((g - a * sp) / hs); return new Array(a + 1).join(" ") + new Array(b + 1).join("\u200a") };
+  return { w: N.map(function (n, i) { return n + ":   " + dop(W - wy[i] + A - aw[i]) + Q[i] }), bez: hl };
 }
 function pfTresc(r) {
   var L = [pfUst().tr, ""], s = sgNr(r.singu), w = wcHref(r.ido), a = pfAlokacja(r).w;
@@ -1068,15 +1077,19 @@ var PCOLS = [
   { k: "wn", h: "Wniosek premiowy", t: "ck" },
   { k: "uw", h: "Pracownicy", t: "text", w: 120 }
 ];
-var pSortK = null, pSortD = 1;
+var pSortK = null, pSortD = 1, pArch = false, pMsg = "", pMsgT = 0;
+/* widok: bieżące (bez wniosku premiowego) albo archiwum (z zaznaczonym wnioskiem premiowym) */
+function pWidok(a) { pArch = !!a; document.querySelectorAll("[data-pv]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.pv === (pArch ? "1" : "0"))) }); $("padd").hidden = pArch; $("pe").value = ""; pFilters(); pRender() }
+document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-pv]"); if (b) pWidok(b.dataset.pv === "1") });
 function pracownicy() { var a = []; S.premia.forEach(function (r) { String(r.uw || "").split(/[,;\/]+/).forEach(function (x) { x = x.trim(); if (x && a.indexOf(x) < 0) a.push(x) }) }); return a.sort(function (a, b) { return a.localeCompare(b, "pl") }) }
 function pFilters() {
   opts($("pp"), "Pracownik: wszyscy", pracownicy().map(function (x) { return { v: x, t: x } }), true);
-  opts($("pe"), "Status: wszystkie", [{ v: "-zaf", t: "Niezafakturowane" }, { v: "+zaf", t: "Zafakturowane" }, { v: "-wn", t: "Bez wniosku premiowego" }, { v: "+wn", t: "Z wnioskiem premiowym" }, { v: "zafbezwn", t: "Zafakturowane, bez wniosku" }], true);
+  opts($("pe"), "Status: wszystkie", [{ v: "-zaf", t: "Niezafakturowane" }, { v: "+zaf", t: "Zafakturowane" }], true);
 }
 function pVisible() {
   var q = $("pq").value.trim().toLowerCase(), pp = $("pp").value, pe = $("pe").value;
   var a = S.premia.map(function (r, i) { r._lp = i + 1; return r }).filter(function (r) {
+    if (!!r.wn !== pArch) return false;
     if (!fWid("pw", r.id)) return false;
     if (pp && String(r.uw || "").split(/[,;\/]+/).map(function (x) { return x.trim() }).indexOf(pp) < 0) return false;
     if (pe === "zafbezwn") { if (!r.zaf || r.wn) return false } else if (pe) { var on = !!r[pe.slice(1)]; if (pe[0] === "-" ? on : !on) return false }
@@ -1090,11 +1103,13 @@ function pVisible() {
   return a;
 }
 function pRender() {
-  var rows = pVisible();
-  var h = '<table class="z"><thead><tr>' + PCOLS.map(function (c) { return '<th data-s="' + c.k + '"' + (c.t === "ck" ? ' class="ck"' : "") + (c.w ? ' style="min-width:' + c.w + 'px"' : "") + ">" + esc(c.h) + (pSortK === c.k ? '<span class="ar">' + (pSortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>" }).join("") + "<th></th></tr></thead><tbody>";
+  var rows = pVisible(), PC = pArch ? PCOLS.concat({ k: "wnArch", h: "W archiwum od", t: "data" }) : PCOLS, na = S.premia.filter(function (r) { return r.wn }).length;
+  $("parn").textContent = na ? " (" + na + ")" : "";
+  var h = '<table class="z"><thead><tr>' + PC.map(function (c) { return '<th data-s="' + c.k + '"' + (c.t === "ck" ? ' class="ck"' : "") + (c.w ? ' style="min-width:' + c.w + 'px"' : "") + ">" + esc(c.h) + (pSortK === c.k ? '<span class="ar">' + (pSortD > 0 ? "▲" : "▼") + "</span>" : "") + "</th>" }).join("") + "<th></th></tr></thead><tbody>";
   h += rows.map(function (r) {
-    return '<tr data-pid="' + r.id + '">' + PCOLS.map(function (c) {
+    return '<tr data-pid="' + r.id + '">' + PC.map(function (c) {
       var a = ' data-pk="' + c.k + '" aria-label="' + esc(c.h) + '"';
+      if (c.k === "wnArch") { var d = r.wnArch || ""; return '<td class="ro" style="white-space:nowrap">' + (d ? d.slice(8) + "." + d.slice(5, 7) + "." + d.slice(0, 4) : "") + "</td>" }
       if (c.k === "lp") return '<td class="ro">' + r._lp + "</td>";
       if (c.k === "ido") return '<td><div class="kop-w"><input placeholder=" " list="pido"' + a + ' value="' + esc(r.ido) + '">' + kop() + wcLk(r.ido) + "</div></td>";
       if (c.t === "text") return "<td><input" + a + ' value="' + esc(r[c.k]) + '"></td>';
@@ -1106,7 +1121,8 @@ function pRender() {
     }).join("") + '<td class="del"><button class="s" type="button" data-pdel title="Usuń pozycję">' + ik("kosz", 18, "✕") + '</button></td></tr>';
   }).join("");
   h += '</tbody><tfoot><tr id="pft"></tr></tfoot></table>';
-  if (!rows.length) h += '<div class="empty">' + (S.premia.length ? "Żadna pozycja nie pasuje do filtrów." : "Brak pozycji – kliknij „+ Nowa pozycja”.") + "</div>";
+  var wszystkie = S.premia.filter(function (r) { return !!r.wn === pArch }).length;
+  if (!rows.length) h += '<div class="empty">' + (wszystkie ? "Żadna pozycja nie pasuje do filtrów." : pArch ? "Archiwum jest puste. Pozycja trafia tu po zaznaczeniu „Wniosku premiowego”." : "Brak pozycji – kliknij „+ Nowa pozycja”.") + "</div>";
   $("pw").innerHTML = h; pTotals(rows); fit();
   var ids = []; S.rows.forEach(function (r) { if (r.ido && ids.indexOf(r.ido) < 0) ids.push(r.ido) }); (S.webcon ? S.webcon.rows : []).forEach(function (w) { if (ids.indexOf(w.s) < 0) ids.push(w.s) });
   $("pido").innerHTML = ids.map(function (x) { return "<option>" + esc(x) + "</option>" }).join("");
@@ -1114,9 +1130,9 @@ function pRender() {
 function pTotals(rows) {
   rows = rows || pVisible(); var s = 0, sz = 0, sw = 0, nz = 0, nw = 0;
   rows.forEach(function (r) { var k = r.koszt || 0; s += k; if (r.zaf) { sz += k; nz++ } if (r.wn) { sw += k; nw++ } });
-  $("pft").innerHTML = '<td></td><td>Razem: ' + rows.length + '</td><td></td><td style="text-align:right">' + fmt(s) + ' zł</td><td style="text-align:center" title="liczba / suma kosztów">' + nz + "/" + rows.length + "<br>" + fmt(sz) + ' zł</td><td style="text-align:center">' + nw + "/" + rows.length + "<br>" + fmt(sw) + " zł</td><td></td><td></td>";
+  $("pft").innerHTML = '<td></td><td>Razem: ' + rows.length + '</td><td></td><td style="text-align:right">' + fmt(s) + ' zł</td><td style="text-align:center" title="liczba / suma kosztów">' + nz + "/" + rows.length + "<br>" + fmt(sz) + ' zł</td><td style="text-align:center">' + nw + "/" + rows.length + "<br>" + fmt(sw) + " zł</td><td></td>" + (pArch ? "<td></td>" : "") + "<td></td>";
   var bez = 0; rows.forEach(function (r) { if (r.zaf && !r.wn) bez += r.koszt || 0 });
-  $("pinfo").textContent = bez ? "Zafakturowane bez wniosku premiowego: " + fmt(bez) + " zł" : "";
+  $("pinfo").textContent = (Date.now() < pMsgT && pMsg) || (bez && !pArch ? "Zafakturowane bez wniosku premiowego: " + fmt(bez) + " zł" : "");
 }
 function pRowOf(el) { var tr = el.closest("tr[data-pid]"); if (!tr) return null; var id = +tr.dataset.pid; return S.premia.filter(function (r) { return r.id === id })[0] }
 function pUpd(t, live) {
@@ -1125,8 +1141,10 @@ function pUpd(t, live) {
   if (r[k] == null) delete r[k];
   if (k === "ido" && r.ido && !r.zakres) { var z = S.rows.filter(function (x) { return x.ido === r.ido.trim() })[0]; if (z && z.zakres) { r.zakres = z.zakres; var ta = t.closest("tr").querySelector('[data-pk="zakres"]'); if (ta) ta.value = z.zakres } }
   if (k === "ido" && !live && r.ido && r.nrOf) { var ro = S.rows.filter(function (x) { return String(x.nr || "").trim() === String(r.nrOf).trim() }); if (ro.length === 1 && !String(ro[0].ido || "").trim()) { ro[0].ido = r.ido.trim(); pdfDoIdo(true) } }
+  if (k === "wn") { if (r.wn) r.wnArch = rDzis(); else delete r.wnArch }
   if (k === "ido" && !live) pRender();
   if (k === "wn" || (k === "ido" && !live)) syncWnp();
+  if (k === "wn" && !live) { var opis = r.ido ? " " + r.ido : ""; pMsg = r.wn ? "Pozycję" + opis + " przeniesiono do archiwum." : "Pozycję" + opis + " przywrócono do bieżących."; pMsgT = Date.now() + 5000; pRender() }
   save(); pTotals(); if (!live && k === "uw") pFilters();
 }
 var pw = $("pw");
@@ -1390,7 +1408,7 @@ function premiaDoZestawienia(r, stNr, pr) {
 function nowaPremia(ido) {
   var r = { id: S.seq++, zaf: false, wn: false }; if ($("pp").value) r.uw = $("pp").value;
   if (ido) { r.ido = ido; var z = zakresIdo(ido); if (z) r.zakres = z; }
-  S.premia.push(r); $("pq").value = ""; $("pe").value = ""; save(); pFilters(); pRender();
+  S.premia.push(r); $("pq").value = ""; save(); pWidok(false);
   var tr = pw.querySelector('tr[data-pid="' + r.id + '"]'); if (tr) { tr.scrollIntoView({ block: "center" }); tr.querySelector('[data-pk="' + (ido ? "koszt" : "ido") + '"]').focus() }
 }
 $("padd").onclick = function () {
