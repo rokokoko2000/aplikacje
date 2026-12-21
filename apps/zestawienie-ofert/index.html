@@ -201,7 +201,7 @@ button.krt{background:transparent;border:0;padding:0;margin:0;height:auto;font:i
 .z button.stik,#tw td.del button.stik,#arw .z.zar td.del button.stik{display:inline-flex;align-items:center;justify-content:center;gap:3px;background:var(--card);border:1.5px solid var(--st-o);border-radius:6px;color:var(--st-o);padding:0 5px!important;height:26px;min-width:30px;line-height:1;vertical-align:middle;cursor:pointer;margin:1px}
 .z button.stik svg{color:inherit!important}.z button.stik.ok,#tw td.del button.stik.ok,#arw .z.zar td.del button.stik.ok{border-color:var(--st-g);color:var(--st-g);background:color-mix(in srgb,var(--st-g) 14%,var(--card))}
 .z button.stik.sz,#tw td.del button.stik.sz,#arw .z.zar td.del button.stik.sz{border-color:var(--bd);color:var(--mu)}.z button.stik:hover{filter:brightness(1.1);box-shadow:0 0 0 2px color-mix(in srgb,currentColor 22%,transparent)}.z button.stik:disabled,#tw td.del button.stik:disabled{border-color:var(--bd);color:var(--mu);opacity:.5;cursor:not-allowed;box-shadow:none}.stik small{font-size:11px;font-weight:700}
-.z td.iid{min-width:86px}.iid div{display:flex;align-items:center}.iid input{flex:1;min-width:0}.iid a{flex:none;line-height:0;padding:0 5px 0 0;color:var(--ac)}.iid a[hidden]{display:none}
+.z td.iid{min-width:86px}.iid div{display:flex;align-items:center}.iid input{flex:1;min-width:0}.iid a{flex:none;line-height:0;padding:0 5px 0 0;color:var(--ac)}.iid a[hidden]{display:none}.wcl{display:inline-block;line-height:0;padding:0 3px;color:var(--ac);vertical-align:middle}.wcl[hidden]{display:none}
 /* ===== Alokacja kosztów ===== */
 .alik{background:transparent;border:0;padding:2px 3px;height:auto;line-height:0;vertical-align:middle;cursor:pointer;border-radius:4px}.alik:hover{background:var(--hd)}.sg [data-alis]{flex:none;display:inline-flex}
 .z thead th.aldc{text-align:right;vertical-align:top;min-width:74px}.z .alkh{display:block;font-weight:400;font-size:11px;color:var(--mu);white-space:normal;max-width:120px;margin-left:auto;line-height:1.2}
@@ -341,9 +341,9 @@ button.krt{background:transparent;border:0;padding:0;margin:0;height:auto;font:i
       <label class="pfl">Adresat<input id="pf_to" inputmode="email" placeholder="np. faktury@firma.pl"></label>
       <label class="pfl">DW (opcjonalnie)<input id="pf_dw" inputmode="email" placeholder="kilka adresów oddziel średnikiem"></label>
       <label class="pfl">Początek treści<textarea id="pf_tr" rows="2"></textarea></label>
-      <label class="pfl">Link do zlecenia WEBCON<input id="wc_url" autocomplete="off" placeholder="wklej link do dowolnego zlecenia"></label>
+      <label class="pfl">Link do zlecenia WEBCON<input id="wc_url" autocomplete="off" placeholder="https://webcon.vinci-facilities.de/db/1/app/13/element/{ID}/"></label>
     </div>
-    <p class="note" id="pf_info">Używane przez ikonkę koperty „PF” w „Zestawieniu ofert” i „Zleceniach IDO/ODO”. Temat: nr zgłoszenia Singu - IDO/ODO. Pod początkiem treści dodają się same: link do zlecenia Singu, link do zlecenia WEBCON i – jeśli wgrano raport z Singu – alokacja kosztów na klientów. Link WEBCON: wklej adres dowolnego otwartego zlecenia, a aplikacja zamieni w nim numer na {ID} i będzie wstawiać ID z zakładki „Zlecenia IDO/ODO”. Po otwarciu wiadomości koperta zmienia kolor z pomarańczowego na zielony. Ustawienia zapisują się same w tej przeglądarce.</p>
+    <p class="note" id="pf_info">Używane przez ikonkę koperty „PF” w „Zestawieniu ofert” i „Zleceniach IDO/ODO”. Temat: nr zgłoszenia Singu - IDO/ODO. Pod początkiem treści dodają się same: link do zlecenia Singu, link do zlecenia WEBCON i – jeśli wgrano raport z Singu – alokacja kosztów na klientów. Link WEBCON: adres https://webcon.vinci-facilities.de/db/1/app/13/element/{ID}/, gdzie {ID} to numer z kolumny „ID” w zakładce „Zlecenia IDO/ODO” (to samo ID daje ikonkę linku przy numerze IDO/ODO w tabelach). Pole zostaw puste, chyba że adres WEBCON się zmieni. Po otwarciu wiadomości koperta zmienia kolor z pomarańczowego na zielony. Ustawienia zapisują się same w tej przeglądarce.</p>
   </section>
   <div class="kw">
   <section><h2>Klienci</h2><ul id="lk" class="kl"></ul><form data-l="klienci" class="df"><input placeholder="Nowy klient" required><button>Dodaj</button></form></section>
@@ -591,7 +591,7 @@ function cellW(r, c) {
   if (c.t === "ck" && r.wc && ((c.k === "aS" && norm(r.wc.krok) === "zlecenieotwarte") || (c.k === "aW" && /^(decyzjaklienta|zlecenieotwarte)$/.test(norm(r.wc.krok))))) return '<td class="ck' + (r[c.k] ? "" : " wc") + '" data-hl="wc" title="WEBCON: ' + esc(r.wc.krok) + (r[c.k] ? "" : " – jeszcze nie zaznaczone") + '"><input type="checkbox"' + a + (r[c.k] ? " checked" : "") + "></td>";
   if (c.k === "marza") { var m = marza(r); return '<td class="' + c.c + ' ro' + (m == null ? "" : m < 0.1 ? " lo" : m >= 0.2 ? " hi" : "") + '" data-o="marza">' + pct(m) + "</td>" }
   if (c.k === "singu") return "<td" + cl + '><div class="sg"><input placeholder=" "' + a + ' value="' + esc(r[c.k]) + '">' + kop() + '<a class="lk" target="_blank" rel="noopener" title="Otwórz zgłoszenie w Singu"' + singuHref(r.singu) + '>' + ik("link", 16, "↗") + '</a>' + alIkSingu(r.singu) + '</div></td>';
-  if (c.k === "ido") return "<td" + cl + '><div class="kop-w"><input placeholder=" "' + a + ' value="' + esc(r[c.k]) + '">' + kop() + (r.ido ? krtIk(r.ido) : "") + "</div></td>";
+  if (c.k === "ido") return "<td" + cl + '><div class="kop-w"><input placeholder=" "' + a + ' value="' + esc(r[c.k]) + '">' + kop() + (r.ido ? krtIk(r.ido) : "") + wcLk(r.ido) + "</div></td>";
   if (c.t === "text") return "<td" + cl + '><input' + a + ' value="' + esc(r[c.k]) + '"></td>';
   if (c.t === "area") return "<td" + cl + '><textarea rows="1"' + a + ">" + esc(r[c.k]) + "</textarea></td>";
   if (c.t === "num") return "<td" + cl + '><input inputmode="decimal"' + a + ' value="' + fmt(r[c.k]) + '"></td>';
@@ -758,7 +758,14 @@ document.addEventListener("click", function (e) {
 });
 /* --- link do zlecenia w WEBCON: S.wcUrl – wzór z {ID}, S.wcId – ID wpisane w „Zleceniach IDO/ODO” (albo cały link, gdy nie da się z niego odczytać ID) --- */
 function wcIdDla(ido) { return String((S.wcId || {})[idoKey(ido)] || "").trim() }
-function wcHref(ido) { var v = wcIdDla(ido); if (!v) return ""; if (/^https?:\/\//i.test(v)) return v; return S.wcUrl ? S.wcUrl.replace("{ID}", encodeURIComponent(v)) : "" }
+var WC_URL = "https://webcon.vinci-facilities.de/db/1/app/13/element/{ID}/";
+function wcWz() { return S.wcUrl || WC_URL }
+function wcHref(ido) { var v = wcIdDla(ido); if (!v) return ""; if (/^https?:\/\//i.test(v)) return v; return wcWz().replace("{ID}", encodeURIComponent(v)) }
+/* odnośnik do zlecenia w WEBCON przy numerze IDO/ODO – ukryty, gdy zlecenie nie ma ID */
+function wcLk(ido) { var h = wcHref(ido); return '<a class="wcl" target="_blank" rel="noopener" title="Otwórz zlecenie w WEBCON" aria-label="Otwórz zlecenie w WEBCON" data-wcl="' + esc(String(ido == null ? "" : ido).trim()) + '"' + (h ? ' href="' + esc(h) + '"' : " hidden") + ">" + ik("link", 16, "↗") + "</a>" }
+function wcLkUstaw(a) { var h = wcHref(a.dataset.wcl); a.hidden = !h; if (h) a.href = h; else a.removeAttribute("href") }
+function wcLkOdswiez() { document.querySelectorAll("a[data-wcl]").forEach(wcLkUstaw) }
+document.addEventListener("input", function (e) { var t = e.target; if (!t.dataset || (t.dataset.k !== "ido" && t.dataset.pk !== "ido") || !t.parentNode) return; var a = t.parentNode.querySelector("a[data-wcl]"); if (a) { a.dataset.wcl = t.value.trim(); wcLkUstaw(a) } });
 /* z wklejonego linku robi wzór: { url, id } albo null, gdy nie wiadomo, która liczba to ID */
 function wcWzor(v, znane) {
   v = String(v || "").trim(); if (!/^https?:\/\/\S+$/i.test(v)) return null; if (v.indexOf("{ID}") > 0) return { url: v, id: "" };
@@ -770,7 +777,7 @@ function wcWzor(v, znane) {
 function wcPrzyjmij(ido, v) {
   v = String(v || "").trim(); var k = idoKey(ido); if (!k) return; S.wcId = S.wcId || {};
   if (!v) { delete S.wcId[k]; return }
-  if (/^https?:\/\//i.test(v)) { var w = wcWzor(v, [wcIdDla(ido)]); if (w && w.id) { if (!S.wcUrl) { S.wcUrl = w.url; $("wc_url").value = w.url } if (S.wcUrl === w.url) v = w.id } }
+  if (/^https?:\/\//i.test(v)) { var w = wcWzor(v, [wcIdDla(ido)]); if (w && w.id && w.url === wcWz()) v = w.id }
   S.wcId[k] = v;
 }
 /* --- treść prośby o PF --- */
@@ -803,18 +810,18 @@ function pfWyslij(r, info) {
   var go = function () { pfOtworz(pfLink(r)); r.pfm = rDzis(); save(); pfOdswiez(); $("sv").textContent = "Otwarto wiadomość w programie pocztowym – wyślij ją stamtąd." };
   if (!bs && !bi && !bw && !bez.length) { go(); return }
   var h = (info ? '<p style="color:var(--no)">' + info + "</p>" : "") + "<p>W wiadomości zabraknie:</p><ul style=\"margin:4px 0 10px;padding-left:18px\">" + (bs ? "<li>numeru i linku Singu</li>" : "") + (bi ? "<li>IDO/ODO i linku WEBCON</li>" : "") + (bw ? "<li>linku do zlecenia WEBCON</li>" : "") + (bez.length ? "<li>nazw klientów dla hal: " + esc(bez.join(", ")) + " – koszty będą podane pod nazwą hali</li>" : "") + "</ul>";
-  if (bw) h += '<label class="pfl">' + (S.wcUrl ? "ID zlecenia WEBCON" : "Wklej link do tego zlecenia z WEBCON (kolejne utworzą się z samego ID)") + '<input id="pf_wc" autocomplete="off" value="' + esc(wcIdDla(r.ido)) + '"></label>';
+  if (bw) h += '<label class="pfl">' + "ID zlecenia WEBCON" + '<input id="pf_wc" autocomplete="off" value="' + esc(wcIdDla(r.ido)) + '"></label>';
   ask("Prośba o PF – brakujące dane", h, [["Anuluj", null, 1], ["Otwórz wiadomość", function () {
-    if (bw) { var v = $("pf_wc").value.trim(); if (v && v !== wcIdDla(r.ido)) { wcPrzyjmij(r.ido, v); save(); iRender(); if (!wcHref(r.ido)) { pfWyslij(r, "Samo ID zapisano, ale nie wystarczy do utworzenia linku – wklej raz pełny adres zlecenia z WEBCON albo otwórz wiadomość bez niego."); return } } }
+    if (bw) { var v = $("pf_wc").value.trim(); if (v && v !== wcIdDla(r.ido)) { wcPrzyjmij(r.ido, v); save(); iRender(); wcLkOdswiez() } }
     go();
   }]]);
 }
 $("wc_url").value = S.wcUrl || "";
 $("wc_url").addEventListener("change", function () {
-  var v = this.value.trim(); if (!v) { S.wcUrl = ""; save(); iRender(); return }
+  var v = this.value.trim(); if (!v || v === WC_URL) { S.wcUrl = ""; this.value = ""; this.classList.remove("zly"); save(); wcLkOdswiez(); return }
   var M = S.wcId || {}, w = wcWzor(v, Object.keys(M).map(function (k) { return String(M[k]) }));
   if (!w) { ask("Nie rozpoznano ID w linku", "<p>Wklej pełny adres zlecenia z WEBCON (zaczyna się od https://) i w miejscu numeru zlecenia wpisz <b>{ID}</b>.</p>", [["OK"]]); this.classList.add("zly"); return }
-  this.classList.remove("zly"); S.wcUrl = this.value = w.url; save(); iRender();
+  this.classList.remove("zly"); S.wcUrl = w.url === WC_URL ? "" : w.url; this.value = S.wcUrl; save(); wcLkOdswiez();
 });
 (function () {
   var u = pfUst(); $("pf_to").value = u.to; $("pf_dw").value = u.dw; $("pf_tr").value = u.tr;
@@ -847,7 +854,7 @@ function arRender() {
       if (c.t === "num") return '<td class="n" style="white-space:nowrap">' + fmt(v) + "</td>";
       if (c.t === "ck") return '<td class="ck" data-fv="' + (v ? "Tak" : "Nie") + '">' + (v ? '<span style="color:var(--ok);font-weight:700" aria-label="Tak">✓</span>' : "") + "</td>";
       if (c.k === "singu" && v) return '<td><a target="_blank" rel="noopener" style="color:var(--ac)"' + singuHref(v) + ">" + esc(v) + "</a>" + kop(v) + " " + alIkSingu(v) + "</td>";
-      if (c.k === "ido") return '<td style="white-space:nowrap">' + krt(v) + kop(v) + "</td>";
+      if (c.k === "ido") return '<td style="white-space:nowrap">' + krt(v) + kop(v) + (v ? wcLk(v) : "") + "</td>";
       return '<td style="white-space:nowrap">' + esc(v) + "</td>";
     }).join("") + '<td class="del">' + kOferty(r) + (r.pfm ? pfIk(r) + " " : "") + ofIk(r) + " " + stIk("przywroc", -1, "data-prz", "Przywróć do Zestawienia ofert") + "</td></tr>";
   }).join("");
@@ -1089,7 +1096,7 @@ function pRender() {
     return '<tr data-pid="' + r.id + '">' + PCOLS.map(function (c) {
       var a = ' data-pk="' + c.k + '" aria-label="' + esc(c.h) + '"';
       if (c.k === "lp") return '<td class="ro">' + r._lp + "</td>";
-      if (c.k === "ido") return '<td><div class="kop-w"><input placeholder=" " list="pido"' + a + ' value="' + esc(r.ido) + '">' + kop() + "</div></td>";
+      if (c.k === "ido") return '<td><div class="kop-w"><input placeholder=" " list="pido"' + a + ' value="' + esc(r.ido) + '">' + kop() + wcLk(r.ido) + "</div></td>";
       if (c.t === "text") return "<td><input" + a + ' value="' + esc(r[c.k]) + '"></td>';
       if (c.t === "area") return '<td><textarea rows="1"' + a + ">" + esc(r[c.k]) + "</textarea></td>";
       if (c.t === "num") return '<td class="n"><input inputmode="decimal"' + a + ' value="' + fmt(r[c.k]) + '"></td>';
@@ -1332,8 +1339,8 @@ function iRender() {
     sw += w.w || 0; sz += w.z || 0; var p = pfInfo(w.pf); if (p && p.k === "fv") nf++; if (p && p.k === "pwf") np++;
     var rej = norm(w.k) === "odrzuconeprzezklienta";
     return '<tr data-i="' + w._i + '"' + (rej ? ' class="rej"' : "") + ">" +
-      '<td class="iid"><div><input data-iid inputmode="numeric" autocomplete="off" aria-label="ID" placeholder="wpisz" value="' + esc(w.id) + '"><a target="_blank" rel="noopener" title="Otwórz zlecenie w WEBCON"' + (wcHref(w.s) ? ' href="' + esc(wcHref(w.s)) + '"' : " hidden") + ">" + ik("link", 16, "↗") + "</a></div></td>" +
-      '<td class="ro tx" style="white-space:nowrap">' + krt(w.s) + kop(w.s) + "</td>" +
+      '<td class="iid"><div><input data-iid inputmode="numeric" autocomplete="off" aria-label="ID" placeholder="wpisz" value="' + esc(w.id) + '"></div></td>' +
+      '<td class="ro tx" style="white-space:nowrap">' + krt(w.s) + kop(w.s) + wcLk(w.s) + "</td>" +
       '<td class="ro tx" style="white-space:nowrap" data-fv="' + (alIkIdo(w.s) ? "z raportem" : "bez raportu") + ", " + (pfIdo(w.s) ? "PF wysłane" : "PF niewysłane") + '">' + alIkSt(w.s) + " " + pfIdoSt(w.s) + " " + kIkona(kIdo(w.s)) + "</td>" +
       '<td class="ro tx" style="white-space:normal;min-width:240px">' + esc(w.zak) + "</td>" +
       '<td class="ro n tx">' + fmt(w.w) + "</td>" +
@@ -1354,7 +1361,7 @@ $("iw").addEventListener("click", function (e) { var th = e.target.closest("th[d
 $("iw").addEventListener("input", function (e) { if (e.target.dataset.iid === undefined) return; var w = S.webcon.rows[+e.target.closest("tr").dataset.i], v = e.target.value.trim(); S.wcId = S.wcId || {}; if (v) S.wcId[idoKey(w.s)] = w.id = v; else { delete S.wcId[idoKey(w.s)]; w.id = "" } save() });
 $("iw").addEventListener("change", function (e) {
   var t = e.target; if (t.dataset.iid === undefined) return; var w = S.webcon.rows[+t.closest("tr").dataset.i]; wcPrzyjmij(w.s, t.value); save();
-  t.value = w.id = wcIdDla(w.s); $("iw").querySelectorAll("tbody tr[data-i]").forEach(function (tr) { var x = S.webcon.rows[+tr.dataset.i], a = tr.querySelector(".iid a"), h = wcHref(x.s); a.hidden = !h; if (h) a.href = h; else a.removeAttribute("href") });
+  t.value = w.id = wcIdDla(w.s); wcLkOdswiez();
 });
 $("iwcb").onclick = function () { $("wcb").click() };
 
@@ -1459,7 +1466,8 @@ async function alCzytaj(f) {
       }
       if (!kol) return;
       if (/^Protok[oó]ł zgłoszenia|^Nr\. ref\. faktury|Wygenerowano przez SINGU/i.test(o.t)) return;
-      if (/^(HISTORIA|PODPISY|ZAŁĄCZNIKI|PODSTAWOWY OPIS|KOSZT)/i.test(o.t)) { kol = null; wiersz = null; return }
+      /* koniec tabeli: następna sekcja raportu (np. „URZĄDZENIA” z własną numeracją „1/”) albo nagłówek innej tabeli */
+      if (/^(HISTORIA|PODPISY|ZAŁĄCZNIKI|PODSTAWOWY OPIS|KOSZT|URZĄDZENIA|URZADZENIA|MATERIAŁY|MATERIALY|ZDJĘCIA|ZDJECIA)/i.test(o.t) || /^NR\/?\s+NAZWA\b|^DATA\s+OSOBA\b/i.test(o.t)) { kol = null; wiersz = null; return }
       /* komórki składane z pojedynczych kawałków, osobno w każdej kolumnie – długa kwota może się stykać z następną kolumną */
       var kom = {}, kon = {}; o.f.forEach(function (e) { var i = kol.length - 1; while (i > 0 && e.x < kol[i][1]) i--; var z = kol[i][0]; kom[z] = kom[z] == null ? e.t : kom[z] + (e.x - kon[z] < 1 ? "" : " ") + e.t; kon[z] = e.k });
       for (var kz in kom) kom[kz] = kom[kz].replace(/\s+/g, " ").trim();
@@ -1469,7 +1477,7 @@ async function alCzytaj(f) {
   });
   W.forEach(function (r) {
     var q = /^(.*?)\s*:\s*(-?\d[\d\s\u00a0.]*(?:,\d+)?)\s*zł(?:\s*\(\s*(-?[\d.,]+)\s*%\s*\))?/.exec(r.b || ""), v = q && num(q[2]); if (!q || v == null) { zle++; return }
-    a.poz.push({ b: q[1].trim(), kod: r.kod || "", kwota: v, proc: q[3] ? parseFloat(q[3].replace(",", ".")) : null, konto: r.konto || "", typ: r.typ || "", naj: r.naj || "" });
+    a.poz.push({ b: q[1].trim(), kod: r.kod || "", kwota: v, proc: q[3] ? parseFloat(q[3].replace(",", ".")) : null, konto: r.konto || "", typ: r.typ || "", naj: (r.naj || "").replace(/\s*-?\d[\d\s\u00a0.]*,\d\d\s*zł(?:\s*\(\s*[\d.,]+\s*%\s*\))?\s*$/, "").trim() });
   });
   if (zle) throw new Error("nie udało się odczytać " + zle + " z " + W.length + " wierszy alokacji, więc raport nie został wczytany");
   if (!a.poz.length) throw new Error("zgłoszenie " + a.nr + " nie ma w raporcie tabeli z alokacją kosztów");
@@ -1595,7 +1603,7 @@ function alTabela(id, H) {
   h += L.map(function (x) {
     var a = x.a, rz = alRoznica(a), of = alOferty(a);
     return '<tr data-al="' + esc(a.nr) + '"><td class="ro tx" style="white-space:nowrap"><a target="_blank" rel="noopener" style="color:var(--ac)" title="Otwórz zgłoszenie w Singu"' + singuHref(a.nr) + ">" + esc(a.nr) + "</a>" + kop(a.nr) + " " + alIkNr([a]) + "</td>" +
-      (x.ido.length && !(a.ido && !of.some(function (r) { return r.ido })) ? '<td class="ro tx" style="white-space:nowrap">' + x.ido.map(function (i) { return "<div>" + krt(i) + kop(i) + " " + kIkona(kIdo(i)) + "</div>" }).join("") + "</td>" : '<td><input data-alido list="pido" autocomplete="off" aria-label="IDO/ODO" placeholder="wpisz IDO/ODO" title="' + (of.length ? "Oferta z tym zgłoszeniem nie ma numeru IDO/ODO" : "Nie ma oferty z tym numerem zgłoszenia") + ' – numer można wpisać ręcznie" value="' + esc(a.ido) + '"></td>') +
+      (x.ido.length && !(a.ido && !of.some(function (r) { return r.ido })) ? '<td class="ro tx" style="white-space:nowrap">' + x.ido.map(function (i) { return "<div>" + krt(i) + kop(i) + wcLk(i) + " " + kIkona(kIdo(i)) + "</div>" }).join("") + "</td>" : '<td><input data-alido list="pido" autocomplete="off" aria-label="IDO/ODO" placeholder="wpisz IDO/ODO" title="' + (of.length ? "Oferta z tym zgłoszeniem nie ma numeru IDO/ODO" : "Nie ma oferty z tym numerem zgłoszenia") + ' – numer można wpisać ręcznie" value="' + esc(a.ido) + '"></td>') +
       '<td class="ro tx" style="white-space:nowrap">' + x.zam.map(function (z) { return '<div title="' + esc(z.krok) + '"' + (z.an ? ' style="text-decoration:line-through;color:var(--mu)"' : "") + ">" + esc(z.nr) + kop(z.nr) + "</div>" }).join("") + "</td>" +
       '<td class="ro tx alzk">' + esc(x.zak) + "</td>" +
       H.map(function (c) { var v = c.f(a); return '<td class="ro n tx' + (c.bez && v ? " diff" : "") + '">' + (v == null ? "" : fmt(v)) + "</td>" }).join("") +
@@ -1857,7 +1865,7 @@ function zRender() {
         var v = r[k], nk = norm(k);
         if (nk === "wartosc") return '<td class="ro n tx" style="white-space:nowrap">' + (v === "" || v == null ? "" : fmt(+v)) + "</td>";
         if (nk.indexOf("opis") === 0) return '<td class="ro tx zop">' + esc(String(v || "").trim()) + "</td>";
-        return '<td class="ro tx' + (nk === "kontrahent" ? ' kon" style="min-width:180px"' : '" style="white-space:nowrap"') + ">" + (k === ZDK ? krt(v) + kop(v) : esc(v)) + "</td>";
+        return '<td class="ro tx' + (nk === "kontrahent" ? ' kon" style="min-width:180px"' : '" style="white-space:nowrap"') + ">" + (k === ZDK ? krt(v) + kop(v) + (idoKey(v) ? wcLk(v) : "") : esc(v)) + "</td>";
       }).join("") +
       '<td class="zpr" data-fv="' + (pr.length ? "z protokołem" : "bez protokołu") + '">' + stIk("protokol", pr.length ? 1 : 0, (pr.length ? "data-zd" : "data-zp") + '="' + esc(r.Sygnatura) + '"', pr.length ? "Protokół finansowy " + pr.map(function (p) { return p.nr }).join(", ") + " – pokaż na liście" : "Utwórz protokół finansowy", typ === "no" && !pr.length, pr.length) + " " +
       stIk("podpis", pw.length ? 1 : 0, 'data-pw="' + esc(r.Sygnatura) + '"', pw.length ? "Protokół wykonawcy – wgrane pliki: " + pw.length : "Wgraj protokół wykonawcy", typ === "no", pw.length) + " " + (idoKey(r[ZDK]) ? alIkSt(r[ZDK]) + " " : "") + kIkona(kZam(r)) + "</td></tr>";
