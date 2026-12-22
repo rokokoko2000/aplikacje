@@ -23,6 +23,7 @@ section{background:var(--card);border:1px solid var(--bd);border-radius:10px;pad
 label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:3px}
 label.ck{flex-direction:row;align-items:center;gap:8px;font-size:14px;color:var(--tx)}
 label.ck input{width:auto}
+.pu{margin-top:12px;font-size:12px;color:var(--mu)}.pu label.ck{margin:4px 0}
 input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:7px 8px;width:100%}
 input.fromord{background:var(--hl)}
 textarea{min-height:64px;resize:vertical}
@@ -150,10 +151,18 @@ html.emb .back,html.emb h1,html.emb .sub{display:none}html.emb main{padding:0 4p
     <label class="ck"><input type="radio" name="uw" value="0" checked> bez uwag</label>
     <label class="ck"><input type="radio" name="uw" value="1"> z uwagami</label>
   </div>
-  <label id="uwl">Uwagi<textarea id="uwagi"></textarea></label>
-  <label style="margin-top:10px">Weryfikacja jakości prac<textarea id="jakosc"></textarea></label>
-  <label style="margin-top:10px">Weryfikacja kompletności i jakości dokumentacji<textarea id="dok"></textarea></label>
-  <label style="margin-top:10px">Inne<textarea id="inne"></textarea></label>
+  <div class="pu"><span>Uwagi</span>
+    <label class="ck"><input type="checkbox" id="bu_uwagi"> Brak uwag</label>
+    <textarea id="uwagi" aria-label="Uwagi"></textarea></div>
+  <div class="pu"><span>Weryfikacja jakości prac</span>
+    <label class="ck"><input type="checkbox" id="bu_jakosc"> Brak uwag</label>
+    <textarea id="jakosc" aria-label="Weryfikacja jakości prac"></textarea></div>
+  <div class="pu"><span>Weryfikacja kompletności i jakości dokumentacji</span>
+    <label class="ck"><input type="checkbox" id="bu_dok"> Brak uwag</label>
+    <textarea id="dok" aria-label="Weryfikacja kompletności i jakości dokumentacji"></textarea></div>
+  <div class="pu"><span>Inne</span>
+    <label class="ck"><input type="checkbox" id="bu_inne"> Brak uwag</label>
+    <textarea id="inne" aria-label="Inne"></textarea></div>
 </section>
 
 <section>
@@ -210,6 +219,7 @@ var $ = function (i) { return document.getElementById(i) };
 var KEY = "protokol_fin", LKEY = "protokol_fin_lista", WKEY = "protokol_fin_wykonawca";
 var IDS = ["data", "nr", "obiekt", "kwota", "zam", "zd", "uwagi", "jakosc", "dok", "inne", "zn", "wn", "wsn", "wsa", "wsnip", "wsreg", "wstel"];
 var WS = ["wn", "wsn", "wsa", "wsnip", "wsreg", "wstel"];
+var BU = ["jakosc", "dok", "inne"]; /* pola z „Brak uwag”; przy „Uwagach” to samo co wybór „bez uwag” */
 var nrAuto = true;
 
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
@@ -249,10 +259,10 @@ function nextNr() {
 }
 
 /* ===== Stan formularza ===== */
-function get() { var o = {}; IDS.forEach(function (i) { o[i] = $(i).value }); o.odb = radio("odb"); o.uw = radio("uw"); o.nrAuto = nrAuto; return o }
+function get() { var o = {}; IDS.forEach(function (i) { o[i] = $(i).value }); o.odb = radio("odb"); o.uw = radio("uw"); BU.forEach(function (i) { o["bu_" + i] = $("bu_" + i).checked ? "1" : "" }); o.nrAuto = nrAuto; return o }
 function put(o) {
   IDS.forEach(function (i) { $(i).value = o[i] || "" });
-  setRadio("odb", o.odb || "1"); setRadio("uw", o.uw || "0");
+  setRadio("odb", o.odb || "1"); setRadio("uw", o.uw || "0"); BU.forEach(function (i) { $("bu_" + i).checked = o["bu_" + i] === "1" });
   nrAuto = o.nrAuto !== false;
   IDS.forEach(function (i) { $(i).classList.remove("fromord") });
 }
@@ -274,7 +284,8 @@ function ws(o) {
   return L.length ? '<div class="ws">WYKONAWCA / SPRZEDAWCA:\n' + L.join("\n") + "</div>" : "";
 }
 function page() {
-  var o = get(), kw = parseAmt(o.kwota), ul = function (v, n) { return v ? esc(v) : '<span class="dt">' + new Array((n || 34) + 1).join(".") + "</span>" };
+  var o = get(); BU.forEach(function (i) { if (o["bu_" + i]) o[i] = "Brak uwag" });
+  var kw = parseAmt(o.kwota), ul = function (v, n) { return v ? esc(v) : '<span class="dt">' + new Array((n || 34) + 1).join(".") + "</span>" };
   var zamNr = String(o.zam || "").trim();
   var odb = o.odb === "1" ? 'odebrane <del>/ nieodebrane*</del>,' : '<del>odebrane /</del> nieodebrane*,';
   var uw = o.uw === "1" ? '<del>bez uwag</del> / z uwagami:' : 'bez uwag <del>/ z uwagami</del>:';
@@ -306,7 +317,8 @@ function page() {
 function preview() {
   var box = $("pvbox"), pv = $("pv"); pv.innerHTML = page();
   var s = box.clientWidth / 794; pv.firstChild.style.transform = "scale(" + s + ")"; pv.style.height = (1123 * s) + "px";
-  $("uwl").style.display = radio("uw") === "1" ? "" : "none";
+  $("bu_uwagi").checked = radio("uw") !== "1";
+  ["uwagi"].concat(BU).forEach(function (i) { $(i).hidden = $("bu_" + i).checked });
 }
 function upd() { draft(); preview() }
 
@@ -592,6 +604,7 @@ $("q").addEventListener("input", function () { HL = "" });
 
 /* ===== Start ===== */
 IDS.forEach(function (i) { $(i).addEventListener("input", function () { if (i === "nr") nrAuto = false; if (i === "data" && nrAuto) $("nr").value = nextNr(); this.classList.remove("fromord"); upd() }) });
+$("bu_uwagi").addEventListener("change", function () { setRadio("uw", this.checked ? "0" : "1") });
 document.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(function (r) { r.addEventListener("change", upd) });
 addEventListener("resize", preview);
 (function () { var o = null; try { o = JSON.parse(localStorage.getItem(KEY) || "null") } catch (e) {} if (o) put(o); else blank(); if (nrAuto) $("nr").value = nextNr(); fillWyk(); renderHist(); preview() })();

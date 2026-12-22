@@ -304,7 +304,7 @@ button.krt{background:transparent;border:0;padding:0;margin:0;height:auto;font:i
     <select id="zk"></select><select id="zr"></select><select id="zp"></select>
   </div>
   <div class="tw" id="zw"></div>
-  <p class="note">Zestawienie z plików „Zamówienia” z WEBCON – każde kolejne wczytanie dopisuje brakujące zamówienia i aktualizuje istniejące. Pominięte kolumny: „Przypisane do”, „Projekt”, „Nazwa projektu”. Krok: <i data-ik="ok" data-r="16">✓</i> zamówienie utworzone, <i data-ik="nie" data-r="16">✕</i> anulowane, <i data-ik="czeka" data-r="16">●</i> w trakcie. Ikonki w kolumnie „Protokół” to kolejno: protokół finansowy, protokół wykonawcy i raport z Singu. Pomarańczowa = jeszcze nie ma, kliknij, aby utworzyć lub wgrać; zielona = jest, kliknij, aby zobaczyć. Przycisk „Import z WEBCON” sam rozpoznaje, czy to plik zamówień, czy zleceń IDO/ODO.</p>
+  <p class="note">Zestawienie z plików „Zamówienia” z WEBCON – każde kolejne wczytanie dopisuje brakujące zamówienia i aktualizuje istniejące. Pominięte kolumny: „Przypisane do”, „Projekt”, „Nazwa projektu”. Krok: <i data-ik="ok" data-r="16">✓</i> zamówienie utworzone, <i data-ik="nie" data-r="16">✕</i> anulowane, <i data-ik="czeka" data-r="16">●</i> w trakcie. Ikonki w kolumnie „Protokół” to kolejno: protokół finansowy, protokół wykonawcy, raport z Singu i katalog (zlecenia IDO/ODO, a gdy go nie ma – ten, w którym zapisano dokumenty zamówienia). Pomarańczowa = jeszcze nie ma, kliknij, aby utworzyć lub wgrać; zielona = jest, kliknij, aby zobaczyć. Przycisk „Import z WEBCON” sam rozpoznaje, czy to plik zamówień, czy zleceń IDO/ODO.</p>
 </div>
 
 <div id="tal" hidden>
@@ -491,7 +491,15 @@ function save() {
 function kIkona() { return window.FolderPDF ? FolderPDF.ikona([].slice.call(arguments)) : "" }
 function kIdo(ido) { return window.FolderPDF && ido ? FolderPDF.idoKat(ido) : null }
 function kOferty(r) { return kIkona(kIdo(r.ido), !r.ido && r.of && window.FolderPDF ? ["Oferty bez IDO-ODO"].concat(FolderPDF.miesiac(r.of.data)) : null) }
-function kZam(r) { return kIdo(r["Zlecenie - prace dodatkowe"]) || (window.FolderPDF ? ["Zamówienia bez IDO-ODO", { nr: FolderPDF.nazwa(zKey(r.Sygnatura)), opis: "" }] : null) }
+/* zamówienie: katalog IDO/ODO, a gdy go nie ma – katalogi, w których zapisano dokumenty tego zamówienia */
+function kZam(r, pr, pw) {
+  if (!window.FolderPDF || !FolderPDF.ikonaSt) return "";
+  var L = [kIdo(idoKey(r[ZDK]))], kat = function (x) { if (x.kat) L.push(x.kat) };
+  pw.slice().reverse().forEach(kat); pr.forEach(function (p) { (p.podp || []).slice().reverse().forEach(kat) });
+  L.push(["Zamówienia bez IDO-ODO", { nr: FolderPDF.nazwa(zKey(r.Sygnatura)), opis: "" }]);
+  pr.forEach(function (p) { L.push(p.zd ? kIdo(p.zd) : ["Protokoły bez IDO-ODO"].concat(FolderPDF.miesiac(p.data))) });
+  return FolderPDF.ikonaSt(L);
+}
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
 function fmt(n) {
   if (n == null || n === "" || isNaN(n)) return "";
@@ -1950,7 +1958,7 @@ function zRender() {
         return '<td class="ro tx' + (nk === "kontrahent" ? ' kon" style="min-width:180px"' : '" style="white-space:nowrap"') + ">" + (k === ZDK ? krt(v) + kop(v) + (idoKey(v) ? wcLk(v) : "") : esc(v)) + "</td>";
       }).join("") +
       '<td class="zpr" data-fv="' + (pr.length ? "z protokołem" : "bez protokołu") + '">' + stIk("protokol", pr.length ? 1 : 0, (pr.length ? "data-zd" : "data-zp") + '="' + esc(r.Sygnatura) + '"', pr.length ? "Protokół finansowy " + pr.map(function (p) { return p.nr }).join(", ") + " – pokaż na liście" : "Utwórz protokół finansowy", typ === "no" && !pr.length, pr.length) + " " +
-      stIk("podpis", pw.length ? 1 : 0, 'data-pw="' + esc(r.Sygnatura) + '"', pw.length ? "Protokół wykonawcy – wgrane pliki: " + pw.length : "Wgraj protokół wykonawcy", typ === "no", pw.length) + " " + (idoKey(r[ZDK]) ? alIkSt(r[ZDK]) + " " : "") + kIkona(kZam(r)) + "</td></tr>";
+      stIk("podpis", pw.length ? 1 : 0, 'data-pw="' + esc(r.Sygnatura) + '"', pw.length ? "Protokół wykonawcy – wgrane pliki: " + pw.length : "Wgraj protokół wykonawcy", typ === "no", pw.length) + " " + (idoKey(r[ZDK]) ? alIkSt(r[ZDK]) + " " : "") + kZam(r, pr, pw) + "</td></tr>";
   }).join("");
   h += '</tbody><tfoot><tr><td colspan="2">Razem: ' + rows.length + "</td>" + C.map(function (k) { return norm(k) === "wartosc" ? '<td style="text-align:right;white-space:nowrap" title="bez anulowanych">' + fmt(sw) + " zł</td>" : "<td></td>" }).join("") + "<td>bez protokołu: " + nb + "</td></tr></tfoot></table>";
   if (!rows.length) h += '<div class="empty">Żadne zamówienie nie pasuje do filtrów.</div>';
