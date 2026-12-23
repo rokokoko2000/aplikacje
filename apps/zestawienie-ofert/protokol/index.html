@@ -460,7 +460,7 @@ drop.addEventListener("drop", function (e) { loadOrder(e.dataTransfer.files[0]) 
 /* ===== Lista zapisanych ===== */
 /* nr zlecenia z listy zamówień, gdy w protokole jest tylko nr zamówienia */
 function zdZam(z) { try { return (z && parent !== window && parent.zdDlaZam) ? parent.zdDlaZam(z) : "" } catch (e) { return "" } }
-/* zamówienie ryczałtowe bez IDO/ODO: ten sam katalog zamówienia, w którym zapisują się protokoły wykonawcy */
+/* zamówienie ryczałtowe: ten sam katalog zamówienia, w którym zapisują się protokoły wykonawcy */
 function zamWiersz(z) {
   var k = String(z || "").replace(/\s+/g, "").toUpperCase(), l = null; if (!k) return null;
   try { if (parent !== window && parent.zamLista) l = parent.zamLista() } catch (e) { }
@@ -470,7 +470,7 @@ function zamWiersz(z) {
 function katRyczalt(z) {
   var r = zamWiersz(z); if (!r || String(r["Zlecenie - prace dodatkowe"] || "").trim() || !/^rycza[łl]t/i.test(String(r["Rodzaj rozliczenia"] || "").trim())) return null;
   var op = String(r["Opis szczegółowy [wiersze]"] || r.Kontrahent || "").trim();
-  return ["Zamówienia bez IDO-ODO", { nr: FolderPDF.nazwa(String(r.Sygnatura).replace(/\s+/g, "").toUpperCase()), opis: FolderPDF.nazwa(op).slice(0, 60).trim() }];
+  return ["Zamówienia ryczałtowe", { nr: FolderPDF.nazwa(String(r.Sygnatura).replace(/\s+/g, "").toUpperCase()), opis: FolderPDF.nazwa(op).slice(0, 60).trim() }];
 }
 function kop(v) { return window.Kopiuj ? Kopiuj(v || "") : "" }
 function renderHist() {
@@ -531,7 +531,7 @@ function zrobPdf() {
   });
 }
 /* katalog zlecenia IDO/ODO; bez numeru – katalog zamówienia ryczałtowego, a w pozostałych przypadkach katalog miesiąca */
-function katPdf() { var zl = FolderPDF.zlecenie($("zd").value, $("zam").value, ""); return zl ? ["Zlecenia IDO-ODO", zl] : katRyczalt($("zam").value) || ["Protokoły bez IDO-ODO"].concat(FolderPDF.miesiac($("data").value)) }
+function katPdf() { var zl = FolderPDF.zlecenie($("zd").value, $("zam").value, ""); return zl ? ["Zlecenia", zl] : katRyczalt($("zam").value) || ["Protokoły bez IDO-ODO"].concat(FolderPDF.miesiac($("data").value)) }
 $("pdf").onclick = function () {
   var btn = this, sv = $("sv"); btn.disabled = true; sv.textContent = "Przygotowuję PDF…"; if (window.FolderPDF) FolderPDF.start();
   saveList();

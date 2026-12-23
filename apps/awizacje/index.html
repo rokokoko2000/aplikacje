@@ -950,7 +950,7 @@ function pzGrupa(p) { return [p.typ === "poz" ? "Pozwolenia na prace" : "Prace p
 /* katalog zapisu: zlecenie IDO/ODO (ten sam co w „Ofertach”), a bez zlecenia – katalog miesiąca */
 function pzCel(p) {
   var ido = pzIdo(p), z = FolderPDF.zlecenie(ido, "", ""); if (!z) return pzGrupa(p);
-  return ["Zlecenia IDO-ODO", z.opis ? z : FolderPDF.zlecenie(ido, "", p.zakres)];
+  return ["Zlecenia", z.opis ? z : FolderPDF.zlecenie(ido, "", p.zakres)];
 }
 function pzKat(p) { return window.FolderPDF ? FolderPDF.ikona(p.pk ? [p.pk] : [FolderPDF.idoKat(pzIdo(p)), pzGrupa(p)]) : "" }
 function pzKom(r, t) {

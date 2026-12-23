@@ -336,7 +336,7 @@ button.krt{background:transparent;border:0;padding:0;margin:0;height:auto;font:i
 
 <div id="td" hidden>
   <section><h2>Kopia wszystkich danych</h2><div id="kopia"></div></section>
-  <section><h2>Folder na PDF i podpis</h2><span data-folder-pdf></span><p class="note">PDF-y zapisują się w katalogach wybranego folderu, a podpis jest używany przy podpisywaniu dokumentów. Oba ustawienia są wspólne dla wszystkich aplikacji i zostają w tej przeglądarce.</p></section>
+  <section><h2>Folder na PDF i podpis</h2><span data-folder-pdf></span> <button type="button" class="o" id="upkat">Uporządkuj katalogi…</button><p class="note">„Uporządkuj katalogi” przenosi katalogi zleceń, ofert i zamówień ryczałtowych do układu według numeru oferty – najpierw pokazuje listę zmian. PDF-y zapisują się w katalogach wybranego folderu, a podpis jest używany przy podpisywaniu dokumentów. Oba ustawienia są wspólne dla wszystkich aplikacji i zostają w tej przeglądarce.</p></section>
   <section><h2>Prośba o wystawienie PF (mail)</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;max-width:980px">
       <label class="pfl">Adresat<input id="pf_to" inputmode="email" placeholder="np. faktury@firma.pl"></label>
@@ -490,13 +490,13 @@ function save() {
 /* ikonka katalogu z dokumentami PDF (lib/folder-pdf.js) – pokazuje się, gdy katalog istnieje */
 function kIkona() { return window.FolderPDF ? FolderPDF.ikona([].slice.call(arguments)) : "" }
 function kIdo(ido) { return window.FolderPDF && ido ? FolderPDF.idoKat(ido) : null }
-function kOferty(r) { return kIkona(kIdo(r.ido), !r.ido && r.of && window.FolderPDF ? ["Oferty bez IDO-ODO"].concat(FolderPDF.miesiac(r.of.data)) : null) }
+function kOferty(r) { return kIkona(kIdo(r.ido), window.FolderPDF && !r.ido ? FolderPDF.ofKat(r.nr) : null, !r.ido && r.of && window.FolderPDF ? ["Oferty bez IDO-ODO"].concat(FolderPDF.miesiac(r.of.data)) : null) }
 /* zamówienie: katalog IDO/ODO, a gdy go nie ma – katalogi, w których zapisano dokumenty tego zamówienia */
 function kZam(r, pr, pw) {
   if (!window.FolderPDF || !FolderPDF.ikonaSt) return "";
   var L = [kIdo(idoKey(r[ZDK]))], kat = function (x) { if (x.kat) L.push(x.kat) };
   pw.slice().reverse().forEach(kat); pr.forEach(function (p) { (p.podp || []).slice().reverse().forEach(kat) });
-  L.push(["Zamówienia bez IDO-ODO", { nr: FolderPDF.nazwa(zKey(r.Sygnatura)), opis: "" }]);
+  L.push(["Zamówienia ryczałtowe", { nr: FolderPDF.nazwa(zKey(r.Sygnatura)), opis: "" }]);
   pr.forEach(function (p) { L.push(p.zd ? kIdo(p.zd) : ["Protokoły bez IDO-ODO"].concat(FolderPDF.miesiac(p.data))) });
   return FolderPDF.ikonaSt(L);
 }
@@ -731,15 +731,17 @@ window.addEventListener("resize", stick);
 
 $("add").onclick = function () { openForm(null) };
 
-/* ===== PDF oferty bez IDO/ODO → katalog zlecenia, gdy oferta dostanie numer ===== */
-var OBI = "Oferty bez IDO-ODO";
+/* ===== Oferta dostała numer IDO/ODO → numer dopisuje się do nazwy jej katalogu ===== */
+/* raporty zgłoszeń z przeniesionych katalogów są już wczytane – zapamiętane ścieżki zmieniają się razem z katalogiem */
+function poPrzeniesieniu(w) {
+  var A = S.alok, pl = A && A.pl; if (!pl || !w.mapa || !w.mapa.length) return; var st = {};
+  w.mapa.forEach(function (m) { if (pl[m.z] === m.st) st[m.na] = m.nm }); w.mapa.forEach(function (m) { delete pl[m.z] }); for (var k in st) pl[k] = st[k]; save();
+}
 function pdfDoIdo(pytaj, pokaz) {
-  if (!window.FolderPDF || !FolderPDF.przenies || pytaj && !FolderPDF.saKatalogi(OBI)) return Promise.resolve();
-  var L = S.rows.filter(function (r) { return String(r.nr || "").trim() && /\/\d+\/\d{4}$/.test(idoKey(r.ido)) }).map(function (r) {
-    return { nr: String(r.nr).trim().replace(/[\\\/:*?"<>|]/g, "_"), kat: function () { var z = FolderPDF.zlecenie(r.ido, "", r.zakres); return z && ["Zlecenia IDO-ODO", z] } };
-  });
-  return !L.length ? Promise.resolve() : FolderPDF.przenies(OBI, L, pytaj).then(function (w) {
-    if (!w.ile && !w.bledy.length) return;
+  if (!window.FolderPDF || !FolderPDF.dolacz || pytaj && !FolderPDF.saKatalogi("Oferty bez IDO-ODO") && !FolderPDF.saKatalogi("Zlecenia")) return Promise.resolve();
+  if (!S.rows.some(function (r) { return String(r.nr || "").trim() && /\/\d+\/\d{4}$/.test(idoKey(r.ido)) })) return Promise.resolve();
+  return FolderPDF.dolacz(pytaj, poPrzeniesieniu).then(function (w) {
+    if (!w.ile && !w.bledy.length) return; render();
     var t = (w.ile ? "Przeniesiono do katalogu IDO/ODO: " + w.pliki.join(", ") + "." : "") + (w.bledy.length ? " Nie udało się przenieść: " + w.bledy.join(", ") + " – zamknij plik, jeśli jest otwarty, i odśwież stronę." : "");
     clearTimeout(svT); $("sv").textContent = t; svT = setTimeout(function () { $("sv").textContent = "" }, 12000); if (pokaz) pokaz(t);
   });
@@ -1642,7 +1644,7 @@ async function alPobrane(F, klik) {
     if (!ido) { if (bezIdo.indexOf(c.a.nr) < 0) bezIdo.push(c.a.nr); continue }
     if (!fo || fo.zgoda !== "granted") { bez++; continue }
     try {
-      var z = await FolderPDF.zapiszW(fo.h, ["Zlecenia IDO-ODO", FolderPDF.zlecenie(ido, "", zakresIdo(ido) || alZakres(st))], "Zgłoszenie-" + c.a.nr + "-Raport.pdf", c.x.f);
+      var z = await FolderPDF.zapiszW(fo.h, ["Zlecenia", FolderPDF.zlecenie(ido, "", zakresIdo(ido) || alZakres(st))], "Zgłoszenie-" + c.a.nr + "-Raport.pdf", c.x.f);
       A.pk[c.x.sc] = c.x.f.lastModified; if (z.kat && z.mt) A.pl[z.kat + "/" + z.plik] = z.mt; if (!z.byl) kop.push([c.a.nr, ido, z.sciezka]);
     } catch (e) { zle.push([c.x.f.name, (e && e.message) || "błąd zapisu"]) }
   }
@@ -1984,7 +1986,7 @@ $("zw").addEventListener("click", function (e) {
   var r = S.zam.rows.filter(function (x) { return x.Sygnatura === b.dataset.pw })[0], ido = r["Zlecenie - prace dodatkowe"] || "", op = String(r["Opis szczegółowy [wiersze]"] || r.Kontrahent || "").trim();
   var zl = ido ? FolderPDF.zlecenie(ido, "", zakresIdo(ido) || op) : { nr: FolderPDF.nazwa(zKey(r.Sygnatura)), opis: FolderPDF.nazwa(op).slice(0, 60).trim() };
   PodpisPDF.otworz({
-    tytul: "Protokół wykonawcy – " + r.Sygnatura, opis: [r.Kontrahent, ido].filter(Boolean).join(" · "), katalogi: [ido ? "Zlecenia IDO-ODO" : "Zamówienia bez IDO-ODO", zl],
+    tytul: "Protokół wykonawcy – " + r.Sygnatura, opis: [r.Kontrahent, ido].filter(Boolean).join(" · "), katalogi: [ido ? "Zlecenia" : /^rycza[łl]t/i.test(String(r["Rodzaj rozliczenia"] || "").trim()) ? "Zamówienia ryczałtowe" : "Zamówienia bez IDO-ODO", zl],
     lista: function () { return pwDo(r.Sygnatura) },
     dodaj: function (p) { p.zam = r.Sygnatura; S.pw = (S.pw || []).concat(p); save(); zRender() },
     usun: function (p) { S.pw = S.pw.filter(function (x) { return x !== p }); save(); zRender() }
@@ -2343,7 +2345,8 @@ function generujPdf() {
     /* najpierw wcześniejsze pliki tej oferty trafiają do katalogu zlecenia, potem zapis nowego */
     return zg.then(function (s) { return s.h ? Promise.resolve(pdfDoIdo(true)).catch(function () { }) : null }).then(function () {
       var zl = FolderPDF.zlecenie(o.ido, "", o.zak.trim() || (o.poz[0] && o.poz[0].s) || "");
-      return FolderPDF.wydajOpis(zl ? ["Zlecenia IDO-ODO", zl] : ["Oferty bez IDO-ODO"].concat(FolderPDF.miesiac(o.data)), zl ? "Oferta " + fn : fn, blob, true);
+      var kat = zl ? ["Zlecenia", zl] : FolderPDF.ofKat(o.nr, o.zak.trim() || (o.poz[0] && o.poz[0].s) || "");
+      return FolderPDF.wydajOpis(kat || ["Oferty bez IDO-ODO"].concat(FolderPDF.miesiac(o.data)), kat ? "Oferta " + fn : fn, blob, true);
     }).then(function (w) { var t = z.tekst + " " + w.tekst + "."; $("fmsg").textContent = t; FolderPDF.podglad(blob, w.plik, t); render() });
   }).catch(function (e) { console.error(e); $("fmsg").textContent = z.tekst + " Nie udało się jednak utworzyć PDF – przy pierwszym użyciu potrzebny jest internet." }).then(function () { b.disabled = false });
 }
@@ -2390,6 +2393,7 @@ addEventListener("keydown", function (e) { if (e.key === "Escape" && SEL && (!$(
 [["render"], ["arRender"], ["pRender"], ["iRender"], ["zRender"]].forEach(function (n) { var f = window[n[0]]; window[n[0]] = function () { var x = f.apply(this, arguments); oHl(); return x } });
 document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { if (!SEL) return; setTimeout(function () { var c = $(b.dataset.t); var tr = c && c.querySelector("tbody tr.sel"); if (tr) tr.scrollIntoView({ block: "nearest" }) }, 30) }) });
 idoUzupelnij(); render(); pRender();
+$("upkat").onclick = function () { FolderPDF.uporzadkuj(poPrzeniesieniu) };
 pdfDoIdo(false);
 /* ===== Filtry w nagłówkach kolumn ===== */
 if (window.Filtry) {
