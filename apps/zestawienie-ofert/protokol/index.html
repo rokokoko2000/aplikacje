@@ -460,13 +460,25 @@ drop.addEventListener("drop", function (e) { loadOrder(e.dataTransfer.files[0]) 
 /* ===== Lista zapisanych ===== */
 /* nr zlecenia z listy zamówień, gdy w protokole jest tylko nr zamówienia */
 function zdZam(z) { try { return (z && parent !== window && parent.zdDlaZam) ? parent.zdDlaZam(z) : "" } catch (e) { return "" } }
+/* zamówienie ryczałtowe bez IDO/ODO: ten sam katalog zamówienia, w którym zapisują się protokoły wykonawcy */
+function zamWiersz(z) {
+  var k = String(z || "").replace(/\s+/g, "").toUpperCase(), l = null; if (!k) return null;
+  try { if (parent !== window && parent.zamLista) l = parent.zamLista() } catch (e) { }
+  if (!l) try { l = ((JSON.parse(localStorage.getItem("zestawienie-ofert-v1") || "{}") || {}).zam || {}).rows } catch (e) { }
+  return (l || []).filter(function (r) { return String(r.Sygnatura || "").replace(/\s+/g, "").toUpperCase() === k })[0] || null;
+}
+function katRyczalt(z) {
+  var r = zamWiersz(z); if (!r || String(r["Zlecenie - prace dodatkowe"] || "").trim() || !/^rycza[łl]t/i.test(String(r["Rodzaj rozliczenia"] || "").trim())) return null;
+  var op = String(r["Opis szczegółowy [wiersze]"] || r.Kontrahent || "").trim();
+  return ["Zamówienia bez IDO-ODO", { nr: FolderPDF.nazwa(String(r.Sygnatura).replace(/\s+/g, "").toUpperCase()), opis: FolderPDF.nazwa(op).slice(0, 60).trim() }];
+}
 function kop(v) { return window.Kopiuj ? Kopiuj(v || "") : "" }
 function renderHist() {
   var L = list(), q = ($("q").value || "").toLowerCase().trim();
   if (!L.length) { $("hist").innerHTML = '<p class="note">Brak zapisanych protokołów. Protokół trafia tutaj po kliknięciu „Pobierz PDF” albo „Zapisz na liście”.</p>'; return }
   var rows = L.map(function (p, i) { return { p: p, i: i } }).filter(function (r) { var p = r.p; return !q || [p.wn, p.wsn, p.wsnip, p.zam, p.zd, p.nr, p.obiekt].join(" ").toLowerCase().indexOf(q) >= 0 });
   $("hist").innerHTML = '<table class="hist"><tr><th>Wykonawca</th><th>Nr zamówienia</th><th>Nr zlecenia dodatkowego</th><th>Nr protokołu</th><th>Data</th><th>Obiekt</th><th></th></tr>' +
-    rows.map(function (r) { var p = r.p, sl = false; try { sl = parent !== window && parent.oSelProt && parent.oSelProt(p) } catch (e) { } return '<tr data-hi="' + r.i + '" class="' + (HL && p.zam && p.zam.replace(/\s+/g, "").toUpperCase() === HL ? "hl" : "") + (sl ? " sel" : "") + '">' + "<td>" + (p.wsn ? esc(p.wsn) + (p.wn ? '<br><span class="note">' + esc(p.wn) + "</span>" : "") : esc(p.wn)) + "</td><td style=\"white-space:nowrap\">" + esc(p.zam) + kop(p.zam) + "</td><td style=\"white-space:nowrap\">" + esc(p.zd) + kop(p.zd) + "</td><td>" + esc(p.nr) + ((p.podp || []).some(function (x) { return x.podpis }) ? '<br><span class="ok" style="font-size:12px;white-space:nowrap">✓ podpisany ' + esc(p.podp.filter(function (x) { return x.podpis }).pop().data) + "</span>" : "") + "</td><td>" + esc(fd(p.data)) + "</td><td>" + esc(p.obiekt) + '</td><td>' + (window.FolderPDF ? FolderPDF.ikona([FolderPDF.idoKat(p.zd || zdZam(p.zam)), p.zd || zdZam(p.zam) ? null : ["Protokoły bez IDO-ODO"].concat(FolderPDF.miesiac(p.data))]) : "") + '<button class="o" data-o="' + r.i + '">Otwórz</button> <button class="o" data-po="' + r.i + '">Podpisz</button> <button class="s" data-d="' + r.i + '">Usuń</button></td></tr>' }).join("") + "</table>" +
+    rows.map(function (r) { var p = r.p, sl = false; try { sl = parent !== window && parent.oSelProt && parent.oSelProt(p) } catch (e) { } return '<tr data-hi="' + r.i + '" class="' + (HL && p.zam && p.zam.replace(/\s+/g, "").toUpperCase() === HL ? "hl" : "") + (sl ? " sel" : "") + '">' + "<td>" + (p.wsn ? esc(p.wsn) + (p.wn ? '<br><span class="note">' + esc(p.wn) + "</span>" : "") : esc(p.wn)) + "</td><td style=\"white-space:nowrap\">" + esc(p.zam) + kop(p.zam) + "</td><td style=\"white-space:nowrap\">" + esc(p.zd) + kop(p.zd) + "</td><td>" + esc(p.nr) + ((p.podp || []).some(function (x) { return x.podpis }) ? '<br><span class="ok" style="font-size:12px;white-space:nowrap">✓ podpisany ' + esc(p.podp.filter(function (x) { return x.podpis }).pop().data) + "</span>" : "") + "</td><td>" + esc(fd(p.data)) + "</td><td>" + esc(p.obiekt) + '</td><td>' + (window.FolderPDF ? FolderPDF.ikona([FolderPDF.idoKat(p.zd || zdZam(p.zam)), p.zd || zdZam(p.zam) ? null : katRyczalt(p.zam), p.zd || zdZam(p.zam) ? null : ["Protokoły bez IDO-ODO"].concat(FolderPDF.miesiac(p.data))]) : "") + '<button class="o" data-o="' + r.i + '">Otwórz</button> <button class="o" data-po="' + r.i + '">Podpisz</button> <button class="s" data-d="' + r.i + '">Usuń</button></td></tr>' }).join("") + "</table>" +
     (rows.length ? "" : '<p class="note">Nic nie pasuje do wyszukiwania.</p>');
 }
 $("q").addEventListener("input", renderHist);
@@ -518,8 +530,8 @@ function zrobPdf() {
     rep.innerHTML = ""; return { blob: doc.output("blob"), znak: zn };
   });
 }
-/* katalog zlecenia IDO/ODO, a bez numeru – katalog miesiąca */
-function katPdf() { var zl = FolderPDF.zlecenie($("zd").value, $("zam").value, ""); return zl ? ["Zlecenia IDO-ODO", zl] : ["Protokoły bez IDO-ODO"].concat(FolderPDF.miesiac($("data").value)) }
+/* katalog zlecenia IDO/ODO; bez numeru – katalog zamówienia ryczałtowego, a w pozostałych przypadkach katalog miesiąca */
+function katPdf() { var zl = FolderPDF.zlecenie($("zd").value, $("zam").value, ""); return zl ? ["Zlecenia IDO-ODO", zl] : katRyczalt($("zam").value) || ["Protokoły bez IDO-ODO"].concat(FolderPDF.miesiac($("data").value)) }
 $("pdf").onclick = function () {
   var btn = this, sv = $("sv"); btn.disabled = true; sv.textContent = "Przygotowuję PDF…"; if (window.FolderPDF) FolderPDF.start();
   saveList();

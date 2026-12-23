@@ -1975,6 +1975,7 @@ $("zw").addEventListener("click", function (e) {
 ["zq", "zk", "zr", "zp"].forEach(function (i) { $(i).addEventListener("input", zRender) });
 $("zwcb").onclick = function () { $("wcb").click() };
 /* ===== Protokoły otrzymane od wykonawców (wgrane i podpisane) ===== */
+window.zamLista = function () { return S.zam ? S.zam.rows : [] };
 window.zdDlaZam = function (z) { var r = (S.zam ? S.zam.rows : []).filter(function (x) { return zKey(x.Sygnatura) === zKey(z) })[0]; return (r && r["Zlecenie - prace dodatkowe"]) || "" };
 function pwDo(syg) { var k = zKey(syg); return (S.pw || []).filter(function (p) { return zKey(p.zam) === k }) }
 $("zw").addEventListener("click", function (e) {
