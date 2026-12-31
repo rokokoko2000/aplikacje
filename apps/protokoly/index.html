@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Protokoły</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#1f5fbf">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--tx:#1c1c1a;--mu:#6b6b66;--bd:#d8d8d2;--ac:#1f5fbf;--ok:#17703a;--no:#b3261e;--hd:#eef2f9;--ft:#f3f3ee}
+@media(prefers-color-scheme:dark){:root{--bg:#171716;--card:#222221;--tx:#ececE8;--mu:#a0a09a;--bd:#3a3a37;--ac:#6ea0f0;--ok:#5fcf8a;--no:#ff8a80;--hd:#26303f;--ft:#2a2a28}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+main{margin:0 auto;padding:16px}
+.back{display:inline-block;color:var(--ac);text-decoration:none;margin-bottom:6px}
+h1{font-size:22px;margin:2px 0}h2{font-size:17px;margin:0 0 12px}
+.sub{color:var(--mu);margin:0 0 14px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:7px 8px}
+button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:6px;padding:0 14px;height:32px;cursor:pointer}
+button.o{background:transparent;color:var(--ac);border:1px solid var(--bd)}
+button.s{background:transparent;color:var(--no);border:1px solid var(--bd);padding:0 9px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+@media(prefers-color-scheme:dark){button:not(.o):not(.s){color:#10151d}}
+.note{font-size:12.5px;color:var(--mu);margin:8px 0 0}
+.tabs{display:flex;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--bd);overflow-x:auto}
+.tabs button{background:transparent!important;color:var(--mu)!important;border:0;border-bottom:3px solid transparent;border-radius:0;padding:0 12px;height:28px;line-height:22px;font-size:14px;font-weight:600;white-space:nowrap}
+.tabs button.on{color:var(--ac)!important;border-bottom-color:var(--ac)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:14px}
+.waska{max-width:900px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fl{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mu)}.fl input,.fl textarea,.fl select{width:100%;font-size:15px}.fl textarea{min-height:64px;resize:vertical}
+.mt{margin-top:12px}
+.fbtn{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#sv{font-size:13px;color:var(--mu)}
+summary{cursor:pointer;font-size:17px;font-weight:700}details[open]>summary{margin-bottom:12px}summary small{font-weight:400;color:var(--mu);font-size:13px;margin-left:6px}
+/* konfiguracja hal */
+.hk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:12px}
+.hk>div{display:flex;gap:8px;align-items:center;border:1px solid var(--bd);border-radius:8px;padding:8px}
+.hk label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu)}.hk input[data-hn]{width:90px}.hk input[type=number]{width:64px}.hk .s{margin-left:auto}
+/* wybór hali */
+.hz{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.hz button{display:flex;flex-direction:column;align-items:center;justify-content:center;height:46px;min-width:74px;line-height:1.2;font-weight:600;background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.hz button small{font-weight:400;font-size:11.5px;color:var(--mu)}.hz button.pel small{color:var(--ok);font-weight:600}
+.hz button[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac);background:var(--hd)}
+.hg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.hg h2{margin:0;flex:1 1 auto}
+.zk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.zkk{border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.zkk header{display:flex;align-items:center;justify-content:space-between;background:var(--hd);padding:6px 10px;border-bottom:1px solid var(--bd)}.zkk header button{height:26px;font-size:12.5px;padding:0 9px;background:var(--card)}
+.w{display:flex;align-items:center;gap:10px;padding:5px 10px;border-bottom:1px solid var(--bd);min-height:42px;font-size:13.5px;line-height:1.3}.w:last-child{border-bottom:0}.w>span{flex:1}.w>span small{display:block;color:var(--mu);font-size:11.5px}
+.w input{width:92px;text-align:center;height:30px;padding:0 6px}
+.tn{display:flex;flex:none}.tn button{width:46px;height:30px;padding:0;font-size:13px;background:transparent;color:var(--mu);border:1px solid var(--bd);border-radius:0}
+.tn button:first-child{border-radius:6px 0 0 6px}.tn button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+.tn button[aria-pressed=true]{color:#fff;font-weight:600;position:relative}.tn button[data-v=t][aria-pressed=true]{background:#17703a;border-color:#17703a}.tn button[data-v=n][aria-pressed=true]{background:#b3261e;border-color:#b3261e}
+@media(pointer:coarse){.tn button{width:54px;height:38px}.w input{height:38px}}
+.orz{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--bd);border-radius:8px;padding:10px;margin-top:8px;cursor:pointer;font-size:14px}.orz input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--ac)}.orz:has(input:checked){border-color:var(--ac);background:var(--hd)}
+.ostrz{color:var(--no);font-size:13.5px;margin:10px 0 0}
+/* zestawienie */
+.tw{width:fit-content;max-width:100%;overflow:auto;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+table.z{border-collapse:separate;border-spacing:0;font-size:13.5px}
+.z th,.z td{border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:7px 9px;vertical-align:middle;text-align:left}
+.z tr>:last-child{border-right:0}.z tbody tr:last-child td{border-bottom:0}
+.z thead th{background:var(--hd);font-weight:600;font-size:12px;white-space:nowrap}.z td.n{text-align:right}.z tbody tr:hover td{background:var(--bg)}
+.z td .o,.z td .s{height:25px;padding:0 8px;font-size:12.5px;vertical-align:middle}.z td.ak{white-space:nowrap}
+.empty{padding:30px;color:var(--mu)}
+.img{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.pod{background:#fff;border:1px dashed var(--bd);border-radius:6px;padding:8px;min-height:80px;display:flex;align-items:center;justify-content:center;color:#6b6b66;margin-bottom:10px;font-size:13.5px}.pod img{max-width:100%;max-height:120px}
+.img .fl input{width:110px}
+@media(max-width:700px){.hz{flex-wrap:nowrap;overflow-x:auto}.hz button{flex:none}.dol{padding:8px 10px}.dol button{padding:0 10px;font-size:13.5px}}
+.dol{position:sticky;bottom:0;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;z-index:6}
+</style>
+<script src="../../lib/ikony.js"></script>
+<script src="../../lib/folder-pdf.js"></script>
+<script src="../../lib/filtry.js"></script>
+<script src="../../lib/kopia.js"></script>
+</head>
+<body>
+<main>
+<a class="back" href="../../">← Moje aplikacje</a>
+<h1>Protokoły</h1>
+<p class="sub">Protokoły z przeglądów: wypełnianie, zestawienie i PDF.</p>
+<nav class="tabs"><button type="button" class="on" data-t="tf">Formularz</button><button type="button" data-t="tz">Zestawienie</button><button type="button" data-t="tu">Ustawienia</button></nav>
+
+<div id="tf">
+  <section class="waska"><div class="g" style="align-items:end"><label class="fl">Rodzaj protokołu<select id="typ"></select></label><div class="fbtn"><button type="button" class="o" id="nowy">+ Nowy protokół</button></div></div>
+  <p class="note">Nowy protokół przejmuje dane nagłówka oraz układ hal i ZKA z ostatniego. Wyniki wpisujesz od nowa. Zmiany zapisują się same.</p></section>
+  <section class="waska"><h2>Dane protokołu</h2><div id="nag"></div></section>
+  <section class="waska"><details id="hkd"><summary>Hale i liczba ZKA<small id="hks"></small></summary>
+    <label class="fl" style="max-width:140px">Liczba hal<input type="number" id="nh" min="1" max="40" inputmode="numeric"></label>
+    <div class="hk" id="hk"></div>
+    <p class="note">Zmniejszenie liczby hal lub ZKA tylko je ukrywa. Po ponownym zwiększeniu wpisane wyniki wracają.</p></details></section>
+  <div class="hz" id="hz" role="group" aria-label="Wybór hali"></div>
+  <section id="hala"></section>
+  <div class="dol fbtn"><button type="button" id="pdfw">Generuj PDF – wszystkie hale</button><button type="button" class="o" id="pdfh"></button><span id="sv" role="status"></span></div>
+</div>
+
+<div id="tz" hidden><div class="fbtn" style="margin-bottom:10px"><button type="button" id="nowy2">+ Nowy protokół</button></div><div class="tw" id="tw"></div></div>
+
+<div id="tu" hidden>
+  <section class="waska"><h2>Logo na protokołach</h2><div data-img="logo"></div><p class="note">Pojawia się w prawym górnym rogu każdej strony PDF.</p></section>
+  <section class="waska"><h2>Stopka na protokołach</h2><div data-img="stopka"></div>
+    <label class="fl mt">Tekst stopki (opcjonalnie)<textarea id="u_tekst" placeholder="np. nazwa i numer formularza, wersja, data wydania"></textarea></label>
+    <p class="note">Obraz i tekst są na dole każdej strony, obok numeru strony.</p></section>
+  <section class="waska"><h2>Folder na PDF i podpis</h2><span data-folder-pdf></span><p class="note">Ustawienia wspólne dla wszystkich aplikacji. Protokoły zapisują się w katalogu Protokoły › rok przeglądu.</p></section>
+  <p class="note" id="usv" role="status"></p>
+</div>
+</main>
+<script>
+{
+const $ = i => document.getElementById(i), KEY = "protokoly-v1", KU = "protokoly-ust-v1";
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+/* ===== RODZAJE PROTOKOŁÓW =====
+   Kolejny protokół o takim samym układzie (hale → urządzenia → punkty kontroli) dopisuje się tutaj.
+   punkty: t – "tn" (Tak/Nie) albo "s" (czas w sekundach); opc – punkt opcjonalny, bez zaznaczenia nie trafia do PDF */
+const TYPY = {
+  "tryskacze-kw": {
+    nazwa: "Protokół kwartalny – Instalacja tryskaczowa", tytul: "Protokół przeglądu instalacji tryskaczowej", plik: "Protokół kwartalny instalacja tryskaczowa",
+    jedn: "ZKA", sekcja: "Kontrola wskazań urządzeń pomiarowych (sekcja mokra)",
+    punkty: [
+      { k: "czujnik", h: "Prawidłowe zadziałanie czujnika ciśnienia", t: "tn" },
+      { k: "dzwon", h: "Prawidłowe funkcjonowanie dzwonu alarmowego", t: "tn" },
+      { k: "zawor", h: "Po otwarciu zaworu spustowego następuje załączenie pompy", t: "tn" },
+      { k: "c_ak", h: "Czas do załączenia akustyki hali magazynowej (w sekundach)", t: "s" },
+      { k: "c_po", h: "Czas do załączenia pompy (w sekundach)", t: "s" },
+      { k: "mech", h: "Właściwe działanie mechanicznych urządzeń alarmowych", t: "tn" },
+      { k: "elek", h: "Właściwe działanie elektrycznych urządzeń alarmowych", t: "tn" },
+      { k: "nav", h: "Właściwe położenie armatury NAV wraz z opóźniaczem – blokada", t: "tn" },
+      { k: "monit", h: "Monitoring sprawny", t: "tn" },
+      { k: "odcin", h: "Wykonano weryfikację zaworu odcinającego (pełny cykl otwórz/zamknij)", t: "tn", opc: 1 }
+    ],
+    podsum: "Do przeglądu należy załączyć dokumentację zdjęciową zidentyfikowanych usterek.",
+    orzecz: [
+      "W wyniku przeprowadzonych prac stwierdza się, że urządzenia są w należytym stanie technicznym, zapewniającym dalsze, bezpieczne ich użytkowanie.",
+      "W wyniku przeprowadzonych prac stwierdza się, pomimo tego, iż urządzenia nie znajdują się w należytym stanie technicznym, nie zagrażają życiu lub zdrowiu, bezpieczeństwu mienia lub środowisku, jednakże wymagają wykonania niezbędnych napraw określonych w tym protokole.",
+      "W wyniku przeprowadzonych prac stwierdza się, że urządzenia są w nieodpowiednim stanie technicznym, mogącym zagrażać życiu lub zdrowiu, bezpieczeństwu mienia lub środowisku – należy jak najszybciej usunąć stwierdzone w przeglądzie nieprawidłowości."],
+    orzK: ["należyty stan", "do naprawy", "zagrożenie"],
+    start: { obiekt: "PROLOGIS PARK BŁONIE I", adres: "KOPYTÓW 44", rodzaj: "kwartalny", sop: "", zgodnie: "Rozporządzenie MSWiA z dnia 07.06.2010 r. w sprawie ochrony przeciwpożarowej budynków i innych obiektów budowlanych i terenów", wykonal: "", podpisuje: "", podpis: "" },
+    hale: [["DC1", 5], ["DC2", 6], ["DC3", 5], ["DC4", 5], ["DC5", 8], ["DC6", 10], ["DC7", 5]]
+  }
+};
+const POLA = ["obiekt", "adres", "rodzaj", "sop", "zgodnie", "wykonal", "podpisuje", "podpis"];
+let S = { rows: [], akt: "" }, U = {}, P = null, hi = 0;
+const nuid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const dzis = () => { const d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) };
+const pl = s => s ? s.slice(8) + "." + s.slice(5, 7) + "." + s.slice(0, 4) : "";
+function okres(p) {
+  const a = p.od, b = p.do; if (!a || !b || a === b) return pl(a || b);
+  if (a.slice(0, 7) === b.slice(0, 7)) return a.slice(8) + "-" + pl(b);
+  return a.slice(0, 4) === b.slice(0, 4) ? a.slice(8) + "." + a.slice(5, 7) + "-" + pl(b) : pl(a) + "-" + pl(b);
+}
+const T = p => TYPY[p.typ], hale = p => p.hale.slice(0, p.nh), zkas = h => { while (h.zka.length < h.nz) h.zka.push({}); return h.zka.slice(0, h.nz) };
+const pelnaNazwa = (p, h) => (p.obiekt + " " + h.nazwa).trim();
+
+function wczytaj() {
+  try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); S = { rows: (o && o.rows || []).filter(r => TYPY[r.typ]), akt: o && o.akt || "" } } catch (e) { }
+  try { U = JSON.parse(localStorage.getItem(KU) || "{}") || {} } catch (e) { U = {} }
+}
+let svT;
+function kom(t, stale) { $("sv").textContent = t; clearTimeout(svT); if (!stale) svT = setTimeout(() => { $("sv").textContent = "" }, 2500) }
+function zapisz() {
+  if (!S.rows.includes(P)) S.rows.push(P); S.akt = P.uid;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); kom("Zapisano ✓") } catch (e) { kom("Nie udało się zapisać – brak miejsca w pamięci przeglądarki. Wygeneruj PDF, żeby nie stracić wyników.", 1) }
+}
+const nowaHala = (n, z) => ({ nazwa: n, nz: z, zka: [], uwagi: "", orz: 0 });
+function nowy(typ) {
+  const W = TYPY[typ], o = S.rows.filter(r => r.typ === typ).sort((a, b) => (b.od || "").localeCompare(a.od || "") || b.utw - a.utw)[0];
+  P = { uid: nuid(), typ, utw: Date.now(), od: dzis(), do: "" }; POLA.forEach(k => { P[k] = (o || W.start)[k] || "" });
+  P.hale = o ? hale(o).map(h => nowaHala(h.nazwa, h.nz)) : W.hale.map(h => nowaHala(h[0], h[1])); P.nh = P.hale.length; hi = 0; rysuj();
+}
+/* ile punktów obowiązkowych jest wypełnionych i czy jest odpowiedź „Nie” */
+function stan(p, h) {
+  let r = 0, w = 0, nie = 0; const Q = T(p).punkty;
+  zkas(h).forEach(z => Q.forEach(q => { const v = z[q.k]; if (!q.opc) { r++; if (v) w++ } if (q.t === "tn" && v === "n") nie++ })); return { r, w, nie, ok: r === w && !!h.orz };
+}
+
+/* ===== Formularz ===== */
+function rysuj() {
+  $("typ").innerHTML = Object.keys(TYPY).map(k => `<option value="${k}"${k === P.typ ? " selected" : ""}>${esc(TYPY[k].nazwa)}</option>`).join("");
+  const i = (k, h, a) => `<label class="fl">${h}<input data-p="${k}" value="${esc(P[k])}" ${a || ""}></label>`;
+  $("nag").innerHTML = `<div class="g">${i("od", "Data przeglądu od", 'type="date"')}${i("do", "do (gdy trwał kilka dni)", 'type="date"')}${i("rodzaj", "Rodzaj przeglądu")}</div>
+    <div class="g mt">${i("obiekt", "Obiekt (nazwa hali dopisze się sama)")}${i("adres", "Adres")}${i("sop", "Nr SOP")}</div>
+    <div class="g mt">${i("wykonal", "Przegląd wykonał", 'placeholder="kilka osób oddziel przecinkiem"')}${i("podpisuje", "Podpisuje protokół", 'placeholder="puste = pierwsza osoba z „wykonał”"')}
+    <label class="fl">Podpis z ustawień (obrazek)<select data-p="podpis"><option value="">nie wstawiaj</option><option value="serwis">jako serwisant</option><option value="odbior">jako potwierdzenie odbioru</option></select></label></div>
+    <label class="fl mt">Zgodnie z<textarea data-p="zgodnie">${esc(P.zgodnie)}</textarea></label>`;
+  $("nag").querySelector("select").value = P.podpis || ""; rysHale();
+}
+function rysHale() {
+  const L = hale(P); hi = Math.min(hi, L.length - 1); $("nh").value = P.nh; $("hks").textContent = L.map(h => h.nazwa + ": " + h.nz).join(" · ");
+  $("hk").innerHTML = L.map((h, i) => `<div><label>Hala<input data-hn="${i}" value="${esc(h.nazwa)}"></label><label>${T(P).jedn}<input type="number" min="1" max="40" inputmode="numeric" data-hz="${i}" value="${h.nz}"></label>${L.length > 1 ? `<button type="button" class="s" data-hu="${i}" title="Usuń halę" aria-label="Usuń halę ${esc(h.nazwa)}">✕</button>` : ""}</div>`).join("");
+  rysHala();
+}
+function rysWybor() {
+  $("hz").innerHTML = hale(P).map((h, i) => { const s = stan(P, h); return `<button type="button" data-h="${i}" aria-pressed="${i === hi}" class="${s.ok ? "pel" : ""}">${esc(h.nazwa)}<small>${s.ok ? "gotowe" : s.r === s.w ? "bez orzeczenia" : s.w + "/" + s.r}</small></button>` }).join("");
+  const h = hale(P)[hi], s = stan(P, h); $("pdfh").textContent = "Tylko " + h.nazwa;
+  const o = $("ostrz"); if (o) { o.hidden = !(s.nie && h.orz === 1); o.textContent = `W tej hali jest odpowiedź „Nie” (${s.nie}), a orzeczenie mówi o należytym stanie technicznym. Sprawdź, czy tak ma być.` }
+}
+function rysHala() {
+  const h = hale(P)[hi], W = T(P);
+  $("hala").innerHTML = `<div class="hg"><h2>${esc(pelnaNazwa(P, h))}</h2><button type="button" class="o" data-tak="-1">Uzupełnij puste na „Tak”</button></div><div class="zk">` +
+    zkas(h).map((z, i) => `<div class="zkk"><header><b>${W.jedn} ${i + 1}</b><button type="button" class="o" data-tak="${i}">Puste na „Tak”</button></header>` + W.punkty.map(q => `<div class="w"><span id="l${i}${q.k}">${esc(q.h)}${q.opc ? "<small>opcjonalnie – niezaznaczone nie trafi do PDF</small>" : ""}</span>` + (q.t === "s" ? `<input inputmode="numeric" maxlength="5" autocomplete="off" aria-labelledby="l${i}${q.k}" data-z="${i}" data-k="${q.k}" value="${esc(z[q.k])}">` :
+      `<div class="tn" role="group" aria-labelledby="l${i}${q.k}">` + [["t", "Tak"], ["n", "Nie"]].map(v => `<button type="button" data-z="${i}" data-k="${q.k}" data-v="${v[0]}" aria-pressed="${z[q.k] === v[0]}">${v[1]}</button>`).join("") + "</div>") + "</div>").join("") + "</div>").join("") +
+    `</div><label class="fl mt">Uwagi dodatkowe – ${esc(h.nazwa)}<textarea id="uw">${esc(h.uwagi)}</textarea></label><h2 class="mt" style="margin-bottom:0">Orzeczenie</h2>` +
+    W.orzecz.map((t, i) => `<label class="orz"><input type="radio" name="orz" value="${i + 1}"${h.orz === i + 1 ? " checked" : ""}><span>${esc(t)}</span></label>`).join("") + '<p class="ostrz" id="ostrz" role="status" hidden></p>';
+  rysWybor();
+}
+$("nag").addEventListener("input", e => { const k = e.target.dataset.p; if (!k) return; P[k] = e.target.value; zapisz(); if (k === "obiekt") $("hala").querySelector("h2").textContent = pelnaNazwa(P, hale(P)[hi]) });
+const ogr = (v, s) => { v = Math.round(+v); return v >= 1 ? Math.min(40, v) : s };
+$("nh").onchange = e => {
+  P.nh = ogr(e.target.value, P.nh);
+  while (P.hale.length < P.nh) { let n = P.hale.length + 1; while (P.hale.some(h => h.nazwa === "DC" + n)) n++; P.hale.push(nowaHala("DC" + n, 5)) }
+  zapisz(); rysHale();
+};
+$("hk").addEventListener("change", e => {
+  const d = e.target.dataset, h = P.hale[d.hn || d.hz]; if (!h) return;
+  if (d.hn) h.nazwa = e.target.value.trim() || h.nazwa; else h.nz = ogr(e.target.value, h.nz); zapisz();
+  /* bez przerysowania pól konfiguracji, żeby klawisz Tab przechodził do następnego */
+  e.target.value = d.hn ? h.nazwa : h.nz; $("hks").textContent = hale(P).map(x => x.nazwa + ": " + x.nz).join(" · "); rysHala();
+});
+$("hk").addEventListener("click", e => {
+  const b = e.target.closest("[data-hu]"); if (!b) return; const i = +b.dataset.hu, h = P.hale[i];
+  const usun = () => { P.hale.splice(i, 1); P.nh--; if (hi > i) hi--; zapisz(); rysHale() };
+  if (stan(P, h).w || h.uwagi || h.orz) pytaj("Usunąć halę " + h.nazwa + "?", "Wpisane dla niej wyniki zostaną usunięte z tego protokołu.", "Usuń halę", usun); else usun();
+});
+$("hz").onclick = e => { const b = e.target.closest("[data-h]"); if (!b) return; hi = +b.dataset.h; rysHala(); $("hz").querySelector(`[data-h="${hi}"]`).focus({ preventScroll: true }); if ($("hala").getBoundingClientRect().top < 0) $("hz").previousElementSibling.scrollIntoView({ block: "end" }) };
+$("hala").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const h = hale(P)[hi], d = b.dataset;
+  if (d.tak) { zkas(h).forEach((z, i) => { if (+d.tak < 0 || +d.tak === i) T(P).punkty.forEach(q => { if (q.t === "tn" && !q.opc && !z[q.k]) z[q.k] = "t" }) }); zapisz(); rysHala(); $("hala").querySelector(`[data-tak="${d.tak}"]`).focus({ preventScroll: true }); return }
+  if (d.v) { const z = h.zka[d.z]; z[d.k] = z[d.k] === d.v ? "" : d.v; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === z[d.k])); zapisz(); rysWybor() }
+});
+$("hala").addEventListener("input", e => {
+  const h = hale(P)[hi], t = e.target;
+  if (t.dataset.k) { t.value = t.value.replace(/\D/g, ""); h.zka[t.dataset.z][t.dataset.k] = t.value } else if (t.id === "uw") h.uwagi = t.value; else if (t.name === "orz") h.orz = +t.value; else return;
+  zapisz(); rysWybor();
+});
+$("typ").onchange = e => nowy(e.target.value);
+function nowyKlik() { nowy(P.typ); tab("tf"); kom("Nowy protokół"); scrollTo(0, 0) }
+$("nowy").onclick = $("nowy2").onclick = nowyKlik;
+
+function pytaj(t, txt, tak, f, nie) {
+  const w = FolderPDF.okno(t, 520), p = document.createElement("div"), b = document.createElement("div"); p.innerHTML = txt; b.className = "fbtn mt";
+  const A = document.createElement("button"), B = document.createElement("button"); A.className = "o"; A.textContent = nie || "Anuluj"; B.textContent = tak; A.onclick = w.zamknij; B.onclick = () => { w.zamknij(); f() }; b.append(A, B); w.b.append(p, b); A.focus();
+}
+
+/* ===== PDF ===== */
+const js = s => new Promise((ok, no) => { const e = document.createElement("script"); e.src = "../../lib/" + s; e.onload = ok; e.onerror = () => { e.remove(); no(new Error("nie udało się wczytać " + s + " – przy pierwszym użyciu potrzebny jest internet")) }; document.head.appendChild(e) });
+const biblioteki = () => Promise.all([window.jspdf ? 0 : js("jspdf.umd.min.js"), window.FONTY_CARLITO ? 0 : js("fonty-carlito.js")]);
+const cel = p => ["Protokoły", (p.od || p.do || dzis()).slice(0, 4)];
+
+function rysujPdf(p, L, podpis) {
+  const W = T(p), C = window.FONTY_CARLITO, d = new window.jspdf.jsPDF({ unit: "mm", format: "a4", compress: true });
+  [["r", "normal"], ["b", "bold"]].forEach(f => { d.addFileToVFS(f[0] + ".ttf", C[f[0]]); d.addFont(f[0] + ".ttf", "C", f[1]) });
+  const X = 15, SZ = 180, R = X + SZ, lg = U.logo, st = U.stopka, AK = [31, 95, 191], CZ = [28, 28, 26], SZA = [110, 110, 105], LN = [200, 204, 210], TL = [234, 240, 249];
+  const wym = (o, mw, mh) => { const s = Math.min(mw / o.w, mh / o.h); return [o.w * s, o.h * s] };
+  const lw = lg ? wym(lg, 80, lg.mm || 14) : [0, 0], sw = st ? wym(st, SZ, st.mm || 15) : [0, 0];
+  const F = (s, b, k) => { d.setFont("C", b ? "bold" : "normal"); d.setFontSize(s); d.setTextColor(...(k || CZ)) };
+  F(8); const stT = U.tekst ? d.splitTextToSize(U.tekst.trim(), SZ - 32) : [];
+  const GORA = Math.max(20, 10 + lw[1] + 4), stH = Math.max(4, stT.length * 3.3), DOL = 297 - 8 - sw[1] - (st ? 2 : 0) - stH - 4;
+  let y = GORA, hala = null;
+  const lin = (x1, y1, x2, y2, k, g) => { d.setDrawColor(...(k || LN)); d.setLineWidth(g || .2); d.line(x1, y1, x2, y2) };
+  const tlo = (x, yy, w, h, k) => { d.setFillColor(...k); d.rect(x, yy, w, h, "F") };
+  /* tekst w pionie na środku pola */
+  const txt = (t, x, yy, h, s, o) => { o = o || {}; F(s, o.b, o.k); const l = o.w ? d.splitTextToSize(String(t || ""), o.w) : [String(t || "")], ih = s * .3528 * 1.18; d.text(l, x, yy + h / 2 - (l.length - 1) * ih / 2, { baseline: "middle", align: o.a || "left", lineHeightFactor: 1.18 }) };
+  const wys = (t, w, s, b) => { F(s, b); return d.splitTextToSize(String(t || ""), w).length * s * .3528 * 1.18 };
+  const pole = (x, yy, on) => { const a = 3.6; d.setLineWidth(.3); d.setDrawColor(...(on ? AK : [120, 124, 130])); d.setFillColor(...AK); d.roundedRect(x - a / 2, yy - a / 2, a, a, .5, .5, on ? "FD" : "S"); if (on) { d.setDrawColor(255, 255, 255); d.setLineWidth(.5); d.lines([[.8, .85], [1.5, -1.75]], x - 1.15, yy + .1) } };
+  const strona = () => { d.addPage(); y = GORA; txt(pelnaNazwa(p, hala) + "  ·  " + okres(p), X, GORA - 9, 5, 9, { k: SZA }) };
+  const miejsce = h => { if (y + h > DOL) strona() };
+  const pas = (t, h) => { tlo(X, y, SZ, h || 6.5, TL); txt(t, X + 2, y, h || 6.5, 10.5, { b: 1, k: AK }); y += h || 6.5 };
+
+  const KTO = p.podpisuje.trim() || p.wykonal.split(",")[0].trim();
+  const obrazPodpisu = (x, yy, mw, mh) => { if (!podpis) return; const w = wym(podpis, mw, mh); d.addImage(podpis.url, "PNG", x + (mw - w[0]) / 2, yy + (mh - w[1]) / 2, w[0], w[1], "podpis", "FAST") };
+
+  L.forEach((h, n) => {
+    hala = h; if (n) { d.addPage(); y = GORA }
+    /* tytuł i dane */
+    txt(W.tytul, X, y - (lw[1] > 8 ? 8 : 6), 8, 16, { b: 1, w: SZ - lw[0] - 6 }); y += 4;
+    [["Obiekt", pelnaNazwa(p, h)], ["Adres", p.adres], ["Rodzaj przeglądu", p.rodzaj], ["Nr SOP*", p.sop], ["Zgodnie z", p.zgodnie], ["Data wykonania przeglądu", okres(p)], ["Przegląd wykonał", p.wykonal]].forEach((r, i) => {
+      const hh = Math.max(6, wys(r[1], SZ - 58, 10, 1) + 2); if (!i) lin(X, y, R, y, AK, .5); txt(r[0], X + 2, y, hh, 10, { k: SZA }); txt(r[1], X + 56, y, hh, 10, { b: 1, w: SZ - 58 }); y += hh; lin(X, y, R, y);
+    });
+    y += 5;
+    /* ZKA */
+    const KL = X + 20, KT = R - 36, KN = R - 18, HW = 5.6;
+    zkas(h).forEach((z, i) => {
+      const Q = W.punkty.filter(q => !q.opc || z[q.k]), HH = 6.5, wh = Q.map(q => Math.max(HW, wys(q.h, KT - KL - 4, 9.5) + 1.6)), H = HH + wh.reduce((a, b) => a + b, 0);
+      miejsce(H); const y0 = y;
+      tlo(X, y, SZ, HH, TL); txt(W.sekcja, KL + 2, y, HH, 9.5, { b: 1 }); txt("Tak", (KT + KN) / 2, y, HH, 9.5, { b: 1, a: "center" }); txt("Nie", (KN + R) / 2, y, HH, 9.5, { b: 1, a: "center" }); y += HH;
+      Q.forEach((q, j) => {
+        const g = wh[j]; lin(KL, y, R, y); txt(q.h, KL + 2, y, g, 9.5, { w: KT - KL - 4 });
+        if (q.t === "s") txt(z[q.k], KN, y, g, 10, { b: 1, a: "center" }); else { lin(KN, y, KN, y + g); pole((KT + KN) / 2, y + g / 2, z[q.k] === "t"); pole((KN + R) / 2, y + g / 2, z[q.k] === "n") } y += g;
+      });
+      lin(KL, y0, KL, y); lin(KT, y0, KT, y); d.setDrawColor(150, 160, 175); d.setLineWidth(.3); d.rect(X, y0, SZ, H); txt(W.jedn + " " + (i + 1), X + 10, y0 + HH, H - HH, 11, { b: 1, a: "center", k: AK }); y += 3.5;
+    });
+    /* podsumowanie i uwagi */
+    y += 1; miejsce(34); pas("Podsumowanie przeglądu"); txt(W.podsum, X + 2, y, 7, 9.5); y += 10;
+    miejsce(24); pas("Uwagi dodatkowe"); y += 1.5; F(10); const ul = d.splitTextToSize(h.uwagi.trim() || " ", SZ - 4); let yu = y;
+    ul.forEach(l => { miejsce(4.6); if (y < yu) yu = y; txt(l, X + 2, y, 4.6, 10); y += 4.6 }); if (ul.length < 3) y += (3 - ul.length) * 4.6; lin(X, y, R, y); y += 5;
+    /* orzeczenie, podpisy – razem na jednej stronie */
+    const OW = 108, oh = W.orzecz.map(t => Math.max(10, wys(t, OW - 2, 9.5) + 3)), RAZEM = 6.5 + oh.reduce((a, b) => a + b, 0) + 5 + 6.5 + 16 + 9 + 6.5 + 20;
+    miejsce(RAZEM); const PX = X + 12 + OW + 2, PW = R - PX; tlo(X, y, SZ, 6.5, TL); txt("Orzeczenie", X + 2, y, 6.5, 10.5, { b: 1, k: AK }); txt("Podpis serwisanta i pieczątka", PX, y, 6.5, 10.5, { b: 1, k: AK }); y += 6.5;
+    W.orzecz.forEach((t, i) => { pole(X + 6, y + oh[i] / 2, h.orz === i + 1); txt(t, X + 12, y, oh[i], 9.5, { w: OW - 2 }); if (h.orz === i + 1 && p.podpis === "serwis") obrazPodpisu(PX, y + .5, PW, oh[i] - 1); y += oh[i]; lin(X, y, R, y) }); y += 5;
+    tlo(X, y, SZ, 6.5, TL); txt("Data", X + 2, y, 6.5, 10.5, { b: 1, k: AK }); txt("Imię i nazwisko", X + 50, y, 6.5, 10.5, { b: 1, k: AK }); txt("Podpis serwisanta i pieczątka", PX, y, 6.5, 10.5, { b: 1, k: AK }); y += 6.5;
+    txt(okres(p), X + 2, y, 16, 10); txt(KTO, X + 50, y, 16, 10, { w: PX - X - 54 }); if (p.podpis === "serwis") obrazPodpisu(PX, y + .5, PW, 15); y += 16; lin(X, y, R, y);
+    txt("* – nr SOP, według którego realizowany jest przegląd", X + 2, y + 1, 5, 8, { k: SZA }); y += 9;
+    tlo(X, y, SZ, 6.5, TL); txt("Potwierdzenie odbioru przez Właściciela lub osobę upoważnioną", X + 2, y, 6.5, 10.5, { b: 1, k: AK }); txt("Podpis i pieczątka", PX + 14, y, 6.5, 10.5, { b: 1, k: AK }); y += 6.5;
+    if (p.podpis === "odbior") obrazPodpisu(PX, y + 1, PW, 18); y += 20; lin(X, y, R, y);
+  });
+  /* logo i stopka na każdej stronie */
+  const N = d.getNumberOfPages();
+  for (let i = 1; i <= N; i++) {
+    d.setPage(i); if (lg) d.addImage(lg.url, "JPEG", R - lw[0], 10, lw[0], lw[1], "logo", "FAST");
+    const ys = 297 - 8 - sw[1]; if (st) d.addImage(st.url, "JPEG", X + (SZ - sw[0]) / 2, ys, sw[0], sw[1], "stopka", "FAST");
+    const yt = ys - (st ? 2 : 0) - stH; lin(X, yt - 1.5, R, yt - 1.5); stT.forEach((t, j) => txt(t, X, yt + j * 3.3, 3.3, 8, { k: SZA })); txt("Strona " + i + " z " + N, R, yt, 4, 8.5, { a: "right", k: SZA });
+  }
+  return d;
+}
+function braki(p, L) {
+  const b = []; if (!p.od && !p.do) b.push("data przeglądu"); if (!p.wykonal.trim()) b.push("kto wykonał przegląd");
+  L.forEach(h => { const s = stan(p, h), x = []; if (s.w < s.r) x.push(`puste pola: ${s.r - s.w}`); if (!h.orz) x.push("brak orzeczenia"); if (x.length) b.push(h.nazwa + " – " + x.join(", ")) }); return b;
+}
+function pdf(p, L) { const b = braki(p, L); if (!b.length) return generuj(p, L); pytaj("Protokół nie jest kompletny", "<p style='margin-top:0'>Brakuje:</p><ul>" + b.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul><p>Puste pola zostaną puste w PDF, więc można je uzupełnić ręcznie po wydruku.</p>", "Generuj mimo to", () => generuj(p, L), "Wróć do formularza") }
+let trwa = false;
+async function generuj(p, L) {
+  if (trwa) return; trwa = true; kom("Tworzę PDF…", 1); FolderPDF.start();
+  try {
+    await biblioteki(); const pp = p.podpis ? await FolderPDF.podpis() : null, d = rysujPdf(p, L, pp);
+    FolderPDF.stalyPdf(d, p.od, p.uid); const blob = d.output("blob"), fn = T(p).plik + " " + (p.od || p.do || dzis()).slice(0, 7) + (L.length < p.nh ? " " + L.map(h => h.nazwa).join(" ") : "") + ".pdf";
+    const w = await FolderPDF.wydajOpis(cel(p), fn, blob, true); let t = w.tekst + "."; if (p.podpis && !pp) t += " Bez podpisu – nie wgrano go jeszcze w Ustawieniach.";
+    if (S.rows.includes(p) || p === P) { p.pdf = dzis(); if (w.katalogi) p.pk = w.katalogi; const a = S.akt; if (p === P) zapisz(); else { S.akt = a; localStorage.setItem(KEY, JSON.stringify(S)) } }
+    kom(t, 1); if (!$("tz").hidden) zest(); FolderPDF.podglad(blob, w.plik, t);
+  } catch (e) { console.error(e); kom("Nie udało się utworzyć PDF: " + (e && e.message || "błąd"), 1); if (!$("tz").hidden) FolderPDF.okno("Nie udało się utworzyć PDF", 480).b.textContent = e && e.message || "błąd" } finally { trwa = false }
+}
+$("pdfw").onclick = () => pdf(P, hale(P)); $("pdfh").onclick = () => pdf(P, [hale(P)[hi]]);
+
+/* ===== Zestawienie ===== */
+function zest() {
+  const L = S.rows.slice().sort((a, b) => (b.od || "").localeCompare(a.od || "") || b.utw - a.utw);
+  $("tw").innerHTML = L.length ? `<table class="z"><thead><tr><th>Data przeglądu</th><th>Protokół</th><th>Obiekt</th><th>Hale</th><th>Liczba ZKA</th><th>Wypełnienie</th><th>Orzeczenia</th><th>PDF</th><th></th></tr></thead><tbody>` + L.map(p => {
+    const H = hale(p), s = H.map(h => stan(p, h)), r = s.reduce((a, x) => a + x.r, 0), w = s.reduce((a, x) => a + x.w, 0), o = T(p).orzK.map((t, i) => [t, H.filter(h => h.orz === i + 1).length]).filter(x => x[1]).map(x => x[0] + ": " + x[1]).join(", ");
+    return `<tr data-u="${p.uid}"><td class="ak">${esc(okres(p))}</td><td>${esc(T(p).nazwa)}</td><td>${esc(p.obiekt)}</td><td>${esc(H.map(h => h.nazwa).join(", "))}</td><td class="n">${H.reduce((a, h) => a + h.nz, 0)}</td><td>${s.every(x => x.ok) ? "gotowy" : Math.floor(w / r * 100) + "%"}</td><td>${esc(o) || "–"}</td><td class="ak">${p.pdf ? pl(p.pdf) + " " : ""}<button type="button" class="o" data-a="pdf">PDF</button>${p.pk ? FolderPDF.ikona([p.pk]) : ""}</td><td class="ak"><button type="button" class="o" data-a="ot">Otwórz</button> <button type="button" class="s" data-a="us">Usuń</button></td></tr>`;
+  }).join("") + "</tbody></table>" : '<div class="empty">Nie ma jeszcze protokołów. Wypełnij pierwszy w zakładce „Formularz”.</div>';
+}
+$("tw").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b) return; const p = S.rows.find(r => r.uid === b.closest("tr").dataset.u), a = b.dataset.a;
+  if (a === "ot") { P = p; hi = 0; S.akt = p.uid; rysuj(); tab("tf"); scrollTo(0, 0) }
+  else if (a === "pdf") pdf(p, hale(p));
+  else pytaj("Usunąć protokół?", "Protokół z " + esc(okres(p) || "bez daty") + " zniknie z zestawienia. Zapisane pliki PDF zostaną w folderze.", "Usuń protokół", () => { S.rows = S.rows.filter(r => r !== p); if (P === p) { S.akt = ""; nowy(p.typ) } try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (x) { } zest() });
+});
+
+/* ===== Ustawienia ===== */
+const IMG = { logo: { n: "logo", mm: 14, min: 6, max: 35, px: 1200 }, stopka: { n: "stopkę", mm: 15, min: 4, max: 45, px: 2200 } };
+function zapiszU(st) { try { localStorage.setItem(KU, JSON.stringify(U)); $("usv").textContent = "Zapisano ✓"; return true } catch (e) { if (st) U = st; $("usv").textContent = "Nie udało się zapisać – obraz jest za duży dla pamięci przeglądarki."; return false } }
+function rysImg() {
+  document.querySelectorAll("[data-img]").forEach(e => {
+    const k = e.dataset.img, I = IMG[k], o = U[k];
+    e.innerHTML = `<div class="pod">${o ? `<img alt="" src="${o.url}">` : "Nie wgrano obrazu"}</div><div class="img"><button type="button" data-w>${o ? "Zmień" : "Wgraj"} ${I.n}</button>${o ? `<label class="fl">Maks. wysokość (mm)<input type="number" min="${I.min}" max="${I.max}" value="${o.mm}"></label><button type="button" class="s" data-u>Usuń ${I.n}</button>` : ""}<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></div>`;
+    const f = e.querySelector("[type=file]"); e.querySelector("[data-w]").onclick = () => f.click();
+    f.onchange = () => { if (f.files[0]) obraz(f.files[0], I.px).then(x => { const st = { ...U }; x.mm = o ? o.mm : I.mm; U = { ...U, [k]: x }; zapiszU(st); rysImg() }, x => { $("usv").textContent = x.message }) };
+    if (o) { e.querySelector("[type=number]").onchange = z => { o.mm = Math.max(I.min, Math.min(I.max, +z.target.value || I.mm)); z.target.value = o.mm; zapiszU() }; e.querySelector("[data-u]").onclick = () => { delete U[k]; zapiszU(); rysImg() } }
+  });
+}
+/* obraz na białym tle, zmniejszony do rozsądnej wielkości */
+function obraz(f, max) {
+  return new Promise((ok, no) => {
+    const u = URL.createObjectURL(f), i = new Image(); i.onerror = () => { URL.revokeObjectURL(u); no(new Error("Tego pliku nie da się odczytać jako obrazu. Użyj PNG lub JPG.")) };
+    i.onload = () => {
+      const w = i.naturalWidth || 600, h = i.naturalHeight || 200, s = f.type === "image/svg+xml" ? max / Math.max(w, h) : Math.min(1, max / Math.max(w, h)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok({ url: c.toDataURL("image/jpeg", .93), w: c.width, h: c.height });
+    }; i.src = u;
+  });
+}
+$("u_tekst").oninput = e => { U.tekst = e.target.value; zapiszU() };
+
+function tab(t) { document.querySelectorAll(".tabs button").forEach(b => { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); if (t === "tz") zest(); if (t === "tu") { $("u_tekst").value = U.tekst || ""; $("usv").textContent = ""; rysImg() } }
+document.querySelectorAll(".tabs button").forEach(b => { b.onclick = () => tab(b.dataset.t) });
+
+function start() { wczytaj(); P = S.rows.find(r => r.uid === S.akt) || null; if (P) rysuj(); else nowy(Object.keys(TYPY)[0]) }
+start(); if (!S.rows.length) $("hkd").open = true;
+/* zmiana w drugim oknie – wczytaj, żeby jedno okno nie nadpisało drugiego */
+window.addEventListener("storage", e => { if (e.key !== KEY && e.key !== KU) return; const u = P.uid, h = hi, byl = S.rows.includes(P), st = P; wczytaj(); P = S.rows.find(r => r.uid === u) || (byl ? null : st); if (P) { hi = h; rysuj() } else nowy(st.typ); if (!$("tz").hidden) zest(); if (!$("tu").hidden) rysImg() });
+if (window.Filtry) Filtry.tabela({ id: "tw", el: $("tw") });
+}
+</script>
+</body>
+</html>
