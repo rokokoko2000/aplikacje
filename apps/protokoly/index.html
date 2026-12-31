@@ -67,11 +67,18 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px}
 .img{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.pod{background:#fff;border:1px dashed var(--bd);border-radius:6px;padding:8px;min-height:80px;display:flex;align-items:center;justify-content:center;color:#6b6b66;margin-bottom:10px;font-size:13.5px}.pod img{max-width:100%;max-height:120px}
 .img .fl input{width:110px}
 @media(max-width:700px){.hz{flex-wrap:nowrap;overflow-x:auto}.hz button{flex:none}.dol{padding:8px 10px}.dol button{padding:0 10px;font-size:13.5px}}
+/* przepisy */
+.prz{border:1px solid var(--bd);border-radius:8px;padding:12px;margin-top:12px}.prz h3{font-size:15px;margin:0}.prz .note{margin:4px 0 0}.prz a{color:var(--ac)}
+.prz-t{margin-top:10px;font-size:14px;line-height:1.5}.prz-t.zw{max-height:7.6em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.prz-t h4{font-size:14.5px;margin:18px 0 6px}.prz-t p{margin:0 0 5px;display:flex;gap:6px;overflow-wrap:anywhere}.prz-t p>b{flex:none;min-width:22px;font-weight:600}.prz-t p>span{min-width:0}
+.prz-t em{font-style:normal;font-size:11.5px;color:var(--ac);background:var(--hd);border-radius:4px;padding:1px 5px;white-space:nowrap}
+.prz-b{margin-top:8px}.prz-b.ot{position:sticky;bottom:0;background:var(--card);padding:8px 0}
 .dol{position:sticky;bottom:0;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;z-index:6}
 </style>
 <script src="../../lib/ikony.js"></script>
 <script src="../../lib/folder-pdf.js"></script>
 <script src="../../lib/filtry.js"></script>
+<script src="przepisy.js"></script>
 <script src="../../lib/kopia.js"></script>
 </head>
 <body>
@@ -102,7 +109,9 @@ table.z{border-collapse:separate;border-spacing:0;font-size:13.5px}
     <label class="fl mt">Tekst stopki (opcjonalnie)<textarea id="u_tekst" placeholder="np. nazwa i numer formularza, wersja, data wydania"></textarea></label>
     <p class="note">Obraz i tekst są na dole każdej strony, obok numeru strony.</p></section>
   <section class="waska"><h2>Folder na PDF i podpis</h2><span data-folder-pdf></span><p class="note">Ustawienia wspólne dla wszystkich aplikacji. Protokoły zapisują się w katalogu Protokoły › rok przeglądu.</p></section>
-  <p class="note" id="usv" role="status"></p>
+  <p class="note" id="usv" role="status" style="margin:0 0 14px"></p>
+  <!-- „Przepisy” to zawsze ostatni moduł Ustawień – nowe moduły dodawaj powyżej. Treść: przepisy.js -->
+  <section class="waska"><h2>Przepisy</h2><p class="note">Przepisy, na które powołują się protokoły.</p><div id="prz"></div></section>
 </div>
 </main>
 <script>
@@ -134,12 +143,14 @@ const TYPY = {
       "W wyniku przeprowadzonych prac stwierdza się, pomimo tego, iż urządzenia nie znajdują się w należytym stanie technicznym, nie zagrażają życiu lub zdrowiu, bezpieczeństwu mienia lub środowisku, jednakże wymagają wykonania niezbędnych napraw określonych w tym protokole.",
       "W wyniku przeprowadzonych prac stwierdza się, że urządzenia są w nieodpowiednim stanie technicznym, mogącym zagrażać życiu lub zdrowiu, bezpieczeństwu mienia lub środowisku – należy jak najszybciej usunąć stwierdzone w przeglądzie nieprawidłowości."],
     orzK: ["należyty stan", "do naprawy", "zagrożenie"],
-    start: { obiekt: "PROLOGIS PARK BŁONIE I", adres: "KOPYTÓW 44", rodzaj: "kwartalny", sop: "", zgodnie: "Rozporządzenie MSWiA z dnia 07.06.2010 r. w sprawie ochrony przeciwpożarowej budynków i innych obiektów budowlanych i terenów", wykonal: "", podpisuje: "", podpis: "" },
+    start: { obiekt: "PROLOGIS PARK BŁONIE I", adres: "KOPYTÓW 44", rodzaj: "kwartalny", sop: "", zgodnie: "Rozporządzenie MSWiA z dnia 07.06.2010 r. w sprawie ochrony przeciwpożarowej budynków, innych obiektów budowlanych i terenów", wykonal: "", podpisuje: "", podpis: "" },
     hale: [["DC1", 5], ["DC2", 6], ["DC3", 5], ["DC4", 5], ["DC5", 8], ["DC6", 10], ["DC7", 5]]
   }
 };
 const POLA = ["obiekt", "adres", "rodzaj", "sop", "zgodnie", "wykonal", "podpisuje", "podpis"];
 let S = { rows: [], akt: "" }, U = {}, P = null, hi = 0;
+/* poprawna nazwa rozporządzenia także w protokołach zapisanych wcześniej, dla których nie ma jeszcze PDF */
+const popr = s => String(s || "").replace("przeciwpożarowej budynków i innych obiektów", "przeciwpożarowej budynków, innych obiektów");
 const nuid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const dzis = () => { const d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2) };
 const pl = s => s ? s.slice(8) + "." + s.slice(5, 7) + "." + s.slice(0, 4) : "";
@@ -152,7 +163,7 @@ const T = p => TYPY[p.typ], hale = p => p.hale.slice(0, p.nh), zkas = h => { whi
 const pelnaNazwa = (p, h) => (p.obiekt + " " + h.nazwa).trim();
 
 function wczytaj() {
-  try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); S = { rows: (o && o.rows || []).filter(r => TYPY[r.typ]), akt: o && o.akt || "" } } catch (e) { }
+  try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); S = { rows: (o && o.rows || []).filter(r => TYPY[r.typ]), akt: o && o.akt || "" }; S.rows.forEach(r => { if (!r.pdf) r.zgodnie = popr(r.zgodnie) }) } catch (e) { }
   try { U = JSON.parse(localStorage.getItem(KU) || "{}") || {} } catch (e) { U = {} }
 }
 let svT;
@@ -164,7 +175,7 @@ function zapisz() {
 const nowaHala = (n, z) => ({ nazwa: n, nz: z, zka: [], uwagi: "", orz: 0 });
 function nowy(typ) {
   const W = TYPY[typ], o = S.rows.filter(r => r.typ === typ).sort((a, b) => (b.od || "").localeCompare(a.od || "") || b.utw - a.utw)[0];
-  P = { uid: nuid(), typ, utw: Date.now(), od: dzis(), do: "" }; POLA.forEach(k => { P[k] = (o || W.start)[k] || "" });
+  P = { uid: nuid(), typ, utw: Date.now(), od: dzis(), do: "" }; POLA.forEach(k => { P[k] = (o || W.start)[k] || "" }); P.zgodnie = popr(P.zgodnie);
   P.hale = o ? hale(o).map(h => nowaHala(h.nazwa, h.nz)) : W.hale.map(h => nowaHala(h[0], h[1])); P.nh = P.hale.length; hi = 0; rysuj();
 }
 /* ile punktów obowiązkowych jest wypełnionych i czy jest odpowiedź „Nie” */
@@ -367,9 +378,24 @@ function obraz(f, max) {
     }; i.src = u;
   });
 }
+/* ===== Przepisy (treść w przepisy.js) ===== */
+function rysPrz() {
+  const L = window.PRZEPISY || [], e = $("prz"); if (e.firstChild) return;
+  const tx = s => esc(s).replace(/\{(\d+)\}/g, "<sup>$1)</sup>");
+  if (!L.length) { e.innerHTML = '<p class="note">Nie udało się wczytać przepisów. Odśwież stronę.</p>'; return }
+  e.innerHTML = L.map((p, i) => `<article class="prz"><h3>${i + 1}. ${esc(p.tytul)}</h3><p class="note">${esc(p.publ)}. Stan na ${pl(p.stan)}.</p><p class="note">Dotyczy: ${esc(p.dot)}</p>
+    <div class="prz-t zw" id="prz${i}">${p.tresc.map(r => { const z = r[3] ? ` <em>zm. ${esc(r[3])}</em>` : ""; return r[1] === "R" ? `<h4>${tx(r[2])}${z}</h4>` : `<p style="margin-left:${Math.min(r[0], 5) * 16}px">${r[1] ? `<b>${tx(r[1])}</b>` : ""}<span>${tx(r[2])}${z}</span></p>` }).join("")}</div>
+    <div class="prz-b"><button type="button" class="o" data-prz="${i}" aria-expanded="false" aria-controls="prz${i}">Rozwiń całość</button></div>
+    <p class="note">Tekst ujednolicony roboczo, zmiany są oznaczone. Wiążące są teksty z Dziennika Ustaw: ${p.zrodla.map(z => `<a href="${esc(z[1])}" target="_blank" rel="noopener">${esc(z[0])}</a>`).join(", ")}.</p></article>`).join("");
+}
+$("prz").addEventListener("click", e => {
+  const b = e.target.closest("[data-prz]"); if (!b) return; const zw = $("prz" + b.dataset.prz).classList.toggle("zw");
+  b.textContent = zw ? "Rozwiń całość" : "Zwiń"; b.setAttribute("aria-expanded", !zw); b.parentNode.classList.toggle("ot", !zw);
+  if (zw) b.closest("article").scrollIntoView({ block: "nearest" });
+});
 $("u_tekst").oninput = e => { U.tekst = e.target.value; zapiszU() };
 
-function tab(t) { document.querySelectorAll(".tabs button").forEach(b => { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); if (t === "tz") zest(); if (t === "tu") { $("u_tekst").value = U.tekst || ""; $("usv").textContent = ""; rysImg() } }
+function tab(t) { document.querySelectorAll(".tabs button").forEach(b => { b.classList.toggle("on", b.dataset.t === t); $(b.dataset.t).hidden = b.dataset.t !== t }); if (t === "tz") zest(); if (t === "tu") { $("u_tekst").value = U.tekst || ""; $("usv").textContent = ""; rysImg(); rysPrz() } }
 document.querySelectorAll(".tabs button").forEach(b => { b.onclick = () => tab(b.dataset.t) });
 
 function start() { wczytaj(); P = S.rows.find(r => r.uid === S.akt) || null; if (P) rysuj(); else nowy(Object.keys(TYPY)[0]) }
